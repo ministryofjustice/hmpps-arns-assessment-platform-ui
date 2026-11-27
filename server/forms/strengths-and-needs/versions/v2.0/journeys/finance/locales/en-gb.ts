@@ -4,7 +4,7 @@ import { Option } from '../constants/option'
 
 export const english = {
   question: {
-    [Question.finance_income]: {
+    [Question.community_finance_income]: {
       text: 'Where does %1 currently get their money from?',
       option: {
         [Option.carers_allowance]: 'Carer’s allowance',

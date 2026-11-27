@@ -40,8 +40,11 @@ const summaryPage = Step.finance_summary.path
 const analysisPage = Step.finance_analysis.path
 const fullyAnswered: Scenario = {
   answers: [
-    { question: Question.finance_income, value: [Option.employment, Option.family_or_friends, CommonOption.other] },
-    { question: Question.finance_income_other_details, value: 'Some details' },
+    {
+      question: Question.community_finance_income,
+      value: [Option.employment, Option.family_or_friends, CommonOption.other],
+    },
+    { question: Question.community_finance_income_other_details, value: 'Some details' },
     { question: Question.community_finance_income_friends_family, value: CommonOption.yes },
     { question: Question.community_finance_income_friends_family_yes_details, value: 'Some details' },
     { question: Question.finance_concerns, value: CommonOption.yes },
@@ -64,7 +67,7 @@ const fullyAnswered: Scenario = {
     { question: Question.finance_practitioner_analysis_risk_of_reoffending_yes_details, value: 'Some details' },
   ],
   summaryChangeLinks: [
-    changeLink(Step.finance_income.path, Question.finance_income),
+    changeLink(Step.finance_income.path, Question.community_finance_income),
     changeLink(Step.community_finance_income_friends_family.path, Question.community_finance_income_friends_family),
     changeLink(Step.finance_concerns.path, Question.finance_concerns),
     changeLink(Step.finance_money_management.path, Question.finance_money_management),

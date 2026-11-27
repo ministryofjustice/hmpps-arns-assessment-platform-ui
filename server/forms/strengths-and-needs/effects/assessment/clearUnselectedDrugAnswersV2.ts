@@ -3,7 +3,7 @@ import { drugsList } from '../../versions/v2.0/journeys/drug-use/constants'
 import { Question } from '../../versions/v2.0/journeys/drug-use/constants/question'
 import { SanAuditEvent } from '../../auditEvents'
 import { StrengthsAndNeedsContext, StrengthsAndNeedsEffectsDeps } from '../types'
-import { queueCommand } from './pendingCommands'
+import { queueCommands } from './pendingCommands'
 
 // The answers asked about each drug, on the drug details and history pages.
 const perDrugQuestions = [
@@ -56,7 +56,7 @@ export const clearUnselectedDrugAnswersV2 =
       context.clearAnswer(code)
     }
 
-    queueCommand(context, {
+    queueCommands(context, {
       command: {
         type: 'UpdateAssessmentAnswersCommand',
         assessmentUuid,
@@ -68,3 +68,4 @@ export const clearUnselectedDrugAnswersV2 =
       audit: { action: SanAuditEvent.EDIT_ANSWERS, details: { changedFields: [...removed, ...Object.keys(added)] } },
     })
   }
+export default clearUnselectedDrugAnswersV2
