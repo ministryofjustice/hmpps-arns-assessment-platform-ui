@@ -1,4 +1,5 @@
 import { Locale } from '../../../../../i18n'
+import { CommonOption } from '../../../constants/commonOption'
 import { Question } from '../constants/question'
 import { Option } from '../constants/option'
 
@@ -27,18 +28,22 @@ export const english = {
       validation: "Select where they currently get their money from, or select 'No money'",
     },
     [Question.community_finance_income_friends_family]: {
-      text: 'Is %1 over reliant on family or friends for money?',
-      validation: 'Select if they are over reliant on family or friends for money',
+      text: 'Is %1 over-reliant on family or friends for money?',
+      validation: 'Select if they are over-reliant on family or friends for money',
     },
     [Question.community_finance_income_friends_family_yes_details]: {
-      validation: 'Give details on how they are over reliant on family or friends for money',
+      hint: 'Include who supports them, how often support is provided and why it is needed.',
     },
     [Question.finance_concerns]: {
-      text: 'Does %1 have any financial issues or worries?',
-      validation: 'Select if they have any financial issues or worries',
-    },
-    [Question.finance_concerns_no_details]: {
-      validation: 'Give details (optional)',
+      text: 'Is there anything about %1 financial situation that may need further assessment?',
+      hint: 'This could include debt, money owed to others, difficulty paying bills, financial exploitation, gambling-related financial problems or difficulty managing money.',
+      validation: 'Select if there is anything about their financial situation that may need further assessment',
+      option: {
+        [CommonOption.no]: {
+          text: 'No',
+          hint: 'You will not see any further finance questions.',
+        },
+      },
     },
     [Question.finance_money_management]: {
       text: 'How good is %1 at managing their money?',
@@ -47,7 +52,10 @@ export const english = {
         [Option.good]: 'Able to manage their money well and is a strength',
         [Option.fairly_good]: 'Able to manage their money for everyday necessities',
         [Option.fairly_bad]: 'Unable to manage their money well',
-        [Option.bad]: 'Unable to manage their money which is creating other problems',
+        [Option.bad]: {
+          text: 'Unable to manage their money which is creating other problems',
+          hint: 'This includes someone stopping them from managing their own money.',
+        },
       },
       validation: 'Select how good they are at managing their money',
     },
@@ -56,6 +64,7 @@ export const english = {
       option: {
         [Option.yes_their_debt]: 'Yes, their own debt',
         [Option.yes_someone_elses_debt]: 'Yes, someone else’s debt',
+        [CommonOption.no]: 'No, not affected by debt',
       },
       validation: 'Select if they are affected by debt',
     },
@@ -65,7 +74,7 @@ export const english = {
     },
     [Question.finance_changes]: {
       text: 'Does %1 want to make changes to their finances?',
-      hint: '%1 must answer this question.',
+      hint: '%1 must answer this question',
       validation: 'Select if they want to make changes to their finances',
     },
     [Question.finance_practitioner_analysis_strengths_or_protective_factors]: {
@@ -97,8 +106,8 @@ export const english = {
       [Option.formal_debt]: 'Formal debt',
     },
     hint: {
-      [Option.debt_to_others]: 'Includes things like owing money to family, friends, other prisoners or loan sharks.',
-      [Option.formal_debt]: 'Includes things like credit cards, phone bills or rent arrears.',
+      [Option.debt_to_others]: 'Includes things like owing money to family, friends, people in prison or loan sharks.',
+      [Option.formal_debt]: 'Includes things like credit cards, phone bills or rent arrears',
     },
     validation: {
       select_type_of_debt: 'Select type of debt',

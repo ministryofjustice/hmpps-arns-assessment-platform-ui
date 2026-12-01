@@ -18,8 +18,14 @@ export const hasFamilyOrFriendsIncome = Answer(Question.finance_income).match(
 
 export const hasFinancialConcerns = Answer(Question.finance_concerns).match(Condition.Equals(CommonOption.yes))
 export const noFinancialConcerns = Answer(Question.finance_concerns).match(Condition.Equals(CommonOption.no))
-export const hasTheirDebt = Answer(Question.finance_debt).match(Condition.Equals(Option.yes_their_debt))
-export const hasSomeoneElsesDebt = Answer(Question.finance_debt).match(Condition.Equals(Option.yes_someone_elses_debt))
+export const hasTheirDebt = or(
+  Answer(Question.finance_debt).match(Condition.Equals(Option.yes_their_debt)),
+  Answer(Question.finance_debt).match(Condition.Array.Contains(Option.yes_their_debt)),
+)
+export const hasSomeoneElsesDebt = or(
+  Answer(Question.finance_debt).match(Condition.Equals(Option.yes_someone_elses_debt)),
+  Answer(Question.finance_debt).match(Condition.Array.Contains(Option.yes_someone_elses_debt)),
+)
 export const hasDebt = or(hasTheirDebt, hasSomeoneElsesDebt)
 
 const overReliantOnFamilyOrFriends = question({
@@ -31,9 +37,9 @@ const overReliantOnFamilyOrFriends = question({
       {
         value: CommonOption.yes,
         text: commonContentFor('option.YES'),
-        reveals: requiredDetails({
+        reveals: optionalDetails({
           code: Question.community_finance_income_friends_family_yes_details,
-          validationMessage: contentFor('question.community_finance_income_friends_family_yes_details.validation'),
+          hint: contentFor('question.community_finance_income_friends_family_yes_details.hint'),
           maxLength: CharacterLimit.c2000,
         }),
       },
@@ -61,7 +67,8 @@ const financialConcerns = question({
   content: {
     code: Question.finance_concerns,
     format: QuestionFormat.RADIO,
-    text: contentFor('question.finance_concerns.text', CaseData.Forename),
+    text: contentFor('question.finance_concerns.text', CaseData.ForenamePossessive),
+    hint: contentFor('question.finance_concerns.hint'),
     options: [
       {
         value: CommonOption.yes,
@@ -69,11 +76,8 @@ const financialConcerns = question({
       },
       {
         value: CommonOption.no,
-        text: commonContentFor('option.NO'),
-        reveals: optionalDetails({
-          code: Question.finance_concerns_no_details,
-          maxLength: CharacterLimit.c2000,
-        }),
+        text: contentFor('question.finance_concerns.option.NO.text'),
+        hint: contentFor('question.finance_concerns.option.NO.hint'),
       },
     ],
     validationMessage: contentFor('question.finance_concerns.validation'),
@@ -100,20 +104,18 @@ const typeOfDebt = (content: {
         {
           value: Option.debt_to_others,
           text: contentFor('common.option.DEBT_TO_OTHERS'),
-          reveals: requiredDetails({
+          hint: contentFor('common.hint.DEBT_TO_OTHERS'),
+          reveals: optionalDetails({
             code: content.debtToOthersDetailsCode,
-            validationMessage: contentFor('common.validation.enter_debt_details'),
-            hint: contentFor('common.hint.DEBT_TO_OTHERS'),
             maxLength: CharacterLimit.c2000,
           }),
         },
         {
           value: Option.formal_debt,
           text: contentFor('common.option.FORMAL_DEBT'),
-          reveals: requiredDetails({
+          hint: contentFor('common.hint.FORMAL_DEBT'),
+          reveals: optionalDetails({
             code: content.formalDebtDetailsCode,
-            validationMessage: contentFor('common.validation.enter_debt_details'),
-            hint: contentFor('common.hint.FORMAL_DEBT'),
             maxLength: CharacterLimit.c2000,
           }),
         },
@@ -202,7 +204,8 @@ const moneyManagement = question({
       },
       {
         value: Option.bad,
-        text: contentFor('question.finance_money_management.option.BAD'),
+        text: contentFor('question.finance_money_management.option.BAD.text'),
+        hint: contentFor('question.finance_money_management.option.BAD.hint'),
         reveals: optionalDetails({ code: Question.finance_money_management_bad_details }),
       },
     ],
@@ -217,8 +220,9 @@ const moneyManagement = question({
 const debt = question({
   content: {
     code: Question.finance_debt,
-    format: QuestionFormat.RADIO,
+    format: QuestionFormat.CHECKBOX,
     text: contentFor('question.finance_debt.text', CaseData.Forename),
+    hint: commonContentFor('select_all_that_apply'),
     options: [
       {
         value: Option.yes_their_debt,
@@ -228,19 +232,21 @@ const debt = question({
         value: Option.yes_someone_elses_debt,
         text: contentFor('question.finance_debt.option.YES_SOMEONE_ELSES_DEBT'),
       },
-      { divider: commonContentFor('or') },
-      { value: CommonOption.no, text: commonContentFor('option.NO'), behaviour: 'exclusive' as const },
+      {
+        value: CommonOption.no,
+        text: contentFor('question.finance_debt.option.NO'),
+        behaviour: 'exclusive' as const,
+      },
       {
         value: CommonOption.unknown,
         text: commonContentFor('option.UNKNOWN'),
         behaviour: 'exclusive' as const,
-        reveals: optionalDetails({ code: Question.finance_debt_unknown_details }),
       },
     ],
     validationMessage: contentFor('question.finance_debt.validation'),
   },
   displayModes: {
-    field: radioField(),
+    field: checkboxField(),
     summaryRow: itemisedSummaryRow({ changeHref: Step.finance_money_management.path }),
   },
 })

@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test'
 import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/step'
 import { CommonOption } from '@server/forms/strengths-and-needs/versions/v2.0/constants/commonOption'
 import { Option } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/option'
@@ -15,7 +16,7 @@ import { changeOptions, finances } from '../../sanUtils'
  * Pages are now split across multiple steps (no longer a single /finance step):
  *   finance-income        → income (with family_or_friends details) + income_other_details
  *   community-finance-income-friends-family → over reliant (with yes_details)
- *   finance-concerns      → financial concerns (no_details optional)
+ *   finance-concerns      → financial assessment (no details field)
  *   finance-money-management → money management (details per option) + debt question
  *   finance-debt          → type of debt details (debt_to_others, formal_debt)
  *   finance-changes       → changes (details per option)
@@ -81,7 +82,10 @@ test.describe('Finances character counts', () => {
     await expectTheLimitsOnThePage(financesPage)
   })
 
-  test('finance-concerns: no details (optional)', async ({ page, openSection }) => {
+  test('finance-concerns: No displays the further-assessment hint without a details field', async ({
+    page,
+    openSection,
+  }) => {
     const section = await openSection(finances, answers, userSubmittedSteps)
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
@@ -89,7 +93,8 @@ test.describe('Finances character counts', () => {
 
     await questions.finance_concerns.option(CommonOption.no).check()
 
-    await expectTheLimitsOnThePage(financesPage)
+    await expect(financesPage.mainForm).toContainText('You will not see any further finance questions.')
+    await expect(questions.finance_concerns_no_details.input).toBeHidden()
   })
 
   // a test per option, because each one reveals its own details field

@@ -61,11 +61,11 @@ test.describe('Summary', () => {
         - definition:
           - link "Change Where does Test currently get their money from?":
             - /url: ${Step.finance_income.path}#${Question.finance_income}-question
-        - term: Does Test have any financial issues or worries?
+        - term: Is there anything about Test's financial situation that may need further assessment?
         - definition:
           - paragraph: "No"
         - definition:
-          - link "Change Does Test have any financial issues or worries?":
+          - link "Change Is there anything about Test's financial situation that may need further assessment?":
             - /url: ${Step.finance_concerns.path}#${Question.finance_concerns}-question
         - button "Mark as complete"
     `)
@@ -100,11 +100,11 @@ test.describe('Summary', () => {
         - definition:
           - link "Change Where does Test currently get their money from?":
             - /url: ${Step.finance_income.path}#${Question.finance_income}-question
-        - term: Does Test have any financial issues or worries?
+        - term: Is there anything about Test's financial situation that may need further assessment?
         - definition:
           - paragraph: "Yes"
         - definition:
-          - link "Change Does Test have any financial issues or worries?":
+          - link "Change Is there anything about Test's financial situation that may need further assessment?":
             - /url: ${Step.finance_concerns.path}#${Question.finance_concerns}-question
         - term: How good is Test at managing their money?
         - definition:
@@ -114,7 +114,7 @@ test.describe('Summary', () => {
             - /url: ${Step.finance_money_management.path}#${Question.finance_money_management}-question
         - term: Is Test affected by debt?
         - definition:
-          - paragraph: "No"
+          - paragraph: No, not affected by debt
         - definition:
           - link "Change Is Test affected by debt?":
             - /url: ${Step.finance_money_management.path}#${Question.finance_debt}-question
