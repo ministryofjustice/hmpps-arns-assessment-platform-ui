@@ -170,6 +170,51 @@ test.describe('Validation', () => {
     await expect(lastInjected.input).toBeFocused()
   })
 
+  test('validation drug-use-last-injected - Injected drug used over 6 months ago, but last injected in last 6 months', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+
+    await strengthsAndNeedsBuilder
+      .extend(sanAssessmentId, 'v2.0')
+      .withAnswers([
+        { question: Question.drug_use, value: CommonOption.yes },
+        { question: Question.select_misused_drugs, value: [Option.amphetamines] },
+        { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.more_than_six },
+        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          value: 'amphetamines usage details',
+        },
+        { question: Question.drugs_injected, value: [Option.amphetamines] },
+      ])
+      .withUserSubmittedSteps([
+        Step.drug_use_status.code,
+        Step.drug_use_types.code,
+        Step.drug_use_last_used.code,
+        Step.drug_use_details.code,
+      ])
+      .save()
+
+    await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, Step.drug_use_last_injected.path)
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'injected drugs')
+
+    const lastInjected = drugUsePage.question(forDrug(Question.drugs_injected_value, Option.amphetamines))
+    await lastInjected.option(Option.last_six).check()
+
+    await drugUsePage.saveAndContinue.click()
+    await expect(drugUsePage.alert).toMatchAriaSnapshot(`
+      - alert:
+        - heading "There is a problem" [level=2]
+        - list:
+          - listitem:
+            - link "When Test last injected amphetamines must be more than 6 months ago, based on when you said they last used amphetamines.":
+              - /url: "#drugs_injected_amphetamines"
+      `)
+    await lastInjected.errorLink.click()
+    await expect(lastInjected.input).toBeFocused()
+  })
+
   test('validation drug-use-reduce-use', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
     const { handoverLink, sanAssessmentId } = await createSession({
       targetService: TargetService.STRENGTHS_AND_NEEDS,
