@@ -133,38 +133,6 @@ function getDefaultAvailableServices(): TargetApplication[] {
 }
 
 /**
- * Whether a target service may be offered at all in this environment, whatever the session flags say
- */
-export function isTargetEnabled(target: TargetApplication): boolean {
-  if (target === 'strengths-and-needs') {
-    return config.forms.trainingSessionLauncher.sanTargetEnabled
-  }
-
-  if (target === 'sentence-plan') {
-    return config.forms.trainingSessionLauncher.sentencePlanTargetEnabled
-  }
-
-  return true
-}
-
-/**
- * Drop SAN or Sentence Plan from scenario text when this environment does not offer that target
- */
-export function textForEnabledTargets(text: string): string {
-  if (!isTargetEnabled('strengths-and-needs')) {
-    return text.replace(/ or SAN$/, '').replace('Strengths and Needs (SAN) and Sentence Plan', 'Sentence Plan')
-  }
-
-  if (!isTargetEnabled('sentence-plan')) {
-    return text
-      .replace(/Sentence Plan or SAN$/, 'SAN')
-      .replace('Strengths and Needs (SAN) and Sentence Plan', 'Strengths and Needs (SAN)')
-  }
-
-  return text
-}
-
-/**
  * Resolve handover configuration by merging all flag configs
  * Later flags override earlier flags for simple properties
  * urlParams are merged, modifyRequest functions are chained
@@ -193,7 +161,7 @@ export function resolveHandoverConfig(flags: TrainingScenarioFlag[]): ResolvedHa
         : acc.availableServices
 
     return {
-      availableServices: filteredServices.filter(isTargetEnabled),
+      availableServices: filteredServices,
       urlParams: { ...acc.urlParams, ...handover.urlParams },
       modifyRequest: handover.modifyRequest
         ? req => handover.modifyRequest!(acc.modifyRequest(req))
