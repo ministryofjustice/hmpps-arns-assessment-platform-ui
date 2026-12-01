@@ -170,7 +170,7 @@ test.describe('Validation', () => {
     await expect(lastInjected.input).toBeFocused()
   })
 
-  test('validation drug-use-last-injected - Injected drug used over 6 months ago, but last injected in last 6 months', async ({
+  test('validation drug-use-last-injected - INVALID - Injected drug used over 6 months ago, but last injected in last 6 months', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -218,6 +218,57 @@ test.describe('Validation', () => {
       `)
     await lastInjected.errorLink.click()
     await expect(lastInjected.input).toBeFocused()
+  })
+
+  test('validation drug-use-last-injected - VALID - No injected drugs used over 6 months ago, but last injected in last 6 months', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+
+    await strengthsAndNeedsBuilder
+      .extend(sanAssessmentId, 'v2.0')
+      .withAnswers([
+        { question: Question.drug_use, value: CommonOption.yes },
+        { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.heroin] },
+        { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.more_than_six },
+        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          value: 'amphetamines usage details',
+        },
+        { question: forDrug(Question.drug_last_used_value, Option.heroin), value: Option.last_six },
+        { question: forDrug(Question.how_often_used_value, Option.heroin), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_details, Option.heroin),
+          value: 'heroin usage details',
+        },
+        { question: Question.drugs_injected, value: [Option.amphetamines, Option.heroin] },
+      ])
+      .withUserSubmittedSteps([
+        Step.drug_use_status.code,
+        Step.drug_use_types.code,
+        Step.drug_use_last_used.code,
+        Step.drug_use_details.code,
+      ])
+      .save()
+
+    await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, Step.drug_use_last_injected.path)
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'injected drugs')
+
+    const lastInjectedAmphetamines = drugUsePage.question(forDrug(Question.drugs_injected_value, Option.amphetamines))
+    await lastInjectedAmphetamines.option(Option.more_than_six).check()
+
+    const lastInjectedHeroin = drugUsePage.question(forDrug(Question.drugs_injected_value, Option.heroin))
+    await lastInjectedHeroin.option(Option.last_six).check()
+    await lastInjectedHeroin.option(Option.more_than_six).check()
+
+    await drugUsePage.saveAndContinue.click()
+    await DrugUsePage.verifyOnPage(page, 'stop or reduce their drug use')
   })
 
   test('validation drug-use-reduce-use', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
