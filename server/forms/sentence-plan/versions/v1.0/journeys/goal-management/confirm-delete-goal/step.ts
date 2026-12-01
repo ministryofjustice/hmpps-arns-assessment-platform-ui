@@ -13,6 +13,7 @@ import { pageHeading, introText, goalCard, buttonGroup } from './fields'
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
 import { CaseData } from '../../../constants'
 import { redirectIfGoalNotFound, redirectIfPostAgreement } from '../../../guards'
+import { loadGoalCardStatus } from '../goalCardStatus'
 
 /**
  * Confirm delete goal page
@@ -48,6 +49,7 @@ export const confirmDeleteGoalStep = step({
       when: Data('activeGoal.status').match(Condition.Equals('ACHIEVED')),
       next: [redirect({ goto: '../../plan/overview?goalStatusTab=achieved' })],
     }),
+    loadGoalCardStatus(),
   ],
 
   onSubmission: [
