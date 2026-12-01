@@ -1,5 +1,5 @@
 import config from '../../../config'
-import { getExcludedFields, resolveHandoverConfig, sublabelForEnabledTargets } from './handlers'
+import { getExcludedFields, resolveHandoverConfig, textForEnabledTargets } from './handlers'
 
 jest.mock('../../../config', () => ({
   handoverTargets: { 'sentence-plan': {}, 'strengths-and-needs': {}, 'tiering-assessment': {} },
@@ -36,13 +36,13 @@ describe('flag handlers', () => {
     })
   })
 
-  describe('sublabelForEnabledTargets()', () => {
+  describe('textForEnabledTargets()', () => {
     afterEach(() => {
       config.forms.trainingSessionLauncher.sanTargetEnabled = true
     })
 
     it('should keep the SAN start point when the SAN target is enabled', () => {
-      expect(sublabelForEnabledTargets('Prison case study, starts at Sentence Plan or SAN')).toBe(
+      expect(textForEnabledTargets('Prison case study, starts at Sentence Plan or SAN')).toBe(
         'Prison case study, starts at Sentence Plan or SAN',
       )
     })
@@ -50,9 +50,19 @@ describe('flag handlers', () => {
     it('should drop the SAN start point when the SAN target is disabled', () => {
       config.forms.trainingSessionLauncher.sanTargetEnabled = false
 
-      expect(sublabelForEnabledTargets('Prison case study, starts at Sentence Plan or SAN')).toBe(
+      expect(textForEnabledTargets('Prison case study, starts at Sentence Plan or SAN')).toBe(
         'Prison case study, starts at Sentence Plan',
       )
+    })
+
+    it('should drop SAN from a scenario description when the SAN target is disabled', () => {
+      config.forms.trainingSessionLauncher.sanTargetEnabled = false
+
+      expect(
+        textForEnabledTargets(
+          'Scenario configured for Strengths and Needs (SAN) and Sentence Plan training in a prison setting.',
+        ),
+      ).toBe('Scenario configured for Sentence Plan training in a prison setting.')
     })
   })
 

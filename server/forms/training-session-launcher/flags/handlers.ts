@@ -144,10 +144,14 @@ export function isTargetEnabled(target: TargetApplication): boolean {
 }
 
 /**
- * Drop the SAN start point from a scenario sublabel when this environment does not offer SAN
+ * Drop SAN from scenario text when this environment does not offer SAN as a target
  */
-export function sublabelForEnabledTargets(shortDescription: string): string {
-  return isTargetEnabled('strengths-and-needs') ? shortDescription : shortDescription.replace(/ or SAN$/, '')
+export function textForEnabledTargets(text: string): string {
+  if (isTargetEnabled('strengths-and-needs')) {
+    return text
+  }
+
+  return text.replace(/ or SAN$/, '').replace('Strengths and Needs (SAN) and Sentence Plan', 'Sentence Plan')
 }
 
 /**

@@ -1,4 +1,4 @@
-import { getExcludedFields, sublabelForEnabledTargets } from '../../flags/handlers'
+import { getExcludedFields, textForEnabledTargets } from '../../flags/handlers'
 import {
   applyRandomization,
   ScenarioValues,
@@ -177,8 +177,8 @@ function transformToDisplayScenario(scenario: ResolvedScenario, isCustom: boolea
   return {
     id: scenario.id,
     name: scenario.name,
-    shortDescription: sublabelForEnabledTargets(scenario.shortDescription),
-    description: scenario.description,
+    shortDescription: textForEnabledTargets(scenario.shortDescription),
+    description: textForEnabledTargets(scenario.description),
     flags: scenario.flags,
     randomizeFields: scenario.randomizeFields,
 
