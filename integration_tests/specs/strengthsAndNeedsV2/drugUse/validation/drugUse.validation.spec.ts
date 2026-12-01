@@ -170,7 +170,12 @@ test.describe('Validation', () => {
     await expect(lastInjected.input).toBeFocused()
   })
 
-  test('validation drug-use-last-injected - Injected drug used over 6 months ago, but last injected in last 6 months', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
+  test('validation drug-use-last-injected - Injected drug used over 6 months ago, but last injected in last 6 months', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    baseURL,
+  }) => {
     const { handoverLink, sanAssessmentId } = await createSession({
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
