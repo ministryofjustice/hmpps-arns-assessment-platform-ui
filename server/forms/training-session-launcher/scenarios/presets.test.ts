@@ -7,7 +7,7 @@ jest.mock('../../../config', () => ({
     'sentence-plan': { clientId: 'sentence-plan', displayName: 'Sentence Plan' },
     'strengths-and-needs': { clientId: 'strengths-and-needs-assessment', displayName: 'Strengths and Needs (SAN)' },
   },
-  forms: { trainingSessionLauncher: { sanTargetEnabled: true } },
+  forms: { trainingSessionLauncher: { sanTargetEnabled: true, sentencePlanTargetEnabled: true } },
 }))
 
 // The scenarios modules pull in faker (ESM only), which Jest cannot load, so randomisation is stubbed

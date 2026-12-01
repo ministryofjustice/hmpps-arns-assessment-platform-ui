@@ -13,7 +13,7 @@ jest.mock('../../../../config', () => ({
     'tiering-assessment': { clientId: 'tiering-assessment' },
   },
   ingressUrl: 'http://localhost:3000',
-  forms: { trainingSessionLauncher: { sanTargetEnabled: true } },
+  forms: { trainingSessionLauncher: { sanTargetEnabled: true, sentencePlanTargetEnabled: true } },
 }))
 
 jest.mock('./trainingStubs')

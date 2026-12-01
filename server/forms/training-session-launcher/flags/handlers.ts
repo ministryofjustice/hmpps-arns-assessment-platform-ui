@@ -140,18 +140,28 @@ export function isTargetEnabled(target: TargetApplication): boolean {
     return config.forms.trainingSessionLauncher.sanTargetEnabled
   }
 
+  if (target === 'sentence-plan') {
+    return config.forms.trainingSessionLauncher.sentencePlanTargetEnabled
+  }
+
   return true
 }
 
 /**
- * Drop SAN from scenario text when this environment does not offer SAN as a target
+ * Drop SAN or Sentence Plan from scenario text when this environment does not offer that target
  */
 export function textForEnabledTargets(text: string): string {
-  if (isTargetEnabled('strengths-and-needs')) {
-    return text
+  if (!isTargetEnabled('strengths-and-needs')) {
+    return text.replace(/ or SAN$/, '').replace('Strengths and Needs (SAN) and Sentence Plan', 'Sentence Plan')
   }
 
-  return text.replace(/ or SAN$/, '').replace('Strengths and Needs (SAN) and Sentence Plan', 'Sentence Plan')
+  if (!isTargetEnabled('sentence-plan')) {
+    return text
+      .replace(/Sentence Plan or SAN$/, 'SAN')
+      .replace('Strengths and Needs (SAN) and Sentence Plan', 'Strengths and Needs (SAN)')
+  }
+
+  return text
 }
 
 /**
