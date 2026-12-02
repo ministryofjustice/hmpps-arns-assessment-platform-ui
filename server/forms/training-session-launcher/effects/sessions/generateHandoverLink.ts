@@ -105,7 +105,7 @@ async function updateHandoverAssessmentContext(
     assessmentContext: {
       oasysAssessmentPk: session.values.oasysAssessmentPk,
       assessmentId: session.sanAssessmentId,
-      assessmentVersion: session.sanAssessmentVersion,
+      assessmentVersion: request.assessmentVersion ?? undefined,
     },
     criminogenicNeedsData: request.criminogenicNeedsData,
   })
