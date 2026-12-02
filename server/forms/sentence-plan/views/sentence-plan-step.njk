@@ -7,6 +7,10 @@
 {% set showSmartSurveyForNationalRollout = data.featureFlags.smartSurveyInNationalRolloutEnabled and not isPrivateBetaUser %}
 {% set userFeedbackUrl = feedbackFormUrl if isPrivateBetaUser else nationalRolloutFeedbackUrl %}
 
+{% if step.code in ['reorder-steps', 'plan-overview'] %}
+  {% set bodyAttributes = { 'data-scroll-restore': '' } %}
+{% endif %}
+
 {# ancestor[0].title is root journey title, in this case it's 'Sentence Plan' #}
 {# step.title is current step(page) of the journey #}
 {% set fullPageTitle = (dynamicTitle or step.title) + ' - ' + ancestors[0].title %}
@@ -78,13 +82,17 @@
 {% block content %}
   {% set sidebarIndex = twoColumnLayout.sidebarBlockIndex if twoColumnLayout else -1 %}
 
-  {% include "sentence-plan/views/partials/phase-banner.njk" %}
+  {% if not hidePhaseBanner %}
+    {% include "sentence-plan/views/partials/phase-banner.njk" %}
+  {% endif %}
   {% include "sentence-plan/views/partials/plan-header.njk" %}
 
   <div class="govuk-grid-row" data-qa-assessment-uuid="{{ data.assessmentUuid }}">
     <div class="govuk-grid-column-full">
+      {% include "sentence-plan/views/partials/print-no-js-message.njk" %}
+
       {% if backlink %}
-        <a href="{{ backlink }}" class="govuk-back-link"{% if backlinkAiId %} data-ai-id="{{ backlinkAiId }}"{% endif %}>Back</a>
+        <a href="{{ backlink }}" class="govuk-back-link" data-ai-id="back-link">Back</a>
       {% endif %}
 
       <form id="main-form" method="post" novalidate data-qa="main-form">
@@ -142,34 +150,34 @@
     {% set reportProblemHtml %}
       <p class="govuk-body">
         Copy this information and paste it into the
-        <a href="{{ serviceNowFormUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">ServiceNow form (opens in a new tab)</a>.
+        <a href="{{ serviceNowFormUrl }}" class="govuk-link govuk-link--no-visited-state" data-ai-id="service-now-form-link" target="_blank" rel="noopener noreferrer">ServiceNow form (opens in a new tab)</a>.
       </p>
       <span id="copy-alert" class="govuk-visually-hidden" aria-live="polite"></span>
       <div class="app-report-problem__info">
         <pre class="app-report-problem__details" id="report-problem-details">CRN: {{ data.caseData.crn if data.caseData }}
 Request ID: {{ requestId or 'Unavailable' }}
-{% if traceId and traceId != requestId %}Trace ID: {{ traceId }}
-{% endif %}Assessment ID: {{ data.assessmentUuid }}
+          {% if traceId and traceId != requestId %}Trace ID: {{ traceId }}
+          {% endif %}Assessment ID: {{ data.assessmentUuid }}
 OASys PK: {{ data.oasysAssessmentPk }}</pre>
-          <div class="app-report-problem__copy">
-            <button type="button" class="govuk-button govuk-button--secondary app-report-problem__copy-button copy-button" data-copy-target="report-problem-details">
-              Copy
-            </button>
-          </div>
-        </div>
-      {% endset %}
-      <div class="app-report-problem govuk-!-display-none-print" id="report-a-problem" role="complementary" aria-label="Report a problem" data-qa="report-a-problem">
-        <div class="govuk-width-container">
-          <details class="govuk-details">
-            <summary class="govuk-details__summary" data-ai-id="report-a-problem-footer">
-              <span class="govuk-details__summary-text">Report a problem</span>
-            </summary>
-            <div class="govuk-details__text">
-              {{ reportProblemHtml | safe }}
-            </div>
-          </details>
+        <div class="app-report-problem__copy">
+          <button type="button" class="govuk-button govuk-button--secondary app-report-problem__copy-button copy-button" data-copy-target="report-problem-details">
+            Copy
+          </button>
         </div>
       </div>
+    {% endset %}
+    <div class="app-report-problem govuk-!-display-none-print" id="report-a-problem" role="complementary" aria-label="Report a problem" data-qa="report-a-problem">
+      <div class="govuk-width-container">
+        <details class="govuk-details">
+          <summary class="govuk-details__summary" data-ai-id="report-a-problem-footer">
+            <span class="govuk-details__summary-text">Report a problem</span>
+          </summary>
+          <div class="govuk-details__text">
+            {{ reportProblemHtml | safe }}
+          </div>
+        </details>
+      </div>
+    </div>
   {% endblock %}
 
   {% block govukFooter %}

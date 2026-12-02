@@ -1,4 +1,5 @@
 import express from 'express'
+import { telemetryMiddleware } from '@ministryofjustice/hmpps-azure-telemetry'
 
 import createError from 'http-errors'
 
@@ -22,6 +23,7 @@ import setUpPreferencesCookie from './middleware/setUpPreferencesCookie'
 import setUpRequestLogging from './middleware/setUpRequestLogging'
 import setUpPreviousPageTracking from './middleware/setUpPreviousPageTracking'
 import setUpFeatureFlags from './middleware/setUpFeatureFlags'
+import setUpRequestContext from './middleware/setUpRequestContext'
 
 import routes from './routes'
 import type { Services } from './services'
@@ -32,7 +34,9 @@ import { forgeDevToolsInstrumentationSink } from './forgeDevTools'
 import accessFormPackage from './forms/access'
 import platformPoliciesFormPackage from './forms/platform'
 import sentencePlanFormPackage from './forms/sentence-plan'
+import strengthsAndNeedsFormPackage from './forms/strengths-and-needs'
 import trainingSessionLauncher from './forms/training-session-launcher'
+import dataDeletionTool from './forms/data-deletion-tool'
 
 export default function createApp(services: Services): express.Application {
   const app = express()
@@ -49,21 +53,34 @@ export default function createApp(services: Services): express.Application {
     .registerGlobalComponents(govukComponents)
     .registerGlobalComponents(mojComponents)
     .registerPackage(trainingSessionLauncher, {
+      assessmentPlatformApiClient: services.assessmentPlatformApiClient,
       coordinatorApiClient: services.coordinatorApiClient,
       handoverApiClient: services.handoverApiClient,
+      wiremockAdminClient: services.wiremockAdminClient,
       preferencesStore: services.preferencesStore,
+    })
+    .registerPackage(dataDeletionTool, {
+      api: services.assessmentPlatformApiClient,
     })
     .registerPackage(platformPoliciesFormPackage)
     .registerPackage(accessFormPackage, {
       deliusApi: services.deliusApiClient,
       handoverApi: services.handoverApiClient,
     })
+    .registerPackage(strengthsAndNeedsFormPackage, {
+      api: services.assessmentPlatformApiClient,
+      auditService: services.auditService,
+      coordinatorApi: services.coordinatorApiClient,
+    })
     .registerPackage(sentencePlanFormPackage, {
       api: services.assessmentPlatformApiClient,
       coordinatorApi: services.coordinatorApiClient,
+      arnsApi: services.arnsApiClient,
       deliusApi: services.deliusApiClient,
+      mpopComponents: services.mpopComponents,
       auditService: services.auditService,
       featureFlagService: services.featureFlagService,
+      domainEventsService: services.domainEventsService,
     })
 
   // Setup middleware
@@ -76,18 +93,14 @@ export default function createApp(services: Services): express.Application {
   app.use(setUpStaticResources())
   app.use(
     setUpAuthentication({
-      bypassPaths: [
-        '/training-session-launcher',
-        '/platform',
-        // Allow access to session timeout page even with expired session
-        // so we can show the "information deleted" message and re-auth link
-        '/sentence-plan/unsaved-information-deleted',
-      ],
+      bypassPaths: ['/training-session-launcher', '/data-deletion-tool', '/platform'],
     }),
   )
   app.use(authorisationMiddleware([], services.deliusApiClient))
   app.use(setUpCsrf())
   app.use(setUpCurrentUser())
+  // Counter Corruption Unit uses App Insights as audit evidence, so tag every request span with who made it
+  app.use(telemetryMiddleware.addUserMetadataToTelemetry())
   app.use(setUpFeatureFlags(services.featureFlagService))
   app.use(setUpPreviousPageTracking())
 
@@ -102,8 +115,10 @@ export default function createApp(services: Services): express.Application {
     next()
   })
 
+  app.use(setUpRequestContext())
+
   // Mount routes
-  app.use(routes())
+  app.use(routes(services))
   app.use(createExpressRouter(formEngine, { nunjucksEnv, defaultTemplate: 'partials/form-step' }))
 
   app.use((req, _res, next) => {

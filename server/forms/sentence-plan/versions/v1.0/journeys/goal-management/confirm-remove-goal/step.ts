@@ -1,8 +1,8 @@
 import { access, Format, redirect, Post, step, submit, Condition } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { pageHeading, introText, goalCard, removalNoteSection, buttonGroup } from './fields'
-import { AuditEvent, SentencePlanEffects } from '../../../../../effects'
+import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
 import { CaseData } from '../../../constants'
-import { redirectIfGoalNotFound, redirectIfNotPostAgreement } from '../../../guards'
+import { redirectIfGoalNotFound, redirectIfNotPostAgreement, redirectUnlessGoalIsActiveOrFuture } from '../../../guards'
 
 /**
  * Confirm remove goal page
@@ -26,13 +26,14 @@ export const removeGoalStep = step({
     access({
       effects: [
         SentencePlanEffects.setActiveGoalContext(),
-        SentencePlanEffects.sendAuditEvent(AuditEvent.VIEW_CONFIRM_GOAL_REMOVED),
+        SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.VIEW_CONFIRM_GOAL_REMOVED),
       ],
     }),
     // Only allow removing goals if plan is agreed (soft-delete for agreed plans only)
     // Draft plans should use "delete" instead
     redirectIfNotPostAgreement('../../plan/overview'),
     redirectIfGoalNotFound('../../plan/overview'),
+    redirectUnlessGoalIsActiveOrFuture('../../plan/overview'),
   ],
 
   onSubmission: [
@@ -42,7 +43,7 @@ export const removeGoalStep = step({
       onValid: {
         effects: [
           SentencePlanEffects.markGoalAsRemoved(),
-          SentencePlanEffects.sendAuditEvent(AuditEvent.EDIT_GOAL_REMOVED),
+          SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_GOAL_REMOVED),
           SentencePlanEffects.addNotification({
             type: 'success',
             message: Format('You removed a goal from %1 plan', CaseData.ForenamePossessive),
@@ -50,7 +51,7 @@ export const removeGoalStep = step({
           }),
         ],
         // Redirect to plan overview with "Removed goals" tab active
-        next: [redirect({ goto: '../../plan/overview?type=removed' })],
+        next: [redirect({ goto: '../../plan/overview?goalStatusTab=removed' })],
       },
     }),
   ],

@@ -1,8 +1,8 @@
 import { expect, Page } from '@playwright/test'
-import { test, TargetService } from '../../support/fixtures'
+import { test } from '../../support/fixtures'
 import SessionTimeoutModalPage from '../../pages/sentencePlan/sessionTimeoutModalPage'
 import PlanOverviewPage from '../../pages/sentencePlan/planOverviewPage'
-import { navigateToSentencePlan } from './sentencePlanUtils'
+import {} from './sentencePlanUtils'
 
 async function forceShowSessionTimeoutModal(page: Page) {
   await page.waitForFunction(() => {
@@ -13,19 +13,12 @@ async function forceShowSessionTimeoutModal(page: Page) {
     const modal = document.querySelector('moj-session-timeout-modal') as any
     modal.showModal()
   })
-  await page.waitForTimeout(100)
+  await expect(SessionTimeoutModalPage.getInstance(page).modal).toBeVisible()
 }
 
 test.describe('Session Timeout Modal', () => {
-  test('Delete action redirects to unsaved-information-deleted page', async ({
-    page,
-    createSession,
-    sentencePlanBuilder,
-  }) => {
-    const { sentencePlanId, handoverLink } = await createSession({ targetService: TargetService.SENTENCE_PLAN })
-    await sentencePlanBuilder.extend(sentencePlanId).save()
-
-    await navigateToSentencePlan(page, handoverLink)
+  test('Delete action redirects to the shared session timeout page', async ({ page, openSentencePlan }) => {
+    await openSentencePlan()
 
     const modalPage = SessionTimeoutModalPage.getInstance(page)
     await expect(modalPage.modal).toBeHidden()
@@ -37,24 +30,14 @@ test.describe('Session Timeout Modal', () => {
 
     await modalPage.deleteLink.click()
 
-    await expect(page).toHaveURL(/\/unsaved-information-deleted/)
+    await expect(page).toHaveURL(/\/platform\/session-timeout\?service=sentence-plan/)
     await expect(page.getByRole('heading', { name: 'Your unsaved information has been deleted' })).toBeVisible()
-    await expect(page.getByTestId('unsaved-information-deleted-content')).toContainText(
-      'This is to protect your information',
-    )
+    await expect(page.getByTestId('session-timeout-content')).toContainText('This is to protect your information')
     await expect(page.getByRole('button', { name: 'Go to the plan' })).toBeVisible()
   })
 
-  test('Continue button extends session and closes modal', async ({
-    page,
-    createSession,
-    makeAxeBuilder,
-    sentencePlanBuilder,
-  }) => {
-    const { sentencePlanId, handoverLink } = await createSession({ targetService: TargetService.SENTENCE_PLAN })
-    await sentencePlanBuilder.extend(sentencePlanId).save()
-
-    await navigateToSentencePlan(page, handoverLink)
+  test('Continue button extends session and closes modal', async ({ page, makeAxeBuilder, openSentencePlan }) => {
+    await openSentencePlan()
 
     const modalPage = SessionTimeoutModalPage.getInstance(page)
     await forceShowSessionTimeoutModal(page)
@@ -78,16 +61,12 @@ test.describe('Session Timeout Modal', () => {
     await PlanOverviewPage.verifyOnPage(page)
   })
 
-  test('countdown expires and automatically redirects to unsaved-information-deleted page', async ({
+  test('countdown expires and automatically redirects to the shared session timeout page', async ({
     page,
-    createSession,
     makeAxeBuilder,
-    sentencePlanBuilder,
+    openSentencePlan,
   }) => {
-    const { sentencePlanId, handoverLink } = await createSession({ targetService: TargetService.SENTENCE_PLAN })
-    await sentencePlanBuilder.extend(sentencePlanId).save()
-
-    await navigateToSentencePlan(page, handoverLink)
+    await openSentencePlan()
 
     const modalPage = SessionTimeoutModalPage.getInstance(page)
     await forceShowSessionTimeoutModal(page)
@@ -102,7 +81,7 @@ test.describe('Session Timeout Modal', () => {
       modal.handleSessionExpired()
     })
 
-    await expect(page).toHaveURL(/\/unsaved-information-deleted/)
+    await expect(page).toHaveURL(/\/platform\/session-timeout\?service=sentence-plan/)
     await expect(page.getByRole('heading', { name: 'Your unsaved information has been deleted' })).toBeVisible()
 
     // Accessibility

@@ -1,0 +1,12 @@
+{%- from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner -%}
+
+{% set downtimeBannerHtml %}
+  <p class="govuk-notification-banner__heading">
+    {{ downtimeBanner.heading | escape }}
+  </p>
+  <p class="govuk-body">{{ downtimeBanner.message | escape }}</p>
+{% endset %}
+
+  {{ govukNotificationBanner({
+    html: downtimeBannerHtml
+  }) }}

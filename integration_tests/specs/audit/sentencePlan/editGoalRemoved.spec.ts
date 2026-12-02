@@ -1,22 +1,18 @@
 import { expect } from '@playwright/test'
-import { test, TargetService } from '../../../support/fixtures'
+import { test } from '../../../support/fixtures'
 import ConfirmRemoveGoalPage from '../../../pages/sentencePlan/confirmRemoveGoalPage'
-import { navigateToSentencePlan, sentencePlanV1UrlBuilders } from '../../sentencePlan/sentencePlanUtils'
-import { AuditEvent, activeGoalWithSteps, expectAuditEvent } from './helpers'
+import { sentencePlanV1UrlBuilders } from '../../sentencePlan/sentencePlanUtils'
+import { SentencePlanAuditEvent, activeGoalWithSteps, expectAuditEvent } from './helpers'
 
 test.describe('Remove a goal', () => {
-  test('confirming goal removal', async ({ page, createSession, sentencePlanBuilder, auditQueue }) => {
-    const { sentencePlanId, crn, handoverLink } = await createSession({
-      targetService: TargetService.SENTENCE_PLAN,
+  test('confirming goal removal', async ({ page, auditQueue, openSentencePlan }) => {
+    const { crn, plan } = await openSentencePlan({
+      plan: builder =>
+        builder.withGoals(activeGoalWithSteps())
+          .withAgreementStatus('AGREED'),
     })
-    const plan = await sentencePlanBuilder
-      .extend(sentencePlanId)
-      .withGoals(activeGoalWithSteps())
-      .withAgreementStatus('AGREED')
-      .save()
     const goalUuid = plan.goals[0].uuid
 
-    await navigateToSentencePlan(page, handoverLink)
     await page.goto(sentencePlanV1UrlBuilders.goalConfirmRemoved(goalUuid))
 
     const confirmPage = await ConfirmRemoveGoalPage.verifyOnPage(page)
@@ -24,7 +20,7 @@ test.describe('Remove a goal', () => {
     await confirmPage.clickConfirm()
     await expect(page).toHaveURL(/\/plan\/overview/)
 
-    const event = await auditQueue.waitForAuditEvent(crn, AuditEvent.EDIT_GOAL_REMOVED)
+    const event = await auditQueue.waitForAuditEvent(crn, SentencePlanAuditEvent.EDIT_GOAL_REMOVED)
     expectAuditEvent(event, goalUuid)
   })
 })

@@ -1,30 +1,49 @@
 import {
+  access,
   redirect,
   step,
   submit,
   Post,
-  when,
   Query,
   Format,
   Condition,
+  and,
+  not,
+  when,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { planAgreementQuestion, notesField, saveButton } from './fields'
-import { AuditEvent, SentencePlanEffects } from '../../../../../../effects'
-import { redirectToOverviewIfReadOnly } from '../../../../guards'
+import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../../effects'
+import { CaseData } from '../../../../constants'
+import {
+  isPlanAgreementUpdatesEnabled,
+  hasPostAgreementStatus,
+  isOasysAccess,
+  redirectToOverviewIfReadOnly,
+  redirectUnlessAllActiveGoalsHaveSteps,
+} from '../../../../guards'
 
 export const agreePlanStep = step({
   path: '/agree-plan',
-  title: 'Do they agree to this plan?',
+  title: when(isPlanAgreementUpdatesEnabled)
+    .then(Format('Have you discussed this plan with %1?', CaseData.Forename))
+    .else('Do they agree to this plan?'),
   reachability: { entryWhen: true },
   blocks: [planAgreementQuestion, notesField, saveButton],
   view: {
     locals: {
-      backlink: when(Query('type').match(Condition.IsRequired()))
-        .then(Format('overview?type=%1', Query('type')))
-        .else('overview?type=current'),
+      backlink: Format('overview?goalStatusTab=%1', Query('goalStatusTab').nullish('current')),
+      buttons: {
+        showReturnToOasysLink: and(isOasysAccess, isPlanAgreementUpdatesEnabled, not(hasPostAgreementStatus)),
+      },
     },
   },
-  onAccess: [redirectToOverviewIfReadOnly()],
+  onAccess: [
+    redirectToOverviewIfReadOnly(),
+    redirectUnlessAllActiveGoalsHaveSteps('overview'),
+    access({
+      effects: [SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.VIEW_PLAN_AGREEMENT)],
+    }),
+  ],
   onSubmission: [
     submit({
       when: Post('action').match(Condition.Equals('save')),
@@ -32,7 +51,7 @@ export const agreePlanStep = step({
       onValid: {
         effects: [
           SentencePlanEffects.updatePlanAgreementStatus(),
-          SentencePlanEffects.sendAuditEvent(AuditEvent.EDIT_PLAN_AGREEMENT, {
+          SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_PLAN_AGREEMENT, {
             agreementStatus: Post('plan_agreement_question'),
           }),
         ],

@@ -2,7 +2,7 @@ import config from '../../../config'
 import { CreateHandoverLinkRequest } from '../../../interfaces/handover-api/request'
 import { OasysCreateRequest } from '../../../interfaces/coordinator-api/oasysCreate'
 import { TrainingScenarioFlag } from '../constants'
-import { ScenarioFieldKey, getFieldsByGroup } from '../scenarios'
+import { PartialScenarioValues, ScenarioFieldKey, getFieldsByGroup } from '../scenarios'
 import { randomOasysAssessmentPk } from '../scenarios/helpers'
 import { TrainingSessionLauncherContext, Session, TargetApplication } from '../types'
 import { TrainingSessionLauncherEffectsDeps } from '../effects/types'
@@ -59,7 +59,7 @@ export interface FlagHandler {
  * Registry mapping flags to their handlers
  */
 const flagHandlers: Record<TrainingScenarioFlag, FlagHandler> = {
-  SAN_PRIVATE_BETA: {
+  SAN_BETA: {
     session: {
       modifyRequest: request => ({ ...request, assessmentType: 'SAN_SP' }),
     },
@@ -108,6 +108,11 @@ const flagHandlers: Record<TrainingScenarioFlag, FlagHandler> = {
       modifyRequest: request => ({ ...request, sentencePlanVersion: undefined }),
     },
   },
+  TIERING_ASSESSMENT: {
+    handover: {
+      availableServices: Object.keys(config.handoverTargets) as TargetApplication[],
+    },
+  },
 }
 
 /**
@@ -146,8 +151,17 @@ export function resolveHandoverConfig(flags: TrainingScenarioFlag[]): ResolvedHa
       return acc
     }
 
+    const flagToTarget = mapFlagToTargetApplication(flag)
+
+    const isAvailableService = handover.availableServices?.includes(flagToTarget)
+
+    const filteredServices =
+      isAvailableService && !acc.availableServices.includes(flagToTarget)
+        ? [...acc.availableServices, flagToTarget]
+        : acc.availableServices
+
     return {
-      availableServices: handover.availableServices ?? acc.availableServices,
+      availableServices: filteredServices,
       urlParams: { ...acc.urlParams, ...handover.urlParams },
       modifyRequest: handover.modifyRequest
         ? req => handover.modifyRequest!(acc.modifyRequest(req))
@@ -157,14 +171,21 @@ export function resolveHandoverConfig(flags: TrainingScenarioFlag[]): ResolvedHa
 }
 
 /**
- * Get all fields that should be excluded based on flags.
+ * Get all fields that should be excluded based on flags and the scenario's fixed values.
  * Excluded fields remain undefined (not fixed, not randomized).
  *
- * By default, criminogenic needs fields are excluded.
- * The SAN_PRIVATE_BETA flag includes them.
+ * Criminogenic needs fields are excluded only when the SAN_BETA flag is off and the
+ * scenario has turned the mocked criminogenic needs off. Built-in presets never fix that
+ * setting, so they always get needs.
  */
-export function getExcludedFields(flags: TrainingScenarioFlag[]): Set<ScenarioFieldKey> {
-  if (flags.includes('SAN_PRIVATE_BETA')) {
+export function getExcludedFields(
+  flags: TrainingScenarioFlag[],
+  fixedValues: PartialScenarioValues = {},
+): Set<ScenarioFieldKey> {
+  // A scenario that never set the mocks setting counts as on
+  const mocksTurnedOff = fixedValues.useMockedCriminogenicNeeds === 'NO'
+
+  if (flags.includes('SAN_BETA') || !mocksTurnedOff) {
     return new Set<ScenarioFieldKey>()
   }
 
@@ -221,5 +242,18 @@ export async function runAfterCreateSessionHooks(
       // eslint-disable-next-line no-await-in-loop -- Hooks must run sequentially
       await handler.session.afterCreate(deps, context, session)
     }
+  }
+}
+
+export function mapFlagToTargetApplication(flag: TrainingScenarioFlag): TargetApplication {
+  switch (flag) {
+    case 'SAN_BETA':
+      return 'strengths-and-needs'
+
+    case 'TIERING_ASSESSMENT':
+      return 'tiering-assessment'
+
+    default:
+      return 'sentence-plan'
   }
 }

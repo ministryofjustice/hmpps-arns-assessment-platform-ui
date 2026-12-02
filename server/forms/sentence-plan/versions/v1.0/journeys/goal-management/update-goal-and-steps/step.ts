@@ -8,22 +8,21 @@ import {
   submit,
   when,
   Condition,
+  or,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import {
   pageHeading,
-  goalSubheading,
-  goalInfoFuture,
-  goalInfoActive,
   reviewStepsHeading,
   reviewStepsTable,
-  addOrChangeStepsLink,
   noStepsMessage,
   progressNotesSection,
   viewAllNotesSection,
   actionButtons,
+  goalContextInsetText,
+  stepActionButtonsGroup,
 } from './fields'
-import { AuditEvent, SentencePlanEffects } from '../../../../../effects'
-import { redirectIfGoalNotFound, redirectIfNotPostAgreement } from '../../../guards'
+import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
+import { redirectIfGoalNotFound, redirectIfNotPostAgreement, redirectUnlessGoalIsActiveOrFuture } from '../../../guards'
 
 /**
  * Update goal and steps
@@ -36,18 +35,16 @@ export const updateGoalAndStepsStep = step({
   view: {
     locals: {
       backlink: when(Data('activeGoal.status').match(Condition.Equals('ACTIVE')))
-        .then('../../plan/overview?type=current')
-        .else('../../plan/overview?type=future'),
+        .then('../../plan/overview?goalStatusTab=current')
+        .else('../../plan/overview?goalStatusTab=future'),
     },
   },
   blocks: [
     pageHeading,
-    goalSubheading,
-    goalInfoFuture,
-    goalInfoActive,
+    goalContextInsetText,
     reviewStepsHeading,
     reviewStepsTable,
-    addOrChangeStepsLink,
+    stepActionButtonsGroup,
     noStepsMessage,
     progressNotesSection,
     viewAllNotesSection,
@@ -58,22 +55,56 @@ export const updateGoalAndStepsStep = step({
     access({
       effects: [
         SentencePlanEffects.loadActiveGoalForEdit(),
-        SentencePlanEffects.sendAuditEvent(AuditEvent.VIEW_UPDATE_GOAL_AND_STEPS),
+        SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.VIEW_UPDATE_GOAL_AND_STEPS),
       ],
     }),
     // Redirect if plan has not been agreed (DRAFT plans cannot access this page)
     redirectIfNotPostAgreement('../../plan/overview'),
     redirectIfGoalNotFound('../../plan/overview'),
+    redirectUnlessGoalIsActiveOrFuture('../../plan/overview'),
   ],
 
   onSubmission: [
+    submit({
+      when: Post('action').match(Condition.Equals('reorderSteps')),
+      validate: false,
+      onAlways: {
+        effects: [
+          SentencePlanEffects.updateGoalProgress(),
+          SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_STEP_PROGRESS, {
+            goalStatus: Data('activeGoal.status'),
+            action: 'reorderSteps',
+          }),
+        ],
+        next: [redirect({ goto: 'reorder-steps' })],
+      },
+    }),
+    submit({
+      when: or(
+        Post('action').match(Condition.Equals('addSteps')),
+        Post('action').match(Condition.Equals('addOrUpdateSteps')),
+      ),
+      validate: false,
+      onAlways: {
+        effects: [
+          SentencePlanEffects.updateGoalProgress(),
+          SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_STEP_PROGRESS, {
+            goalStatus: Data('activeGoal.status'),
+            action: when(Post('action').match(Condition.Equals('addSteps')))
+              .then('addSteps')
+              .else('addOrUpdateSteps'),
+          }),
+        ],
+        next: [redirect({ goto: 'add-steps' })],
+      },
+    }),
     submit({
       when: Post('action').match(Condition.Equals('save')),
       validate: false,
       onAlways: {
         effects: [
           SentencePlanEffects.updateGoalProgress(),
-          SentencePlanEffects.sendAuditEvent(AuditEvent.EDIT_STEP_PROGRESS, {
+          SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_STEP_PROGRESS, {
             goalStatus: Data('activeGoal.status'),
             action: 'save',
           }),
@@ -87,9 +118,9 @@ export const updateGoalAndStepsStep = step({
           // Otherwise, go back to plan overview based on goal status
           redirect({
             when: Data('activeGoal.status').match(Condition.Equals('FUTURE')),
-            goto: '../../plan/overview?type=future',
+            goto: '../../plan/overview?goalStatusTab=future',
           }),
-          redirect({ goto: '../../plan/overview?type=current' }),
+          redirect({ goto: '../../plan/overview?goalStatusTab=current' }),
         ],
       },
     }),
@@ -99,7 +130,7 @@ export const updateGoalAndStepsStep = step({
       onAlways: {
         effects: [
           SentencePlanEffects.updateGoalProgress(),
-          SentencePlanEffects.sendAuditEvent(AuditEvent.EDIT_STEP_PROGRESS, {
+          SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_STEP_PROGRESS, {
             goalStatus: Data('activeGoal.status'),
             action: 'mark-achieved',
           }),

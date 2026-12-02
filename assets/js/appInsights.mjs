@@ -38,6 +38,7 @@ function createAppInsights() {
     const assessmentUuid = document.querySelector('[data-qa-assessment-uuid]')?.getAttribute('data-qa-assessment-uuid')
     const requestId = document.querySelector('meta[name="ai-request-id"]')?.content
     const telemetryId = document.querySelector('meta[name="ai-telemetry-id"]')?.content
+    const serviceName = document.querySelector('meta[name="ai-target-service"]')?.content
     const entryPoint = document.querySelector('meta[name="ai-entry-point"]')?.content
     const userContext = document.querySelector('meta[name="ai-user-context"]')?.content
     const userType = document.querySelector('meta[name="ai-user-type"]')?.content
@@ -60,9 +61,11 @@ function createAppInsights() {
 
     envelope.data = {
       ...envelope.data,
+      uri: envelope.data?.uri || window.location.href,
       assessmentUuid: assessmentUuid || undefined,
       requestId: requestId || undefined,
       telemetryId: telemetryId || undefined,
+      serviceName: serviceName || undefined,
       entryPoint: entryPoint || undefined,
       userContext: userContext || undefined,
       userType: userType || undefined,
@@ -81,55 +84,6 @@ function createAppInsights() {
       stepsCrsProvider: stepsCrsProvider || undefined,
       stepsSomeoneElse: stepsSomeoneElse || undefined,
     }
-  })
-
-  const accordionNames = {
-    'high-scoring-areas-accordion': 'High scoring areas',
-    'low-scoring-areas-accordion': 'Low scoring areas',
-    'incomplete-areas-accordion': 'Incomplete areas',
-    'other-areas-accordion': 'Areas without a need score',
-  }
-
-  // About page accordion: Show all/Hide all sections
-  document.querySelectorAll('.about-page-accordion .govuk-accordion__show-all').forEach(button => {
-    button.addEventListener('click', () => {
-      const isExpanded = button.getAttribute('aria-expanded') === 'true'
-      const accordionId = button.closest('.govuk-accordion')?.id
-      const accordionName = accordionNames[accordionId] || accordionId
-
-      instance.trackEvent({
-        name: 'san-info-accordion',
-        properties: {
-          AccordionName: accordionName,
-          Action: isExpanded ? 'Expand all' : 'Collapse all',
-          ControlType: 'AccordionHeader',
-        },
-      })
-    })
-  })
-
-  // About page accordion: individual sections
-  document.querySelectorAll('.about-page-accordion .govuk-accordion__section').forEach((section, index) => {
-    const button = section.querySelector('.govuk-accordion__section-button')
-    if (!button) return
-
-    button.addEventListener('click', () => {
-      const isExpanded = button.getAttribute('aria-expanded') === 'true'
-      const itemName = button.querySelector('.govuk-accordion__section-heading-text-focus')?.textContent?.trim()
-      const accordionId = section.closest('.govuk-accordion')?.id
-      const accordionName = accordionNames[accordionId] || accordionId
-
-      instance.trackEvent({
-        name: 'san-info-area-of-need-accordion',
-        properties: {
-          AccordionName: accordionName,
-          ItemName: itemName,
-          Index: String(index + 1),
-          Action: isExpanded ? 'Expand' : 'Collapse',
-          ControlType: 'Item',
-        },
-      })
-    })
   })
 
   instance.startTrackPage()
@@ -152,46 +106,87 @@ const accordionNames = {
   'low-scoring-areas-accordion': 'Low scoring areas',
   'incomplete-areas-accordion': 'Incomplete areas',
   'other-areas-accordion': 'Areas without a need score',
+  'plan-history-accordion': 'Plan history',
+}
+
+const accordionConfigs = [
+  // About page
+  {
+    selector: '.about-page-accordion .govuk-accordion',
+    showAllId: 'san-info-accordion',
+    sectionId: 'san-info-area-of-need-accordion',
+  },
+  // Plan History page
+  {
+    selector: '#plan-history-accordion',
+    showAllId: 'plan-history-accordion-show-all',
+    sectionId: 'plan-history-accordion-content',
+  },
+]
+
+function initialiseAccordion(accordion, config) {
+  const accordionId = accordion.id
+  const accordionName = accordionNames[accordionId] || accordionId
+
+  const showAllButton = accordion.querySelector('.govuk-accordion__show-all')
+
+  if (showAllButton) {
+    showAllButton.setAttribute('data-ai-id', config.showAllId)
+    showAllButton.setAttribute('data-ai-accordionname', accordionName)
+    showAllButton.setAttribute('data-ai-controltype', 'AccordionHeader')
+    showAllButton.setAttribute('data-ai-action', 'Expand all')
+
+    showAllButton.addEventListener('click', () => {
+      const isExpanded = showAllButton.getAttribute('aria-expanded') === 'true'
+
+      showAllButton.setAttribute('data-ai-action', isExpanded ? 'Expand all' : 'Collapse all')
+    })
+  }
+
+  accordion.querySelectorAll('.govuk-accordion__section')
+    .forEach((section, index) => {
+      const showSectionbutton = section.querySelector('.govuk-accordion__section-button')
+
+      if (!showSectionbutton) return
+
+      const itemName = showSectionbutton
+        .querySelector('.govuk-accordion__section-heading-text-focus')
+        ?.textContent?.trim()
+
+      showSectionbutton.setAttribute('data-ai-id', config.sectionId)
+      showSectionbutton.setAttribute('data-ai-accordionname', accordionName)
+      if (itemName) showSectionbutton.setAttribute('data-ai-itemname', itemName)
+      showSectionbutton.setAttribute('data-ai-index', String(index + 1))
+      showSectionbutton.setAttribute('data-ai-controltype', 'Item')
+      showSectionbutton.setAttribute('data-ai-action', 'Expand')
+
+      showSectionbutton.addEventListener('click', () => {
+        const isExpanded = showSectionbutton.getAttribute('aria-expanded') === 'true'
+
+        showSectionbutton.setAttribute('data-ai-action', isExpanded ? 'Expand' : 'Collapse')
+      })
+    })
 }
 
 export function initAccordionTelemetry() {
   if (!connectionString) return
 
-  // About page accordion: Show all/Hide all sections
-  document.querySelectorAll('.about-page-accordion .govuk-accordion__show-all').forEach(button => {
-    const accordionId = button.closest('.govuk-accordion')?.id
-    const accordionName = accordionNames[accordionId] || accordionId
-
-    button.setAttribute('data-ai-id', 'san-info-accordion')
-    button.setAttribute('data-ai-accordionname', accordionName)
-    button.setAttribute('data-ai-controltype', 'AccordionHeader')
-    button.setAttribute('data-ai-action', 'Expand all')
-
-    button.addEventListener('click', () => {
-      const isExpanded = button.getAttribute('aria-expanded') === 'true'
-      button.setAttribute('data-ai-action', isExpanded ? 'Expand all' : 'Collapse all')
-    })
+  accordionConfigs.forEach(config => {
+    document.querySelectorAll(config.selector)
+      .forEach(accordion => {
+        initialiseAccordion(accordion, config)
+      })
   })
+}
 
-  // About page accordion: individual sections
-  document.querySelectorAll('.about-page-accordion .govuk-accordion__section').forEach((section, index) => {
-    const button = section.querySelector('.govuk-accordion__section-button')
-    if (!button) return
+export const initDetailsTelemetry = () => {
+  if (!connectionString) return
 
-    const accordionId = section.closest('.govuk-accordion')?.id
-    const accordionName = accordionNames[accordionId] || accordionId
-    const itemName = button.querySelector('.govuk-accordion__section-heading-text-focus')?.textContent?.trim()
+  document.querySelectorAll('details[data-ai-id]').forEach(details => {
+    const summary = details.querySelector('summary')
 
-    button.setAttribute('data-ai-id', 'san-info-area-of-need-accordion')
-    button.setAttribute('data-ai-accordionname', accordionName)
-    button.setAttribute('data-ai-itemname', itemName)
-    button.setAttribute('data-ai-index', String(index + 1))
-    button.setAttribute('data-ai-controltype', 'Item')
-    button.setAttribute('data-ai-action', 'Expand')
-
-    button.addEventListener('click', () => {
-      const isExpanded = button.getAttribute('aria-expanded') === 'true'
-      button.setAttribute('data-ai-action', isExpanded ? 'Expand' : 'Collapse')
-    })
+    if (summary) {
+      summary.setAttribute('data-ai-id', details.getAttribute('data-ai-id'))
+    }
   })
 }

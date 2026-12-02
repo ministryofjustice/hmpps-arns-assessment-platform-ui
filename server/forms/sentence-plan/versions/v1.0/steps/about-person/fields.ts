@@ -11,8 +11,13 @@ import {
   Transformer,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { HtmlBlock } from '@ministryofjustice/hmpps-forge/core/components'
-import { GovUKAccordion, GovUKTable, GovUKWarningText } from '@ministryofjustice/hmpps-forge/govuk-components'
-import { MOJBanner } from '@ministryofjustice/hmpps-forge/moj-components'
+import {
+  GovUKAccordion,
+  GovUKHeading,
+  GovUKTable,
+  GovUKWarningText,
+} from '@ministryofjustice/hmpps-forge/govuk-components'
+import { MOJAlert } from '@ministryofjustice/hmpps-forge/moj-components'
 import { CaseData, sentencePlanOverviewPath } from '../../constants'
 import { AssessmentInfoDetails } from '../../../../components'
 import { SentencePlanTransformers } from '../../../../transformers'
@@ -33,12 +38,12 @@ export const sentenceInformationMissingAndAssessmentErrorMessage = HtmlBlock({
   visibleWhen: isSentenceInformationAndAssessmentLoadingError,
   content: Format(
     `<p class="govuk-body">Try reloading the page. You can do this by pressing F5 (on a PC), or Cmd + R (on a Mac).</p>
-    <p class="govuk-body">If the page still does not load, try again later or <a href="${sentencePlanOverviewPath}" class="govuk-link">go to %1's plan</a>.</p>`,
+    <p class="govuk-body">If the page still does not load, try again later or <a href="${sentencePlanOverviewPath}" data-ai-id="go-to-plan-link" class="govuk-link">go to %1's plan</a>.</p>`,
     CaseData.Forename,
   ),
 })
 
-export const incompleteAssessmentWarning = MOJBanner({
+export const incompleteAssessmentWarning = MOJAlert({
   visibleWhen: not(
     or(
       hasAssessmentDataFailedToLoad,
@@ -46,11 +51,10 @@ export const incompleteAssessmentWarning = MOJBanner({
       Data('isAssessmentComplete').match(Condition.Equals(true)),
     ),
   ),
-  bannerType: 'warning',
-  html: `
-     <h2 class='govuk-heading-m'>Some areas have incomplete information</h2>
-     <p class="govuk-body">This means the areas have not been marked as complete in the assessment, but you can still see the latest information available.</p>
-  `,
+  alertVariant: 'warning',
+  title: 'Some areas are incomplete',
+  showTitleAsHeading: true,
+  text: 'Some areas in the assessment have not been marked as complete. You can still see the latest information.',
   attributes: { 'data-qa': 'incomplete-assessment-warning' },
 })
 
@@ -70,9 +74,11 @@ export const assessmentLastUpdated = HtmlBlock({
 
 // Sentence information starts
 
-export const sentenceHeading = HtmlBlock({
+export const sentenceHeading = GovUKHeading({
   visibleWhen: not(isSentenceInformationAndAssessmentLoadingError),
-  content: '<h2 class="govuk-heading-m">Sentence information</h2>',
+  text: 'Sentence information',
+  size: 'm',
+  level: 2,
 })
 
 // Table displaying sentence details with unpaid work and RAR progress:
@@ -166,7 +172,7 @@ const createAreaAccordionItems = (dataKey: string) =>
           }),
           HtmlBlock({
             content: Format(
-              `<p class="add-goal-link"><a href="goal/new/add-goal/%1">Create %2 goal</a></p>`,
+              `<p class="add-goal-link"><a href="goal/new/select-area-of-need?area=%1" data-ai-id="%1-accordion-create-goal-link">Create %2 goal</a></p>`,
               Item().path('goalRoute'),
               Item().path('title').pipe(Transformer.String.ToLowerCase()),
             ),
@@ -232,9 +238,12 @@ export const incompleteAreasAccordion = createAreaAccordion('incompleteAreas', '
 
 // High-scoring Areas:
 // always shown with fallback text when empty, hidden on assessment error
-export const highScoringAreasHeading = HtmlBlock({
+export const highScoringAreasHeading = GovUKHeading({
   visibleWhen: not(or(isSentenceInformationAndAssessmentLoadingError, hasAssessmentDataFailedToLoad)),
-  content: '<h2 class="govuk-heading-m govuk-!-margin-top-6">High-scoring areas from the assessment</h2>',
+  text: 'High-scoring areas from the assessment',
+  size: 'm',
+  level: 2,
+  classes: 'govuk-!-margin-top-6',
 })
 export const highScoringAreasAccordion = [
   createAreaAccordion('highScoringAreas', 'high-scoring-areas-accordion'),
@@ -243,9 +252,12 @@ export const highScoringAreasAccordion = [
 
 // Low-scoring Areas:
 // always shown with fallback text when empty, hidden on assessment error
-export const lowScoringAreasHeading = HtmlBlock({
+export const lowScoringAreasHeading = GovUKHeading({
   visibleWhen: not(or(isSentenceInformationAndAssessmentLoadingError, hasAssessmentDataFailedToLoad)),
-  content: '<h2 class="govuk-heading-m govuk-!-margin-top-6">Low-scoring areas from the assessment</h2>',
+  text: 'Low-scoring areas from the assessment',
+  size: 'm',
+  level: 2,
+  classes: 'govuk-!-margin-top-6',
 })
 export const lowScoringAreasAccordion = [
   createAreaAccordion('lowScoringAreas', 'low-scoring-areas-accordion'),

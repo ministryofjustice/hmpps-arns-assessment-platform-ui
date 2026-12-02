@@ -3,9 +3,9 @@ import type { CreateHandoverLinkRequest } from '@server/interfaces/handover-api/
 import type {
   HandoverPrincipalDetails,
   HandoverSubjectDetails,
-  CriminogenicNeedsData,
   AccessMode,
   Location,
+  YesNoNull,
 } from '@server/interfaces/handover-api/shared'
 import type { TestHandoverApiClient } from '../support/apis/TestHandoverApiClient'
 import type { CoordinatorAssociation } from './CoordinatorBuilder'
@@ -66,9 +66,11 @@ export class HandoverBuilderInstance {
 
   private subject: Partial<HandoverSubjectDetails> = {}
 
-  private criminogenicNeeds: CriminogenicNeedsData | undefined
+  private omitCrn = false
 
   private planVersion: number | undefined
+
+  private sexuallyMotivatedOffenceHistory: YesNoNull | undefined
 
   // Generate unique user ID to avoid "duplicate key" errors in parallel tests
   private defaultPrincipal: HandoverPrincipalDetails = {
@@ -121,6 +123,12 @@ export class HandoverBuilderInstance {
     return this
   }
 
+  withAccessMode(accessMode: AccessMode): this {
+    this.principal.accessMode = accessMode
+
+    return this
+  }
+
   /**
    * Set the return URL for after handover
    */
@@ -136,6 +144,16 @@ export class HandoverBuilderInstance {
    */
   withSubject(subject: Partial<HandoverSubjectDetails>): this {
     this.subject = { ...this.subject, ...subject }
+
+    return this
+  }
+
+  /**
+   * Send the handover with no subject CRN. The handover service allows a null CRN but rejects an
+   * empty string, so the field is omitted entirely.
+   */
+  withoutCrn(): this {
+    this.omitCrn = true
 
     return this
   }
@@ -178,20 +196,22 @@ export class HandoverBuilderInstance {
   }
 
   /**
-   * Set criminogenic needs data from OASys
-   */
-  withCriminogenicNeeds(needs: CriminogenicNeedsData): this {
-    this.criminogenicNeeds = needs
-
-    return this
-  }
-
-  /**
    * Set the plan version to include in the handover request.
    * When set, indicates the user is accessing a previous version of the plan.
    */
   withPlanVersion(version: number): this {
     this.planVersion = version
+
+    return this
+  }
+
+  /**
+   * Set sexually motivated offence history
+   * @param yesNo
+   * @returns
+   */
+  withSexuallyMotivatedOffenceHistory(yesNo: YesNoNull): this {
+    this.sexuallyMotivatedOffenceHistory = yesNo
 
     return this
   }
@@ -214,7 +234,12 @@ export class HandoverBuilderInstance {
         gender: this.subject.gender ?? '1',
         dateOfBirth: this.subject.dateOfBirth ?? '1990-01-01',
         location: this.subject.location ?? 'COMMUNITY',
+        sexuallyMotivatedOffenceHistory: this.sexuallyMotivatedOffenceHistory,
         ...this.subject,
+      }
+
+      if (this.omitCrn) {
+        delete (subjectDetails as Partial<HandoverSubjectDetails>).crn
       }
 
       const createRequest: CreateHandoverLinkRequest = {
@@ -222,7 +247,7 @@ export class HandoverBuilderInstance {
         subjectDetails,
         oasysAssessmentPk: this.association.oasysAssessmentPk,
         sentencePlanVersion: this.planVersion,
-        criminogenicNeedsData: this.criminogenicNeeds,
+        sexuallyMotivatedOffenceHistory: this.sexuallyMotivatedOffenceHistory,
       }
 
       const handoverResponse = await test.step('POST /handover (createHandoverLink)', () =>

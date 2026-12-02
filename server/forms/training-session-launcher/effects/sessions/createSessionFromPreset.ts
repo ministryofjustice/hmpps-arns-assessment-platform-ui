@@ -75,7 +75,7 @@ export const createSessionFromPreset =
     const savedScenario = trainingLauncher.savedScenarios.find(s => s.id === scenarioId)
 
     if (savedScenario) {
-      const excludedFields = getExcludedFields(savedScenario.flags)
+      const excludedFields = getExcludedFields(savedScenario.flags, savedScenario.fixedValues)
       const randomizeFields = getRandomizeFields(savedScenario.fixedValues, excludedFields)
       const values = applyRandomization(savedScenario.fixedValues, randomizeFields, seed)
 
@@ -135,7 +135,7 @@ async function saveSessionAndCreateInBackend(
   const notification: TrainingLauncherNotification = {
     type: 'success',
     title: 'Session created',
-    message: `'${session.name}' session is ready. Generate a handover link to begin.`,
+    message: `${session.name} session started. Select Generate link to open it.`,
     target: 'sessions',
   }
   userSession.notifications.push(notification)

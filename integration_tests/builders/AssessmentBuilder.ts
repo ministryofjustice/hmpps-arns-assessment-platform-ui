@@ -1,4 +1,4 @@
-// eslint-disable-next-line max-classes-per-file
+/* eslint-disable max-classes-per-file */
 import { test } from '@playwright/test'
 import type { User } from '../../server/interfaces/user'
 import type { SingleValue, MultiValue } from '../../server/interfaces/aap-api/dataModel'
@@ -363,6 +363,15 @@ export class CollectionItemBuilder {
    */
   withAnswer(code: string, value: string | string[]): this {
     this.definition.answers[code] = Array.isArray(value) ? multi(value) : single(value)
+
+    return this
+  }
+
+  /**
+   * Add an added to this item
+   */
+  withAdded(code: string, value: string | string[]): this {
+    this.definition.properties[code] = Array.isArray(value) ? multi(value) : single(value)
 
     return this
   }

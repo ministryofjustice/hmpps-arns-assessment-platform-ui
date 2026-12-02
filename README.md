@@ -50,6 +50,31 @@ The application will be available at http://localhost:3000 with HMPPS Auth runni
 
 > [!NOTE]
 > You can access the Training Session Launcher, our way of accessing the app without authentication, through http://localhost:3000/training-session-launcher/browse?scenario=default
+
+### Stubbed CRNs
+
+In local, dev and test, calls to Delius, the ARNS API, the Tier API and the Supervision Package API go through Wiremock. The CRNs below get a canned response and never reach the real API. Every other CRN goes to the real API. Preprod and prod always call the real APIs.
+
+| CRN     | Tier              | Supervision package                           |
+| ------- | ----------------- | --------------------------------------------- |
+| X444444 | B confirmed       | Standard phase, early engagement done         |
+| X222222 | B confirmed       | Standard phase, no appointments booked        |
+| X333333 | B confirmed       | In breach, OPD pathway                        |
+| X666666 | Unavailable (500) | Unavailable (500)                             |
+| X888888 | B confirmed       | No package (404)                              |
+| X555555 | C provisional     | In-flight, OASys review not started           |
+| X111111 | B confirmed       | In-flight, OASys review started, not finished |
+
+All seven share the same Delius case details and ARNS needs. To use one, customise any scenario in the Training Session Launcher and pick it under "Stubbed CRN" on the Subject Details tab. Everyone in dev and test shares them, so the launcher never stubs over them: a session on a stubbed CRN always gets its canned data, whatever criminogenic needs it sets.
+
+The list is kept in three places, keep them in step: `server/forms/training-session-launcher/scenarios/stubbedCrns.ts` (launcher picker), `helm_deploy/hmpps-arns-assessment-platform-ui/wiremock/mappings` (dev and test), `docker/wiremock/mappings` (local).
+
+### Mocked criminogenic needs in the Training Session Launcher
+
+In local, dev and test, generating a link for a session makes the ARNS needs endpoints return the criminogenic needs set for that scenario, for the session's own CRN. This only happens for scenarios with the SAN Private Beta flag, as Sentence Plan only reads ARNS needs for Private Beta. Untick "Use mocked criminogenic needs" on the Criminogenic Needs tab to use the real ARNS API instead (in local Docker, the canned needs Wiremock returns for every CRN): generating a link then removes any needs stubs an earlier session left for that CRN. This is switched on with `CAN_STUB_ARNS_API`, only happens when `ARNS_API_URL` points at Wiremock, and is skipped for anything that isn't a CRN (a letter and six digits). Every stub carries `metadata.source: training-launcher`, so leftovers can be found or removed with Wiremock's `/__admin/mappings/find-by-metadata` and `remove-by-metadata`.
+
+A session's stubs stay in Wiremock until the session is deleted (or "Reset all sessions" is used), so anyone opening that CRN another way, from OASys or nDelius say, sees the launcher's needs until then. If Wiremock restarts, every launcher stub is lost and those CRNs go back to the real ARNS API: press "Generate link" for the session again to put its stubs back.
+
 ### Common Development Commands
 
 ```bash
@@ -116,6 +141,34 @@ make test                   # Run unit tests
 make e2e-ci                 # Run Playwright tests in Docker container against application in Docker
 make dev-up && make e2e-ui  # Run Playwright tests locally against application in Docker
 ```
+
+### Testing the plan agreement feature flag locally
+
+1. **Set the app flag.** In the [local WireMock snapshot](docker/wiremock/mappings/flipt/evaluation-snapshot.json#L63), find `sp-enable-plan-agreement-updates` and set `enabled` to `true` for **Confirm plan** or `false` for **Agree plan** (the default).
+2. **Apply the change.** If the local stack is stopped, run `make dev-up`. If it is already running, restart WireMock and the UI from the repository root:
+
+   ```bash
+   docker compose -p hmpps-assess-risks-and-needs \
+     -f docker/docker-compose.base.yml -f docker/docker-compose.local.yml \
+     restart wiremock aap-ui
+   ```
+
+3. **Run the tests.** Once the app is available at `http://localhost:3000`, run the command that matches the app flag:
+
+   | App flag              | Full-suite command                           |
+   | --------------------- | -------------------------------------------- |
+   | `true` (Confirm plan) | `TEST_PLAN_AGREEMENT_UPDATES=true make e2e`  |
+   | `false` (Agree plan)  | `TEST_PLAN_AGREEMENT_UPDATES=false make e2e` |
+
+`TEST_PLAN_AGREEMENT_UPDATES` tells Playwright what to expect; it does not change the app flag.
+
+To run only the agreement spec in Confirm plan mode:
+
+```bash
+TEST_PLAN_AGREEMENT_UPDATES=true npx playwright test sentencePlan/agreePlan.spec.ts --project=parallel
+```
+
+After testing the updated UI, restore `enabled` to `false` and rerun the restart command above.
 
 ### Testing Types
 

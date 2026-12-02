@@ -13,6 +13,9 @@ export const postAgreementProcessStatuses: AgreementStatus[] = ['AGREED', 'DO_NO
 // Statuses for step to choose from in dropdown
 export const stepStatusOptions = ['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED', 'CANNOT_BE_DONE_YET', 'NO_LONGER_NEEDED']
 
+// dateOffset value representing 1 day ago (in milliseconds)
+export const oneDayAgoMs = -86400000
+
 // sentence plan V1 URLs for use in playwright testing suits:
 const sentencePlanFormPath = '/sentence-plan'
 const accessFormPath = '/access'
@@ -21,6 +24,7 @@ const oasysAccessStepPath = '/oasys'
 const crnAccessStepPath = '/crn'
 const privacyStepPath = '/privacy'
 const aboutPersonStepPath = '/about-person'
+const supervisionPackageStepPath = '/supervision-package'
 const planOverviewJourneyPath = '/plan'
 const planStepPath = '/overview'
 const agreePlanStepPath = '/agree-plan'
@@ -34,6 +38,7 @@ export const sentencePlanV1URLs = {
   CRN_ENTRY_POINT: `${accessFormPath}/sentence-plan${crnAccessStepPath}`, // '/access/sentence-plan/crn/:crn'
   PRIVACY_SCREEN: `${sentencePlanFormPath}${privacyStepPath}`, // '/sentence-plan/privacy'
   ABOUT_PERSON: sentencePlanFormPath + v1Path + aboutPersonStepPath, // '/sentence-plan' + '/v1.0' + '/about-person'
+  SUPERVISION_PACKAGE: sentencePlanFormPath + v1Path + supervisionPackageStepPath, // '/sentence-plan' + '/v1.0' + '/supervision-package'
   PLAN_OVERVIEW: sentencePlanFormPath + v1Path + planOverviewJourneyPath + planStepPath, // '/sentence-plan' + '/v1.0' + '/plan' + '/overview'
   PLAN_AGREE: sentencePlanFormPath + v1Path + planOverviewJourneyPath + agreePlanStepPath, // '/sentence-plan' + '/v1.0' + '/plan' + '/agree-plan'
   PLAN_UPDATE_AGREE: sentencePlanFormPath + v1Path + planOverviewJourneyPath + updateAgreePlanStepPath, // '/sentence-plan' + '/v1.0' + '/plan' + '/update-agree-plan'
@@ -44,6 +49,8 @@ export const sentencePlanV1URLs = {
 
 export const sentencePlanV1UrlBuilders = {
   goalChange: (goalUuid: string) => `${sentencePlanV1URLs.GOAL_MANAGEMENT_ROOT_PATH}/${goalUuid}/change-goal`,
+  goalChangeArea: (goalUuid: string) =>
+    `${sentencePlanV1URLs.GOAL_MANAGEMENT_ROOT_PATH}/${goalUuid}/change-area-of-need`,
   goalUpdateSteps: (goalUuid: string) =>
     `${sentencePlanV1URLs.GOAL_MANAGEMENT_ROOT_PATH}/${goalUuid}/update-goal-steps`,
   goalAddSteps: (goalUuid: string) => `${sentencePlanV1URLs.GOAL_MANAGEMENT_ROOT_PATH}/${goalUuid}/add-steps`,
@@ -60,6 +67,8 @@ export const sentencePlanV1UrlBuilders = {
   goalViewInactive: (goalUuid: string) =>
     `${sentencePlanV1URLs.GOAL_MANAGEMENT_ROOT_PATH}/${goalUuid}/view-inactive-goal`,
   goalCreate: (areaOfNeed: string) => `${sentencePlanV1URLs.GOAL_MANAGEMENT_ROOT_PATH}/new/add-goal/${areaOfNeed}`,
+  goalReorderSteps: (goalUuid: string) => `${sentencePlanV1URLs.GOAL_MANAGEMENT_ROOT_PATH}/${goalUuid}/reorder-steps`,
+  goalSelectAreaOfNeed: () => `${sentencePlanV1URLs.GOAL_MANAGEMENT_ROOT_PATH}/new/select-area-of-need`,
   planReorderGoal: (goalUuid: string, direction: 'up' | 'down', status: 'ACTIVE' | 'FUTURE' | 'ACHIEVED' | 'REMOVED') =>
     `${sentencePlanV1URLs.PLAN_OVERVIEW}?goalUuid=${goalUuid}&direction=${direction}&status=${status}`,
 }
@@ -67,10 +76,14 @@ export const sentencePlanV1UrlBuilders = {
 // Page titles for sentence plan - matches step.title or dynamicTitle values
 export const sentencePlanPageTitles = {
   // Goal management
-  createGoal: 'Create a goal',
-  addSteps: 'Add or change steps',
+  selectAreaOfNeed: 'Create a goal',
+  createGoal: 'Add goal details',
+  addSteps: 'Add steps',
+  addOrUpdateSteps: 'Add or update steps',
+  reorderSteps: 'Reorder steps',
   updateGoalAndSteps: 'Update goal and steps',
-  changeGoal: 'Change goal',
+  changeGoal: 'Update goal details',
+  changeAreaOfNeed: 'Change area of need',
   confirmDeleteGoal: 'Confirm you want to delete this goal',
   confirmAchievedGoal: 'Confirm they have achieved this goal',
   confirmIfAchieved: 'Confirm if they have achieved this goal',
@@ -92,6 +105,7 @@ export const sentencePlanPageTitles = {
   aboutPerson: 'About',
   previousVersions: 'Previous versions',
   historicPlan: 'View historic version',
+  printPreview: 'Print preview',
 }
 
 export const sentencePlanServiceName = 'Sentence plan'

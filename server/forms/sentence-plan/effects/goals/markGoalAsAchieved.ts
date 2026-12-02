@@ -3,8 +3,10 @@ import { SentencePlanContext, SentencePlanEffectsDeps } from '../types'
 import { wrapAll } from '../../../../data/aap-api/wrappers'
 import { Commands } from '../../../../interfaces/aap-api/command'
 import { getRequiredEffectContext, getPractitionerName } from './goalUtils'
-import { getOrCreateNotesCollection, buildAddNoteCommand } from './noteUtils'
+import { buildAddNoteCommands } from './noteUtils'
 import { snapshotFromGoal } from './goalSnapshot'
+import { trackBusinessEvent } from '../telemetry/trackBusinessEvent'
+import { publishGoalsCompletedEvent } from '../domain-events/publishGoalsDomainEvent'
 
 /**
  * Mark a goal as achieved
@@ -60,11 +62,10 @@ export const markGoalAsAchieved = (deps: SentencePlanEffectsDeps) => async (cont
 
   // 2. Add achieved note if provided
   if (howHelped && typeof howHelped === 'string' && howHelped.trim().length > 0) {
-    const collectionUuid = await getOrCreateNotesCollection(deps, { activeGoal, assessmentUuid, user })
-
     commands.push(
-      buildAddNoteCommand({
-        collectionUuid,
+      ...buildAddNoteCommands({
+        activeGoal,
+        batchIndex: commands.length,
         noteText: howHelped,
         noteType: 'ACHIEVED',
         createdBy: practitionerName,
@@ -78,4 +79,8 @@ export const markGoalAsAchieved = (deps: SentencePlanEffectsDeps) => async (cont
   if (commands.length > 0) {
     await deps.api.executeCommands(...commands)
   }
+
+  trackBusinessEvent(context, 'ACHIEVE_GOAL_PAGE_SUBMITTED', { assessmentUuid, goalUuid: activeGoal.uuid })
+
+  await publishGoalsCompletedEvent(deps, context, activeGoal.uuid)
 }

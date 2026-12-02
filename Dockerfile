@@ -1,18 +1,6 @@
-FROM node:24-alpine AS base
+FROM ghcr.io/ministryofjustice/hmpps-node:24-alpine AS base
 
 LABEL maintainer="HMPPS Digital Studio <info@digital.justice.gov.uk>"
-
-RUN apk --update-cache upgrade --available \
-  && apk --no-cache add tzdata \
-  && rm -rf /var/cache/apk/*
-
-ENV TZ=Europe/London
-RUN ln -snf "/usr/share/zoneinfo/$TZ" /etc/localtime && echo "$TZ" > /etc/timezone
-
-RUN addgroup --gid 2000 --system appgroup && \
-    adduser --uid 2000 --system appuser --ingroup appgroup
-
-WORKDIR /app
 
 FROM base AS development
 ENV NODE_ENV=development
@@ -35,7 +23,11 @@ COPY . .
 RUN npm run build
 
 # Production stage - combines built assets with prod-only deps
-FROM base AS production
+FROM ghcr.io/ministryofjustice/hmpps-node:24-alpine-runtime AS production
+
+LABEL maintainer="HMPPS Digital Studio <info@digital.justice.gov.uk>"
+
+RUN apk --no-cache add tini
 
 ARG BUILD_NUMBER
 ARG GIT_REF
@@ -57,4 +49,6 @@ COPY --from=prod-deps --chown=appuser:appgroup /app/node_modules ./node_modules
 EXPOSE 3000
 USER 2000
 
-CMD [ "npm", "start" ]
+# tini forwards SIGTERM to the whole process group (npm used to do this for us)
+ENTRYPOINT [ "/sbin/tini", "-g", "--" ]
+CMD [ "node", "--run", "start" ]

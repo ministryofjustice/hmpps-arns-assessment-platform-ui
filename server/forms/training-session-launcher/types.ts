@@ -7,7 +7,7 @@ import { ScenarioFieldKey, ScenarioValues, ResolvedScenario } from './scenarios'
 /**
  * Target applications for training sessions
  */
-export type TargetApplication = 'strengths-and-needs' | 'sentence-plan'
+export type TargetApplication = 'strengths-and-needs' | 'sentence-plan' | 'tiering-assessment'
 
 /**
  * Display-friendly need data derived from API format
@@ -42,6 +42,7 @@ export interface DisplayScenario {
   pnc: string
   oasysAssessmentPk: string
   sentencePlanVersion: string
+  sanAssessmentVersion: string
 
   // For display
   displayNeeds: DisplayNeed[]
@@ -78,6 +79,7 @@ export interface TrainingSessionLauncherData extends RandomizedFieldFlags {
 
   // Customise page
   scenario: ScenarioValues
+  mockedCriminogenicNeedsSelection: 'YES'[]
   flags: TrainingScenarioFlag[]
   originalScenarioName: string
 
@@ -131,6 +133,8 @@ export interface Session {
   sanAssessmentVersion?: number
   sentencePlanId?: string
   sentencePlanVersion?: number
+  tieringAssessmentId?: string
+  tieringAssessmentVersion?: number
 }
 
 /**
@@ -144,7 +148,7 @@ export interface ServiceOption {
 /**
  * Display version of a session with formatted values
  */
-export type DisplaySession = Omit<Session, 'sentencePlanVersion'> & {
+export type DisplaySession = Omit<Session, 'sentencePlanVersion' | 'sanAssessmentVersion'> & {
   scenarioName: string
   displayNeeds: DisplayNeed[]
   givenName: string
@@ -156,6 +160,7 @@ export type DisplaySession = Omit<Session, 'sentencePlanVersion'> & {
   pnc: string
   oasysAssessmentPk: string
   sentencePlanVersion: string
+  sanAssessmentVersion: string
   availableServices: ServiceOption[]
 }
 

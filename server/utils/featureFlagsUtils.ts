@@ -1,6 +1,13 @@
 export const FEATURE_FLAG_NAMESPACE = 'hmpps-arns-assessment-platform'
 export const UPDATE_INTERVAL_SECONDS = 120
 
+export const DOWNTIME_BANNER_CONTENT_FLAG = 'sp-downtime-notification-banner-content'
+
+export interface DowntimeBannerContent {
+  heading: string
+  message: string
+}
+
 export const BooleanFeatureFlags = {
   ENABLE_SMART_SURVEY_IN_BETA: {
     fliptKey: 'sp-enable-smart-survey-in-private-beta',
@@ -10,6 +17,21 @@ export const BooleanFeatureFlags = {
   ENABLE_SMART_SURVEY_IN_NATIONAL_ROLLOUT: {
     fliptKey: 'sp-enable-smart-survey-in-national-rollout',
     nunjucksKey: 'smartSurveyInNationalRolloutEnabled',
+    fallbackState: false,
+  },
+  ENABLE_PRINT_AND_SHARE: {
+    fliptKey: 'sp-enable-print-and-share',
+    nunjucksKey: 'printAndShareEnabled',
+    fallbackState: false,
+  },
+  ENABLE_SUPERVISION_PACKAGE: {
+    fliptKey: 'sp-enable-supervision-package',
+    nunjucksKey: 'supervisionPackageEnabled',
+    fallbackState: false,
+  },
+  ENABLE_PLAN_AGREEMENT_UPDATES: {
+    fliptKey: 'sp-enable-plan-agreement-updates',
+    nunjucksKey: 'planAgreementUpdatesEnabled',
     fallbackState: false,
   },
 }

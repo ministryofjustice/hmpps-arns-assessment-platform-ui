@@ -3,8 +3,10 @@ import { SentencePlanContext, SentencePlanEffectsDeps } from '../types'
 import { wrapAll } from '../../../../data/aap-api/wrappers'
 import { Commands } from '../../../../interfaces/aap-api/command'
 import { getRequiredEffectContext, getPractitionerName } from './goalUtils'
-import { getOrCreateNotesCollection, buildAddNoteCommand } from './noteUtils'
+import { buildAddNoteCommands } from './noteUtils'
 import { snapshotFromGoal } from './goalSnapshot'
+import { trackBusinessEvent } from '../telemetry/trackBusinessEvent'
+import { publishGoalsCompletedEvent } from '../domain-events/publishGoalsDomainEvent'
 
 /**
  * Mark a goal as removed
@@ -74,11 +76,10 @@ export const markGoalAsRemoved = (deps: SentencePlanEffectsDeps) => async (conte
 
   // 3. Add removal note if provided
   if (removalNote && typeof removalNote === 'string' && removalNote.trim().length > 0) {
-    const collectionUuid = await getOrCreateNotesCollection(deps, { activeGoal, assessmentUuid, user })
-
     commands.push(
-      buildAddNoteCommand({
-        collectionUuid,
+      ...buildAddNoteCommands({
+        activeGoal,
+        batchIndex: commands.length,
         noteText: removalNote,
         noteType: 'REMOVED',
         createdBy: practitionerName,
@@ -92,4 +93,8 @@ export const markGoalAsRemoved = (deps: SentencePlanEffectsDeps) => async (conte
   if (commands.length > 0) {
     await deps.api.executeCommands(...commands)
   }
+
+  trackBusinessEvent(context, 'REMOVE_GOAL_PAGE_SUBMITTED', { assessmentUuid, goalUuid: activeGoal.uuid })
+
+  await publishGoalsCompletedEvent(deps, context, activeGoal.uuid)
 }

@@ -48,7 +48,6 @@
     </div>
 
     <div class="govuk-summary-card__content">
-
       <div class="goal-summary-card__info">
         <div class="goal-date-and-notes">
           {% if params.goalStatus == 'FUTURE' %}
@@ -79,7 +78,7 @@
             {% for step in params.steps %}
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">{{ step.actor | replace(" (include who in the step)", "") }}</td>
-                <td class="govuk-table__cell">{{ step.description }}</td>
+                <td class="govuk-table__cell" data-qa="step-description">{{ step.description }}</td>
                 <td class="govuk-table__cell">{{ goalCard.stepStatusTag(step.status) }}</td>
               </tr>
             {% endfor %}
@@ -97,7 +96,6 @@
           <br>Also relates to: {{ params.relatedAreasText | lower }}
         {% endif %}
       </p>
-
     </div>
   </div>
 </div>

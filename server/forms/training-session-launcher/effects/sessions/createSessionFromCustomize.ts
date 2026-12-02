@@ -5,6 +5,7 @@ import { scenarioFieldKeys, scenarioFieldSchema, ScenarioValues } from '../../sc
 import { TrainingSessionLauncherContext, TrainingLauncherPreferences, Session } from '../../types'
 import { TrainingSessionLauncherEffectsDeps, TrainingLauncherNotification } from '../types'
 import { createInCoordinatorAndUpdatePreferences } from './coordinatorHelpers'
+import { readMockedNeedsAnswer } from '../customise/readMockedNeedsAnswer'
 
 /**
  * Default empty preferences
@@ -25,7 +26,8 @@ function collectSessionData(context: TrainingSessionLauncherContext): {
   values: ScenarioValues
   flags: TrainingScenarioFlag[]
 } {
-  const scenarioName = context.getAnswer('scenarioName') || 'Untitled Session'
+  // The Customise step requires a scenario name before this effect runs
+  const scenarioName = context.getAnswer('scenarioName')
   const flags = context.getAnswer('flags') ?? []
 
   const values: Partial<ScenarioValues> = {}
@@ -43,6 +45,14 @@ function collectSessionData(context: TrainingSessionLauncherContext): {
       }
     }
   }
+
+  const stubbedCrn = context.getAnswer('stubbedCrn')
+
+  if (typeof stubbedCrn === 'string' && stubbedCrn !== '') {
+    values.crn = stubbedCrn
+  }
+
+  values.useMockedCriminogenicNeeds = readMockedNeedsAnswer(context)
 
   return {
     scenarioName,
@@ -112,7 +122,7 @@ export const createSessionFromCustomize =
     const notification: TrainingLauncherNotification = {
       type: 'success',
       title: 'Session created',
-      message: `'${scenarioName}' session is ready. Generate a handover link to begin.`,
+      message: `${scenarioName} session started. Select Generate link to open it.`,
       target: 'sessions',
     }
     userSession.notifications.push(notification)

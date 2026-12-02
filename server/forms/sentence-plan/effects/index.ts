@@ -28,15 +28,19 @@ import { readdGoalToPlan } from './goals/readdGoalToPlan'
 import { deleteActiveGoal } from './goals/deleteActiveGoal'
 import { reorderGoal } from './goals/reorderGoal'
 import { initializeStepEditSession } from './steps/initializeStepEditSession'
+import { discardStepEditSession } from './steps/discardStepEditSession'
 import { addStepToStepEditSession } from './steps/addStepToStepEditSession'
 import { removeStepFromStepEditSession } from './steps/removeStepFromStepEditSession'
 import { saveStepEditSession } from './steps/saveStepEditSession'
+import { reorderStepsInSession } from './steps/reorderStepsInSession'
+import { saveReorderedSteps } from './steps/saveReorderedSteps'
 import { setPrivacyAccepted } from './access/setPrivacyAccepted'
 import { updatePlanAgreement } from './plan/updatePlanAgreement'
 import { loadPreviousVersions } from './plan/loadPreviousVersions'
 import { loadHistoricPlan } from './plan/loadHistoricPlan'
 import { sendAuditEvent } from './audit/sendAuditEvent'
 import { loadFeatureFlags } from './feature-flags/loadFeatureFlags'
+import { loadSupervisionPackage } from './supervision-package/loadSupervisionPackage'
 import { sendTelemetryEvent } from './telemetry/sendTelemetryEvent'
 import { SentencePlanEffectsDeps } from './types'
 
@@ -51,7 +55,8 @@ export { POST_AGREEMENT_PROCESS_STATUSES } from './types'
 export type { AgreementStatus } from './types'
 export { Nav } from './navigation'
 export type { NavigationReferrer } from './navigation'
-export { AuditEvent } from '../../../services/auditService'
+export { CommonAuditEvent } from '../../shared'
+export { SentencePlanAuditEvent } from '../auditEvents'
 
 /**
  * Sentence Plan Effects
@@ -111,10 +116,14 @@ export const SentencePlanEffects = {
   deleteActiveGoal: sentencePlanEffectRegistry.register(deleteActiveGoal),
   reorderGoal: sentencePlanEffectRegistry.register(reorderGoal),
   initializeStepEditSession: sentencePlanEffectRegistry.register(initializeStepEditSession),
+  discardStepEditSession: sentencePlanEffectRegistry.register(discardStepEditSession),
   addStepToStepEditSession: sentencePlanEffectRegistry.register(addStepToStepEditSession),
   removeStepFromStepEditSession: sentencePlanEffectRegistry.register(removeStepFromStepEditSession),
   saveStepEditSession: sentencePlanEffectRegistry.register(saveStepEditSession),
+  reorderStepsInSession: sentencePlanEffectRegistry.register(reorderStepsInSession),
+  saveReorderedSteps: sentencePlanEffectRegistry.register(saveReorderedSteps),
   sendAuditEvent: sentencePlanEffectRegistry.register(sendAuditEvent),
   sendTelemetryEvent: sentencePlanEffectRegistry.register(sendTelemetryEvent),
   loadFeatureFlags: sentencePlanEffectRegistry.register(loadFeatureFlags),
+  loadSupervisionPackage: sentencePlanEffectRegistry.register(loadSupervisionPackage),
 }

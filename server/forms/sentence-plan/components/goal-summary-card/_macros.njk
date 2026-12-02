@@ -10,7 +10,7 @@
 
 {#- Renders a card action link with optional hidden context -#}
 {% macro actionLink(action, cardTitle) %}
-  <a class="govuk-link{%- if action.classes %} {{ action.classes }}{% endif %}" href="{{ action.href }}">
+  <a class="govuk-link{%- if action.classes %} {{ action.classes }}{% endif %}" href="{{ action.href }}"{% if action.dataAiId %} data-ai-id="{{ action.dataAiId }}"{% endif %}>
     {{- action.text -}}
     {%- if action.visuallyHiddenText or cardTitle -%}
       <span class="govuk-visually-hidden">
@@ -30,7 +30,7 @@
   {%- elif status == 'COMPLETED' -%}
     {{ govukTag({ text: "Completed", classes: "govuk-tag--green" }) }}
   {%- elif status == 'CANNOT_BE_DONE_YET' -%}
-    {{ govukTag({ text: "Cannot be done yet", classes: "govuk-tag--purple" }) }}
+    {{ govukTag({ text: "Cannot be done yet", classes: "govuk-tag--pink" }) }}
   {%- elif status == 'NO_LONGER_NEEDED' -%}
     {{ govukTag({ text: "No longer needed", classes: "govuk-tag--yellow" }) }}
   {%- else -%}

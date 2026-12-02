@@ -1,15 +1,19 @@
 import { expect, type Locator, type Page } from '@playwright/test'
-import AbstractPage from '../abstractPage'
 import { AssessmentInfoHelper } from '../helpers'
+import SentencePlanPage from './sentencePlanPage'
 
-export default class AddStepsPage extends AbstractPage {
+export default class AddStepsPage extends SentencePlanPage {
   readonly pageHeading: Locator
 
   readonly addStepButton: Locator
 
+  readonly reorderStepsButton: Locator
+
   readonly saveAndContinueButton: Locator
 
   readonly backLink: Locator
+
+  readonly goalContextInset: Locator
 
   private assessmentInfo: AssessmentInfoHelper
 
@@ -17,8 +21,10 @@ export default class AddStepsPage extends AbstractPage {
     super(page)
     this.pageHeading = page.locator('h1')
     this.addStepButton = page.getByRole('button', { name: /add another step/i })
+    this.reorderStepsButton = page.getByRole('button', { name: /reorder steps/i })
     this.saveAndContinueButton = page.getByRole('button', { name: /save and continue/i })
     this.backLink = page.locator('.govuk-back-link')
+    this.goalContextInset = page.locator('.govuk-inset-text').filter({ hasText: 'Area of need' })
     this.assessmentInfo = new AssessmentInfoHelper(page)
   }
 
@@ -32,7 +38,7 @@ export default class AddStepsPage extends AbstractPage {
 
   static async verifyOnPage(page: Page): Promise<AddStepsPage> {
     const addStepsPage = new AddStepsPage(page)
-    await expect(addStepsPage.pageHeading).toContainText(/Add or change steps/i)
+    await expect(addStepsPage.pageHeading).toContainText(/Add( or update)? steps/i)
     return addStepsPage
   }
 
@@ -66,6 +72,10 @@ export default class AddStepsPage extends AbstractPage {
 
   async clickAddStep(): Promise<void> {
     await this.addStepButton.click()
+  }
+
+  async clickReorderSteps(): Promise<void> {
+    await this.reorderStepsButton.click()
   }
 
   async clickRemoveStep(index: number): Promise<void> {
