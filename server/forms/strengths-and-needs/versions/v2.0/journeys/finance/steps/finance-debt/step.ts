@@ -21,10 +21,7 @@ export const financeDebtStep = step({
     },
     template: 'strengths-and-needs/views/san-step',
   },
-  blocks: [
-    financeSection.questions.debtTypeTheir.displayModes.field,
-    saveButton,
-  ],
+  blocks: [financeSection.questions.debtTypeTheir.displayModes.field, saveButton],
   onAccess: [auditPageView(SanAuditEvent.VIEW_QUESTION_PAGE, Section.finance, Step.finance_debt)],
   validWhen: [
     validation({
