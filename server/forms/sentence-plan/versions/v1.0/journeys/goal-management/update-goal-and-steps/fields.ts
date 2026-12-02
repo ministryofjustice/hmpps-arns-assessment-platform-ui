@@ -22,6 +22,7 @@ import {
 } from '@ministryofjustice/hmpps-forge/govuk-components'
 import { WrappingSelect } from '../../../../../components'
 import { CaseData } from '../../../constants'
+import { isPlanAgreementUpdatesEnabled } from '../../../guards'
 
 const hasSteps = Data('activeGoal.steps').match(Condition.IsRequired())
 const hasMoreThanOneStep = Data('activeGoal.steps')
@@ -71,6 +72,11 @@ const areaBlockContent = when(Data('activeGoal.relatedAreasOfNeedLabels').match(
 
 const goalBlockContent = Format('<p>Goal: %1</p>', Data('activeGoal.title').pipe(Transformer.String.EscapeHtml()))
 
+const updatedOnContent = Format(
+  '<p class="govuk-!-margin-bottom-0">Updated on %1.</p>',
+  Data('activeGoal.statusDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+)
+
 const achieveByContent = when(Data('activeGoal.status').match(Condition.Equals('FUTURE')))
   .then('<p>This is a future goal.</p>')
   .else(
@@ -95,6 +101,7 @@ export const goalContextInsetText = GovUKInsetText({
   blocks: [
     HtmlBlock({ content: areaBlockContent }),
     HtmlBlock({ content: goalBlockContent }),
+    HtmlBlock({ content: updatedOnContent, visibleWhen: isPlanAgreementUpdatesEnabled }),
     HtmlBlock({ content: achieveByContent }),
     HtmlBlock({ content: updateGoalDetailsLink }),
   ],
