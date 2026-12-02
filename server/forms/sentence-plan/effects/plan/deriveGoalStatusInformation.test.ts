@@ -30,7 +30,7 @@ const timelineItem = (goalUuid: string, customType: string, timestamp: string, p
   }) as TimelineItem
 
 describe('deriveGoalStatusInformationData', () => {
-  it('uses the latest lifecycle event and maps re-added goals to Added', () => {
+  it('shows the latest status information for each goal', () => {
     const goals = [goal('goal-1'), goal('goal-2'), goal('goal-3'), goal('goal-4')]
     const timeline = [
       timelineItem('goal-1', 'GOAL_CREATED', '2026-01-01T10:00:00Z'),
@@ -65,7 +65,7 @@ describe('deriveGoalStatusInformationData', () => {
     expect(result[0].statusInformation).toEqual({ label: 'Added on', date: '2026-01-01T10:00:00.000Z' })
   })
 
-  it('limits historic status information to events on or before the snapshot', () => {
+  it('shows the goal status as of the selected date', () => {
     const goals = [goal('goal-1')]
     const timeline = [
       timelineItem('goal-1', 'GOAL_CREATED', '2026-01-01T10:00:00Z'),
@@ -83,7 +83,7 @@ describe('deriveGoalStatusInformationData', () => {
     expect(deriveGoalStatusInformationData(goals, [])).toEqual(goals)
   })
 
-  it('only enriches goal data when the feature flag is enabled', () => {
+  it('only adds goal status info when the feature flag is enabled', () => {
     const goals = [goal('goal-1')]
     const { context, dataStore } = createContext({
       featureFlags: { planAgreementUpdatesEnabled: false },
@@ -97,7 +97,7 @@ describe('deriveGoalStatusInformationData', () => {
     expect(context.setData).not.toHaveBeenCalled()
   })
 
-  it('adds status information to the point-in-time historic goals when enabled', () => {
+  it('adds status information to historic goals', () => {
     const historic = {
       assessment: {},
       goals: [goal('goal-1')],
