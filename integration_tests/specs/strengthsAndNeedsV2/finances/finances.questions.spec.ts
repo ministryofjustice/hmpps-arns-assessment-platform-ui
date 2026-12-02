@@ -272,17 +272,15 @@ test.describe('Questions', () => {
     {
       answer: Option.yes_their_debt,
       visibleQuestion: Question.yes_type_of_debt,
-      hiddenQuestion: Question.yes_someone_elses_type_of_debt,
       detailsQuestion: Question.yes_type_of_debt_debt_to_others_details,
     },
     {
       answer: Option.yes_someone_elses_debt,
-      visibleQuestion: Question.yes_someone_elses_type_of_debt,
-      hiddenQuestion: Question.yes_type_of_debt,
-      detailsQuestion: Question.yes_someone_elses_type_of_debt_debt_to_others_details,
+      visibleQuestion: Question.yes_type_of_debt,
+      detailsQuestion: Question.yes_type_of_debt_debt_to_others_details,
     },
   ] as const) {
-    test(`shows only the correct debt type question for ${debtCase.answer}`, async ({
+    test(`shows the shared debt type question for ${debtCase.answer}`, async ({
       page,
       createSession,
       strengthsAndNeedsBuilder,
@@ -305,9 +303,35 @@ test.describe('Questions', () => {
 
       await expect(page).toHaveURL(/finance-debt/)
       await expect(financesPage.questions[debtCase.visibleQuestion].option(Option.debt_to_others)).toBeVisible()
-      await expect(financesPage.questions[debtCase.hiddenQuestion].option(Option.debt_to_others)).not.toBeVisible()
       await financesPage.questions[debtCase.visibleQuestion].option(Option.debt_to_others).check()
       await expect(financesPage.questions[debtCase.detailsQuestion].input).toBeVisible()
     })
   }
+
+  test('shows one debt type question when both debt options are selected', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+    await strengthsAndNeedsBuilder.fresh().save()
+    await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
+
+    const financesPage = new FinancesPage(page)
+    await financesPage.questions.finance_income.option(Option.employment).check()
+    await financesPage.saveAndContinue.click()
+    await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
+    await financesPage.saveAndContinue.click()
+    await financesPage.questions.finance_money_management.option(Option.good).check()
+    await financesPage.questions.finance_debt.option(Option.yes_their_debt).check()
+    await financesPage.questions.finance_debt.option(Option.yes_someone_elses_debt).check()
+    await financesPage.saveAndContinue.click()
+
+    await expect(page).toHaveURL(/finance-debt/)
+    await expect(financesPage.questions[Question.yes_type_of_debt].option(Option.debt_to_others)).toBeVisible()
+    await expect(financesPage.mainForm.getByRole('group', { name: 'What type of debt does Test have?' })).toHaveCount(1)
+  })
 })

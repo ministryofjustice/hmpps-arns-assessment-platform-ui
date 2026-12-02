@@ -23,7 +23,6 @@ export const financeDebtStep = step({
   },
   blocks: [
     financeSection.questions.debtTypeTheir.displayModes.field,
-    financeSection.questions.debtTypeSomeoneElses.displayModes.field,
     saveButton,
   ],
   onAccess: [auditPageView(SanAuditEvent.VIEW_QUESTION_PAGE, Section.finance, Step.finance_debt)],

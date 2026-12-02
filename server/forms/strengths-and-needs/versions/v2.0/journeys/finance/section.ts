@@ -1,4 +1,4 @@
-import { Answer, Condition, or } from '@ministryofjustice/hmpps-forge/core/authoring'
+import { Answer, Condition, or, PredicateExpr } from '@ministryofjustice/hmpps-forge/core/authoring'
 
 import { CommonOption } from '../../constants/commonOption'
 import { checkboxField, question, QuestionFormat, radioField } from '../../../../constants/questionContent'
@@ -92,7 +92,8 @@ const typeOfDebt = (content: {
   code: string
   debtToOthersDetailsCode: string
   formalDebtDetailsCode: string
-  visibleWhen: typeof hasTheirDebt
+  visibleWhen: PredicateExpr
+  dependentWhen: PredicateExpr
 }) =>
   question({
     content: {
@@ -123,7 +124,7 @@ const typeOfDebt = (content: {
       validationMessage: contentFor('common.validation.select_type_of_debt'),
     },
     displayModes: {
-      field: checkboxField({ dependentWhen: content.visibleWhen, visibleWhen: content.visibleWhen }),
+      field: checkboxField({ dependentWhen: content.dependentWhen, visibleWhen: content.visibleWhen }),
       summaryRow: itemisedSummaryRow({
         changeHref: Step.finance_debt.path,
         visibleWhen: content.visibleWhen,
@@ -255,14 +256,8 @@ const debtTypeTheir = typeOfDebt({
   code: Question.yes_type_of_debt,
   debtToOthersDetailsCode: Question.yes_type_of_debt_debt_to_others_details,
   formalDebtDetailsCode: Question.yes_type_of_debt_formal_debt_details,
-  visibleWhen: hasTheirDebt,
-})
-
-const debtTypeSomeoneElses = typeOfDebt({
-  code: Question.yes_someone_elses_type_of_debt,
-  debtToOthersDetailsCode: Question.yes_someone_elses_type_of_debt_debt_to_others_details,
-  formalDebtDetailsCode: Question.yes_someone_elses_type_of_debt_formal_debt_details,
-  visibleWhen: hasSomeoneElsesDebt,
+  visibleWhen: hasDebt,
+  dependentWhen: hasDebt,
 })
 
 const changes = question({
@@ -410,7 +405,6 @@ export const financeSection = {
     moneyManagement,
     debt,
     debtTypeTheir,
-    debtTypeSomeoneElses,
     changes,
   },
   practitionerAnalysis: {

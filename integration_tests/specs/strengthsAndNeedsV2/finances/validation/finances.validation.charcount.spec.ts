@@ -146,8 +146,8 @@ test.describe('Finances character counts', () => {
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_debt.path}`)
 
-    await questions.yes_someone_elses_type_of_debt.option(Option.debt_to_others).check()
-    await questions.yes_someone_elses_type_of_debt.option(Option.formal_debt).check()
+    await questions.yes_type_of_debt.option(Option.debt_to_others).check()
+    await questions.yes_type_of_debt.option(Option.formal_debt).check()
 
     await expectTheLimitsOnThePage(financesPage)
   })
