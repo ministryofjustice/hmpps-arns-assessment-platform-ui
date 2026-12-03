@@ -12,6 +12,11 @@
   max-width: none;
 }
 
+.govuk-error-summary__list li {
+  @include govuk-typography-weight-bold;
+  color: govuk-functional-colour(error);
+}
+
 .code-block {
   display: block;
   overflow: auto;
