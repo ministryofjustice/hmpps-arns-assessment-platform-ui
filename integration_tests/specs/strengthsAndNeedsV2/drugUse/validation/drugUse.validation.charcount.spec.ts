@@ -28,7 +28,7 @@ const answers = [
   { question: forDrug(Question.how_often_used_value, Option.heroin), value: Option.daily },
   { question: forDrug(Question.how_often_used_details, Option.heroin), value: 'heroin usage details' },
   { question: Question.drugs_injected, value: [Option.heroin] },
-  { question: forDrug(Question.drugs_injected_value, Option.heroin), value: [Option.last_six] },
+  { question: forDrug(Question.drugs_injected_value, Option.heroin), value: [Option.more_than_six] },
   { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
   { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
   { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
