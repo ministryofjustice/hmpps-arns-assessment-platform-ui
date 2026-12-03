@@ -125,31 +125,31 @@ test.describe('Summary', () => {
 
     await expect(offenceAnalysisPage.summary).toMatchAriaSnapshot(`
       - tabpanel "Summary":
-        - term: Enter a brief description of the current index offence(s)
+        - term: Enter a brief description of the current index offences
         - definition:
           - paragraph: test
-        - term: Did the current index offence(s) have any of the following elements?
+        - term: Did the current index offences have any of the following elements?
         - definition:
           - paragraph: Arson
-        - term: Why did the current index offence(s) happen?
+        - term: Why did the current index offences happen?
         - definition:
           - paragraph: test
-        - term: Did the current index offence(s) involve any of the following motivations?
+        - term: Did the current index offences involve any of the following motivations?
         - definition:
           - paragraph: Addictions or perceived needs
-        - term: Who was the offence committed against?
+        - term: Who were the offences committed against?
         - definition:
-          - paragraph: One or more people
-        - term: How many other people were involved with committing the current index offence(s)?
+          - paragraph: Direct victim
+        - term: How many other people were involved with committing the current index offences?
         - definition:
           - paragraph: None
-        - term: Was Test the leader of the current index offence(s)?
+        - term: Was Test the leader of the current index offences?
         - definition:
           - paragraph: "No"
         - term: Does Test recognise the impact on the victims or wider community?
         - definition:
           - paragraph: "No"
-        - term: Does Test accept responsibility for the current index offence(s)?
+        - term: Does Test accept responsibility for the current index offences?
         - definition:
           - paragraph: "No"
         - term: Is there an escalation in seriousness from previous offending?
@@ -171,7 +171,7 @@ test.describe('Summary', () => {
         - definition: 5 to 11 years
         - term: What is the victim's sex?
         - definition: Male
-        - term: What is the victim's ethnicity?
+        - term: What is the victim's race or ethnicity?
         - definition: White - English, Welsh, Scottish, Northern Irish or British
     `)
   })

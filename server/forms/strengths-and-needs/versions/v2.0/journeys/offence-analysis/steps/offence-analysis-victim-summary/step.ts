@@ -23,6 +23,8 @@ import { auditPageView } from '../../../../audit'
 import { Question } from '../../constants/question'
 import { Option } from '../../constants/option'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
+import { victimSummaryHeader } from '../../section'
 
 const addAnotherButton = GovUKButton({
   text: 'Add another victim',
@@ -36,10 +38,11 @@ export const offenceAnalysisVictimSummaryStep = step({
   title: 'Victims summary',
   view: {
     locals: {
+      sectionTitleClass: sectionTitleClassV2,
       backlink: createRoute([...baseSanRoute, Section.offence_analysis.path]),
     },
   },
-  blocks: [victimCards, saveButton, addAnotherButton],
+  blocks: [victimSummaryHeader, victimCards, saveButton, addAnotherButton],
   onAccess: [
     auditPageView(SanAuditEvent.VIEW_SECTION_SUMMARY, Section.offence_analysis, Step.offence_analysis_victim_summary),
   ],

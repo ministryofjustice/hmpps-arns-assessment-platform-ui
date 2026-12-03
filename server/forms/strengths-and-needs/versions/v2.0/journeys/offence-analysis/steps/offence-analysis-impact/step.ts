@@ -3,12 +3,12 @@ import { SanAuditEvent, StrengthsAndNeedsEffects } from '../../../../../../effec
 import { offenceAnalysisSection } from '../../section'
 import { Step } from '../../constants/step'
 import { Section, SectionComplete } from '../../../../constants/section'
-import { markAsCompleteButton } from '../../../../constants/buttons'
+import { saveButton } from '../../../../constants/buttons'
 import { createRoute } from '../../../../../../generators'
 import { baseSanRoute } from '../../../../constants/path'
-import { autosaveSubmit } from '../../../../autosave'
 import { auditPageView } from '../../../../audit'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
+import { autosaveSubmit } from '../../../../autosave'
 
 export const offenceAnalysisImpactStep = step({
   path: `/${Step.offence_analysis_impact.path}`,
@@ -29,7 +29,7 @@ export const offenceAnalysisImpactStep = step({
     offenceAnalysisSection.questions.offenceAnalysisEscalation.displayModes.field,
     offenceAnalysisSection.questions.patternsOfOffending.displayModes.field,
     offenceAnalysisSection.questions.offenceAnalysisRisk.displayModes.field,
-    markAsCompleteButton,
+    saveButton,
   ],
   onAccess: [auditPageView(SanAuditEvent.VIEW_SECTION_SUMMARY, Section.offence_analysis, Step.offence_analysis_impact)],
   validWhen: [
@@ -44,14 +44,14 @@ export const offenceAnalysisImpactStep = step({
       when: Post('action').match(Condition.Equals('save')),
       validate: true,
       onAlways: {
-        effects: [StrengthsAndNeedsEffects.setUserSubmitted(Step.offence_analysis_impact.code)],
+        effects: [
+          StrengthsAndNeedsEffects.setUserSubmitted(Step.offence_analysis_impact.code),
+          StrengthsAndNeedsEffects.setUserSubmitted(Step.offence_analysis_summary.code, IsUserSubmitted.false),
+          StrengthsAndNeedsEffects.setSectionProgressV2(Section.offence_analysis, SectionComplete.no),
+        ],
       },
       onValid: {
-        effects: [
-          StrengthsAndNeedsEffects.saveCurrentStepAnswers(),
-          StrengthsAndNeedsEffects.setSectionProgressV2(Section.offence_analysis, SectionComplete.yes),
-          StrengthsAndNeedsEffects.commitPendingCommands(),
-        ],
+        effects: [StrengthsAndNeedsEffects.saveCurrentStepAnswers(), StrengthsAndNeedsEffects.commitPendingCommands()],
         next: [
           redirect({
             goto: Step.offence_analysis_summary.path,
@@ -61,8 +61,6 @@ export const offenceAnalysisImpactStep = step({
       onInvalid: {
         effects: [
           StrengthsAndNeedsEffects.saveCurrentStepAnswers(false),
-          StrengthsAndNeedsEffects.setSectionProgressV2(Section.offence_analysis, SectionComplete.no),
-          StrengthsAndNeedsEffects.setUserSubmitted(Step.offence_analysis_summary.code, IsUserSubmitted.false),
           StrengthsAndNeedsEffects.commitPendingCommands(),
         ],
       },
