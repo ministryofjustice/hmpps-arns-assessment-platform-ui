@@ -7,6 +7,7 @@ import {
   redirect,
   step,
   submit,
+  Transformer,
   validation,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { GovUKButton } from '@ministryofjustice/hmpps-forge/govuk-components'
@@ -83,7 +84,7 @@ export const offenceAnalysisVictimSummaryStep = step({
     }),
     submit({
       when: Post('delete').match(Condition.IsRequired()),
-      validate: true,
+      validate: false,
       onAlways: {
         effects: [
           StrengthsAndNeedsEffects.setUserSubmitted(Step.offence_analysis_impact.code, IsUserSubmitted.false),
@@ -93,7 +94,15 @@ export const offenceAnalysisVictimSummaryStep = step({
       },
       onValid: {
         effects: [StrengthsAndNeedsEffects.removeItemFromCollection(victimsCollection, Post('delete'))],
-        next: [redirect({ goto: Step.offence_analysis_victim_summary.path })],
+        next: [
+          redirect({
+            when: Data(victimsCollection.name)
+              .pipe(Transformer.Array.Length())
+              .match(Condition.Number.GreaterThan(1)),
+            goto: Step.offence_analysis_victim_summary.path,
+          }),
+          redirect({ goto: Step.offence_analysis_victim.path }),
+        ],
       },
     }),
   ],

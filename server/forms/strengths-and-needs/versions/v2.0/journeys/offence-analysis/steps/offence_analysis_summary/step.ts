@@ -1,10 +1,13 @@
 import {
+  and,
   Answer,
   Condition,
+  Data,
   Post,
   redirect,
   step,
   submit,
+  Transformer,
   validation,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { SanAuditEvent, StrengthsAndNeedsEffects } from '../../../../../../effects'
@@ -70,10 +73,21 @@ export const offenceAnalysisSummaryStep = step({
         ],
         next: [
           redirect({
+            when: and(
+              Answer(Question.offence_analysis_who_was_the_victim).match(
+                Condition.Array.Contains(Option.one_or_more_person),
+              ),
+              Data(victimsCollection.name)
+                .pipe(Transformer.Array.Length())
+                .match(Condition.Number.GreaterThan(1)),
+            ),
+            goto: Step.offence_analysis_victim_summary.path,
+          }),
+          redirect({
             when: Answer(Question.offence_analysis_who_was_the_victim).match(
               Condition.Array.Contains(Option.one_or_more_person),
             ),
-            goto: Step.offence_analysis_victim_summary.path,
+            goto: Step.offence_analysis_victim.path,
           }),
         ],
       },
