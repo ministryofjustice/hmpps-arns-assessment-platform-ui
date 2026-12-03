@@ -20,12 +20,11 @@
   "exclude": [
     "node_modules",
     "assets/**/*.js",
-    "integration_tests",
     "server/**/*.ct.ts",
     "dist",
     "esbuild",
     "eslint.config.mjs",
     "packages"
   ],
-  "include": ["**/*.js", "**/*.ts", "**/*.tsx"]
+  "include": ["**/*.js", "**/*.ts", "**/*.tsx", "integration_tests/specs/strengthsAndNeedsV2/answers.ts"]
 }
