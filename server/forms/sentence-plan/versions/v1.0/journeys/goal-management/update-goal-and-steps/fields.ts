@@ -313,10 +313,23 @@ const markAsAchievedButton = GovUKButton({
 })
 
 const removeGoalLink = GovUKBody({
+  visibleWhen: not(isPlanAgreementUpdatesEnabled),
   text: Format(
     '<a href="../../goal/%1/confirm-remove-goal" class="govuk-link" data-ai-id="update-goal-and-steps-remove-goal-link">Remove goal from plan</a>',
     Data('activeGoal.uuid'),
   ),
+})
+
+const removeGoalButton = GovUKButton({
+  text: 'Remove goal from plan',
+  visibleWhen: isPlanAgreementUpdatesEnabled,
+  name: 'action',
+  value: 'removeGoal',
+  classes: 'govuk-button--secondary',
+  preventDoubleClick: true,
+  attributes: {
+    'data-ai-id': 'update-goal-and-steps-remove-goal-button',
+  },
 })
 
 export const actionButtons = TemplateWrapper({
@@ -324,12 +337,14 @@ export const actionButtons = TemplateWrapper({
     <div class="govuk-button-group">
       {{slot:saveButton}}
       {{slot:markAsAchievedButton}}
+      {{slot:removeGoalButton}}
     </div>
     {{slot:removeGoalLink}}
   `,
   slots: {
     saveButton: [saveButton],
     markAsAchievedButton: [markAsAchievedButton],
+    removeGoalButton: [removeGoalButton],
     removeGoalLink: [removeGoalLink],
   },
 })

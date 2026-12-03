@@ -9,6 +9,7 @@ import {
   when,
   Condition,
   or,
+  validation,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import {
   pageHeading,
@@ -22,7 +23,13 @@ import {
   stepActionButtonsGroup,
 } from './fields'
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
-import { redirectIfGoalNotFound, redirectIfNotPostAgreement, redirectUnlessGoalIsActiveOrFuture } from '../../../guards'
+import {
+  hasOneOtherActiveFutureOrAchievedGoal,
+  isPlanAgreementUpdatesEnabled,
+  redirectIfGoalNotFound,
+  redirectIfNotPostAgreement,
+  redirectUnlessGoalIsActiveOrFuture,
+} from '../../../guards'
 
 /**
  * Update goal and steps
@@ -62,6 +69,16 @@ export const updateGoalAndStepsStep = step({
     redirectIfNotPostAgreement('../../plan/overview'),
     redirectIfGoalNotFound('../../plan/overview'),
     redirectUnlessGoalIsActiveOrFuture('../../plan/overview'),
+  ],
+
+  validWhen: [
+    validation({
+      condition: hasOneOtherActiveFutureOrAchievedGoal,
+      message:
+        'You cannot remove this goal because the plan must have at least one goal. {linkToInsert} before removing this one.',
+      groups: ['removeGoal'],
+      details: { linkToInsert: { text: 'Add another goal', href: '../new/select-area-of-need' } },
+    }),
   ],
 
   onSubmission: [
@@ -136,6 +153,14 @@ export const updateGoalAndStepsStep = step({
           }),
         ],
         next: [redirect({ goto: Format('../../goal/%1/confirm-achieved-goal', Data('activeGoal.uuid')) })],
+      },
+    }),
+    submit({
+      when: Post('action').match(Condition.Equals('removeGoal')),
+      guards: isPlanAgreementUpdatesEnabled,
+      validate: { groups: ['removeGoal'] },
+      onValid: {
+        next: [redirect({ goto: Format('../../goal/%1/confirm-remove-goal', Data('activeGoal.uuid')) })],
       },
     }),
   ],
