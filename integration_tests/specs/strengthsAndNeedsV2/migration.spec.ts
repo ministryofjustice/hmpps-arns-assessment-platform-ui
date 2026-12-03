@@ -1,9 +1,9 @@
 import { expect } from '@playwright/test'
 import { Section, SectionComplete } from '@server/forms/strengths-and-needs/versions/v2.0/constants/section'
 
+import { v1Answers } from '@server/testutils/sanV2TestAnswers'
 import { buildEditUrl, navigateToStrengthsAndNeeds, viewAllAnswers } from './sanUtils'
 import { test, TargetService } from '../../support/fixtures'
-import { v1Answers } from '@server/testutils/sanV2TestAnswers'
 
 const statuses: Record<string, string> = {
   [Section.accommodation.statusKey]: SectionComplete.yes,

@@ -5,6 +5,7 @@ import { Question as AccommodationQuestion } from '@server/forms/strengths-and-n
 import { CommonOption } from '@server/forms/strengths-and-needs/versions/v2.0/constants/commonOption'
 import { Option as AccommodationOption } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/accommodation/constants/option'
 
+import { v2Answers } from '@server/testutils/sanV2TestAnswers'
 import {
   buildEditUrl,
   checkAccessibility,
@@ -14,7 +15,6 @@ import {
 } from './sanUtils'
 import { test, TargetService } from '../../support/fixtures'
 import { details } from '../../testUtils'
-import { v2Answers } from '@server/testutils/sanV2TestAnswers'
 
 const statuses: Record<string, string> = {
   [Section.accommodation.statusKey]: SectionComplete.yes,

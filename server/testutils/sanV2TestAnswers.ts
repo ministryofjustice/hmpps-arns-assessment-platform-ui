@@ -1,5 +1,3 @@
-import { Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/drug-use/constants/question'
-import { Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/drug-use/constants/option'
 import { Question as AccommodationQuestion } from '../forms/strengths-and-needs/versions/v2.0/journeys/accommodation/constants/question'
 import { CommonOption } from '../forms/strengths-and-needs/versions/v2.0/constants/commonOption'
 import { Option as AccommodationOption } from '../forms/strengths-and-needs/versions/v2.0/journeys/accommodation/constants/option'
@@ -14,10 +12,9 @@ import { Question as AlcoholQuestion } from '../forms/strengths-and-needs/versio
 import { Option as AlcoholOption } from '../forms/strengths-and-needs/versions/v2.0/journeys/alcohol-use/constants/option'
 import { Question as ThinkingBehavioursQuestion } from '../forms/strengths-and-needs/versions/v2.0/journeys/thinking-behaviours-and-attitudes/constants/question'
 import { Option as ThinkingBehavioursOption } from '../forms/strengths-and-needs/versions/v2.0/journeys/thinking-behaviours-and-attitudes/constants/option'
-import { details } from '../../integration_tests/testUtils'
-import { forDrug } from '../../integration_tests/specs/strengthsAndNeeds/sanUtils'
 
 export type Answer = { question: string; value: string | string[] }
+export const details = (label: string) => `${label} — free text answer.`
 
 const accommodationAnswers: Answer[] = [
   { question: AccommodationQuestion.community_current_accommodation, value: CommonOption.yes },
@@ -579,8 +576,8 @@ export const v1Answers: Answer[] = [
   },
 
   // Drug Use
-  { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: 'DAILY' },
-  { question: forDrug(Question.how_often_used_details, Option.amphetamines), value: details('How often used') },
+  { question: 'how_often_used_last_six_months_amphetamines', value: 'DAILY' },
+  { question: 'how_often_used_details_amphetamines', value: details('How often used') },
 
   // Finance
   { question: 'finance_income', value: ['EMPLOYMENT', 'FAMILY_OR_FRIENDS', 'OTHER'] },
