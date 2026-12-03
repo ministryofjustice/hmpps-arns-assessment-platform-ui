@@ -16,7 +16,7 @@ import { Question as AlcoholQuestion } from '../versions/v2.0/journeys/alcohol-u
 import { Question as DrugUseQuestion } from '../versions/v2.0/journeys/drug-use/constants/question'
 import { Option as DrugUseOption } from '../versions/v2.0/journeys/drug-use/constants/option'
 import { CommonOption } from '../versions/v2.0/constants/commonOption'
-import { v2Answers } from '../../../../integration_tests/specs/strengthsAndNeedsV2/answers'
+import { v2Answers } from '../../../testutils/sanV2TestAnswers'
 
 describe('Migration utils', () => {
   describe('Should migrate version check', () => {

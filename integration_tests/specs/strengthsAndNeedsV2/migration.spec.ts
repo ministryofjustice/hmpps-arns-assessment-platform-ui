@@ -3,7 +3,7 @@ import { Section, SectionComplete } from '@server/forms/strengths-and-needs/vers
 
 import { buildEditUrl, navigateToStrengthsAndNeeds, viewAllAnswers } from './sanUtils'
 import { test, TargetService } from '../../support/fixtures'
-import { v1Answers } from './answers'
+import { v1Answers } from '@server/testutils/sanV2TestAnswers'
 
 const statuses: Record<string, string> = {
   [Section.accommodation.statusKey]: SectionComplete.yes,

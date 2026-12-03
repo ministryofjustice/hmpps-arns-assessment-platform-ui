@@ -14,7 +14,7 @@ import {
 } from './sanUtils'
 import { test, TargetService } from '../../support/fixtures'
 import { details } from '../../testUtils'
-import { v2Answers } from './answers'
+import { v2Answers } from '@server/testutils/sanV2TestAnswers'
 
 const statuses: Record<string, string> = {
   [Section.accommodation.statusKey]: SectionComplete.yes,
