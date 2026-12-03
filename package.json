@@ -104,7 +104,10 @@
     "jest": {
       "minimatch": "^11.0.5"
     },
-    "moment": "^2.31.0"
+    "moment": "^2.31.0",
+    "node-gyp": {
+      "tar": "^8.0.1"
+    }
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
