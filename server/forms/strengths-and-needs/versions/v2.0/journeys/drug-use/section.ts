@@ -154,7 +154,25 @@ export const drugsLastInjected = questionTemplate({
         },
         hint: content.hint,
         items: content.options,
-        validWhen: requiredValidationOf(content),
+        validWhen: [
+          ...requiredValidationOf(content),
+          validation({
+            condition: or(
+              not(
+                Answer(Format(Question.drug_last_used_value, content.param)).match(
+                  Condition.Equals(Option.more_than_six),
+                ),
+              ),
+              not(Self().match(Condition.Array.Contains(Option.last_six))),
+            ),
+            message: contentFor(
+              'question.drugs_injected_months.over_six_months_validation',
+              CaseData.Forename,
+              content.param,
+              content.param,
+            ),
+          }),
+        ],
       }),
     collectionSummaryRow: content => ({
       key: { text: contentFor('text.lastUsed.text') },

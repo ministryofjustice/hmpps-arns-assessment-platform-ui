@@ -60,6 +60,8 @@ export const english = {
       code: 'drugs_injected_%1',
       hint: 'Select one or both.',
       validation: 'Select when they injected this drug',
+      over_six_months_validation:
+        'When %1 last injected %2 must be more than 6 months ago, based on when you said they last used %3.',
     },
     [Question.drugs_anything_helped_stop_or_reduce_use]: {
       usedInLastSixMonths: {
