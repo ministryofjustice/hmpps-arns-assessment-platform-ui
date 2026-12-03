@@ -1,13 +1,14 @@
 import { test } from '../../../support/fixtures'
 import ConfirmRemoveGoalPage from '../../../pages/sentencePlan/confirmRemoveGoalPage'
 import { sentencePlanV1UrlBuilders } from '../../sentencePlan/sentencePlanUtils'
-import { SentencePlanAuditEvent, activeGoalWithSteps, expectAuditEvent } from './helpers'
+import { SentencePlanAuditEvent, expectAuditEvent } from './helpers'
+import { currentGoalsWithCompletedSteps } from '../../../builders/sentencePlanFactories'
 
 test.describe('View Remove a Goal confirmation', () => {
   test('visiting confirm remove page', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn, plan } = await openSentencePlan({
       plan: builder =>
-        builder.withGoals(activeGoalWithSteps())
+        builder.withGoals(currentGoalsWithCompletedSteps(2))
           .withAgreementStatus('AGREED'),
     })
     const goalUuid = plan.goals[0].uuid

@@ -12,6 +12,7 @@ import {
   checkAccessibility,
   sentencePlanPageTitles,
 } from '../sentencePlanUtils'
+import { expectPlanAgreementUpdates } from '../../../support/featureFlags'
 
 test.describe('Update goal and steps page', () => {
   test.describe('page content - ACTIVE goal', () => {
@@ -59,6 +60,13 @@ test.describe('Update goal and steps page', () => {
 
       // check update goal details link is visible
       await expect(updatePage.changeGoalDetailsLink).toBeVisible()
+
+      if (expectPlanAgreementUpdates) {
+        const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+        await expect(updatePage.updatedOnMessage).toHaveText(`Updated on ${today}.`)
+      } else {
+        await expect(updatePage.updatedOnMessage).toBeHidden()
+      }
 
       // Accessibility
       await checkAccessibility(page)
@@ -535,7 +543,7 @@ test.describe('Update goal and steps page', () => {
   })
 
   test.describe('action buttons', () => {
-    test('displays "save goal and steps" and "mark as achieved" buttons as well as "remove goal from plan" link', async ({
+    test('displays "save goal and steps", "mark as achieved" ("remove goal from plan" if confirm plan flag on) buttons as well as "remove goal from plan" link', async ({
       page,
       openSentencePlan,
     }) => {
@@ -552,7 +560,15 @@ test.describe('Update goal and steps page', () => {
 
       await expect(updatePage.saveGoalAndStepsButton).toBeVisible()
       await expect(updatePage.markAsAchievedButton).toBeVisible()
-      await expect(updatePage.removeGoalLink).toBeVisible()
+
+      if (expectPlanAgreementUpdates) {
+        await expect(updatePage.removeGoalButton).toBeVisible()
+        await expect(updatePage.removeGoalButton).toHaveClass(/govuk-button--secondary/)
+        await expect(updatePage.removeGoalLink).toHaveCount(0)
+      } else {
+        await expect(updatePage.removeGoalLink).toBeVisible()
+        await expect(updatePage.removeGoalButton).toHaveCount(0)
+      }
     })
   })
 })

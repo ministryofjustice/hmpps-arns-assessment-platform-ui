@@ -2,7 +2,7 @@ import { expect } from '@playwright/test'
 import { test, TargetService } from '../../support/fixtures'
 import ConfirmRemoveGoalPage from '../../pages/sentencePlan/confirmRemoveGoalPage'
 import PlanOverviewPage from '../../pages/sentencePlan/planOverviewPage'
-import { currentGoalsWithCompletedSteps } from '../../builders/sentencePlanFactories'
+import { currentGoalsWithCompletedSteps, futureGoals, removedGoals } from '../../builders/sentencePlanFactories'
 import {
   buildErrorPageTitle,
   buildPageTitle,
@@ -10,16 +10,19 @@ import {
   getDatePlusDaysAsISO,
   navigateToSentencePlan,
   sentencePlanPageTitles,
+  sentencePlanV1UrlBuilders,
 } from './sentencePlanUtils'
 import UpdateAgreePlanPage from '../../pages/sentencePlan/updateAgreePlanPage'
 import UpdateGoalAndStepsPage from '../../pages/sentencePlan/updateGoalAndStepsPage'
+import { expectPlanAgreementUpdates } from '../../support/featureFlags'
+import { GoalConfig } from '../../builders/types'
 
 test.describe('Remove goal journey', () => {
   test.describe('confirm goal removal', () => {
     test('can confirm goal removal with required note', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
@@ -51,7 +54,7 @@ test.describe('Remove goal journey', () => {
     }) => {
       await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('COULD_NOT_ANSWER'),
       })
       const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
@@ -80,7 +83,7 @@ test.describe('Remove goal journey', () => {
     test('shows validation error when removal note is empty', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
@@ -107,7 +110,7 @@ test.describe('Remove goal journey', () => {
     test('can cancel and return to update goal steps page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
@@ -129,7 +132,7 @@ test.describe('Remove goal journey', () => {
     test('displays page heading', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
@@ -158,6 +161,13 @@ test.describe('Remove goal journey', () => {
             targetDate: getDatePlusDaysAsISO(90),
             steps: [{ actor: 'probation_practitioner', description: 'Contact housing services', status: 'COMPLETED' }],
           },
+          {
+            title: 'Another goal',
+            areaOfNeed: 'accommodation',
+            status: 'ACTIVE',
+            targetDate: getDatePlusDaysAsISO(90),
+            steps: [{ actor: 'probation_practitioner', description: 'Contact housing services', status: 'COMPLETED' }],
+          },
         ])
         .withAgreementStatus('AGREED')
         .save()
@@ -180,7 +190,7 @@ test.describe('Remove goal journey', () => {
     test('removal note field is required and starts empty', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
@@ -214,6 +224,13 @@ test.describe('Remove goal journey', () => {
             status: 'ACTIVE',
             targetDate: getDatePlusDaysAsISO(90),
             steps: [{ actor: 'probation_practitioner', description: 'Complete task', status: 'COMPLETED' }],
+          },
+          {
+            title: 'Another goal',
+            areaOfNeed: 'accommodation',
+            status: 'ACTIVE',
+            targetDate: getDatePlusDaysAsISO(90),
+            steps: [{ actor: 'probation_practitioner', description: 'Complete task', status: 'NOT_STARTED' }],
           },
         ])
         .withAgreementStatus('AGREED')
@@ -299,7 +316,7 @@ test.describe('Remove goal journey', () => {
     test('removed goals tab only appears when there are removed goals', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
 
@@ -322,7 +339,7 @@ test.describe('Remove goal journey', () => {
     test('removed goal card shows "View details" action instead of "Update"', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
@@ -359,6 +376,42 @@ test.describe('Remove goal journey', () => {
 
       // Should redirect to plan overview (remove is only for agreed plans)
       await expect(page).toHaveURL(/\/plan\/overview/)
+    })
+
+    test('only allows removing the only goal when plan agreement updates is disabled', async ({
+      page,
+      openSentencePlan,
+    }) => {
+      const { plan } = await openSentencePlan({
+        plan: builder =>
+          builder.withGoals([...currentGoalsWithCompletedSteps(1), ...removedGoals(1)]).withAgreementStatus('AGREED'),
+      })
+
+      await page.goto(sentencePlanV1UrlBuilders.goalConfirmRemoved(plan.goals[0].uuid))
+
+      if (expectPlanAgreementUpdates) {
+        await expect(page).toHaveURL(/\/plan\/overview/)
+      } else {
+        await ConfirmRemoveGoalPage.verifyOnPage(page)
+      }
+    })
+
+    const otherGoals: { status: string; goals: GoalConfig[] }[] = [
+      { status: 'FUTURE', goals: futureGoals(1) },
+      { status: 'ACHIEVED', goals: [{ title: 'Achieved Goal 1', areaOfNeed: 'accommodation', status: 'ACHIEVED' }] },
+    ]
+
+    otherGoals.forEach(({ status, goals }) => {
+      test(`allows access when another ${status} goal exists`, async ({ page, openSentencePlan }) => {
+        const { plan } = await openSentencePlan({
+          plan: builder =>
+            builder.withGoals([...currentGoalsWithCompletedSteps(1), ...goals]).withAgreementStatus('AGREED'),
+        })
+
+        await page.goto(sentencePlanV1UrlBuilders.goalConfirmRemoved(plan.goals[0].uuid))
+
+        await ConfirmRemoveGoalPage.verifyOnPage(page)
+      })
     })
   })
 })
