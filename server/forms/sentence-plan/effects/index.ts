@@ -10,6 +10,7 @@ import { loadPlan } from './plan/loadPlan'
 import { deriveGoalsWithStepsFromAssessment } from './goals/deriveGoalsWithStepsFromAssessment'
 import { derivePlanAgreementsFromAssessment } from './plan/derivePlanAgreementsFromAssessment'
 import { loadPlanTimeline } from './plan/loadPlanTimeline'
+import { deriveGoalStatusInformation } from './plan/deriveGoalStatusInformation'
 import { derivePlanHistoryEntries } from './plan/derivePlanHistoryEntries'
 import { derivePlanLastUpdated, derivePlanLastUpdatedForHistoric } from './plan/derivePlanLastUpdated'
 import { updatePlanAgreementStatus } from './plan/updatePlanAgreementStatus'
@@ -94,6 +95,7 @@ export const SentencePlanEffects = {
   deriveGoalsWithStepsFromAssessment: sentencePlanEffectRegistry.register(deriveGoalsWithStepsFromAssessment),
   derivePlanAgreementsFromAssessment: sentencePlanEffectRegistry.register(derivePlanAgreementsFromAssessment),
   loadPlanTimeline: sentencePlanEffectRegistry.register(loadPlanTimeline),
+  deriveGoalStatusInformation: sentencePlanEffectRegistry.register(deriveGoalStatusInformation),
   derivePlanHistoryEntries: sentencePlanEffectRegistry.register(derivePlanHistoryEntries),
   derivePlanLastUpdated: sentencePlanEffectRegistry.register(derivePlanLastUpdated),
   derivePlanLastUpdatedForHistoric: sentencePlanEffectRegistry.register(derivePlanLastUpdatedForHistoric),

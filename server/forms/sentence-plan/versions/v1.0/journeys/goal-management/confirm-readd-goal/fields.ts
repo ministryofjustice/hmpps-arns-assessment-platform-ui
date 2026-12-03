@@ -19,6 +19,7 @@ import {
 import { GoalSummaryCardAgreed } from '../../../../../components'
 import { CaseData } from '../../../constants'
 import { canStartNow } from '../sharedFields'
+import { activeGoalStatusInformation } from '../goalCardStatus'
 
 export const pageHeading = GovUKHeading({
   text: Format('Confirm you want to add this goal back into %1 plan', CaseData.ForenamePossessive),
@@ -27,6 +28,7 @@ export const pageHeading = GovUKHeading({
 export const goalCard = GoalSummaryCardAgreed({
   goalTitle: Data('activeGoal.title'),
   goalStatus: Data('activeGoal.status'),
+  statusInformation: activeGoalStatusInformation,
   statusDate: Data('activeGoal.statusDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
   areaOfNeed: Data('activeGoal.areaOfNeedLabel'),
   relatedAreasOfNeed: Data('activeGoal.relatedAreasOfNeedLabels'),

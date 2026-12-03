@@ -67,6 +67,7 @@ export const viewHistoricStep = step({
         SentencePlanEffects.loadPlanTimeline(),
         SentencePlanEffects.loadHistoricPlan(),
         SentencePlanEffects.derivePlanLastUpdatedForHistoric(),
+        SentencePlanEffects.deriveGoalStatusInformation(),
       ],
       next: [
         redirect({

@@ -129,7 +129,11 @@ export const planStep = step({
       ],
     }),
     access({
-      effects: [SentencePlanEffects.loadPlanTimeline(), SentencePlanEffects.derivePlanLastUpdated()],
+      effects: [
+        SentencePlanEffects.loadPlanTimeline(),
+        SentencePlanEffects.derivePlanLastUpdated(),
+        SentencePlanEffects.deriveGoalStatusInformation(),
+      ],
       next: [
         redirect({
           when: Query('goalStatusTab').not.match(Condition.Array.IsIn(['current', 'future', 'achieved', 'removed'])),

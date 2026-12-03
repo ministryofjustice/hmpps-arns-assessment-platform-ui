@@ -3,6 +3,7 @@ import { pageHeading, introText, goalCard, removalNoteSection, buttonGroup } fro
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
 import { CaseData } from '../../../constants'
 import { redirectIfGoalNotFound, redirectIfNotPostAgreement, redirectUnlessGoalIsActiveOrFuture } from '../../../guards'
+import { loadGoalCardStatus } from '../goalCardStatus'
 
 /**
  * Confirm remove goal page
@@ -34,6 +35,7 @@ export const removeGoalStep = step({
     redirectIfNotPostAgreement('../../plan/overview'),
     redirectIfGoalNotFound('../../plan/overview'),
     redirectUnlessGoalIsActiveOrFuture('../../plan/overview'),
+    loadGoalCardStatus(),
   ],
 
   onSubmission: [
