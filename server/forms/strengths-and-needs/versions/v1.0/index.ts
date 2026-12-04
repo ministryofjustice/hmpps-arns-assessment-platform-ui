@@ -114,3 +114,4 @@ export const strengthsAndNeedsV1Journey = journey({
     offenceAnalysisJourney,
   ],
 })
+export default strengthsAndNeedsV1Journey

@@ -63,7 +63,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([Step.finance_income.code, Step.finance_concerns.code])
@@ -96,7 +96,7 @@ test.describe('Questions', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers([{ question: Question.finance_income, value: [Option.family_or_friends] }])
+      .withAnswers([{ question: Question.community_finance_income, value: [Option.family_or_friends] }])
       .withUserSubmittedSteps([Step.finance_income.code, Step.community_finance_income_friends_family.code])
       .save()
 
@@ -136,7 +136,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([
@@ -181,7 +181,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
         { question: Question.finance_money_management, value: Option.good },
         { question: Question.finance_debt, value: Option.yes_their_debt },
@@ -215,7 +215,7 @@ test.describe('Questions', () => {
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
     const financesPage = new FinancesPage(page)
-    await financesPage.questions.finance_income.option(Option.employment).check()
+    await financesPage.questions.community_finance_income.option(Option.employment).check()
     await financesPage.saveAndContinue.click()
     await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
     await financesPage.saveAndContinue.click()
@@ -276,7 +276,7 @@ test.describe('Questions', () => {
       await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
       const financesPage = new FinancesPage(page)
-      await financesPage.questions.finance_income.option(Option.employment).check()
+      await financesPage.questions.community_finance_income.option(Option.employment).check()
       await financesPage.saveAndContinue.click()
       await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
       await financesPage.saveAndContinue.click()

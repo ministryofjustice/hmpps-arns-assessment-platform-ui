@@ -64,7 +64,7 @@ export const walkToFinanceSummary = async (
   await navigateToFinanceIncome(page, handoverLink, sanAssessmentId)
   const financesPage = new FinancesPage(page)
 
-  await financesPage.questions.finance_income.option(Option.employment).check()
+  await financesPage.questions.community_finance_income.option(Option.employment).check()
   await page.getByRole('button', { name: 'Save and continue' }).click()
   await expect(page).toHaveURL(new RegExp(Step.finance_concerns.path))
   await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
