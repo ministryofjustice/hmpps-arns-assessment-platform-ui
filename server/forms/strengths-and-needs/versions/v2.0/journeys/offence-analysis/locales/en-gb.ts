@@ -171,14 +171,14 @@ export const english = {
       validation: 'Select if they accept responsibility for the current offences',
     },
     [Question.offence_analysis_escalation]: {
-      text: 'Is there an escalation in seriousness from previous offending?',
+      text: 'Is there an escalation in seriousness from %1 previous offending?',
       hint: 'Consider convictions, recorded cautions, warnings, ancillaries and civil orders',
       option: {
         [CommonOption.yes]: {
           hint: 'Consider what behaviour has indicated an escalation in seriousness.',
         },
       },
-      validation: 'Select if the current offences are an escalation in seriousness from previous offending',
+      validation: 'Select if the current offences are an escalation in seriousness from their previous offending',
     },
     [Question.offence_analysis_patterns_of_offending]: {
       text: 'What are the patterns of offending?',

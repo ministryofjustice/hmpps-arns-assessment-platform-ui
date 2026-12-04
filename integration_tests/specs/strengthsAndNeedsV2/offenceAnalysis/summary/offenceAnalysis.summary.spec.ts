@@ -174,11 +174,11 @@ test.describe('Summary', () => {
         - definition:
           - link "Change Does Test accept responsibility for the current index offences?":
             - /url: offence-analysis-impact#offence_analysis_accept_responsibility-question
-        - term: Is there an escalation in seriousness from previous offending?
+        - term: Is there an escalation in seriousness from Test's previous offending?
         - definition:
           - paragraph: "No"
         - definition:
-          - link "Change Is there an escalation in seriousness from previous offending?":
+          - link "Change Is there an escalation in seriousness from Test's previous offending?":
             - /url: offence-analysis-impact#offence_analysis_escalation-question
         - term: What are the patterns of offending?
         - definition:

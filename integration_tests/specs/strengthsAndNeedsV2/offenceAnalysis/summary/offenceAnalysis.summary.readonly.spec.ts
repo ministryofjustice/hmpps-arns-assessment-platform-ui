@@ -152,7 +152,7 @@ test.describe('Summary', () => {
         - term: Does Test accept responsibility for the current index offences?
         - definition:
           - paragraph: "No"
-        - term: Is there an escalation in seriousness from previous offending?
+        - term: Is there an escalation in seriousness from Test's previous offending?
         - definition:
           - paragraph: "No"
         - term: What are the patterns of offending?

@@ -262,7 +262,7 @@ test.describe('Validation', () => {
             - link "Select if they accept responsibility for the current offences":
               - /url: "#offence_analysis_accept_responsibility"
           - listitem:
-            - link "Select if the current offences are an escalation in seriousness from previous offending":
+            - link "Select if the current offences are an escalation in seriousness from their previous offending":
               - /url: "#offence_analysis_escalation"
           - listitem:
             - link "Enter details":

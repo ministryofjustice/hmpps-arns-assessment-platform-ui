@@ -444,7 +444,7 @@ const offenceAnalysisEscalation = question({
   content: {
     code: Question.offence_analysis_escalation,
     format: QuestionFormat.RADIO,
-    text: contentFor('question.offence_analysis_escalation.text'),
+    text: contentFor('question.offence_analysis_escalation.text', CaseData.ForenamePossessive),
     hint: contentFor('question.offence_analysis_escalation.hint'),
     options: [
       {
@@ -659,7 +659,14 @@ const victimAge = question({
         value: Option.age_65_and_over,
         text: contentFor('question.offence_analysis_victim_age.option.AGE_65_AND_OVER'),
       },
-      { value: CommonOption.unknown, text: commonContentFor('option.UNKNOWN') },
+      {
+        value: CommonOption.unknown,
+        text: commonContentFor('option.UNKNOWN'),
+        reveals: optionalDetails({
+          code: Question.offence_analysis_victim_age_unknown_details,
+          maxLength: CharacterLimit.c2000,
+        }),
+      },
     ],
     validationMessage: contentFor('question.offence_analysis_victim_age.validation'),
   },

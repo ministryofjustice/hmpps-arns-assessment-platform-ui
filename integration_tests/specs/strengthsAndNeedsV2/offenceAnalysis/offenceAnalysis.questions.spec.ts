@@ -334,8 +334,8 @@ test.describe('Questions', () => {
         - text: Yes Includes partial acceptance.
         - radio "No"
         - text: "No"
-      - group "Is there an escalation in seriousness from previous offending?":
-        - text: Is there an escalation in seriousness from previous offending? Consider convictions, recorded cautions, warnings, ancillaries and civil orders
+      - group "Is there an escalation in seriousness from Test's previous offending?":
+        - text: Is there an escalation in seriousness from Test's previous offending? Consider convictions, recorded cautions, warnings, ancillaries and civil orders
         - radio "Yes"
         - text: "Yes"
         - radio "No"
