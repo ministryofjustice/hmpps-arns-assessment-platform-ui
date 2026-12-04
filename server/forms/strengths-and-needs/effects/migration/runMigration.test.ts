@@ -66,6 +66,19 @@ describe('Should migrate version check', () => {
 
     expect(queueCommands).not.toHaveBeenCalled()
   })
+  it('should not migrate if answers only have thinking_behaviours_attitudes_risk_sexual_harm', async () => {
+    const answer: Record<string, Values> = {
+      [Question.thinking_behaviours_attitudes_risk_sexual_harm]: {
+        type: 'Single',
+        value: CommonOption.no,
+      },
+    }
+    const { context } = setup(answer, 'v2.0', 'v1.0')
+
+    await runMigration()(context)
+
+    expect(queueCommands).not.toHaveBeenCalled()
+  })
   it('should not migrate if version does not exist for migration', async () => {
     const { context } = setup(undefined, 'v2.0', 'v3.0')
 

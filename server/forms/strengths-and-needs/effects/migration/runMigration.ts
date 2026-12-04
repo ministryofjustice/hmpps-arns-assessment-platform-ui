@@ -42,9 +42,9 @@ export const runMigration = () => async (context: StrengthsAndNeedsContext) => {
 
   if (
     !migration ||
-    !answers ||
+    Object.keys(answers).length === 0 ||
     Object.keys(answers)
-      .filter(key => key === Question.thinking_behaviours_attitudes_risk_sexual_harm).length === 0 || // To handle thinking_behaviours_attitudes_risk_sexual_harm being autoset on startup
+      .filter(key => key !== Question.thinking_behaviours_attitudes_risk_sexual_harm).length === 0 || // To handle thinking_behaviours_attitudes_risk_sexual_harm being autoset on startup
     // Date.parse(assessment.createdAt) > Date.parse(goLiveDate) ||
     !maxUpliftVersion ||
     !shouldMigrate(maxUpliftVersion, formVersion)
