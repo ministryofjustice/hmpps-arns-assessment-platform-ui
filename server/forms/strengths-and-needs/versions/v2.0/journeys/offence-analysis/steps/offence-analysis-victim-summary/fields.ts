@@ -27,15 +27,8 @@ import { changeHrefOf } from '../../../../constants/questionContent'
 const victimCardActions = {
   items: [
     {
-      href: changeHrefOf(
-        Format(Step.offence_analysis_victim_edit.path, Loop.Index0()),
-        Question.offence_analysis_victim_relationship,
-      ),
-      text: 'Change',
-    },
-    {
       href: '#',
-      text: 'Delete',
+      text: contentFor('victim_summary.options.delete.text'),
       attributes: {
         'data-toggle': 'modal',
         'data-target': Loop.Index(),
@@ -45,7 +38,7 @@ const victimCardActions = {
 }
 
 const victimCardTitle = {
-  text: contentFor('victim_card_title', commonContentFor(Format('ordinals.%1', Loop.Index()))).pipe(
+  text: contentFor('victim_summary.text', commonContentFor(Format('ordinals.%1', Loop.Index()))).pipe(
     Transformer.String.Capitalize(),
   ),
 }
@@ -53,6 +46,20 @@ const victimCardTitle = {
 const victimCardRows = [
   {
     key: { text: contentFor('question.offence_analysis_victim_relationship.text') },
+    actions: when(isEditMode)
+      .then({
+        items: [
+          {
+            href: changeHrefOf(
+              Format(Step.offence_analysis_victim_edit.path, Loop.Index0()),
+              Question.offence_analysis_victim_relationship,
+            ),
+            text: commonContentFor('change'),
+            visuallyHiddenText: contentFor('question.offence_analysis_victim_relationship.text'),
+          },
+        ],
+      })
+      .else({}),
     value: {
       blocks: [
         GovUKBody({
@@ -77,6 +84,20 @@ const victimCardRows = [
   },
   {
     key: { text: contentFor('question.offence_analysis_victim_age.text') },
+    actions: when(isEditMode)
+      .then({
+        items: [
+          {
+            href: changeHrefOf(
+              Format(Step.offence_analysis_victim_edit.path, Loop.Index0()),
+              Question.offence_analysis_victim_age,
+            ),
+            text: commonContentFor('change'),
+            visuallyHiddenText: contentFor('question.offence_analysis_victim_age.text'),
+          },
+        ],
+      })
+      .else({}),
     value: {
       text: SANGenerators.getTextFromListDefinition(
         victimQuestions.victimAge.content.options,
@@ -86,6 +107,20 @@ const victimCardRows = [
   },
   {
     key: { text: contentFor('question.offence_analysis_victim_sex.text') },
+    actions: when(isEditMode)
+      .then({
+        items: [
+          {
+            href: changeHrefOf(
+              Format(Step.offence_analysis_victim_edit.path, Loop.Index0()),
+              Question.offence_analysis_victim_sex,
+            ),
+            text: commonContentFor('change'),
+            visuallyHiddenText: contentFor('question.offence_analysis_victim_sex.text'),
+          },
+        ],
+      })
+      .else({}),
     value: {
       text: SANGenerators.getTextFromListDefinition(
         victimQuestions.victimSex.content.options,
@@ -95,6 +130,20 @@ const victimCardRows = [
   },
   {
     key: { text: contentFor('question.offence_analysis_victim_race.text') },
+    actions: when(isEditMode)
+      .then({
+        items: [
+          {
+            href: changeHrefOf(
+              Format(Step.offence_analysis_victim_edit.path, Loop.Index0()),
+              Question.offence_analysis_victim_race,
+            ),
+            text: commonContentFor('change'),
+            visuallyHiddenText: contentFor('question.offence_analysis_victim_race.text'),
+          },
+        ],
+      })
+      .else({}),
     value: {
       text: SANGenerators.getTextFromListDefinition(
         victimQuestions.victimEthnicity.content.options,
@@ -106,7 +155,7 @@ const victimCardRows = [
 
 const modal = Modal({
   id: Loop.Index(),
-  title: contentFor('are_you_sure_you_want_to_delete'),
+  title: contentFor('victim_summary.options.delete.confirm_message'),
   buttonText: commonContentFor('delete'),
 })
 
