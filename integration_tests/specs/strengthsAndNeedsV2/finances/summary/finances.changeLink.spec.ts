@@ -1,8 +1,8 @@
-import { CommonOption } from '@server/forms/strengths-and-needs/versions/v2.0/constants/commonOption'
-import { Option } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/option'
-import { Question } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/question'
-import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/step'
-import { finances } from '../../sanUtils'
+import {CommonOption} from '@server/forms/strengths-and-needs/versions/v2.0/constants/commonOption'
+import {Option} from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/option'
+import {Question} from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/question'
+import {Step} from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/step'
+import {finances} from '../../sanUtils'
 import {
   changeLink,
   expectChangeLinksListed,
@@ -11,7 +11,7 @@ import {
   Scenario,
   summaryTab,
 } from '../../changeLinkUtils'
-import { test } from '../../fixtures'
+import {test} from '../../fixtures'
 
 /**
  * Finances change links (v2 flow)
@@ -40,31 +40,34 @@ const summaryPage = Step.finance_summary.path
 const analysisPage = Step.finance_analysis.path
 const fullyAnswered: Scenario = {
   answers: [
-    { question: Question.finance_income, value: [Option.employment, Option.family_or_friends, CommonOption.other] },
-    { question: Question.finance_income_other_details, value: 'Some details' },
-    { question: Question.community_finance_income_friends_family, value: CommonOption.yes },
-    { question: Question.community_finance_income_friends_family_yes_details, value: 'Some details' },
-    { question: Question.finance_concerns, value: CommonOption.yes },
-    { question: Question.finance_money_management, value: Option.fairly_bad },
-    { question: Question.finance_money_management_fairly_bad_details, value: 'Some details' },
-    { question: Question.finance_debt, value: Option.yes_their_debt },
-    { question: Question.yes_type_of_debt, value: [Option.debt_to_others, Option.formal_debt] },
-    { question: Question.yes_type_of_debt_debt_to_others_details, value: 'Some details' },
-    { question: Question.yes_type_of_debt_formal_debt_details, value: 'Some details' },
-    { question: Question.finance_changes, value: CommonOption.thinking_about_making_changes },
-    { question: Question.finance_changes_thinking_about_making_changes_details, value: 'Some details' },
-    { question: Question.finance_practitioner_analysis_strengths_or_protective_factors, value: CommonOption.yes },
+    {
+      question: Question.community_finance_income,
+      value: [Option.employment, Option.family_or_friends, CommonOption.other],
+    },
+    {question: Question.community_finance_income_other_details, value: 'Some details'},
+    {question: Question.community_finance_income_friends_family, value: CommonOption.yes},
+    {question: Question.community_finance_income_friends_family_yes_details, value: 'Some details'},
+    {question: Question.finance_concerns, value: CommonOption.yes},
+    {question: Question.finance_money_management, value: Option.fairly_bad},
+    {question: Question.finance_money_management_fairly_bad_details, value: 'Some details'},
+    {question: Question.finance_debt, value: Option.yes_their_debt},
+    {question: Question.yes_type_of_debt, value: [Option.debt_to_others, Option.formal_debt]},
+    {question: Question.yes_type_of_debt_debt_to_others_details, value: 'Some details'},
+    {question: Question.yes_type_of_debt_formal_debt_details, value: 'Some details'},
+    {question: Question.finance_changes, value: CommonOption.thinking_about_making_changes},
+    {question: Question.finance_changes_thinking_about_making_changes_details, value: 'Some details'},
+    {question: Question.finance_practitioner_analysis_strengths_or_protective_factors, value: CommonOption.yes},
     {
       question: Question.finance_practitioner_analysis_strengths_or_protective_factors_yes_details,
       value: 'Some details',
     },
-    { question: Question.finance_practitioner_analysis_risk_of_serious_harm, value: CommonOption.yes },
-    { question: Question.finance_practitioner_analysis_risk_of_serious_harm_yes_details, value: 'Some details' },
-    { question: Question.finance_practitioner_analysis_risk_of_reoffending, value: CommonOption.yes },
-    { question: Question.finance_practitioner_analysis_risk_of_reoffending_yes_details, value: 'Some details' },
+    {question: Question.finance_practitioner_analysis_risk_of_serious_harm, value: CommonOption.yes},
+    {question: Question.finance_practitioner_analysis_risk_of_serious_harm_yes_details, value: 'Some details'},
+    {question: Question.finance_practitioner_analysis_risk_of_reoffending, value: CommonOption.yes},
+    {question: Question.finance_practitioner_analysis_risk_of_reoffending_yes_details, value: 'Some details'},
   ],
   summaryChangeLinks: [
-    changeLink(Step.finance_income.path, Question.finance_income),
+    changeLink(Step.finance_income.path, Question.community_finance_income),
     changeLink(Step.community_finance_income_friends_family.path, Question.community_finance_income_friends_family),
     changeLink(Step.finance_concerns.path, Question.finance_concerns),
     changeLink(Step.finance_money_management.path, Question.finance_money_management),
@@ -92,7 +95,7 @@ const practitionerAnalysisChangeLinks = [
 test.describe('Finances change links', () => {
   test.describe('Questions', () => {
     test.describe('fully answered', () => {
-      test('each change link lands on its question', async ({ page, openSection }) => {
+      test('each change link lands on its question', async ({page, openSection}) => {
         const section = await openSection(finances, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
 
         await expectEachChangeLinkToLandOnItsQuestion(
@@ -106,11 +109,11 @@ test.describe('Finances change links', () => {
   })
 
   test.describe('Practitioner analysis', () => {
-    test('each change link lands on its question', async ({ page, openSection }) => {
+    test('each change link lands on its question', async ({page, openSection}) => {
       const section = await openSection(finances, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
       await page.goto(`${section}/${summaryPage}`)
-      await page.getByRole('tab', { name: practitionerAnalysisTab }).click()
-      await page.getByRole('button', { name: 'Mark as complete' }).click()
+      await page.getByRole('tab', {name: practitionerAnalysisTab}).click()
+      await page.getByRole('button', {name: 'Mark as complete'}).click()
       await page.waitForURL(/finance-analysis/)
 
       await expectEachChangeLinkToLandOnItsQuestion(
@@ -124,7 +127,7 @@ test.describe('Finances change links', () => {
 
   test.describe('Summary', () => {
     test.describe('fully answered', () => {
-      test('the summary and analysis pages list every change link', async ({ page, openSection }) => {
+      test('the summary and analysis pages list every change link', async ({page, openSection}) => {
         const section = await openSection(finances, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
 
         await expectChangeLinksListed(page, `${section}/${summaryPage}`, fullyAnswered.summaryChangeLinks, summaryTab)

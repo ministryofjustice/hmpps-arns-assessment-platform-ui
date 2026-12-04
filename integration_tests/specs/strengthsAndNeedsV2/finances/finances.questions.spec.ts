@@ -50,7 +50,7 @@ test.describe('Questions', () => {
       - button "Save and continue"
     `)
 
-    await financesPage.questions.finance_income.option(Option.family_or_friends).check()
+    await financesPage.questions.community_finance_income.option(Option.family_or_friends).check()
     await expect(page.getByText('Is Test over-reliant on family or friends for money?')).not.toBeVisible()
   })
 
@@ -66,7 +66,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([Step.finance_income.code, Step.finance_concerns.code])
@@ -90,7 +90,7 @@ test.describe('Questions', () => {
 
     await financesPage.questions.finance_concerns.option(CommonOption.no).check()
     await expect(financesPage.mainForm).toContainText('You will not see any further finance questions.')
-    await expect(financesPage.questions.finance_concerns_no_details.input).toBeHidden()
+    await expect(financesPage.questions.finance_concerns_no_details.input).toBeVisible()
   })
 
   test('shows over-reliant on family or friends page (when family or friends income selected)', async ({
@@ -104,7 +104,7 @@ test.describe('Questions', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers([{ question: Question.finance_income, value: [Option.family_or_friends] }])
+      .withAnswers([{ question: Question.community_finance_income, value: [Option.family_or_friends] }])
       .withUserSubmittedSteps([Step.finance_income.code, Step.community_finance_income_friends_family.code])
       .save()
 
@@ -150,7 +150,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([
@@ -200,7 +200,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
         { question: Question.finance_money_management, value: Option.good },
         { question: Question.finance_debt, value: Option.yes_their_debt },
@@ -234,7 +234,7 @@ test.describe('Questions', () => {
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
     const financesPage = new FinancesPage(page)
-    await financesPage.questions.finance_income.option(Option.employment).check()
+    await financesPage.questions.community_finance_income.option(Option.employment).check()
     await financesPage.saveAndContinue.click()
     await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
     await financesPage.saveAndContinue.click()
@@ -293,7 +293,7 @@ test.describe('Questions', () => {
       await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
       const financesPage = new FinancesPage(page)
-      await financesPage.questions.finance_income.option(Option.employment).check()
+      await financesPage.questions.community_finance_income.option(Option.employment).check()
       await financesPage.saveAndContinue.click()
       await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
       await financesPage.saveAndContinue.click()
@@ -321,7 +321,7 @@ test.describe('Questions', () => {
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
     const financesPage = new FinancesPage(page)
-    await financesPage.questions.finance_income.option(Option.employment).check()
+    await financesPage.questions.community_finance_income.option(Option.employment).check()
     await financesPage.saveAndContinue.click()
     await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
     await financesPage.saveAndContinue.click()

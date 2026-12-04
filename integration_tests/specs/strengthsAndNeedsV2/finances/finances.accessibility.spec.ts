@@ -35,7 +35,7 @@ test.describe('Accessibility', () => {
 
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
     const financesPage = new FinancesPage(page)
-    await financesPage.questions.finance_income.option(Option.employment).check()
+    await financesPage.questions.community_finance_income.option(Option.employment).check()
     await financesPage.saveAndContinue.click()
     await checkAccessibility(page, {
       disableRules: ['aria-allowed-attr'],
@@ -55,7 +55,7 @@ test.describe('Accessibility', () => {
 
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
     const financesPage = new FinancesPage(page)
-    await financesPage.questions.finance_income.option(Option.family_or_friends).check()
+    await financesPage.questions.community_finance_income.option(Option.family_or_friends).check()
     await financesPage.saveAndContinue.click()
     await checkAccessibility(page, {
       disableRules: ['aria-allowed-attr'],

@@ -16,7 +16,7 @@ const walkToFinanceSummary = async (
   await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
   const financesPage = new FinancesPage(page)
 
-  await financesPage.questions.finance_income.option(Option.carers_allowance).check()
+  await financesPage.questions.community_finance_income.option(Option.carers_allowance).check()
   await financesPage.saveAndContinue.click()
   await expect(page).toHaveURL(new RegExp(Step.finance_concerns.path))
 
@@ -60,7 +60,7 @@ test.describe('Summary', () => {
           - paragraph: Carer’s allowance
         - definition:
           - link "Change Where does Test currently get their money from?":
-            - /url: ${Step.finance_income.path}#${Question.finance_income}-question
+            - /url: ${Step.finance_income.path}#${Question.community_finance_income}-question
         - term: Is there anything about Test's financial situation that may need further assessment?
         - definition:
           - paragraph: "No"
@@ -99,7 +99,7 @@ test.describe('Summary', () => {
           - paragraph: Carer’s allowance
         - definition:
           - link "Change Where does Test currently get their money from?":
-            - /url: ${Step.finance_income.path}#${Question.finance_income}-question
+            - /url: ${Step.finance_income.path}#${Question.community_finance_income}-question
         - term: Is there anything about Test's financial situation that may need further assessment?
         - definition:
           - paragraph: "Yes"
