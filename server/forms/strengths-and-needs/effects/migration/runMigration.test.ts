@@ -60,7 +60,7 @@ describe('Should migrate version check', () => {
     expect(queueCommands).not.toHaveBeenCalled()
   })
   it('should not migrate if answers are empty', async () => {
-    const { context } = setup(undefined, 'v2.0', 'v1.0')
+    const { context } = setup({}, 'v2.0', 'v1.0')
 
     await runMigration()(context)
 
