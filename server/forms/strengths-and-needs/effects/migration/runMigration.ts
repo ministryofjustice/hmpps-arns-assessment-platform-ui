@@ -1,4 +1,3 @@
-// import { InternalServerError } from 'http-errors'
 import { StrengthsAndNeedsContext } from '../types'
 import { unwrapAll, wrapAll } from '../../../../data/aap-api/wrappers'
 import { formVersionOf } from '../../constants/formVersion'
@@ -8,6 +7,7 @@ import { PendingCommand, queueCommands } from '../assessment/pendingCommands'
 import { SanAuditEvent } from '../../auditEvents'
 // import { goLiveDate } from '../../versions/v2.0/constants/formConfig'
 import { shouldMigrate } from '../../migration/migrationUtils'
+import { Question } from '../../versions/v2.0/journeys/thinking-behaviours-and-attitudes/constants/question'
 
 interface ChangedValues {
   added: Record<string, unknown>
@@ -35,25 +35,27 @@ const hasChanges = ({ added, removed }: ChangedValues) => Object.keys(added).len
 export const runMigration = () => async (context: StrengthsAndNeedsContext) => {
   const user = context.getState('user')
   const assessment = context.getData('assessment')
+  const answers = assessment.answers
   const formVersion = formVersionOf(assessment)
   const maxUpliftVersion = context.getSession().handoverContext.maxUpliftVersion
   const migration = sanMigrations.find(m => m.from === formVersion)
 
   if (
     !migration ||
-    Object.keys(assessment).length === 0 ||
+    !answers ||
+    Object.keys(answers)
+      .filter(key => key === Question.thinking_behaviours_attitudes_risk_sexual_harm).length === 0 || // To handle thinking_behaviours_attitudes_risk_sexual_harm being autoset on startup
     // Date.parse(assessment.createdAt) > Date.parse(goLiveDate) ||
     !maxUpliftVersion ||
     !shouldMigrate(maxUpliftVersion, formVersion)
   ) {
     return
-    // throw new InternalServerError(`Migration ${migrationCode} does not apply to this assessment's form version`)
   }
 
   // TODO: Collections (victims, drugs) aren't in the snapshot yet, so a migration
   // can't reshape them. Add them once a migration actually needs to touch one.
   const snapshot: AssessmentSnapshot = {
-    answers: unwrapAll(assessment.answers),
+    answers: unwrapAll(answers),
     properties: unwrapAll(assessment.properties),
   }
 
