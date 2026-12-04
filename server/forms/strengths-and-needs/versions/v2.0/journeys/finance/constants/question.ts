@@ -1,7 +1,7 @@
 export const Question = {
-  finance_income: 'finance_income',
-  finance_income_no_money_details: 'finance_income_no_money_details',
-  finance_income_other_details: 'finance_income_other_details',
+  community_finance_income: 'community_finance_income',
+  community_finance_income_no_money_details: 'community_finance_income_no_money_details',
+  community_finance_income_other_details: 'community_finance_income_other_details',
   finance_money_management: 'finance_money_management',
   finance_money_management_good_details: 'finance_money_management_good_details',
   finance_money_management_fairly_good_details: 'finance_money_management_fairly_good_details',

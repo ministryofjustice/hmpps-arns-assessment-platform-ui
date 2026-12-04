@@ -3,7 +3,7 @@ import { CommonOption } from '../../versions/v2.0/constants/commonOption'
 import { Question } from '../../versions/v2.0/journeys/finance/constants/question'
 
 /**
- * AC 7: When a practitioner answers "No" to "Does [Name] have any financial issues or worries?"
+ * When a practitioner answers "No" to the finance assessment question,
  * the following downstream questions must be defaulted to NULL.
  */
 

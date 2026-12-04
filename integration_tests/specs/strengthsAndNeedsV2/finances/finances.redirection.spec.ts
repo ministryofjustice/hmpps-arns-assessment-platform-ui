@@ -19,7 +19,7 @@ test.describe('Redirection', () => {
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
     const financesPage = new FinancesPage(page)
-    await financesPage.questions.finance_income.option(Option.employment).check()
+    await financesPage.questions.community_finance_income.option(Option.employment).check()
     await financesPage.saveAndContinue.click()
     await expect(page).toHaveURL(new RegExp(Step.finance_concerns.path))
 
@@ -42,7 +42,7 @@ test.describe('Redirection', () => {
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
     const financesPage = new FinancesPage(page)
-    await financesPage.questions.finance_income.option(Option.employment).check()
+    await financesPage.questions.community_finance_income.option(Option.employment).check()
     await financesPage.saveAndContinue.click()
     await expect(page).toHaveURL(new RegExp(Step.finance_concerns.path))
 

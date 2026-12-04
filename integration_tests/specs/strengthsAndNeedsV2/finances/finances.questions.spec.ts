@@ -49,9 +49,12 @@ test.describe('Questions', () => {
         - text: No money
       - button "Save and continue"
     `)
+
+    await financesPage.questions.community_finance_income.option(Option.family_or_friends).check()
+    await expect(page.getByText('Is Test over-reliant on family or friends for money?')).not.toBeVisible()
   })
 
-  test('shows finance concerns page (financial issues or worries)', async ({
+  test('shows finance concerns page with explanatory hints', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -63,7 +66,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([Step.finance_income.code, Step.finance_concerns.code])
@@ -71,21 +74,26 @@ test.describe('Questions', () => {
 
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, 'finance-concerns')
 
-    const financesPage = await FinancesPage.verifyOnPage(page, 'financial issues or worries')
+    const financesPage = await FinancesPage.verifyOnPage(page, 'financial situation')
 
     await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.finances))
 
     await expect(financesPage.mainForm).toMatchAriaSnapshot(`
-      - group "Does Test have any financial issues or worries?":
+      - group "Is there anything about Test's financial situation that may need further assessment?":
+        - text: Is there anything about Test's financial situation that may need further assessment? This could include debt, money owed to others, difficulty paying bills, financial exploitation, gambling-related financial problems or difficulty managing money.
         - radio "Yes"
         - text: "Yes"
         - radio "No"
-        - text: "No"
+        - text: No You will not see any further finance questions.
       - button "Save and continue"
     `)
+
+    await financesPage.questions.finance_concerns.option(CommonOption.no).check()
+    await expect(financesPage.mainForm).toContainText('You will not see any further finance questions.')
+    await expect(financesPage.questions.finance_concerns_no_details.input).toBeVisible()
   })
 
-  test('shows over reliant on family or friends page (when family or friends income selected)', async ({
+  test('shows over-reliant on family or friends page (when family or friends income selected)', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -96,7 +104,7 @@ test.describe('Questions', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers([{ question: Question.finance_income, value: [Option.family_or_friends] }])
+      .withAnswers([{ question: Question.community_finance_income, value: [Option.family_or_friends] }])
       .withUserSubmittedSteps([Step.finance_income.code, Step.community_finance_income_friends_family.code])
       .save()
 
@@ -108,12 +116,12 @@ test.describe('Questions', () => {
       'community-finance-income-friends-family',
     )
 
-    const financesPage = await FinancesPage.verifyOnPage(page, 'over reliant on family or friends')
+    const financesPage = await FinancesPage.verifyOnPage(page, 'over-reliant on family or friends')
 
     await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.finances))
 
     await expect(financesPage.mainForm).toMatchAriaSnapshot(`
-      - group "Is Test over reliant on family or friends for money?":
+      - group "Is Test over-reliant on family or friends for money?":
         - radio "Yes"
         - text: "Yes"
         - radio "No"
@@ -122,6 +130,12 @@ test.describe('Questions', () => {
         - text: Unknown
       - button "Save and continue"
     `)
+
+    await financesPage.questions.community_finance_income_friends_family.option(CommonOption.yes).check()
+    await expect(financesPage.mainForm).toContainText('Give details (optional)')
+    await expect(financesPage.mainForm).toContainText(
+      'Include who supports them, how often support is provided and why it is needed.',
+    )
   })
 
   test('shows money management and debt questions', async ({
@@ -136,7 +150,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([
@@ -159,19 +173,24 @@ test.describe('Questions', () => {
         - radio "Unable to manage their money well"
         - text: Unable to manage their money well
         - radio "Unable to manage their money which is creating other problems"
-        - text: Unable to manage their money which is creating other problems
+        - text: Unable to manage their money which is creating other problems This includes someone stopping them from managing their own money.
       - group "Is Test affected by debt?":
-        - text: Is Test affected by debt?
-        - radio "Yes, their own debt"
+        - text: Is Test affected by debt? Select all that apply.
+        - checkbox "Yes, their own debt"
         - text: Yes, their own debt
-        - radio "Yes, someone else’s debt"
-        - text: Yes, someone else’s debt or
-        - radio "No"
-        - text: "No"
-        - radio "Unknown"
+        - checkbox "Yes, someone else’s debt"
+        - text: Yes, someone else’s debt
+        - checkbox "No, not affected by debt"
+        - text: No, not affected by debt
+        - checkbox "Unknown"
         - text: Unknown
       - button "Save and continue"
     `)
+
+    await financesPage.questions.finance_debt.option(Option.yes_their_debt).check()
+    await expect(financesPage.questions[Question.yes_type_of_debt].input).not.toBeVisible()
+    await financesPage.questions.finance_debt.option(CommonOption.unknown).check()
+    await expect(financesPage.questions.finance_debt_unknown_details.input).not.toBeVisible()
   })
 
   test('shows debt type question', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
@@ -181,7 +200,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.finance_income, value: [Option.employment] },
+        { question: Question.community_finance_income, value: [Option.employment] },
         { question: Question.finance_concerns, value: CommonOption.yes },
         { question: Question.finance_money_management, value: Option.good },
         { question: Question.finance_debt, value: Option.yes_their_debt },
@@ -200,9 +219,9 @@ test.describe('Questions', () => {
       - group "What type of debt does Test have?":
         - text: What type of debt does Test have? Select all that apply.
         - checkbox "Debt to others"
-        - text: Debt to others
+        - text: Debt to others Includes things like owing money to family, friends, people in prison or loan sharks.
         - checkbox "Formal debt"
-        - text: Formal debt
+        - text: Formal debt Includes things like credit cards, phone bills or rent arrears
       - button "Save and continue"
     `)
   })
@@ -215,7 +234,7 @@ test.describe('Questions', () => {
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
     const financesPage = new FinancesPage(page)
-    await financesPage.questions.finance_income.option(Option.employment).check()
+    await financesPage.questions.community_finance_income.option(Option.employment).check()
     await financesPage.saveAndContinue.click()
     await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
     await financesPage.saveAndContinue.click()
@@ -226,7 +245,7 @@ test.describe('Questions', () => {
     await expect(page).toHaveURL(new RegExp(Step.finance_changes.path))
     await expect(financesPage.mainForm).toMatchAriaSnapshot(`
       - group "Does Test want to make changes to their finances?":
-        - text: Does Test want to make changes to their finances? Test must answer this question.
+        - text: Does Test want to make changes to their finances? Test must answer this question
         - radio "I have already made positive changes and want to maintain them"
         - text: I have already made positive changes and want to maintain them
         - radio "I am actively making changes"
@@ -253,17 +272,15 @@ test.describe('Questions', () => {
     {
       answer: Option.yes_their_debt,
       visibleQuestion: Question.yes_type_of_debt,
-      hiddenQuestion: Question.yes_someone_elses_type_of_debt,
       detailsQuestion: Question.yes_type_of_debt_debt_to_others_details,
     },
     {
       answer: Option.yes_someone_elses_debt,
-      visibleQuestion: Question.yes_someone_elses_type_of_debt,
-      hiddenQuestion: Question.yes_type_of_debt,
-      detailsQuestion: Question.yes_someone_elses_type_of_debt_debt_to_others_details,
+      visibleQuestion: Question.yes_type_of_debt,
+      detailsQuestion: Question.yes_type_of_debt_debt_to_others_details,
     },
   ] as const) {
-    test(`shows only the correct debt type question for ${debtCase.answer}`, async ({
+    test(`shows the shared debt type question for ${debtCase.answer}`, async ({
       page,
       createSession,
       strengthsAndNeedsBuilder,
@@ -276,7 +293,7 @@ test.describe('Questions', () => {
       await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
       const financesPage = new FinancesPage(page)
-      await financesPage.questions.finance_income.option(Option.employment).check()
+      await financesPage.questions.community_finance_income.option(Option.employment).check()
       await financesPage.saveAndContinue.click()
       await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
       await financesPage.saveAndContinue.click()
@@ -286,9 +303,35 @@ test.describe('Questions', () => {
 
       await expect(page).toHaveURL(/finance-debt/)
       await expect(financesPage.questions[debtCase.visibleQuestion].option(Option.debt_to_others)).toBeVisible()
-      await expect(financesPage.questions[debtCase.hiddenQuestion].option(Option.debt_to_others)).not.toBeVisible()
       await financesPage.questions[debtCase.visibleQuestion].option(Option.debt_to_others).check()
       await expect(financesPage.questions[debtCase.detailsQuestion].input).toBeVisible()
     })
   }
+
+  test('shows one debt type question when both debt options are selected', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+    await strengthsAndNeedsBuilder.fresh().save()
+    await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
+
+    const financesPage = new FinancesPage(page)
+    await financesPage.questions.community_finance_income.option(Option.employment).check()
+    await financesPage.saveAndContinue.click()
+    await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
+    await financesPage.saveAndContinue.click()
+    await financesPage.questions.finance_money_management.option(Option.good).check()
+    await financesPage.questions.finance_debt.option(Option.yes_their_debt).check()
+    await financesPage.questions.finance_debt.option(Option.yes_someone_elses_debt).check()
+    await financesPage.saveAndContinue.click()
+
+    await expect(page).toHaveURL(/finance-debt/)
+    await expect(financesPage.questions[Question.yes_type_of_debt].option(Option.debt_to_others)).toBeVisible()
+    await expect(financesPage.mainForm.getByRole('group', { name: 'What type of debt does Test have?' })).toHaveCount(1)
+  })
 })

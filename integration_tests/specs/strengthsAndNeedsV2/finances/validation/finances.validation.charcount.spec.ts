@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test'
 import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/step'
 import { CommonOption } from '@server/forms/strengths-and-needs/versions/v2.0/constants/commonOption'
 import { Option } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/option'
@@ -15,7 +16,7 @@ import { changeOptions, finances } from '../../sanUtils'
  * Pages are now split across multiple steps (no longer a single /finance step):
  *   finance-income        → income (with family_or_friends details) + income_other_details
  *   community-finance-income-friends-family → over reliant (with yes_details)
- *   finance-concerns      → financial concerns (no_details optional)
+ *   finance-concerns      → financial assessment (no details field)
  *   finance-money-management → money management (details per option) + debt question
  *   finance-debt          → type of debt details (debt_to_others, formal_debt)
  *   finance-changes       → changes (details per option)
@@ -24,8 +25,11 @@ import { changeOptions, finances } from '../../sanUtils'
 
 /** Fully-answered answers to seed the assessment so all step pages are reachable. */
 const answers = [
-  { question: Question.finance_income, value: [Option.employment, Option.family_or_friends, CommonOption.other] },
-  { question: Question.finance_income_other_details, value: 'Some details' },
+  {
+    question: Question.community_finance_income,
+    value: [Option.employment, Option.family_or_friends, CommonOption.other],
+  },
+  { question: Question.community_finance_income_other_details, value: 'Some details' },
   { question: Question.community_finance_income_friends_family, value: CommonOption.yes },
   { question: Question.community_finance_income_friends_family_yes_details, value: 'Some details' },
   { question: Question.finance_concerns, value: CommonOption.yes },
@@ -65,7 +69,7 @@ test.describe('Finances character counts', () => {
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_income.path}`)
 
-    await questions.finance_income.option(CommonOption.other).check()
+    await questions.community_finance_income.option(CommonOption.other).check()
 
     await expectTheLimitsOnThePage(financesPage)
   })
@@ -81,7 +85,10 @@ test.describe('Finances character counts', () => {
     await expectTheLimitsOnThePage(financesPage)
   })
 
-  test('finance-concerns: no details (optional)', async ({ page, openSection }) => {
+  test('finance-concerns: No displays the further-assessment hint and optional details field', async ({
+    page,
+    openSection,
+  }) => {
     const section = await openSection(finances, answers, userSubmittedSteps)
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
@@ -89,6 +96,8 @@ test.describe('Finances character counts', () => {
 
     await questions.finance_concerns.option(CommonOption.no).check()
 
+    await expect(financesPage.mainForm).toContainText('You will not see any further finance questions.')
+    await expect(questions.finance_concerns_no_details.input).toBeVisible()
     await expectTheLimitsOnThePage(financesPage)
   })
 
@@ -141,8 +150,8 @@ test.describe('Finances character counts', () => {
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_debt.path}`)
 
-    await questions.yes_someone_elses_type_of_debt.option(Option.debt_to_others).check()
-    await questions.yes_someone_elses_type_of_debt.option(Option.formal_debt).check()
+    await questions.yes_type_of_debt.option(Option.debt_to_others).check()
+    await questions.yes_type_of_debt.option(Option.formal_debt).check()
 
     await expectTheLimitsOnThePage(financesPage)
   })
