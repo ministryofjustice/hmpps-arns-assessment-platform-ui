@@ -78,6 +78,7 @@ test.describe('Migration', () => {
         - paragraph: Unsuitable housing concerns — free text answer.
       - term: Why does Test have no accommodation?
       - definition:
+        - paragraph: Alcohol related problems
         - paragraph: No accommodation reason — free text answer.
       - heading "Employment and education" [level=2]
       - strong: Incomplete
@@ -131,9 +132,16 @@ test.describe('Migration', () => {
       - heading "Personal relationships and community" [level=2]
       - strong: Incomplete
       - heading "Summary" [level=3]
+      - term: Are there any children in Test's life?
+      - definition:
+        - paragraph: Living with pop details — free text answer.
+        - paragraph: Not living with pop details — free text answer.
       - term: Is Test able to manage their parenting responsibilities?
       - definition:
+        - paragraph: Personal parental responsibilities yes — free text answer.
         - paragraph: Sometimes manages parenting responsibilities well
+        - paragraph: sometimes parental — free text answer.
+        - paragraph: Personal parental responsibilities no — free text answer.
       - term: Who committed the abuse against Test?
       - definition:
         - paragraph: Family member

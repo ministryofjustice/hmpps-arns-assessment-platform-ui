@@ -33,8 +33,6 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   finance_income: 'community_finance_income',
   finance_income_no_money_details: 'community_finance_income_no_money_details',
   finance_income_other_details: 'community_finance_income_other_details',
-  finance_income_friends_family: 'community_finance_income_friends_family',
-  finance_income_friends_family_yes_details: 'community_finance_income_friends_family_yes_details',
 
   // Alcohol
   alcohol_evidence_of_excess_drinking: 'community_alcohol_evidence_of_excess_drinking',
@@ -49,6 +47,10 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   personal_relationships_community_parental_responsibilities_no_details:
     'community_personal_relationships_community_manage_parental_responsibilities_no_details',
   personal_relationships_community_children_details: 'community_personal_relationships_community_children_details',
+  personal_relationships_community_children_details_yes_children_living_with_pop_details:
+    'community_personal_relationships_community_children_details_yes_children_living_with_details',
+  personal_relationships_community_children_details_yes_children_not_living_with_pop_details:
+    'community_personal_relationships_community_children_details_yes_children_not_living_with_details',
   offence_analysis_victim_of_domestic_abuse_type: 'offence_analysis_victim_of_domestic_abuse_who_committed_abuse',
 
   // Offence
