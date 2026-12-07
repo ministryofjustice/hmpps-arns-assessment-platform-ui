@@ -5,9 +5,8 @@ import { Option } from '../constants/option'
 export const english = {
   question: {
     [Question.drug_use]: {
-      text: 'Has %1 ever misused drugs?',
-      hint: 'This includes illegal and prescription drugs.',
-      validation: 'Select if they’ve ever misused drugs',
+      text: 'Has %1 ever used illegal drugs or misused medication?',
+      validation: 'Select if they’ve ever used illegal drugs or misused medication',
     },
     [Question.drug_last_used]: {
       text: 'When did they last use %1?',
@@ -19,7 +18,7 @@ export const english = {
     },
     [Question.other_drug_name]: {
       text: 'Enter which other drug they’ve misused',
-      hint: 'Add drug name',
+      hint: 'Drug name',
       option: {
         [Option.last_six]: 'Used in the last 6 months',
         [Option.more_than_six]: 'Used more than 6 months ago',
@@ -51,6 +50,9 @@ export const english = {
       },
       validation: 'Select how often they’re using this drug',
     },
+    [Question.how_often_used_details]: {
+      text: 'Give details about their use of %1 (optional)',
+    },
     [Question.drugs_injected]: {
       text: 'Which drugs has %1 injected?',
       hint: 'Select all that apply.',
@@ -70,7 +72,7 @@ export const english = {
         validation: 'Select if anything has helped them stop or reduce their drug use',
       },
       notUsedInLastSixMonths: {
-        text: 'Did anything help %1 to stop or reduce their drug use?',
+        text: 'Has anything helped %1 to stop or reduce their drug use?',
         hint: 'Note any treatment or lifestyle changes that have helped them.',
         validation: 'Select if anything helped them stop or reduce their drug use',
       },
@@ -122,6 +124,7 @@ export const english = {
     injected: { text: 'Injected' },
     lastInjected: { text: 'Last injected' },
     more_information: 'More information',
+    when: 'When',
   },
   option: {
     [Option.amphetamines]: 'Amphetamines (including speed, methamphetamine)',
@@ -132,8 +135,13 @@ export const english = {
     [Option.ecstasy]: 'Ecstasy (MDMA)',
     [Option.hallucinogenics]: 'Hallucinogens',
     [Option.heroin]: 'Heroin',
+    [Option.ketamine]: 'Ketamine',
+    [Option.mephedrone]: 'Mephedrone (M, M-CAT, meow meow)',
     [Option.methadone_not_prescribed]: 'Methadone (not prescribed)',
-    [Option.misused_prescribed_drugs]: 'Prescribed drugs',
+    [Option.misused_prescribed_drugs]: {
+      text: 'Prescribed or over the counter drugs, such as paracetamol',
+      hint: 'Do not select if it was taken as prescribed or according to the instructions on the packaging',
+    },
     [Option.other_opiates]: 'Other opiates',
     [Option.solvents]: 'Solvents (including gases and glues)',
     [Option.steroids]: 'Steroids',
@@ -148,6 +156,7 @@ export const english = {
     when_has_injected_drugs: 'When has %1 injected drugs?',
     not_used_in_last_six_months: 'Not used in the last 6 months',
     used_more_than_six_months_ago: 'Used more than 6 months ago',
+    drug_use_background: 'Drug use background',
   },
   inset: {
     used_more_than_six_months_ago: '%1 used %2 more than 6 months ago.',

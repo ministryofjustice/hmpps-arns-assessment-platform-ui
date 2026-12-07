@@ -8,6 +8,7 @@ import {
   Item,
   Iterator,
   not,
+  or,
   Transformer,
   when,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
@@ -41,6 +42,13 @@ export const drugsSummaryPartOne = GovUKSummaryList({
 
 export const drugsSummaryCards = (drugValue: ChainableExpr) => {
   const drugValueLower = drugValue.pipe(Transformer.String.ToLowerCase())
+  const isInjected = Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue))
+  const injectedInLastSix = Data('drugsInjectedInLastSix')
+    .pipe(Transformer.Array.Map('value'))
+    .match(Condition.Array.Contains(drugValue))
+  const injectedMoreThanSix = Data('drugsInjectedMoreThanSix')
+    .pipe(Transformer.Array.Map('value'))
+    .match(Condition.Array.Contains(drugValue))
 
   return GovUKSummaryList({
     card: {
@@ -59,44 +67,17 @@ export const drugsSummaryCards = (drugValue: ChainableExpr) => {
     rows: [
       drugLastUsed.summaryRowOver(drugValueLower),
       drugHowOftenUsed.summaryRowOver(drugValueLower),
-      drugHowOftenUsedDetails.summaryRowOver(drugValueLower),
-      // Bespoke row: a composite of the injected answer, the per-drug months
-      // answer, and the last-used answer — not a projection of one question.
+      {
+        ...drugHowOftenUsedDetails.summaryRowOver(drugValueLower),
+        key: { text: commonContentFor('required_details') },
+      },
       {
         key: { text: contentFor('text.injected.text') },
         value: {
           blocks: [
             GovUKBody({
-              text: when(
-                Answer(Question.drugs_injected)
-                  .match(Condition.Array.Contains(drugValue)),
-              )
-                .then(commonContentFor('option.YES')),
-              visibleWhen: Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue)),
-            }),
-            GovUKBody({
-              text: contentFor('option.IN_THE_LAST_SIX'),
-              visibleWhen: and(
-                Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue)),
-                and(
-                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue)))
-                    .match(Condition.IsRequired()),
-                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue)))
-                    .match(Condition.Array.Contains(Option.last_six)),
-                ),
-              ),
-            }),
-            GovUKBody({
-              text: contentFor('option.MORE_THAN_SIX'),
-              visibleWhen: and(
-                Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue)),
-                and(
-                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue)))
-                    .match(Condition.IsRequired()),
-                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue)))
-                    .match(Condition.Array.Contains(Option.more_than_six)),
-                ),
-              ),
+              text: when(isInjected).then(commonContentFor('option.YES')),
+              visibleWhen: isInjected,
             }),
           ],
         },
@@ -109,6 +90,32 @@ export const drugsSummaryCards = (drugValue: ChainableExpr) => {
           Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue)),
         ),
       },
+      {
+        key: { text: contentFor('text.when') },
+        value: {
+          blocks: [
+            GovUKBody({
+              text: contentFor('option.IN_THE_LAST_SIX'),
+              visibleWhen: injectedInLastSix,
+            }),
+            GovUKBody({
+              text: contentFor('option.MORE_THAN_SIX'),
+              visibleWhen: injectedMoreThanSix,
+            }),
+          ],
+        },
+        actions: changeLinkActions(Step.drug_use_last_injected.path, {
+          code: Format(Question.drugs_injected_value, drugValueLower),
+          text: contentFor('text.when'),
+        }),
+        visibleWhen: and(
+          or(
+            Data('drugsInjectedInLastSix').match(Condition.IsRequired()),
+            Data('drugsInjectedMoreThanSix').match(Condition.IsRequired()),
+          ),
+          isInjected,
+        ),
+      },
     ],
   })
 }
@@ -119,6 +126,7 @@ export const usedInLastSixMonthsSummarySection = TemplateWrapper({
     heading: [
       GovUKHeading({
         text: contentFor('option.LAST_SIX'),
+        size: 'm',
         visibleWhen: Data('drugsUsedInLastSix').match(Condition.IsRequired()),
       }),
     ],
@@ -136,6 +144,7 @@ export const notUsedInLastSixMonthsSummarySection = TemplateWrapper({
     heading: [
       GovUKHeading({
         text: contentFor('heading.not_used_in_last_six_months'),
+        size: 'm',
         visibleWhen: Data('drugsUsedMoreThanSix').match(Condition.IsRequired()),
       }),
     ],
@@ -149,6 +158,7 @@ export const notUsedInLastSixMonthsSummarySection = TemplateWrapper({
 
 export const moreInformationHeading = GovUKHeading({
   text: contentFor('text.more_information'),
+  size: 'm',
   visibleWhen: Answer(Question.drug_use).match(Condition.Equals(CommonOption.yes)),
 })
 

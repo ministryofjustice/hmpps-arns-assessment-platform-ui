@@ -13,7 +13,7 @@ test.describe('Validation', () => {
     await strengthsAndNeedsBuilder.extend(sanAssessmentId, 'v2.0').save()
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'ever misused drugs')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Has Test ever used illegal drugs or misused medication?')
     const { questions } = drugUsePage
 
     await drugUsePage.saveAndContinue.click()
@@ -22,7 +22,7 @@ test.describe('Validation', () => {
         - heading "There is a problem" [level=2]
         - list:
           - listitem:
-            - link "Select if they’ve ever misused drugs":
+            - link "Select if they’ve ever used illegal drugs or misused medication":
               - /url: "#drug_use"
       `)
     await questions.drug_use.errorLink.click()
@@ -104,7 +104,7 @@ test.describe('Validation', () => {
       .save()
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, Step.drug_use_details.path)
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Used in the last 6 months')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'How often was Test using this drug?')
     const { questions } = drugUsePage
 
     await drugUsePage.saveAndContinue.click()
