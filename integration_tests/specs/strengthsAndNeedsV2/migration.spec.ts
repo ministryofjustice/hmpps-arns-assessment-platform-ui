@@ -44,6 +44,7 @@ test.describe('Migration', () => {
 
     await expect(page.locator('main')).toMatchAriaSnapshot(`
     - main:
+      - /children: deep-equal
       - link "Back":
         - /url: /strengths-and-needs/v2.0/edit/${sanAssessmentId}/current/accommodation/accommodation-community-current-accommodation?resume=true
       - heading "Test's strengths and needs" [level=1]
