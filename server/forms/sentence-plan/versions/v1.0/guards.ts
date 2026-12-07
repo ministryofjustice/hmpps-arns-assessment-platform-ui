@@ -37,6 +37,10 @@ export const isPlanAgreementUpdatesEnabled = Data('featureFlags.planAgreementUpd
 
 export const isSupervisionPackageEnabled = Data('featureFlags.supervisionPackageEnabled').match(Condition.Equals(true))
 
+export const isNewEarlyEngagementIdentificationEnabled = Data(
+  'featureFlags.newEarlyEngagementIdentificationEnabled',
+).match(Condition.Equals(true))
+
 /**
  * MPoP renders the supervision package component for the phases in its template's
  * showPhaseColumn: INIT (Early Engagement), STD (Standard Supervision), FTHRD (Final

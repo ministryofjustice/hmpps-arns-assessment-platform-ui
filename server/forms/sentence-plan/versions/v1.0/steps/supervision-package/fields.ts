@@ -3,7 +3,13 @@ import { GovUKWarningText } from '@ministryofjustice/hmpps-forge/govuk-component
 import config from '../../../../../../config'
 import { SupervisionPackage } from '../../../../components'
 import { CaseData } from '../../constants'
-import { canDisplaySupervisionPackage, hasSupervisionPackageError, isMpopAccess, isOasysAccess } from '../../guards'
+import {
+  canDisplaySupervisionPackage,
+  hasSupervisionPackageError,
+  isMpopAccess,
+  isNewEarlyEngagementIdentificationEnabled,
+  isOasysAccess,
+} from '../../guards'
 
 export const supervisionPackageSection = SupervisionPackage({
   visibleWhen: canDisplaySupervisionPackage,
@@ -12,6 +18,7 @@ export const supervisionPackageSection = SupervisionPackage({
   supervisionPackageDetails: Data('supervisionPackageDetails'),
   oasysReviewHref: when(isOasysAccess).then(Data('sessionDetails.oasysRedirectUrl')).else(config.oasysReviewUrl),
   openInNewTab: isMpopAccess,
+  newEarlyEngagementIdentificationEnabled: isNewEarlyEngagementIdentificationEnabled,
 })
 
 // Shown on a load failure (500/503). We use our own message because MPoP's "unavailable"
