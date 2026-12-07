@@ -29,11 +29,11 @@ test.describe('Summary', () => {
 
     await expect(drugUsePage.summary).toMatchAriaSnapshot(`
       - tabpanel "Summary":
-        - term: Has Test ever misused drugs?
+        - term: Has Test ever used illegal drugs or misused medication?
         - definition:
           - paragraph: "No"
         - definition:
-          - link "Change Has Test ever misused drugs?":
+          - link "Change Has Test ever used illegal drugs or misused medication?":
             - /url: drug-use-status#drug_use-question
         - heading [level=2]
         - heading [level=2]
@@ -82,7 +82,7 @@ test.describe('Summary', () => {
         { question: Question.drug_use, value: CommonOption.yes },
         { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.cannabis] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
-        { question: forDrug(Question.drug_last_used_value, Option.cannabis), value: Option.last_six },
+        { question: forDrug(Question.drug_last_used_value, Option.cannabis), value: Option.more_than_six },
         { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
         {
           question: forDrug(Question.how_often_used_details, Option.amphetamines),
@@ -116,14 +116,14 @@ test.describe('Summary', () => {
 
     await expect(drugUsePage.summary).toMatchAriaSnapshot(`
       - tabpanel "Summary":
-        - term: Has Test ever misused drugs?
+        - term: Has Test ever used illegal drugs or misused medication?
         - definition:
           - paragraph: "Yes"
         - definition:
-          - link "Change Has Test ever misused drugs?":
+          - link "Change Has Test ever used illegal drugs or misused medication?":
             - /url: drug-use-status#drug_use-question
         - heading [level=2]
-        - heading "Used in the last 6 months" [level=1]
+        - heading "Used in the last 6 months" [level=2]
         - heading "Amphetamines (including speed, methamphetamine)" [level=2]
         - link "Change Which drugs has Test misused? (Amphetamines (including speed, methamphetamine))":
           - /url: drug-use-types#select_misused_drugs-question
@@ -137,23 +137,30 @@ test.describe('Summary', () => {
         - definition:
           - link "Change How often (Amphetamines (including speed, methamphetamine))":
             - /url: drug-use-details#how_often_used_amphetamines-question
-        - term: Give details (optional)
+        - term: Give details
         - definition: amphetamines usage details
         - definition:
-          - link "Change Give details (optional) (Amphetamines (including speed, methamphetamine))":
+          - link "Change Give details about their use of amphetamines (optional) (Amphetamines (including speed, methamphetamine))":
             - /url: drug-use-details#how_often_used_amphetamines_details-question
         - term: Injected
         - definition:
           - paragraph: "Yes"
-          - paragraph: In the last 6 months
         - definition:
           - link "Change Injected (Amphetamines (including speed, methamphetamine))":
             - /url: drug-use-details#drugs_injected-question
+        - term: When
+        - definition:
+          - paragraph: In the last 6 months
+        - definition:
+          - link "Change When (Amphetamines (including speed, methamphetamine))":
+            - /url: drug-use-last-injected#drugs_injected_amphetamines-question
+        - heading [level=2]
+        - heading "Not used in the last 6 months" [level=2]
         - heading "Cannabis" [level=2]
         - link "Change Which drugs has Test misused? (Cannabis)":
           - /url: drug-use-types#select_misused_drugs-question
         - term: Last used
-        - definition: Used in the last 6 months
+        - definition: More than 6 months ago
         - definition:
           - link "Change Last used (Cannabis)":
             - /url: drug-use-last-used#drug_last_used_cannabis-question
@@ -162,13 +169,12 @@ test.describe('Summary', () => {
         - definition:
           - link "Change How often (Cannabis)":
             - /url: drug-use-details#how_often_used_cannabis-question
-        - term: Give details (optional)
+        - term: Give details
         - definition: cannabis usage details
         - definition:
-          - link "Change Give details (optional) (Cannabis)":
+          - link "Change Give details about their use of cannabis (optional) (Cannabis)":
             - /url: drug-use-details#how_often_used_cannabis_details-question
-        - heading [level=2]
-        - heading "More information" [level=1]
+        - heading "More information" [level=2]
         - term: Does anything help Test to stop or reduce their drug use?
         - definition:
           - paragraph: "Yes"

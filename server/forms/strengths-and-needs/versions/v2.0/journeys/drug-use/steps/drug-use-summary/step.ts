@@ -21,7 +21,7 @@ export const drugUseSummaryStep = step({
   title: summaryPageTitle(Section.drug_use),
   onAccess: [
     access({
-      effects: [StrengthsAndNeedsEffects.deriveDrugCategories()],
+      effects: [StrengthsAndNeedsEffects.deriveDrugCategoriesV2()],
     }),
     auditPageView(SanAuditEvent.VIEW_SECTION_SUMMARY, Section.drug_use, Step.drug_use_summary),
   ],
