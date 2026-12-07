@@ -34,6 +34,11 @@ export const BooleanFeatureFlags = {
     nunjucksKey: 'planAgreementUpdatesEnabled',
     fallbackState: false,
   },
+  ENABLE_NEW_EARLY_ENGAGEMENT_IDENTIFICATION: {
+    fliptKey: 'sp-enable-new-early-engagement-identification',
+    nunjucksKey: 'newEarlyEngagementIdentificationEnabled',
+    fallbackState: false,
+  },
 }
 
 export interface FeatureFlagConfig {
