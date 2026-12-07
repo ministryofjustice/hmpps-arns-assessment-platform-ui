@@ -9,6 +9,7 @@ export const Question = {
   offence_analysis_victim_relationship: 'offence_analysis_victim_relationship',
   offence_analysis_victim_relationship_other_details: 'offence_analysis_victim_relationship_other_details',
   offence_analysis_victim_age: 'offence_analysis_victim_age',
+  offence_analysis_victim_age_unknown_details: 'offence_analysis_victim_age_unknown_details',
   offence_analysis_victim_sex: 'offence_analysis_victim_sex',
   offence_analysis_victim_race: 'offence_analysis_victim_race',
   offence_analysis_who_was_the_victim: 'offence_analysis_who_was_the_victim',

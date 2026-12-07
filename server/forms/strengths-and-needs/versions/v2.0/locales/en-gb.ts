@@ -99,6 +99,7 @@ export const english = {
     '20': 'twentieth',
   },
   section_has_not_been_started: 'This section has not been started',
+  practitioner_analysis_not_required: 'Practitioner analysis not required',
 } as const
 
 export type CommonLocale = Locale<typeof english>

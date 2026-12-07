@@ -64,7 +64,7 @@ describe('offence analysis submission', () => {
       body: {
         action: 'save',
         [Question.offence_analysis_description_of_offence]: 'Damage to a shop window.',
-        [Question.offence_analysis_elements]: [Option.physical_damage_to_property],
+        [Question.offence_analysis_elements]: [Option.stalking],
         [Question.offence_analysis_reason]: 'An argument with the business owner escalated.',
         [Question.offence_analysis_motivations]: [Option.emotional_state],
         [Question.offence_analysis_who_was_the_victim]: [CommonOption.other],
