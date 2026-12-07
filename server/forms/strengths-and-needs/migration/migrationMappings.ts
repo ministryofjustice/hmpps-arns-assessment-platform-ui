@@ -43,12 +43,16 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   personal_relationships_community_parental_responsibilities:
     'community_personal_relationships_community_manage_parental_responsibilities',
   personal_relationships_community_parental_responsibilities_yes_details:
-    'personal_relationships_community_manage_parental_responsibilities_yes_details',
+    'community_personal_relationships_community_manage_parental_responsibilities_yes_details',
   personal_relationships_community_parental_responsibilities_sometimes_details:
-    'personal_relationships_community_manage_parental_responsibilities_sometimes_details',
+    'community_personal_relationships_community_manage_parental_responsibilities_sometimes_details',
   personal_relationships_community_parental_responsibilities_no_details:
-    'personal_relationships_community_manage_parental_responsibilities_no_details',
+    'community_personal_relationships_community_manage_parental_responsibilities_no_details',
+  personal_relationships_community_children_details: 'community_personal_relationships_community_children_details',
   offence_analysis_victim_of_domestic_abuse_type: 'offence_analysis_victim_of_domestic_abuse_who_committed_abuse',
+
+  // Offence
+  offence_weapon_details: 'offence_analysis_elements_weapon_details',
 
   // Not in v2
   short_term_accommodation_end_date: undefined,

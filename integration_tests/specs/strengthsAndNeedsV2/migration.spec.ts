@@ -1,7 +1,6 @@
 import { expect } from '@playwright/test'
 import { Section, SectionComplete } from '@server/forms/strengths-and-needs/versions/v2.0/constants/section'
-
-import { v1Answers } from '@server/testutils/sanV2TestAnswers'
+import { v1AnswersShort } from '@server/testutils/sanV2TestAnswers'
 import { buildEditUrl, navigateToStrengthsAndNeeds, viewAllAnswers } from './sanUtils'
 import { test, TargetService } from '../../support/fixtures'
 
@@ -33,7 +32,7 @@ test.describe('Migration', () => {
     // Create a v1 assessment
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId, 'v1.0')
-      .withAnswers(v1Answers)
+      .withAnswers(v1AnswersShort)
       .save()
 
     const withStatuses = assessmentBuilder.extend(sanAssessmentId)

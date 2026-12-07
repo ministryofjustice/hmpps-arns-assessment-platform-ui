@@ -5,6 +5,7 @@ import { Question as PersonalRelationshipsQuestion } from '../versions/v2.0/jour
 import { Question as ThinkingBehavioursQuestion } from '../versions/v2.0/journeys/thinking-behaviours-and-attitudes/constants/question'
 import { Question as EmploymentQuestion } from '../versions/v2.0/journeys/employment-and-education/constants/question'
 import { Question as FinanceQuestion } from '../versions/v2.0/journeys/finance/constants/question'
+import { Question as OffenceQuestion } from '../versions/v2.0/journeys/offence-analysis/constants/question'
 import { Option as FinanceOption } from '../versions/v2.0/journeys/finance/constants/option'
 import { Option as AccommodationOption } from '../versions/v2.0/journeys/accommodation/constants/option'
 import { Option as AlcoholOption } from '../versions/v2.0/journeys/alcohol-use/constants/option'
@@ -16,7 +17,7 @@ import { Question as AlcoholQuestion } from '../versions/v2.0/journeys/alcohol-u
 import { Question as DrugUseQuestion } from '../versions/v2.0/journeys/drug-use/constants/question'
 import { Option as DrugUseOption } from '../versions/v2.0/journeys/drug-use/constants/option'
 import { CommonOption } from '../versions/v2.0/constants/commonOption'
-import { v2Answers } from '../../../testutils/sanV2TestAnswers'
+import { v1Answers } from '../../../testutils/sanV2TestAnswers'
 
 describe('Migration utils', () => {
   describe('Should migrate version check', () => {
@@ -146,6 +147,8 @@ describe('Migration utils', () => {
         [FinanceQuestion.finance_practitioner_analysis_strengths_or_protective_factors]: CommonOption.no,
         [FinanceQuestion.finance_practitioner_analysis_strengths_or_protective_factors_no_details]:
           'no finance strengths — free text answer.',
+        [FinanceQuestion.finance_practitioner_analysis_risk_of_reoffending]: CommonOption.no,
+        [FinanceQuestion.finance_practitioner_analysis_risk_of_serious_harm]: CommonOption.no,
 
         // Drug use
         drug_last_used_cannabis: DrugUseOption.last_six,
@@ -220,6 +223,9 @@ describe('Migration utils', () => {
         [HealthQuestion.health_wellbeing_psychiatric_treatment]: HealthOption.pending_treatment,
         [HealthQuestion.health_wellbeing_self_harmed]: CommonOption.yes,
         [HealthQuestion.health_wellbeing_self_harmed_yes_details]: 'self harm',
+        [HealthQuestion.health_wellbeing_practitioner_analysis_strengths_or_protective_factors]: CommonOption.no,
+        [HealthQuestion.health_wellbeing_practitioner_analysis_risk_of_reoffending]: CommonOption.no,
+        [HealthQuestion.health_wellbeing_practitioner_analysis_risk_of_serious_harm]: CommonOption.no,
 
         // Personal relationships and community
         [PersonalRelationshipsQuestion.controlling_coercive_behaviour]: CommonOption.yes,
@@ -327,10 +333,24 @@ describe('Migration utils', () => {
         [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_temper_management]: CommonOption.no,
         [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_violence_controlling_behaviour]:
           ThinkingBehavioursOption.sometimes,
+
+        // Offence analysis
+        [OffenceQuestion.offence_analysis_accept_responsibility]: 'NO',
+        [OffenceQuestion.offence_analysis_description_of_offence]: 'e2e test',
+        [OffenceQuestion.offence_analysis_elements]: ['ARSON'],
+        [OffenceQuestion.offence_analysis_escalation]: 'NO',
+        [OffenceQuestion.offence_analysis_how_many_involved]: 'NONE',
+        [OffenceQuestion.offence_analysis_impact_on_victims]: 'NO',
+        [OffenceQuestion.offence_analysis_motivations]: ['ADDICTIONS_OR_PERCEIVED_NEEDS'],
+        [OffenceQuestion.offence_analysis_patterns_of_offending]: 'e2e test',
+        [OffenceQuestion.offence_analysis_reason]: 'e2e test',
+        [OffenceQuestion.offence_analysis_risk]: 'NO',
+        [OffenceQuestion.offence_analysis_risk_no_details]: 'e2e test',
+        [OffenceQuestion.offence_analysis_who_was_the_victim]: ['ONE_OR_MORE_PERSON'],
       }
 
       const answers: Record<string, string | string[]> = Object.fromEntries(
-        v2Answers.map(answer => [answer.question, answer.value]),
+        v1Answers.map(answer => [answer.question, answer.value]),
       )
 
       // Act
