@@ -1,5 +1,6 @@
 import { EffectRegistry } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { deriveDrugCategories } from './assessment/deriveDrugCategories'
+import { deriveDrugCategoriesV2 } from './assessment/deriveDrugCategoriesV2'
 import { clearUnselectedDrugAnswers } from './assessment/clearUnselectedDrugAnswers'
 import { clearUnselectedDrugAnswersV2 } from './assessment/clearUnselectedDrugAnswersV2'
 import { clearInapplicableLivingWithAnswers } from './assessment/clearInapplicableLivingWithAnswers'
@@ -44,6 +45,7 @@ export const StrengthsAndNeedsEffects = {
   loadPreviousVersions: sanEffects.register('loadPreviousVersions', loadPreviousVersions),
   saveCurrentStepAnswers: sanEffects.register('saveCurrentStepAnswers', saveCurrentStepAnswers),
   deriveDrugCategories: sanEffects.register('deriveDrugCategories', deriveDrugCategories),
+  deriveDrugCategoriesV2: sanEffects.register('deriveDrugCategoriesV2', deriveDrugCategoriesV2),
   clearUnselectedDrugAnswers: sanEffects.register('clearUnselectedDrugAnswers', clearUnselectedDrugAnswers),
   clearUnselectedDrugAnswersV2: sanEffects.register('clearUnselectedDrugAnswersV2', clearUnselectedDrugAnswersV2),
   clearInapplicableLivingWithAnswers: sanEffects.register(

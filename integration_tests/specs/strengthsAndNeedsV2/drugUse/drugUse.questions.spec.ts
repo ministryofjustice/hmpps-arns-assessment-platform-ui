@@ -16,13 +16,13 @@ test.describe('Questions', () => {
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'ever misused drugs')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Has Test ever used illegal drugs or misused medication?')
 
     await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.drugUse))
 
     await expect(drugUsePage.mainForm).toMatchAriaSnapshot(`
-      - group "Has Test ever misused drugs?":
-        - text: Has Test ever misused drugs? This includes illegal and prescription drugs.
+      - group "Has Test ever used illegal drugs or misused medication?":
+        - text: Has Test ever used illegal drugs or misused medication?
         - radio "Yes"
         - text: "Yes"
         - radio "No"
@@ -64,12 +64,16 @@ test.describe('Questions', () => {
         - text: Hallucinogens
         - checkbox "Heroin"
         - text: Heroin
+        - checkbox "Ketamine"
+        - text: Ketamine
+        - checkbox "Mephedrone (M, M-CAT, meow meow)"
+        - text: Mephedrone (M, M-CAT, meow meow)
         - checkbox "Methadone (not prescribed)"
         - text: Methadone (not prescribed)
-        - checkbox "Prescribed drugs"
-        - text: Prescribed drugs
         - checkbox "Other opiates"
         - text: Other opiates
+        - checkbox "Prescribed or over the counter drugs, such as paracetamol"
+        - text: Prescribed or over the counter drugs, such as paracetamol Do not select if it was taken as prescribed or according to the instructions on the packaging
         - checkbox "Solvents (including gases and glues)"
         - text: Solvents (including gases and glues)
         - checkbox "Steroids"
@@ -127,17 +131,17 @@ test.describe('Questions', () => {
         { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.other_drug] },
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
-        { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
+        { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.more_than_six },
       ])
       .withUserSubmittedSteps([Step.drug_use_status.code, Step.drug_use_types.code, Step.drug_use_last_used.code])
       .save()
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, Step.drug_use_details.path)
 
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Used in the last 6 months')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'How often was Test using this drug?')
 
     await expect(drugUsePage.mainForm).toMatchAriaSnapshot(`
-      - heading "Used in the last 6 months" [level=2]
+      - heading "Drug use background" [level=1]
       - group: How to record frequency
       - heading "Amphetamines (including speed, methamphetamine)" [level=2]
       - group "How often was Test using this drug?":
@@ -150,8 +154,8 @@ test.describe('Questions', () => {
         - text: Monthly
         - radio "Occasionally"
         - text: Occasionally
-      - text: Give details (optional)
-      - textbox "Give details (optional)"
+      - text: Give details about their use of amphetamines (optional)
+      - textbox "Give details about their use of amphetamines (optional)"
       - text: You can enter up to 2000 characters You have 2,000 characters remaining
       - heading "calpol" [level=2]
       - group "How often was Test using this drug?":
@@ -164,17 +168,17 @@ test.describe('Questions', () => {
         - text: Monthly
         - radio "Occasionally"
         - text: Occasionally
-      - text: Give details (optional)
-      - textbox "Give details (optional)"
+      - text: Give details about their use of calpol (optional)
+      - textbox "Give details about their use of calpol (optional)"
       - text: You can enter up to 2000 characters You have 2,000 characters remaining
       - group "Which drugs has Test injected?":
         - text: Which drugs has Test injected? Select all that apply.
-        - checkbox "None"
-        - text: None or
         - checkbox "Amphetamines (including speed, methamphetamine)"
         - text: Amphetamines (including speed, methamphetamine)
         - checkbox "calpol"
-        - text: calpol
+        - text: calpol or
+        - checkbox "None"
+        - text: None
       - button "Save and continue"
       `)
   })
@@ -215,10 +219,9 @@ test.describe('Questions', () => {
       - heading "When has Test injected drugs?" [level=2]
       - heading "Amphetamines (including speed, methamphetamine)" [level=2]
       - group:
-        - text: Select one or both.
-        - checkbox "In the last 6 months"
+        - radio "In the last 6 months"
         - text: In the last 6 months
-        - checkbox "More than 6 months ago"
+        - radio "More than 6 months ago"
         - text: More than 6 months ago
       - button "Save and continue"
       `)
