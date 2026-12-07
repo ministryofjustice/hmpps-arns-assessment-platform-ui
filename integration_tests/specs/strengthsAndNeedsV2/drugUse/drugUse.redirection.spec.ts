@@ -69,7 +69,10 @@ test.describe('Redirection', () => {
   ]
 
   const goToStep = async (
-    page, createSession, strengthsAndNeedsBuilder, baseURL,
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    baseURL,
     {
       stepPath,
       expectedHeading,
@@ -106,11 +109,16 @@ test.describe('Redirection', () => {
       await DrugUsePage.verifyOnPage(page, 'Which drugs has')
     })
 
-    test('save & continue - No, never misused drugs', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
+    test('save & continue - No, never misused drugs', async ({
+      page,
+      createSession,
+      strengthsAndNeedsBuilder,
+      baseURL,
+    }) => {
       const drugUsePage = await goToStep(page, createSession, strengthsAndNeedsBuilder, baseURL, {
         stepPath: Step.drug_use_status.path,
         expectedHeading: 'ever misused drugs',
-        answers: [{ question: Question.drug_use, value: CommonOption.no },],
+        answers: [{ question: Question.drug_use, value: CommonOption.no }],
         submittedSteps: [],
       })
       await drugUsePage.saveAndContinue.click()
