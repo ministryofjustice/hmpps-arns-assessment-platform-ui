@@ -13,7 +13,6 @@ const DOWNSTREAM_QUESTIONS = [
   Question.finance_money_management_good_details,
   Question.finance_money_management_fairly_good_details,
   Question.finance_money_management_fairly_bad_details,
-  Question.finance_money_management_bad_details,
   // Is [Name] affected by debt?
   Question.finance_debt,
   Question.finance_debt_unknown_details,

@@ -16,9 +16,9 @@ import { changeOptions, finances } from '../../sanUtils'
  * Pages are now split across multiple steps (no longer a single /finance step):
  *   finance-income        → income (with family_or_friends details) + income_other_details
  *   community-finance-income-friends-family → over reliant (with yes_details)
- *   finance-concerns      → financial assessment (no details field)
- *   finance-money-management → money management (details per option) + debt question
- *   finance-debt          → type of debt details (debt_to_others, formal_debt)
+ *   finance-concerns      → financial assessment (optional No details field)
+ *   finance-money-management → money management (details per tagged option) + debt question
+ *   finance-debt          → type of debt (details per option)
  *   finance-changes       → changes (details per option)
  *   finance-summary       → practitioner analysis
  */
@@ -102,7 +102,7 @@ test.describe('Finances character counts', () => {
   })
 
   // a test per option, because each one reveals its own details field
-  for (const option of [Option.good, Option.fairly_good, Option.fairly_bad, Option.bad]) {
+  for (const option of [Option.good, Option.fairly_good, Option.fairly_bad]) {
     test(`finance-money-management: money management ${option}`, async ({ page, openSection }) => {
       const section = await openSection(finances, answers, userSubmittedSteps)
       const financesPage = new FinancesPage(page)
@@ -138,10 +138,7 @@ test.describe('Finances character counts', () => {
     await expectTheLimitsOnThePage(financesPage)
   })
 
-  test("finance-debt: type of debt — someone else's (debt_to_others and formal_debt)", async ({
-    page,
-    openSection,
-  }) => {
+  test("finance-debt: someone else's type of debt details", async ({ page, openSection }) => {
     const someoneElsesDebtAnswers = answers.map(answer =>
       answer.question === Question.finance_debt ? { ...answer, value: Option.yes_someone_elses_debt } : answer,
     )

@@ -214,7 +214,6 @@ const moneyManagement = question({
         value: Option.bad,
         text: contentFor('question.finance_money_management.option.BAD.text'),
         hint: contentFor('question.finance_money_management.option.BAD.hint'),
-        reveals: optionalDetails({ code: Question.finance_money_management_bad_details }),
       },
     ],
     validationMessage: contentFor('question.finance_money_management.validation'),
@@ -249,6 +248,10 @@ const debt = question({
         value: CommonOption.unknown,
         text: commonContentFor('option.UNKNOWN'),
         behaviour: 'exclusive' as const,
+        reveals: optionalDetails({
+          code: Question.finance_debt_unknown_details,
+          maxLength: CharacterLimit.c2000,
+        }),
       },
     ],
     validationMessage: contentFor('question.finance_debt.validation'),

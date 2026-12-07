@@ -79,9 +79,9 @@ export const walkToFinanceSummary = async (
   await expect(page).toHaveURL(/finance-summary/)
 }
 
-/** Fill the practitioner analysis tab of a section summary and mark it complete. */
+/** Fill practitioner analysis from the section summary and mark it complete. */
 export const markSectionComplete = async (page: Page): Promise<void> => {
-  await page.getByRole('tab', { name: 'Practitioner analysis' }).click()
+  await page.getByRole('tab', { name: 'Practitioner analysis', exact: true }).click()
   await page
     .getByRole('group', { name: /strengths or protective factors/i })
     .getByLabel('No')

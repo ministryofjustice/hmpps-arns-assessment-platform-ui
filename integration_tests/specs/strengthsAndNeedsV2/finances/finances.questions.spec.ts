@@ -190,7 +190,7 @@ test.describe('Questions', () => {
     await financesPage.questions.finance_debt.option(Option.yes_their_debt).check()
     await expect(financesPage.questions[Question.yes_type_of_debt].input).not.toBeVisible()
     await financesPage.questions.finance_debt.option(CommonOption.unknown).check()
-    await expect(financesPage.questions.finance_debt_unknown_details.input).not.toBeVisible()
+    await expect(financesPage.questions.finance_debt_unknown_details.input).toBeVisible()
   })
 
   test('shows debt type question', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
