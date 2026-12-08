@@ -6,7 +6,7 @@ import { mpopNunjucksSetup } from '@ministryofjustice/hmpps-mpop-frontend-compon
 import { ValidationResult } from '@ministryofjustice/hmpps-forge/core/framework'
 import { DateTime } from 'luxon'
 import { registerForgeGovUKComponentsGlobals } from '@ministryofjustice/hmpps-forge/govuk-components'
-import { formatDate, initialiseName, possessive } from './utils'
+import { escapeHtml, formatDate, initialiseName, possessive } from './utils'
 import config from '../config'
 import logger from '../../logger'
 import { getSessionTimeoutContent } from '../forms/platform/steps/session-timeout/sessionTimeoutContent'
@@ -131,14 +131,31 @@ export default function nunjucksSetup(app?: express.Express) {
 
   njkEnv.addGlobal('displayDateForToday', displayDateForToday)
 
+  type LinkToInsert = { text: string; href: string }
+
+  const isInsertedLink = (value: unknown): value is LinkToInsert =>
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as LinkToInsert).text === 'string' &&
+    typeof (value as LinkToInsert).href === 'string'
+
   njkEnv.addFilter('toErrorSummary', (errors: ValidationResult[]) =>
-    errors.map(error => ({
-      text: error.message,
-      href: (error.details?.href as string | undefined) ?? (error.blockCode ? `#${error.blockCode}` : ''),
-      attributes: {
-        'data-ai-id': `error-summary-link-${error.blockCode ?? 'submission_error'}`,
-      },
-    })),
+    errors.map(error => {
+      const linkToInsert = error.details?.linkToInsert
+      const aiId = `error-summary-link-${error.blockCode ?? 'submission_error'}`
+
+      if (isInsertedLink(linkToInsert)) {
+        const link = `<a href="${escapeHtml(linkToInsert.href)}" data-ai-id="${aiId}">${escapeHtml(linkToInsert.text)}</a>`
+
+        return { html: escapeHtml(error.message).replace('{linkToInsert}', link) }
+      }
+
+      return {
+        text: error.message,
+        href: (error.details?.href as string | undefined) ?? (error.blockCode ? `#${error.blockCode}` : ''),
+        attributes: { 'data-ai-id': aiId },
+      }
+    }),
   )
 
   njkEnv.addFilter('countGoalsByStatus', (goals: Array<{ status?: string }> | undefined, status: string): number => {

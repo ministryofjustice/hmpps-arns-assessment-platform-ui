@@ -37,6 +37,10 @@ export const isPlanAgreementUpdatesEnabled = Data('featureFlags.planAgreementUpd
 
 export const isSupervisionPackageEnabled = Data('featureFlags.supervisionPackageEnabled').match(Condition.Equals(true))
 
+export const isNewEarlyEngagementIdentificationEnabled = Data(
+  'featureFlags.newEarlyEngagementIdentificationEnabled',
+).match(Condition.Equals(true))
+
 /**
  * MPoP renders the supervision package component for the phases in its template's
  * showPhaseColumn: INIT (Early Engagement), STD (Standard Supervision), FTHRD (Final
@@ -231,6 +235,25 @@ const allActiveGoalsHaveAtLeastOneStep = activeGoals.each(Iterator.Every(goalHas
 export const hasAtLeastOneActiveGoal = Data('goals').each(
   Iterator.Some(Item().path('status').match(Condition.Equals('ACTIVE'))),
 )
+
+export const hasAnotherActiveFutureOrAchievedGoal = Data('goals').each(
+  Iterator.Some(
+    and(
+      Item()
+        .path('uuid')
+        .not.match(Condition.Equals(Data('activeGoal.uuid'))),
+      Item()
+        .path('status')
+        .match(Condition.Array.IsIn(['ACTIVE', 'FUTURE', 'ACHIEVED'])),
+    ),
+  ),
+)
+
+export const redirectIfNoOtherActiveFutureOrAchievedGoal = (goto: string) =>
+  access({
+    when: and(not(hasAnotherActiveFutureOrAchievedGoal), isPlanAgreementUpdatesEnabled),
+    next: [redirect({ goto })],
+  })
 
 export const redirectUnlessAllActiveGoalsHaveSteps = (goto: string) =>
   access({

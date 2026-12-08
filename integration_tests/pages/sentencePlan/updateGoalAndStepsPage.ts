@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import SentencePlanPage from './sentencePlanPage'
+import { expectPlanAgreementUpdates } from '../../support/featureFlags'
 
 export default class UpdateGoalAndStepsPage extends SentencePlanPage {
   readonly pageHeading: Locator
@@ -44,6 +45,10 @@ export default class UpdateGoalAndStepsPage extends SentencePlanPage {
 
   readonly backLink: Locator
 
+  readonly updatedOnMessage: Locator
+
+  readonly removeGoalButton: Locator
+
   private constructor(page: Page) {
     super(page)
     this.pageHeading = page.locator('h1')
@@ -69,6 +74,8 @@ export default class UpdateGoalAndStepsPage extends SentencePlanPage {
     this.markAsAchievedButton = page.getByRole('button', { name: 'Mark as achieved' })
     this.removeGoalLink = page.getByRole('link', { name: 'Remove goal from plan' })
     this.backLink = page.locator('.govuk-back-link')
+    this.updatedOnMessage = this.goalContextInset.locator('p').filter({ hasText: 'Updated on' })
+    this.removeGoalButton = page.getByRole('button', { name: 'Remove goal from plan' })
   }
 
   static async verifyOnPage(page: Page): Promise<UpdateGoalAndStepsPage> {
@@ -169,7 +176,7 @@ export default class UpdateGoalAndStepsPage extends SentencePlanPage {
   }
 
   async clickRemoveGoal(): Promise<void> {
-    await this.removeGoalLink.click()
+    await (expectPlanAgreementUpdates ? this.removeGoalButton : this.removeGoalLink).click()
   }
 
   async clickBackLink(): Promise<void> {

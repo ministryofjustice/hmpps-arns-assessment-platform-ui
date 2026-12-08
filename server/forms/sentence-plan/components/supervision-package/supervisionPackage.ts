@@ -27,6 +27,9 @@ export interface SupervisionPackage extends BlockDefinition {
 
   /** True for MPoP-access users — the review link opens in a new tab and says so; false (OASYS access) keeps it in the same tab */
   openInNewTab: ResolvableBoolean
+
+  /** True when the new early engagement identification feature is enabled */
+  newEarlyEngagementIdentificationEnabled: ResolvableBoolean
 }
 
 /**
@@ -50,6 +53,7 @@ export function buildParams(props: ResolvedPropsOf<SupervisionPackage>) {
     ...(supervisionPackageDetails ?? {}),
     oasysReviewHref: props.oasysReviewHref,
     openInNewTab: props.openInNewTab,
+    flags: { newEarlyEngagementIdentification: props.newEarlyEngagementIdentificationEnabled },
   }
 }
 

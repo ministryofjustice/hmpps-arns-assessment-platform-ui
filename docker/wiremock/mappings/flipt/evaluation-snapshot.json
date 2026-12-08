@@ -80,6 +80,17 @@
           "updatedAt": "2026-01-01T00:00:00Z",
           "rules": [],
           "rollouts": []
+        },
+        {
+          "key": "sp-enable-new-early-engagement-identification",
+          "name": "sp-enable-new-early-engagement-identification",
+          "description": "Temporary feature flag for new early engagement identification",
+          "enabled": false,
+          "type": "BOOLEAN_FLAG_TYPE",
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "rules": [],
+          "rollouts": []
         }
       ]
     }
