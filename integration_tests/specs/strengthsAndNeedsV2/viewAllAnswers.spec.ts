@@ -274,7 +274,7 @@ const health: Answer[] = [
     question: HealthQuestion.health_wellbeing_mental_health_condition_yes_ongoing_severe_details,
     value: 'severe mental health',
   },
-  { question: HealthQuestion.health_wellbeing_psychiatric_treatment, value: HealthOption.pending_treatment },
+  { question: HealthQuestion.health_wellbeing_psychiatric_treatment, value: CommonOption.yes },
   { question: HealthQuestion.health_wellbeing_learning_difficulties, value: HealthOption.yes_some_difficulties },
   {
     question: HealthQuestion.health_wellbeing_learning_difficulties_yes_some_difficulties_details,

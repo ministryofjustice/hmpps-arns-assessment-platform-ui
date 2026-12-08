@@ -2,27 +2,27 @@ export const Question = {
   health_wellbeing_physical_health_condition: 'health_wellbeing_physical_health_condition',
   health_wellbeing_physical_health_condition_yes_details: 'health_wellbeing_physical_health_condition_yes_details',
 
-  health_wellbeing_any_mental_health_conditions: 'health_wellbeing_any_mental_health_conditions',
+  health_wellbeing_any_mental_health_conditions: 'health_wellbeing_mental_health_condition',
 
-  health_wellbeing_mental_health_condition: 'health_wellbeing_mental_health_condition',
+  health_wellbeing_mental_health_condition: 'health_wellbeing_mental_health_condition_description',
   health_wellbeing_mental_health_condition_yes_ongoing_severe_details:
     'health_wellbeing_mental_health_condition_yes_ongoing_severe_details',
   health_wellbeing_mental_health_condition_yes_ongoing_details:
     'health_wellbeing_mental_health_condition_yes_ongoing_details',
   health_wellbeing_mental_health_condition_yes_in_the_past_details:
     'health_wellbeing_mental_health_condition_yes_in_the_past_details',
-  health_wellbeing_mental_health_condition_undiagnosed_details:
-    'health_wellbeing_mental_health_condition_undiagnosed_details',
-
   health_wellbeing_psychiatric_treatment: 'health_wellbeing_psychiatric_treatment',
 
   health_wellbeing_learning_difficulties: 'health_wellbeing_learning_difficulties',
   health_wellbeing_learning_difficulties_yes_significant_difficulties_details:
-    'health_wellbeing_learning_difficulties_yes_significant_difficulties_details',
+    'health_wellbeing_learning_difficulties_significantly_details',
   health_wellbeing_learning_difficulties_yes_some_difficulties_details:
-    'health_wellbeing_learning_difficulties_yes_some_difficulties_details',
+    'health_wellbeing_learning_difficulties_slightly_details',
 
   health_wellbeing_coping_day_to_day_life: 'health_wellbeing_coping_day_to_day_life',
+  health_wellbeing_coping_day_to_day_life_some_difficulties_details:
+    'health_wellbeing_coping_day_to_day_life_some_difficulties_details',
+  health_wellbeing_coping_day_to_day_life_no_details: 'health_wellbeing_coping_day_to_day_life_no_details',
 
   health_wellbeing_gambling: 'health_wellbeing_gambling',
   health_wellbeing_gambling_yes_their_gambling_details: 'health_wellbeing_gambling_yes_their_gambling_details',

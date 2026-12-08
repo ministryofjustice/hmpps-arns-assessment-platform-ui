@@ -6,63 +6,81 @@ export const english = {
   question: {
     [Question.health_wellbeing_physical_health_condition]: {
       text: 'Does %1 have any physical health conditions?',
+      details_hint: 'Include details of the condition and any prescribed medication or treatment.',
       validation: 'Select if they have any physical health conditions',
     },
     [Question.health_wellbeing_any_mental_health_conditions]: {
       text: 'Does %1 have any mental health conditions?',
+      hint: 'Include diagnosed and self-reported mental health conditions.',
       validation: 'Select if they have any mental health conditions',
     },
     [Question.health_wellbeing_mental_health_condition]: {
       text: 'How would you describe %1 mental health conditions?',
+      details_hint: 'Include details of the condition, duration and any prescribed medication or treatment.',
       option: {
         [Option.yes_ongoing_severe]: 'Ongoing and diagnosed, with documented evidence of significant impact',
         [Option.yes_ongoing]: 'Ongoing and diagnosed, without documented evidence of significant impact',
         [Option.yes_in_the_past]: 'In the past and diagnosed or documented',
         [Option.undiagnosed]: 'Undiagnosed, self reported or waiting for a consultation',
       },
-      validation: 'Select how would you describe their mental health conditions',
+      validation: 'Select how you would describe their mental health conditions',
     },
     [Question.health_wellbeing_psychiatric_treatment]: {
-      text: 'Is %1 currently having psychiatric treatment?',
-      option: {
-        [Option.pending_treatment]: 'Pending treatment',
-      },
-      validation: 'Select if they are currently having psychiatric treatment',
+      text: 'Is %1 currently having, or waiting for, psychiatric treatment?',
+      validation: 'Select if they are currently having or waiting for psychiatric treatment',
     },
     [Question.health_wellbeing_learning_difficulties]: {
-      text: 'Does %1 have any conditions or disabilities that impact their ability to learn? (optional)',
-      hint: 'This refers to both learning disabilities (reduced intellectual ability) and learning difficulties (such as dyslexia or ADHD).',
+      text: 'Does %1 have any conditions that affect how they learn, understand or process information?',
+      hint: 'This includes learning disabilities, learning difficulties, neurodivergent conditions (such as ADHD, autism or dyslexia), acquired brain injury and other illnesses affecting the brain.',
       option: {
-        [Option.yes_significant_difficulties]: 'Yes, their ability to learn is significantly impacted',
-        [Option.yes_some_difficulties]: 'Yes, their ability to learn is slightly impacted',
-        [CommonOption.no]: 'No, they do not have any conditions or disabilities that impact their ability to learn',
+        [Option.yes_significant_difficulties]: 'Yes, significantly impacted',
+        [Option.yes_some_difficulties]: 'Yes, somewhat impacted',
+        [CommonOption.no]: 'No',
+        [CommonOption.unknown]: 'Unknown',
       },
     },
     [Question.health_wellbeing_coping_day_to_day_life]: {
       text: 'Is %1 able to cope with day-to-day life?',
       option: {
         [CommonOption.yes]: 'Yes, able to cope well',
-        [Option.yes_some_difficulties]: 'Has some difficulties coping',
+        [Option.yes_some_difficulties]: {
+          text: 'Sometimes unable to cope',
+          hint: 'Their day-to-day life is sometimes affected by stress, worries or emotional difficulties.',
+        },
         [CommonOption.no]: 'Not able to cope',
+      },
+      option_hint: {
+        [CommonOption.yes]:
+          'Their day-to-day life is not significantly affected by stress, worries or emotional difficulties.',
+        [CommonOption.no]:
+          'Their day-to-day life is significantly affected by stress, worries or emotional difficulties.',
       },
       validation: 'Select if they are able to cope with day-to-day life',
     },
     [Question.health_wellbeing_gambling]: {
       text: 'Is %1 affected by gambling?',
+      hint: 'Consider any impact on their health, wellbeing, relationships, finances or day-to-day life.',
       option: {
         [Option.yes_their_gambling]: 'Yes, their own gambling',
         [Option.yes_someone_elses_gambling]: 'Yes, someone else’s gambling',
+        [CommonOption.no]: 'No, not affected by gambling',
       },
       validation: 'Select if they are affected by gambling',
     },
     [Question.health_wellbeing_attitude_towards_self]: {
-      text: 'What is %1 attitude towards themselves?',
+      text: 'How would you describe how %1 sees themselves?',
       option: {
-        [Option.positive]: 'Positive and reasonably happy',
-        [Option.some_negative_aspects]: 'There are some aspects they would like to change or do not like',
+        [Option.positive]: {
+          text: 'Generally positive and realistic',
+          hint: 'Reasonably happy with themselves and their self-image is based on normal social values.',
+        },
+        [Option.some_negative_aspects]: {
+          text: 'Some negative or unhealthy views of themselves',
+          hint: 'Dislikes or would like to change some parts of themselves or gets some self-worth from unhealthy or antisocial values.',
+        },
         [Option.negative]: {
-          text: 'Negative self-image and unhappy',
-          hint: 'This includes if they have an overly positive or unrealistic self-image which in reality is not true.',
+          text: 'Negative or unrealistic',
+          hint: 'Has a very negative view of themselves, a view of themselves that is not based on reality or an inflated self-worth based on unhealthy or antisocial values.',
         },
       },
       validation: 'Select their attitude towards themselves',

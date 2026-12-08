@@ -1,48 +1,51 @@
 import { Option } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/health-wellbeing/constants/option'
-import { Question } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/health-wellbeing/constants/question'
 import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/health-wellbeing/constants/step'
 import { CommonOption } from '@server/forms/strengths-and-needs/versions/v2.0/constants/commonOption'
 import { expect } from '@playwright/test'
 import HealthAndWellbeingPage from 'pages/strengthsAndNeedsV2/healthAndWellbeingPage'
 import { test, TargetService } from '../../../../support/fixtures'
 
+const walkToHealthAndWellbeingSummary = async (
+  page: Parameters<typeof HealthAndWellbeingPage.navigateTo>[0],
+  handoverLink: string,
+  baseURL: string,
+  sanAssessmentId: string,
+): Promise<HealthAndWellbeingPage> => {
+  await HealthAndWellbeingPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
+  const healthAndWellbeingPage = new HealthAndWellbeingPage(page)
+
+  await healthAndWellbeingPage.questions.health_wellbeing_physical_health_condition.option(CommonOption.no).check()
+  await healthAndWellbeingPage.questions.health_wellbeing_any_mental_health_conditions.option(CommonOption.no).check()
+  await healthAndWellbeingPage.saveAndContinue.click()
+  await expect(page).toHaveURL(new RegExp(Step.health_wellbeing_details.path))
+
+  await healthAndWellbeingPage.questions.health_wellbeing_learning_difficulties.option(CommonOption.no).check()
+  await healthAndWellbeingPage.questions.health_wellbeing_coping_day_to_day_life.option(CommonOption.no).check()
+  await healthAndWellbeingPage.questions.health_wellbeing_gambling.option(CommonOption.no).check()
+  await healthAndWellbeingPage.questions.health_wellbeing_attitude_towards_self.option(Option.negative).check()
+  await healthAndWellbeingPage.questions.health_wellbeing_self_harmed.option(CommonOption.no).check()
+  await healthAndWellbeingPage.questions.health_wellbeing_attempted_suicide_or_suicidal_thoughts
+    .option(CommonOption.no)
+    .check()
+  await healthAndWellbeingPage.saveAndContinue.click()
+  await expect(page).toHaveURL(new RegExp(Step.health_wellbeing_want_to_make_changes.path))
+
+  await healthAndWellbeingPage.questions.health_wellbeing_changes.option(CommonOption.not_present).check()
+  await healthAndWellbeingPage.saveAndContinue.click()
+  await expect(page).toHaveURL(new RegExp(Step.health_wellbeing_summary.path))
+
+  return healthAndWellbeingPage
+}
+
 test.describe('Summary', () => {
   test('shows summary page', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
     const { handoverLink, sanAssessmentId } = await createSession({
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
-    await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
-        { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.no },
-        { question: Question.health_wellbeing_learning_difficulties, value: CommonOption.no },
-        { question: Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details, value: '' },
-        { question: Question.health_wellbeing_learning_difficulties_yes_some_difficulties_details, value: '' },
-        { question: Question.health_wellbeing_coping_day_to_day_life, value: CommonOption.no },
-        { question: Question.health_wellbeing_gambling, value: CommonOption.no },
-        { question: Question.health_wellbeing_attitude_towards_self, value: Option.negative },
-        { question: Question.health_wellbeing_self_harmed, value: CommonOption.no },
-        { question: Question.health_wellbeing_attempted_suicide_or_suicidal_thoughts, value: CommonOption.no },
-        { question: Question.health_wellbeing_changes, value: CommonOption.not_present },
-      ])
-      .withUserSubmittedSteps([
-        Step.health_wellbeing_status.code,
-        Step.health_wellbeing_details.code,
-        Step.health_wellbeing_want_to_make_changes.code,
-        Step.health_wellbeing_summary.code,
-      ])
-      .save()
+    await strengthsAndNeedsBuilder.fresh().save()
+    const healthAndWellbeingPage = await walkToHealthAndWellbeingSummary(page, handoverLink, baseURL, sanAssessmentId)
 
-    await HealthAndWellbeingPage.navigateTo(
-      page,
-      handoverLink,
-      baseURL,
-      sanAssessmentId,
-      Step.health_wellbeing_summary.path,
-    )
-
-    const healthAndWellbeingPage = await HealthAndWellbeingPage.verifyOnPage(page, 'Summary')
-
+    await HealthAndWellbeingPage.verifyOnPage(page, 'Summary')
     await expect(healthAndWellbeingPage.summary).toMatchAriaSnapshot(`
       - tabpanel "Summary":
         - term: Does Test have any physical health conditions?
@@ -56,12 +59,12 @@ test.describe('Summary', () => {
           - paragraph: "No"
         - definition:
           - link "Change Does Test have any mental health conditions?":
-            - /url: health-wellbeing-status#health_wellbeing_any_mental_health_conditions-question
-        - term: Does Test have any conditions or disabilities that impact their ability to learn? (optional)
+            - /url: health-wellbeing-status#health_wellbeing_mental_health_condition-question
+        - term: Does Test have any conditions that affect how they learn, understand or process information?
         - definition:
-          - paragraph: No, they do not have any conditions or disabilities that impact their ability to learn
+          - paragraph: "No"
         - definition:
-          - link "Change Does Test have any conditions or disabilities that impact their ability to learn? (optional)":
+          - link "Change Does Test have any conditions that affect how they learn, understand or process information?":
             - /url: health-wellbeing-details#health_wellbeing_learning_difficulties-question
         - term: Is Test able to cope with day-to-day life?
         - definition:
@@ -71,15 +74,15 @@ test.describe('Summary', () => {
             - /url: health-wellbeing-details#health_wellbeing_coping_day_to_day_life-question
         - term: Is Test affected by gambling?
         - definition:
-          - paragraph: "No"
+          - paragraph: No, not affected by gambling
         - definition:
           - link "Change Is Test affected by gambling?":
             - /url: health-wellbeing-details#health_wellbeing_gambling-question
-        - term: What is Test's attitude towards themselves?
+        - term: How would you describe how Test sees themselves?
         - definition:
-          - paragraph: Negative self-image and unhappy
+          - paragraph: Negative or unrealistic
         - definition:
-          - link "Change What is Test's attitude towards themselves?":
+          - link "Change How would you describe how Test sees themselves?":
             - /url: health-wellbeing-details#health_wellbeing_attitude_towards_self-question
         - term: Has Test ever self-harmed?
         - definition:
@@ -108,31 +111,8 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
       subject: { gender: '1' },
     })
-    await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
-        { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.no },
-        { question: Question.health_wellbeing_learning_difficulties, value: CommonOption.no },
-        { question: Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details, value: '' },
-        { question: Question.health_wellbeing_learning_difficulties_yes_some_difficulties_details, value: '' },
-        { question: Question.health_wellbeing_coping_day_to_day_life, value: CommonOption.no },
-        { question: Question.health_wellbeing_gambling, value: CommonOption.no },
-        { question: Question.health_wellbeing_attitude_towards_self, value: Option.negative },
-        { question: Question.health_wellbeing_self_harmed, value: CommonOption.no },
-        { question: Question.health_wellbeing_attempted_suicide_or_suicidal_thoughts, value: CommonOption.no },
-        { question: Question.health_wellbeing_changes, value: CommonOption.not_present },
-      ])
-      .withUserSubmittedSteps([
-        Step.health_wellbeing_status.code,
-        Step.health_wellbeing_details.code,
-        Step.health_wellbeing_want_to_make_changes.code,
-        Step.health_wellbeing_summary.code,
-      ])
-      .save()
-
-    await HealthAndWellbeingPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, 'health-wellbeing-summary')
-
-    const healthAndWellbeingPage = await HealthAndWellbeingPage.verifyOnPage(page, 'Summary')
+    await strengthsAndNeedsBuilder.fresh().save()
+    const healthAndWellbeingPage = await walkToHealthAndWellbeingSummary(page, handoverLink, baseURL, sanAssessmentId)
 
     await healthAndWellbeingPage.goToPractitionerAnalysis.click()
     await expect(page.getByText('Are there any strengths or protective factors')).toBeVisible()
@@ -142,44 +122,19 @@ test.describe('Summary', () => {
     const { handoverLink, sanAssessmentId } = await createSession({
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
-    await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
-        { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.no },
-        { question: Question.health_wellbeing_learning_difficulties, value: CommonOption.no },
-        { question: Question.health_wellbeing_coping_day_to_day_life, value: CommonOption.no },
-        { question: Question.health_wellbeing_gambling, value: CommonOption.no },
-        { question: Question.health_wellbeing_attitude_towards_self, value: Option.negative },
-        { question: Question.health_wellbeing_self_harmed, value: CommonOption.no },
-        { question: Question.health_wellbeing_attempted_suicide_or_suicidal_thoughts, value: CommonOption.no },
-        { question: Question.health_wellbeing_changes, value: CommonOption.not_present },
-        {
-          question: Question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors,
-          value: CommonOption.no,
-        },
-        { question: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm_no_details, value: '' },
-        { question: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm, value: CommonOption.no },
-        { question: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm_no_details, value: '' },
-      ])
-      .withUserSubmittedSteps([
-        Step.health_wellbeing_status.code,
-        Step.health_wellbeing_details.code,
-        Step.health_wellbeing_want_to_make_changes.code,
-        Step.health_wellbeing_summary.code,
-      ])
-      .save()
+    await strengthsAndNeedsBuilder.fresh().save()
+    const healthAndWellbeingPage = await walkToHealthAndWellbeingSummary(page, handoverLink, baseURL, sanAssessmentId)
+    await healthAndWellbeingPage.goToPractitionerAnalysis.click()
 
-    await HealthAndWellbeingPage.navigateTo(
-      page,
-      handoverLink,
-      baseURL,
-      sanAssessmentId,
-      'health-wellbeing-summary#practitioner-analysis',
-    )
-    const healthAndWellbeingPage = await HealthAndWellbeingPage.verifyOnPage(page, 'strengths or protective factors')
-
-    await healthAndWellbeingPage.questions.health_wellbeing_practitioner_analysis_risk_of_reoffending.option(CommonOption.no)
-      .click()
+    await healthAndWellbeingPage.questions.health_wellbeing_practitioner_analysis_strengths_or_protective_factors
+      .option(CommonOption.no)
+      .check()
+    await healthAndWellbeingPage.questions.health_wellbeing_practitioner_analysis_risk_of_serious_harm
+      .option(CommonOption.no)
+      .check()
+    await healthAndWellbeingPage.questions.health_wellbeing_practitioner_analysis_risk_of_reoffending
+      .option(CommonOption.no)
+      .check()
     await healthAndWellbeingPage.markComplete.click()
     await expect(healthAndWellbeingPage.complete).toBeVisible()
     expect(page.url()).toContain(Step.health_wellbeing_analysis.path)

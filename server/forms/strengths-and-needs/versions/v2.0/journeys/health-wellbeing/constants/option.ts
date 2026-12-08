@@ -1,5 +1,4 @@
 export const Option = {
-  pending_treatment: 'PENDING_TREATMENT',
   yes_some_difficulties: 'YES_SOME_DIFFICULTIES',
   positive: 'POSITIVE',
   some_negative_aspects: 'SOME_NEGATIVE_ASPECTS',
