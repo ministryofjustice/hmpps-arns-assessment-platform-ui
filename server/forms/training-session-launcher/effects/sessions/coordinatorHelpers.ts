@@ -1,5 +1,9 @@
 import type { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
-import { OasysCreateRequest, OasysCreateResponse } from '../../../../interfaces/coordinator-api/oasysCreate'
+import {
+  OasysCreateRequest,
+  OasysCreateResponse,
+  SanAssessmentType,
+} from '../../../../interfaces/coordinator-api/oasysCreate'
 import {
   applyCreateSessionModifiers,
   runBeforeCreateSessionHooks,
@@ -27,6 +31,7 @@ export function buildCoordinatorRequest(session: Session): OasysCreateRequest {
     oasysAssessmentPk: values.oasysAssessmentPk,
     planType: 'INITIAL',
     assessmentType: 'SP',
+    sanAssessmentType: values.location === 'PRISON' ? 'CUSTODY' : 'COMMUNITY',
     userDetails: {
       id: values.practitionerIdentifier,
       name: values.practitionerDisplayName,
