@@ -236,6 +236,25 @@ export const hasAtLeastOneActiveGoal = Data('goals').each(
   Iterator.Some(Item().path('status').match(Condition.Equals('ACTIVE'))),
 )
 
+export const hasAnotherActiveFutureOrAchievedGoal = Data('goals').each(
+  Iterator.Some(
+    and(
+      Item()
+        .path('uuid')
+        .not.match(Condition.Equals(Data('activeGoal.uuid'))),
+      Item()
+        .path('status')
+        .match(Condition.Array.IsIn(['ACTIVE', 'FUTURE', 'ACHIEVED'])),
+    ),
+  ),
+)
+
+export const redirectIfNoOtherActiveFutureOrAchievedGoal = (goto: string) =>
+  access({
+    when: and(not(hasAnotherActiveFutureOrAchievedGoal), isPlanAgreementUpdatesEnabled),
+    next: [redirect({ goto })],
+  })
+
 export const redirectUnlessAllActiveGoalsHaveSteps = (goto: string) =>
   access({
     when: not(and(hasAtLeastOneActiveGoal, allActiveGoalsHaveAtLeastOneStep)),

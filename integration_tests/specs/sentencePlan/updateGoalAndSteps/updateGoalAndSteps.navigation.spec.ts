@@ -303,10 +303,10 @@ test.describe('Update goal and steps page - navigation', () => {
       await expect(page).toHaveURL(sentencePlanV1UrlBuilders.goalAddSteps(goalUuid))
     })
 
-    test('remove goal from plan link navigates to confirm-remove-goal page', async ({ page, openSentencePlan }) => {
+    test('remove goal from plan navigates to confirm-remove-goal page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoals(1))
+          builder.withGoals(currentGoals(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
