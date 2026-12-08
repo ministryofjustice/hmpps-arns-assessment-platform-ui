@@ -194,9 +194,11 @@ const motivations = question({
           maxLength: CharacterLimit.c128,
         }),
       },
+      { divider: 'or' },
       {
         value: CommonOption.unknown,
         text: commonContentFor('option.UNKNOWN'),
+        behaviour: 'exclusive' as const,
       },
     ],
     validationMessage: contentFor('question.offence_analysis_motivations.validation'),

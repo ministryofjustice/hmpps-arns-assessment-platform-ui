@@ -14,7 +14,7 @@ import { changeOptions, alcohol } from '../../sanUtils'
 
 const answers = [
   { question: Question.alcohol_current_issues, value: Option.significant },
-  { question: Question.alcohol_evidence_of_excess_drinking, value: Option.yes_with_evidence },
+  { question: Question.community_alcohol_evidence_of_excess_drinking, value: Option.yes_with_evidence },
   { question: Question.alcohol_past_issues, value: CommonOption.yes },
   { question: Question.alcohol_past_issues_yes_details, value: 'Some details' },
   { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
@@ -46,7 +46,7 @@ test.describe('Alcohol use character counts', () => {
     const { questions } = alcoholUsePage
     await page.goto(`${section}/${Step.alcohol_use_excessive_drinking_past_issues.path}`)
 
-    await questions.alcohol_evidence_of_excess_drinking.option(Option.no_evidence).check()
+    await questions.community_alcohol_evidence_of_excess_drinking.option(Option.no_evidence).check()
     await questions.alcohol_past_issues.option(CommonOption.yes).check()
 
     await expectTheLimitsOnThePage(alcoholUsePage)

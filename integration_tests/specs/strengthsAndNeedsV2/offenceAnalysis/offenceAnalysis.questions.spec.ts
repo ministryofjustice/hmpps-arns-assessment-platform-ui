@@ -66,7 +66,7 @@ test.describe('Questions', () => {
         - checkbox "Thrill seeking"
         - text: Thrill seeking
         - checkbox "Other"
-        - text: Other
+        - text: Other or
         - checkbox "Unknown"
         - text: Unknown
       - group "Who were the offences committed against?":

@@ -24,8 +24,11 @@ import { changeOptions, finances } from '../../sanUtils'
 
 /** Fully-answered answers to seed the assessment so all step pages are reachable. */
 const answers = [
-  { question: Question.finance_income, value: [Option.employment, Option.family_or_friends, CommonOption.other] },
-  { question: Question.finance_income_other_details, value: 'Some details' },
+  {
+    question: Question.community_finance_income,
+    value: [Option.employment, Option.family_or_friends, CommonOption.other],
+  },
+  { question: Question.community_finance_income_other_details, value: 'Some details' },
   { question: Question.community_finance_income_friends_family, value: CommonOption.yes },
   { question: Question.community_finance_income_friends_family_yes_details, value: 'Some details' },
   { question: Question.finance_concerns, value: CommonOption.yes },
@@ -65,7 +68,7 @@ test.describe('Finances character counts', () => {
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_income.path}`)
 
-    await questions.finance_income.option(CommonOption.other).check()
+    await questions.community_finance_income.option(CommonOption.other).check()
 
     await expectTheLimitsOnThePage(financesPage)
   })

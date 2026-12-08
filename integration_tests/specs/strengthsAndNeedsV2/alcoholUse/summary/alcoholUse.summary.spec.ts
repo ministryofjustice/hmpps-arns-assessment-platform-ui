@@ -21,7 +21,7 @@ test.describe('Summary', () => {
       .extend(sanAssessmentId)
       .withAnswers([
         { question: Question.alcohol_current_issues, value: Option.significant },
-        { question: Question.alcohol_evidence_of_excess_drinking, value: Option.yes_with_some_evidence },
+        { question: Question.community_alcohol_evidence_of_excess_drinking, value: Option.yes_with_some_evidence },
         { question: Question.alcohol_past_issues, value: CommonOption.yes },
         { question: Question.alcohol_past_issues_yes_details, value: 'Had issues a few years ago' },
         { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
@@ -54,7 +54,7 @@ test.describe('Summary', () => {
           - paragraph: Yes, some evidence
         - definition:
           - link "Change Has Test shown evidence of binge drinking or excessive alcohol use in the last 6 months?":
-            - /url: alcohol-use-excessive-drinking-past-issues#alcohol_evidence_of_excess_drinking-question
+            - /url: alcohol-use-excessive-drinking-past-issues#community_alcohol_evidence_of_excess_drinking-question
         - term: Does Test have any past issues with alcohol?
         - definition:
           - paragraph: "Yes"
@@ -89,7 +89,7 @@ test.describe('Summary', () => {
       .extend(sanAssessmentId)
       .withAnswers([
         { question: Question.alcohol_current_issues, value: Option.significant },
-        { question: Question.alcohol_evidence_of_excess_drinking, value: Option.yes_with_some_evidence },
+        { question: Question.community_alcohol_evidence_of_excess_drinking, value: Option.yes_with_some_evidence },
         { question: Question.alcohol_past_issues, value: CommonOption.yes },
         { question: Question.alcohol_past_issues_yes_details, value: 'Had issues a few years ago' },
         { question: Question.alcohol_stopped_or_reduced_past, value: CommonOption.yes },
