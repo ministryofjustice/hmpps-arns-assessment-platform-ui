@@ -1,9 +1,5 @@
 import type { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
-import {
-  OasysCreateRequest,
-  OasysCreateResponse,
-  SanAssessmentType,
-} from '../../../../interfaces/coordinator-api/oasysCreate'
+import { OasysCreateRequest, OasysCreateResponse } from '../../../../interfaces/coordinator-api/oasysCreate'
 import {
   applyCreateSessionModifiers,
   runBeforeCreateSessionHooks,
