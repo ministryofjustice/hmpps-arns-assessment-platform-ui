@@ -12,7 +12,7 @@ import { CharacterLimit } from '../../../../constants/characterLimit'
 import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
 import { CaseData } from '../../../../constants/common'
 
-export const hasFamilyOrFriendsIncome = Answer(Question.finance_income).match(
+export const hasFamilyOrFriendsIncome = Answer(Question.community_finance_income).match(
   Condition.Array.Contains(Option.family_or_friends),
 )
 
@@ -131,46 +131,46 @@ const typeOfDebt = (content: {
 
 const income = question({
   content: {
-    code: Question.finance_income,
+    code: Question.community_finance_income,
     format: QuestionFormat.CHECKBOX,
-    text: contentFor('question.finance_income.text', CaseData.Forename),
+    text: contentFor('question.community_finance_income.text', CaseData.Forename),
     hint: commonContentFor('select_all_that_apply'),
     options: [
-      { value: Option.carers_allowance, text: contentFor('question.finance_income.option.CARERS_ALLOWANCE') },
+      { value: Option.carers_allowance, text: contentFor('question.community_finance_income.option.CARERS_ALLOWANCE') },
       {
         value: Option.disability_benefits,
-        text: contentFor('question.finance_income.option.DISABILITY_BENEFITS.text'),
-        hint: contentFor('question.finance_income.option.DISABILITY_BENEFITS.hint'),
+        text: contentFor('question.community_finance_income.option.DISABILITY_BENEFITS.text'),
+        hint: contentFor('question.community_finance_income.option.DISABILITY_BENEFITS.hint'),
       },
-      { value: Option.employment, text: contentFor('question.finance_income.option.EMPLOYMENT') },
+      { value: Option.employment, text: contentFor('question.community_finance_income.option.EMPLOYMENT') },
       {
         value: Option.family_or_friends,
-        text: contentFor('question.finance_income.option.FAMILY_OR_FRIENDS'),
+        text: contentFor('question.community_finance_income.option.FAMILY_OR_FRIENDS'),
       },
-      { value: Option.offending, text: contentFor('question.finance_income.option.OFFENDING') },
-      { value: Option.pension, text: contentFor('question.finance_income.option.PENSION') },
-      { value: Option.student_loan, text: contentFor('question.finance_income.option.STUDENT_LOAN') },
-      { value: Option.undeclared, text: contentFor('question.finance_income.option.Undeclared') },
+      { value: Option.offending, text: contentFor('question.community_finance_income.option.OFFENDING') },
+      { value: Option.pension, text: contentFor('question.community_finance_income.option.PENSION') },
+      { value: Option.student_loan, text: contentFor('question.community_finance_income.option.STUDENT_LOAN') },
+      { value: Option.undeclared, text: contentFor('question.community_finance_income.option.Undeclared') },
       {
         value: Option.work_related_benefits,
-        text: contentFor('question.finance_income.option.WORK_RELATED_BENEFITS.text'),
-        hint: contentFor('question.finance_income.option.WORK_RELATED_BENEFITS.hint'),
+        text: contentFor('question.community_finance_income.option.WORK_RELATED_BENEFITS.text'),
+        hint: contentFor('question.community_finance_income.option.WORK_RELATED_BENEFITS.hint'),
       },
       {
         value: CommonOption.other,
         text: commonContentFor('option.OTHER'),
-        reveals: optionalDetails({ code: Question.finance_income_other_details }),
+        reveals: optionalDetails({ code: Question.community_finance_income_other_details }),
       },
       { value: CommonOption.unknown, text: commonContentFor('option.UNKNOWN'), behaviour: 'exclusive' as const },
       { divider: commonContentFor('or') },
       {
         value: Option.no_money,
-        text: contentFor('question.finance_income.option.NO_MONEY'),
+        text: contentFor('question.community_finance_income.option.NO_MONEY'),
         behaviour: 'exclusive' as const,
-        reveals: optionalDetails({ code: Question.finance_income_no_money_details }),
+        reveals: optionalDetails({ code: Question.community_finance_income_no_money_details }),
       },
     ],
-    validationMessage: contentFor('question.finance_income.validation'),
+    validationMessage: contentFor('question.community_finance_income.validation'),
   },
   displayModes: {
     field: checkboxField(),

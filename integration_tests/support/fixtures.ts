@@ -129,6 +129,7 @@ export interface CreateSessionOptions {
    * For example, `{ gender: '2' }` for a female subject ('1' = Male, '2' = Female).
    */
   subject?: Partial<HandoverSubjectDetails>
+  maxUpliftVersion?: string
 }
 
 export interface SessionFixture {
@@ -334,6 +335,10 @@ export const test = base.extend<TestApiFixtures & InternalFixtures, WorkerFixtur
 
       if (options.accessMode) {
         sessionBuilder.withAccessMode(options.accessMode)
+      }
+
+      if (options.maxUpliftVersion) {
+        sessionBuilder.withMaxUpliftVersion(options.maxUpliftVersion)
       }
 
       // Criminogenic needs for the ARNS stub below:

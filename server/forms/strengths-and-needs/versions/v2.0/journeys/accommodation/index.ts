@@ -45,3 +45,4 @@ export const accommodationJourney = journey({
     accommodationAnalysisStep,
   ],
 })
+export default accommodationJourney

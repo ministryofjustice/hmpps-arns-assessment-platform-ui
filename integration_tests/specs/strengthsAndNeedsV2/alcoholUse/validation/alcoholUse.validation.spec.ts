@@ -82,14 +82,14 @@ test.describe('Validation', () => {
         - list:
           - listitem:
             - link "Select if there's evidence of binge drinking or excessive alcohol use in the last 6 months":
-              - /url: "#alcohol_evidence_of_excess_drinking"
+              - /url: "#community_alcohol_evidence_of_excess_drinking"
           - listitem:
             - link "Select if they have any past issues with alcohol":
               - /url: "#alcohol_past_issues"
     `)
 
-    await questions.alcohol_evidence_of_excess_drinking.errorLink.click()
-    await expect(questions.alcohol_evidence_of_excess_drinking.input).toBeFocused()
+    await questions.community_alcohol_evidence_of_excess_drinking.errorLink.click()
+    await expect(questions.community_alcohol_evidence_of_excess_drinking.input).toBeFocused()
     await questions.alcohol_past_issues.errorLink.click()
     await expect(questions.alcohol_past_issues.input).toBeFocused()
   })
@@ -141,7 +141,7 @@ test.describe('Validation', () => {
       .extend(sanAssessmentId)
       .withAnswers([
         { question: Question.alcohol_current_issues, value: Option.significant },
-        { question: Question.alcohol_evidence_of_excess_drinking, value: Option.yes_with_evidence },
+        { question: Question.community_alcohol_evidence_of_excess_drinking, value: Option.yes_with_evidence },
         { question: Question.alcohol_past_issues, value: CommonOption.yes },
         { question: Question.alcohol_past_issues_yes_details, value: 'Some details' },
       ])
@@ -243,7 +243,7 @@ test.describe('Validation', () => {
       .extend(sanAssessmentId)
       .withAnswers([
         { question: Question.alcohol_current_issues, value: Option.significant },
-        { question: Question.alcohol_evidence_of_excess_drinking, value: Option.yes_with_evidence },
+        { question: Question.community_alcohol_evidence_of_excess_drinking, value: Option.yes_with_evidence },
         { question: Question.alcohol_past_issues, value: CommonOption.yes },
         { question: Question.alcohol_past_issues_yes_details, value: 'Some details' },
         { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
