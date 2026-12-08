@@ -232,7 +232,7 @@ export const hasAtLeastOneActiveGoal = Data('goals').each(
   Iterator.Some(Item().path('status').match(Condition.Equals('ACTIVE'))),
 )
 
-export const hasOneOtherActiveFutureOrAchievedGoal = Data('goals').each(
+export const hasAnotherActiveFutureOrAchievedGoal = Data('goals').each(
   Iterator.Some(
     and(
       Item()
@@ -247,7 +247,7 @@ export const hasOneOtherActiveFutureOrAchievedGoal = Data('goals').each(
 
 export const redirectIfNoOtherActiveFutureOrAchievedGoal = (goto: string) =>
   access({
-    when: and(not(hasOneOtherActiveFutureOrAchievedGoal), isPlanAgreementUpdatesEnabled),
+    when: and(not(hasAnotherActiveFutureOrAchievedGoal), isPlanAgreementUpdatesEnabled),
     next: [redirect({ goto })],
   })
 

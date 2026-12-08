@@ -24,7 +24,7 @@ import {
 } from './fields'
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
 import {
-  hasOneOtherActiveFutureOrAchievedGoal,
+  hasAnotherActiveFutureOrAchievedGoal,
   isPlanAgreementUpdatesEnabled,
   redirectIfGoalNotFound,
   redirectIfNotPostAgreement,
@@ -73,7 +73,7 @@ export const updateGoalAndStepsStep = step({
 
   validWhen: [
     validation({
-      condition: hasOneOtherActiveFutureOrAchievedGoal,
+      condition: hasAnotherActiveFutureOrAchievedGoal,
       message:
         'You cannot remove this goal because the plan must have at least one goal. {linkToInsert} before removing this one.',
       groups: ['removeGoal'],
