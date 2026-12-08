@@ -75,7 +75,7 @@
           {% elif params.goalStatus == 'REMOVED' and params.statusDate and not params.statusInformation %}
             <p>Removed on {{ params.statusDate }}.</p>
           {% endif %}
-          {% if params.goalStatus == 'REMOVED' and params.removedNote and (params.statusDate or params.statusInformation) %}
+          {% if params.goalStatus == 'REMOVED' and params.removedNote %}
             <p>{{ params.removedNote }}</p>
           {% endif %}
           {% if params.targetDate and params.goalStatus != 'ACHIEVED' and params.goalStatus != 'REMOVED' %}
