@@ -87,7 +87,8 @@ wiremock:
     tag: 3.13.2
     port: 8080
 
-  containerArgs: ['--global-response-templating', '--no-request-journal']
+  # Training load tests showed a single Wiremock pod at 500m CPU adding about 2s to every page, so it gets more CPU and threads
+  containerArgs: ['--global-response-templating', '--no-request-journal', '--container-threads=100']
 
   ingress:
     enabled: false
@@ -106,11 +107,11 @@ wiremock:
 
   resources:
     requests:
-      cpu: 50m
-      memory: 256Mi
-    limits:
       cpu: 500m
       memory: 512Mi
+    limits:
+      cpu: 2000m
+      memory: 1Gi
 
   securityContext:
     runAsUser: 1001
