@@ -2,7 +2,12 @@ import { access, Format, redirect, Post, step, submit, Condition } from '@minist
 import { pageHeading, introText, goalCard, removalNoteSection, buttonGroup } from './fields'
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
 import { CaseData } from '../../../constants'
-import { redirectIfGoalNotFound, redirectIfNotPostAgreement, redirectUnlessGoalIsActiveOrFuture } from '../../../guards'
+import {
+  redirectIfGoalNotFound,
+  redirectIfNotPostAgreement,
+  redirectUnlessGoalIsActiveOrFuture,
+  redirectIfNoOtherActiveFutureOrAchievedGoal,
+} from '../../../guards'
 
 /**
  * Confirm remove goal page
@@ -34,6 +39,7 @@ export const removeGoalStep = step({
     redirectIfNotPostAgreement('../../plan/overview'),
     redirectIfGoalNotFound('../../plan/overview'),
     redirectUnlessGoalIsActiveOrFuture('../../plan/overview'),
+    redirectIfNoOtherActiveFutureOrAchievedGoal('../../plan/overview'),
   ],
 
   onSubmission: [

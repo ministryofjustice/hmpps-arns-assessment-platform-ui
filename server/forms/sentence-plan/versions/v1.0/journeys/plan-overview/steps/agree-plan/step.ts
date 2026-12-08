@@ -25,7 +25,7 @@ import {
 export const agreePlanStep = step({
   path: '/agree-plan',
   title: when(isPlanAgreementUpdatesEnabled)
-    .then(Format('Have you shared this plan with %1?', CaseData.Forename))
+    .then(Format('Have you discussed this plan with %1?', CaseData.Forename))
     .else('Do they agree to this plan?'),
   reachability: { entryWhen: true },
   blocks: [planAgreementQuestion, notesField, saveButton],

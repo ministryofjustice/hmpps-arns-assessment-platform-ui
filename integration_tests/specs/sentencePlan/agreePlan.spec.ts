@@ -14,7 +14,7 @@ import {
 } from './sentencePlanUtils'
 
 const agreementPageTitle = expectPlanAgreementUpdates
-  ? 'Have you shared this plan with Test?'
+  ? 'Have you discussed this plan with Test?'
   : sentencePlanPageTitles.agreePlan
 const noGoalsError = expectPlanAgreementUpdates
   ? 'To confirm the plan, create a goal to work on now'
