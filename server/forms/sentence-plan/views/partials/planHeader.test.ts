@@ -163,9 +163,9 @@ describe('plan header', () => {
         },
         headerPageHeading: "Joan's plan",
         buttons: {
-          showReturnToOasysButton: true,
           showAgreePlanButton: true,
         },
+        showReturnToOasys: true,
       })
 
       expect(html).toContain('data-ai-id="return-to-oasys-button"')
@@ -188,9 +188,9 @@ describe('plan header', () => {
         },
         headerPageHeading: "Joan's plan",
         buttons: {
-          showReturnToOasysLink: true,
           showAgreePlanButton: true,
         },
+        showReturnToOasys: true,
       })
 
       expect(html).toContain('href="https://oasys.example/return"')

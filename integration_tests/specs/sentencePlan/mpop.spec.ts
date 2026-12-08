@@ -7,8 +7,10 @@ import { currentGoalsWithCompletedSteps } from '../../builders/sentencePlanFacto
 import { test, TargetService } from '../../support/fixtures'
 import { login } from '../../testUtils'
 import { sentencePlanV1URLs } from './sentencePlanUtils'
+import { expectPlanAgreementUpdates } from '../../support/featureFlags'
 
-const returnToOasysButton = (page: Page) => page.getByRole('button', { name: 'Return to OASys' })
+const returnToOasysButton = (page: Page) =>
+  page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', { name: 'Return to OASys' })
 
 const navigateToMpopPrivacyScreen = async (page: Page, crn: string): Promise<PrivacyScreenPage> => {
   await login(page)

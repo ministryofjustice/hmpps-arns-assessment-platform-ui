@@ -30,9 +30,9 @@ export const aboutPersonStep = step({
         .then('Sorry, there is a problem')
         .else(Format(`About %1`, CaseData.Forename)),
       buttons: {
-        showReturnToOasysButton: isOasysAccess,
         showCreateGoalButton: not(isReadOnlyAccess),
       },
+      showReturnToOasys: isOasysAccess,
     },
   },
   blocks: [

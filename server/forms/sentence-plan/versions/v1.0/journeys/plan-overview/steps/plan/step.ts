@@ -69,15 +69,11 @@ export const planStep = step({
       currentTab: Query('goalStatusTab'),
       buttons: {
         showPrintAllGoalsButton,
-        showReturnToOasysButton: and(
-          isOasysAccess,
-          not(and(isPlanAgreementUpdatesEnabled, not(hasPostAgreementStatus))),
-        ),
-        showReturnToOasysLink: and(isOasysAccess, isPlanAgreementUpdatesEnabled, not(hasPostAgreementStatus)),
         showCreateGoalButton: not(isReadOnlyAccess),
         // Only show the confirmation action while still in draft and when the user has edit access.
         showAgreePlanButton: and(not(hasPostAgreementStatus), not(isReadOnlyAccess)),
       },
+      showReturnToOasys: isOasysAccess,
     },
   },
   validWhen: [
