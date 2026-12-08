@@ -128,6 +128,15 @@ test.describe('View inactive goal page', () => {
                   { actor: 'probation_practitioner', description: 'Attend support group', status: 'NOT_STARTED' },
                 ],
               },
+              {
+                title: 'Another goal',
+                areaOfNeed: 'drug_misuse',
+                status: 'ACTIVE',
+                targetDate: getDatePlusDaysAsISO(90),
+                steps: [
+                  { actor: 'probation_practitioner', description: 'Attend support group', status: 'NOT_STARTED' },
+                ],
+              },
             ])
             .withAgreementStatus('AGREED'),
       })
@@ -162,7 +171,7 @@ test.describe('View inactive goal page', () => {
     test('removed goal shows "Add to plan" button', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
@@ -186,7 +195,7 @@ test.describe('View inactive goal page', () => {
     test('back link navigates to removed goals tab', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
+          builder.withGoals(currentGoalsWithCompletedSteps(2))
             .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
