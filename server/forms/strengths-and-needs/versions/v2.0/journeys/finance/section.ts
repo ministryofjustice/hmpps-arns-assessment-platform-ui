@@ -55,7 +55,7 @@ const overReliantOnFamilyOrFriends = question({
     validationMessage: contentFor('question.community_finance_income_friends_family.validation'),
   },
   displayModes: {
-    field: radioField(),
+    field: radioField({ legendClasses: 'govuk-fieldset__legend--l' }),
     summaryRow: itemisedSummaryRow({
       changeHref: Step.community_finance_income_friends_family.path,
       visibleWhen: hasFamilyOrFriendsIncome,
@@ -87,7 +87,7 @@ const financialConcerns = question({
     validationMessage: contentFor('question.finance_concerns.validation'),
   },
   displayModes: {
-    field: radioField(),
+    field: radioField({ legendClasses: 'govuk-fieldset__legend--l' }),
     summaryRow: itemisedSummaryRow({ changeHref: Step.finance_concerns.path }),
   },
 })
@@ -128,7 +128,11 @@ const typeOfDebt = (content: {
       validationMessage: contentFor('common.validation.select_type_of_debt'),
     },
     displayModes: {
-      field: checkboxField({ dependentWhen: content.dependentWhen, visibleWhen: content.visibleWhen }),
+      field: checkboxField({
+        dependentWhen: content.dependentWhen,
+        visibleWhen: content.visibleWhen,
+        legendClasses: 'govuk-fieldset__legend--l',
+      }),
       summaryRow: itemisedSummaryRow({
         changeHref: Step.finance_debt.path,
         visibleWhen: content.visibleWhen,
@@ -183,7 +187,7 @@ const income = question({
     validationMessage: contentFor('question.community_finance_income.validation'),
   },
   displayModes: {
-    field: checkboxField(),
+    field: checkboxField({ legendClasses: 'govuk-fieldset__legend--l' }),
     summaryRow: itemisedSummaryRow({ changeHref: Step.finance_income.path }),
   },
 })
@@ -319,7 +323,7 @@ const changes = question({
     validationMessage: contentFor('question.finance_changes.validation'),
   },
   displayModes: {
-    field: radioField(),
+    field: radioField({ legendClasses: 'govuk-fieldset__legend--l' }),
     summaryRow: itemisedSummaryRow({ changeHref: Step.finance_changes.path }),
   },
 })

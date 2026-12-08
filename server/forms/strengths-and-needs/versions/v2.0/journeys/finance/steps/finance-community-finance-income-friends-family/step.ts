@@ -10,6 +10,7 @@ import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
 import { createRoute } from '../../../../../../generators'
 import { baseSanRoute } from '../../../../constants/path'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const overReliantOnFamilyOrFriendsStep = step({
   path: `/${Step.community_finance_income_friends_family.path}`,
@@ -18,6 +19,7 @@ export const overReliantOnFamilyOrFriendsStep = step({
   view: {
     locals: {
       backlink: createRoute([...baseSanRoute, Section.finance.path, Step.finance_income.path]),
+      sectionTitleClass: sectionTitleClassV2,
     },
     template: 'strengths-and-needs/views/san-step',
   },

@@ -18,6 +18,7 @@ import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
 import { createRoute } from '../../../../../../generators'
 import { baseSanRoute } from '../../../../constants/path'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const financeChangesStep = step({
   path: `/${Step.finance_changes.path}`,
@@ -27,6 +28,7 @@ export const financeChangesStep = step({
       backlink: when(hasDebt)
         .then(createRoute([...baseSanRoute, Section.finance.path, Step.finance_debt.path]))
         .else(createRoute([...baseSanRoute, Section.finance.path, Step.finance_money_management.path])),
+      sectionTitleClass: sectionTitleClassV2,
     },
     template: 'strengths-and-needs/views/san-step',
   },

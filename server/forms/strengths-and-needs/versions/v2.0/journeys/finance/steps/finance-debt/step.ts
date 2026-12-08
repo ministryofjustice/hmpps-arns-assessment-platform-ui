@@ -10,6 +10,7 @@ import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
 import { createRoute } from '../../../../../../generators'
 import { baseSanRoute } from '../../../../constants/path'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const financeDebtStep = step({
   path: `/${Step.finance_debt.path}`,
@@ -18,6 +19,7 @@ export const financeDebtStep = step({
   view: {
     locals: {
       backlink: createRoute([...baseSanRoute, Section.finance.path, Step.finance_money_management.path]),
+      sectionTitleClass: sectionTitleClassV2,
     },
     template: 'strengths-and-needs/views/san-step',
   },
