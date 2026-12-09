@@ -102,7 +102,6 @@ jobs:
       - deploy_test
     permissions:
       contents: read
-      packages: write
       id-token: write
     uses: ./.github/workflows/e2e_smoke_test.yml
     with:
