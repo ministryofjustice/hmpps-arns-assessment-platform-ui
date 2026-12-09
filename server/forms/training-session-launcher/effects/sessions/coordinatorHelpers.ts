@@ -27,6 +27,7 @@ export function buildCoordinatorRequest(session: Session): OasysCreateRequest {
     oasysAssessmentPk: values.oasysAssessmentPk,
     planType: 'INITIAL',
     assessmentType: 'SP',
+    sanAssessmentType: values.location === 'PRISON' ? 'CUSTODY' : 'COMMUNITY',
     userDetails: {
       id: values.practitionerIdentifier,
       name: values.practitionerDisplayName,
