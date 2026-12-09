@@ -10,9 +10,7 @@ export const previousVersionsStep = step({
     locals: {
       hidePreviousVersions: true,
       headerPageHeading: 'Previous versions',
-      buttons: {
-        showReturnToOasysButton: isOasysAccess,
-      },
+      showReturnToOasys: isOasysAccess,
     },
   },
   reachability: { entryWhen: true },

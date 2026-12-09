@@ -27,6 +27,7 @@ test.describe('Plan History - Navigation', () => {
 
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
     await expect(planHistoryPage.createGoalButton).toBeVisible()
+    await expect(planHistoryPage.returnToOasys).toBeVisible()
   })
 
   test('redirects to plan overview when plan has no agreement status', async ({
