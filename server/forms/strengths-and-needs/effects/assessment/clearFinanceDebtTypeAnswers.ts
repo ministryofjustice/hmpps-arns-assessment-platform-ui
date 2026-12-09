@@ -11,12 +11,15 @@ const DEBT_TYPE_ANSWERS = [
   Question.yes_someone_elses_type_of_debt_formal_debt_details,
 ] as const
 
+const includesAnswer = (answer: unknown, value: string) =>
+  answer === value || (Array.isArray(answer) && answer.includes(value))
+
 export const clearFinanceDebtTypeAnswers =
   (_deps: StrengthsAndNeedsEffectsDeps) =>
   async (context: StrengthsAndNeedsContext): Promise<void> => {
     const debtAnswer = context.getAnswer(Question.finance_debt)
 
-    if (debtAnswer !== CommonOption.no && debtAnswer !== CommonOption.unknown) {
+    if (!includesAnswer(debtAnswer, CommonOption.no) && !includesAnswer(debtAnswer, CommonOption.unknown)) {
       return
     }
 

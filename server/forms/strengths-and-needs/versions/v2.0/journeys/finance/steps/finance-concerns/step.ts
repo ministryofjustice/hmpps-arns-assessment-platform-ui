@@ -21,6 +21,7 @@ import { createRoute } from '../../../../../../generators'
 import { baseSanRoute } from '../../../../constants/path'
 import { Question } from '../../constants/question'
 import { CommonOption } from '../../../../constants/commonOption'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 const answeredNo = Answer(Question.finance_concerns).match(Condition.Equals(CommonOption.no))
 
@@ -32,6 +33,7 @@ export const financeConcernsStep = step({
       backlink: when(hasFamilyOrFriendsIncome)
         .then(createRoute([...baseSanRoute, Section.finance.path, Step.community_finance_income_friends_family.path]))
         .else(createRoute([...baseSanRoute, Section.finance.path, Step.finance_income.path])),
+      sectionTitleClass: sectionTitleClassV2,
     },
     template: 'strengths-and-needs/views/san-step',
   },

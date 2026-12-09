@@ -16,7 +16,7 @@ const debtTypeAnswers = [
 
 const deps = {} as StrengthsAndNeedsEffectsDeps
 
-const contextFor = (debtAnswer: string) =>
+const contextFor = (debtAnswer: string | string[]) =>
   createTestEffectContext({
     answers: { [Question.finance_debt]: debtAnswer },
   }) as unknown as StrengthsAndNeedsContext
@@ -26,6 +26,21 @@ describe('clearFinanceDebtTypeAnswers', () => {
     'should set both conditional debt-type answers and their details to null when debt is %s',
     async answer => {
       const context = contextFor(answer)
+      const setAnswer = jest.spyOn(context, 'setAnswer')
+
+      await clearFinanceDebtTypeAnswers(deps)(context)
+
+      expect(setAnswer).toHaveBeenCalledTimes(debtTypeAnswers.length)
+      debtTypeAnswers.forEach(code => {
+        expect(setAnswer).toHaveBeenCalledWith(code, null)
+      })
+    },
+  )
+
+  it.each([CommonOption.no, CommonOption.unknown])(
+    'should set both conditional debt-type answers and their details to null when checkbox debt is %s',
+    async answer => {
+      const context = contextFor([answer])
       const setAnswer = jest.spyOn(context, 'setAnswer')
 
       await clearFinanceDebtTypeAnswers(deps)(context)

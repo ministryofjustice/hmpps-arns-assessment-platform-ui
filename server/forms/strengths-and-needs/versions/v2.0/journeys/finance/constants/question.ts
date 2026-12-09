@@ -6,7 +6,6 @@ export const Question = {
   finance_money_management_good_details: 'finance_money_management_good_details',
   finance_money_management_fairly_good_details: 'finance_money_management_fairly_good_details',
   finance_money_management_fairly_bad_details: 'finance_money_management_fairly_bad_details',
-  finance_money_management_bad_details: 'finance_money_management_bad_details',
   community_finance_income_friends_family: 'community_finance_income_friends_family',
   community_finance_income_friends_family_yes_details: 'community_finance_income_friends_family_yes_details',
   finance_concerns: 'finance_concerns',
