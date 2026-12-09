@@ -9,6 +9,7 @@ export const Question = {
   community_employment_history_periods_of_instability_details:
     'community_employment_history_periods_of_instability_details',
   community_employment_history_unstable_details: 'community_employment_history_unstable_details',
+  community_employment_history_unknown_details: 'community_employment_history_unknown_details',
 
   // Other responsibilities
   community_employment_other_responsibilities: 'community_employment_other_responsibilities',
@@ -42,18 +43,13 @@ export const Question = {
 
   // Education changes
   employment_education_changes: 'employment_education_changes',
-  employment_education_changes_made_changes_details: 'employment_education_changes_made_changes_details',
-  employment_education_changes_making_changes_details: 'employment_education_changes_making_changes_details',
-  employment_education_changes_want_to_make_changes_details:
-    'employment_education_changes_want_to_make_changes_details',
-  employment_education_changes_needs_help_to_make_changes_details:
-    'employment_education_changes_needs_help_to_make_changes_details',
-  employment_education_changes_thinking_about_making_changes_details:
-    'employment_education_changes_thinking_about_making_changes_details',
-  employment_education_changes_does_not_want_to_make_changes_details:
-    'employment_education_changes_does_not_want_to_make_changes_details',
-  employment_education_changes_does_not_want_to_answer_details:
-    'employment_education_changes_does_not_want_to_answer_details',
+  employment_changes_made_changes_details: 'employment_changes_made_changes_details',
+  employment_changes_making_changes_details: 'employment_changes_making_changes_details',
+  employment_changes_want_to_make_changes_details: 'employment_changes_want_to_make_changes_details',
+  employment_changes_needs_help_to_make_changes_details: 'employment_changes_needs_help_to_make_changes_details',
+  employment_changes_thinking_about_making_changes_details: 'employment_changes_thinking_about_making_changes_details',
+  employment_changes_does_not_want_to_make_changes_details: 'employment_changes_does_not_want_to_make_changes_details',
+  employment_changes_does_not_want_to_answer_details: 'employment_changes_does_not_want_to_answer_details',
 
   // Practitioner questions
   employment_education_practitioner_analysis_strengths_or_protective_factors:

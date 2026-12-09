@@ -143,6 +143,9 @@ export const english = {
     [Question.community_employment_history_unstable_details]: {
       hint: `Include what type of work they’ve done before.`,
     },
+    [Question.community_employment_history_unknown_details]: {
+      hint: `Include what type of work they’ve done before.`,
+    },
     [Question.employment_education_practitioner_analysis_strengths_or_protective_factors]: {
       text: 'Are there any strengths or protective factors related to %1 employment and education?',
       hint: 'Include any strategies, people or support networks that helped. Also consider any relevant soft skills.',

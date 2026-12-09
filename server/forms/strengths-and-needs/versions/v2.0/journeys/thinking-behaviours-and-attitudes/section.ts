@@ -131,7 +131,9 @@ const peerPressure = question({
         value: CommonOption.yes,
         text: contentFor('question.thinking_behaviours_attitudes_peer_pressure.option.YES.text'),
         hint: contentFor('question.thinking_behaviours_attitudes_peer_pressure.option.YES.hint'),
-        reveals: optionalDetails({ code: Question.thinking_behaviours_attitudes_peer_pressure_yes_details }),
+        reveals: optionalDetails({
+          code: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details,
+        }),
       },
       {
         value: Option.some,
@@ -143,7 +145,9 @@ const peerPressure = question({
         value: CommonOption.no,
         text: contentFor('question.thinking_behaviours_attitudes_peer_pressure.option.NO.text'),
         hint: contentFor('question.thinking_behaviours_attitudes_peer_pressure.option.NO.hint'),
-        reveals: optionalDetails({ code: Question.thinking_behaviours_attitudes_peer_pressure_no_details }),
+        reveals: optionalDetails({
+          code: Question.thinking_behaviours_attitudes_peer_pressure_no_significant_influence_details,
+        }),
       },
     ],
     validationMessage: contentFor('question.thinking_behaviours_attitudes_peer_pressure.validation'),
