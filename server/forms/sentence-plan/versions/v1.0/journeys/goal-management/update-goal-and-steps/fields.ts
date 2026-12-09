@@ -22,6 +22,7 @@ import {
 } from '@ministryofjustice/hmpps-forge/govuk-components'
 import { WrappingSelect } from '../../../../../components'
 import { CaseData } from '../../../constants'
+import { isPlanAgreementUpdatesEnabled } from '../../../guards'
 
 const hasSteps = Data('activeGoal.steps').match(Condition.IsRequired())
 const hasMoreThanOneStep = Data('activeGoal.steps')
@@ -71,6 +72,11 @@ const areaBlockContent = when(Data('activeGoal.relatedAreasOfNeedLabels').match(
 
 const goalBlockContent = Format('<p>Goal: %1</p>', Data('activeGoal.title').pipe(Transformer.String.EscapeHtml()))
 
+const updatedOnContent = Format(
+  '<p class="govuk-!-margin-bottom-0">Updated on %1.</p>',
+  Data('activeGoal.statusDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+)
+
 const achieveByContent = when(Data('activeGoal.status').match(Condition.Equals('FUTURE')))
   .then('<p>This is a future goal.</p>')
   .else(
@@ -95,6 +101,7 @@ export const goalContextInsetText = GovUKInsetText({
   blocks: [
     HtmlBlock({ content: areaBlockContent }),
     HtmlBlock({ content: goalBlockContent }),
+    HtmlBlock({ content: updatedOnContent, visibleWhen: isPlanAgreementUpdatesEnabled }),
     HtmlBlock({ content: achieveByContent }),
     HtmlBlock({ content: updateGoalDetailsLink }),
   ],
@@ -306,10 +313,23 @@ const markAsAchievedButton = GovUKButton({
 })
 
 const removeGoalLink = GovUKBody({
+  visibleWhen: not(isPlanAgreementUpdatesEnabled),
   text: Format(
     '<a href="../../goal/%1/confirm-remove-goal" class="govuk-link" data-ai-id="update-goal-and-steps-remove-goal-link">Remove goal from plan</a>',
     Data('activeGoal.uuid'),
   ),
+})
+
+const removeGoalButton = GovUKButton({
+  text: 'Remove goal from plan',
+  visibleWhen: isPlanAgreementUpdatesEnabled,
+  name: 'action',
+  value: 'removeGoal',
+  classes: 'govuk-button--secondary',
+  preventDoubleClick: true,
+  attributes: {
+    'data-ai-id': 'update-goal-and-steps-remove-goal-button',
+  },
 })
 
 export const actionButtons = TemplateWrapper({
@@ -317,12 +337,14 @@ export const actionButtons = TemplateWrapper({
     <div class="govuk-button-group">
       {{slot:saveButton}}
       {{slot:markAsAchievedButton}}
+      {{slot:removeGoalButton}}
     </div>
     {{slot:removeGoalLink}}
   `,
   slots: {
     saveButton: [saveButton],
     markAsAchievedButton: [markAsAchievedButton],
+    removeGoalButton: [removeGoalButton],
     removeGoalLink: [removeGoalLink],
   },
 })

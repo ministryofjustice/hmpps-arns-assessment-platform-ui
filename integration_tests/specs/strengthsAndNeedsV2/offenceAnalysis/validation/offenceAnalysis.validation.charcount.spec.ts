@@ -59,16 +59,6 @@ test.describe('Offence analysis character counts', () => {
     await questions.offence_analysis_elements.option(Option.victim_targeted).check()
     await questions.offence_analysis_motivations.option(CommonOption.other).check()
     await questions.offence_analysis_who_was_the_victim.option(CommonOption.other).check()
-
-    await expectTheLimitsOnThePage(offenceAnalysisPage)
-  })
-
-  test('offence-analysis: the weapon used', async ({ page, openSection }) => {
-    const section = await openSection(offence, answers, userSubmittedSteps)
-    const offenceAnalysisPage = new OffenceAnalysisPage(page)
-    const { questions } = offenceAnalysisPage
-    await page.goto(`${section}/${Step.offence_analysis.path}`)
-
     await questions.offence_analysis_elements.option(Option.weapon).check()
 
     await expectTheLimitsOnThePage(offenceAnalysisPage, {
@@ -96,7 +86,25 @@ test.describe('Offence analysis character counts', () => {
     await page.goto(`${section}/${Step.offence_analysis_victim.path}`)
 
     await questions.offence_analysis_victim_relationship.option(CommonOption.other).check()
+    await questions.offence_analysis_victim_age.option(CommonOption.unknown).check()
 
     await expectTheLimitsOnThePage(offenceAnalysisPage)
   })
+
+  for (const answer of [CommonOption.yes, CommonOption.no]) {
+    test(`offence-analysis-impact: ${answer} details`, async ({ page, openSection }) => {
+      const section = await openSection(offence, answers, userSubmittedSteps)
+      const offenceAnalysisPage = new OffenceAnalysisPage(page)
+      const { questions } = offenceAnalysisPage
+      await page.goto(`${section}/${Step.offence_analysis_impact.path}`)
+
+      await questions.offence_analysis_leader.option(answer).check()
+      await questions.offence_analysis_impact_on_victims.option(answer).check()
+      await questions.offence_analysis_accept_responsibility.option(answer).check()
+      await questions.offence_analysis_escalation.option(answer).check()
+      await questions.offence_analysis_risk.option(answer).check()
+
+      await expectTheLimitsOnThePage(offenceAnalysisPage)
+    })
+  }
 })

@@ -17,9 +17,9 @@ import { createPrivacyScreen } from '../shared'
 import { sanGeneratorRegistry } from './generators'
 import { modalComponent } from './components/modal/modalComponent'
 import { isHistoricVersion } from './versions/v1.0/guards'
+import { CaseData, formRootPath } from './constants/common'
 import { strengthsAndNeedsV2Journey } from './versions/v2.0'
 import { strengthsAndNeedsV1Journey } from './versions/v1.0'
-import { CaseData, formRootPath } from './constants/common'
 
 const privacyScreenStep = createPrivacyScreen({
   loadEffects: [],
@@ -75,7 +75,11 @@ export const strengthsAndNeedsRootJourney = journey({
       effects: [StrengthsAndNeedsEffects.resolveHistoricVersion()],
     }),
     access({
-      effects: [StrengthsAndNeedsEffects.loadAssessment()],
+      effects: [
+        StrengthsAndNeedsEffects.loadAssessment(),
+        StrengthsAndNeedsEffects.runMigration(),
+        StrengthsAndNeedsEffects.commitPendingCommands(),
+      ],
     }),
   ],
   steps: [versionRedirectStep, privacyScreenStep],

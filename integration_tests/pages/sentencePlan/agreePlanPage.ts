@@ -42,7 +42,7 @@ export default class AgreePlanPage extends SentencePlanPage {
   static async verifyOnPage(page: Page): Promise<AgreePlanPage> {
     const agreePlanPage = new AgreePlanPage(page)
     await expect(agreePlanPage.agreementQuestionLegend).toContainText(
-      expectPlanAgreementUpdates ? 'Have you shared this plan with' : 'agree to this plan',
+      expectPlanAgreementUpdates ? 'Have you discussed this plan with' : 'agree to this plan',
     )
     return agreePlanPage
   }

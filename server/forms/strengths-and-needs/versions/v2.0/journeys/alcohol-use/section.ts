@@ -64,26 +64,26 @@ const currentIssues = question({
 
 const evidenceOfExcessDrinking = question({
   content: {
-    code: Question.alcohol_evidence_of_excess_drinking,
+    code: Question.community_alcohol_evidence_of_excess_drinking,
     format: QuestionFormat.RADIO,
-    text: contentFor('question.alcohol_evidence_of_excess_drinking.text', CaseData.Forename),
+    text: contentFor('question.community_alcohol_evidence_of_excess_drinking.text', CaseData.Forename),
     options: [
       {
         value: Option.no_evidence,
-        text: contentFor('question.alcohol_evidence_of_excess_drinking.option.NO_EVIDENCE'),
+        text: contentFor('question.community_alcohol_evidence_of_excess_drinking.option.NO_EVIDENCE'),
       },
       {
         value: Option.yes_with_some_evidence,
-        text: contentFor('question.alcohol_evidence_of_excess_drinking.option.YES_WITH_SOME_EVIDENCE.text'),
-        hint: contentFor('question.alcohol_evidence_of_excess_drinking.option.YES_WITH_SOME_EVIDENCE.hint'),
+        text: contentFor('question.community_alcohol_evidence_of_excess_drinking.option.YES_WITH_SOME_EVIDENCE.text'),
+        hint: contentFor('question.community_alcohol_evidence_of_excess_drinking.option.YES_WITH_SOME_EVIDENCE.hint'),
       },
       {
         value: Option.yes_with_evidence,
-        text: contentFor('question.alcohol_evidence_of_excess_drinking.option.YES_WITH_EVIDENCE.text'),
-        hint: contentFor('question.alcohol_evidence_of_excess_drinking.option.YES_WITH_EVIDENCE.hint'),
+        text: contentFor('question.community_alcohol_evidence_of_excess_drinking.option.YES_WITH_EVIDENCE.text'),
+        hint: contentFor('question.community_alcohol_evidence_of_excess_drinking.option.YES_WITH_EVIDENCE.hint'),
       },
     ],
-    validationMessage: contentFor('question.alcohol_evidence_of_excess_drinking.validation'),
+    validationMessage: contentFor('question.community_alcohol_evidence_of_excess_drinking.validation'),
   },
   displayModes: {
     field: radioField({

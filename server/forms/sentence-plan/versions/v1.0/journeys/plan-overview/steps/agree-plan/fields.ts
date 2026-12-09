@@ -32,7 +32,7 @@ export const planAgreementQuestion = GovUKRadioInput({
   fieldset: {
     legend: {
       text: when(isPlanAgreementUpdatesEnabled)
-        .then(Format('Have you shared this plan with %1?', CaseData.Forename))
+        .then(Format('Have you discussed this plan with %1?', CaseData.Forename))
         .else(Format('Does %1 agree to this plan?', CaseData.Forename)),
       classes: 'govuk-fieldset__legend--l',
       isPageHeading: true,

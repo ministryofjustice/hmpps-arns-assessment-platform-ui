@@ -20,12 +20,14 @@ import { baseSanRoute } from '../../../../constants/path'
 import { autosaveSubmit } from '../../../../autosave'
 import { auditPageView } from '../../../../audit'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const offenceAnalysisInvolvedPartiesStep = step({
   path: `/${Step.offence_analysis_involved_parties.path}`,
   title: 'Offence analysis Involved Parties',
   view: {
     locals: {
+      sectionTitleClass: sectionTitleClassV2,
       backlink: when(
         Answer(Question.offence_analysis_who_was_the_victim)
           .match(Condition.Array.Contains(Option.one_or_more_person)),
@@ -56,7 +58,7 @@ export const offenceAnalysisInvolvedPartiesStep = step({
         effects: [
           StrengthsAndNeedsEffects.setUserSubmitted(Step.offence_analysis_involved_parties.code),
           StrengthsAndNeedsEffects.setUserSubmitted(Step.offence_analysis_impact.code, IsUserSubmitted.false),
-          StrengthsAndNeedsEffects.setSectionProgress(Section.offence_analysis, SectionComplete.no),
+          StrengthsAndNeedsEffects.setSectionProgressV2(Section.offence_analysis, SectionComplete.no),
         ],
       },
       onValid: {
