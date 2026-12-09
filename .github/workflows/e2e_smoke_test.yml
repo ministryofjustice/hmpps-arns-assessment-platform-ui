@@ -1,9 +1,6 @@
 name: E2E Smoke Test
 
 on:
-  push:
-    branches:
-      - 'test/e2e-ci-release'
   workflow_dispatch:
     inputs:
       environment:
