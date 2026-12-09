@@ -17,6 +17,7 @@ export interface PrintGoalSummaryCard extends BlockDefinition {
   goalStatus: ResolvableString
   targetDate?: ResolvableString
   statusDate?: ResolvableString
+  statusInformation?: ResolvableString
   areaOfNeed: ResolvableString
   relatedAreasOfNeed?: ResolvableArray<string>
   steps?: ResolvableArray<PrintGoalStep>
@@ -31,6 +32,7 @@ function buildParams(props: ResolvedPropsOf<PrintGoalSummaryCard>) {
     goalStatus: props.goalStatus,
     targetDate: props.targetDate,
     statusDate: props.statusDate,
+    statusInformation: props.statusInformation,
     areaOfNeed: props.areaOfNeed,
     relatedAreasText: relatedAreasOfNeed.length ? [...relatedAreasOfNeed].sort().join('; ') : undefined,
     steps,

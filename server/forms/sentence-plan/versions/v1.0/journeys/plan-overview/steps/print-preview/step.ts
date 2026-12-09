@@ -46,7 +46,11 @@ export const printPreviewStep = step({
   onAccess: [
     redirectToOverviewUnlessPrintAndShareEnabled(),
     access({
-      effects: [SentencePlanEffects.loadPlanTimeline(), SentencePlanEffects.derivePlanLastUpdated()],
+      effects: [
+        SentencePlanEffects.loadPlanTimeline(),
+        SentencePlanEffects.derivePlanLastUpdated(),
+        SentencePlanEffects.deriveGoalStatusInformation(),
+      ],
     }),
     /*
      * Gotenberg builds the PDF by loading this page, so a download arrives here as a second

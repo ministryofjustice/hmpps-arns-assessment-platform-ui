@@ -6,6 +6,7 @@ import {
   Iterator,
   not,
   or,
+  when,
   Condition,
   Transformer,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
@@ -82,6 +83,17 @@ const goalCard = () =>
     statusDate: Item()
       .path('statusDate')
       .pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+    statusInformation: when(Item().path('statusInformation').match(Condition.IsRequired()))
+      .then(
+        Format(
+          '%1 %2.',
+          Item().path('statusInformation.label'),
+          Item()
+            .path('statusInformation.date')
+            .pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+        ),
+      )
+      .else(''),
     areaOfNeed: Item().path('areaOfNeedLabel'),
     relatedAreasOfNeed: Item().path('relatedAreasOfNeedLabels'),
     steps: Item()
