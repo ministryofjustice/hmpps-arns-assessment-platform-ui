@@ -68,14 +68,18 @@
       {#- Info section based on status -#}
       <div class="goal-summary-card__info">
         <div class="goal-date-and-notes">
-          {% if params.goalStatus == 'ACHIEVED' and params.statusDate %}
+          {% if params.statusInformation %}
+            <p>{{ params.statusInformation }}</p>
+          {% endif %}
+          {% if params.goalStatus == 'ACHIEVED' and params.statusDate and not params.statusInformation %}
             <p>Marked as achieved on {{ params.statusDate }}.</p>
-          {% elif params.goalStatus == 'REMOVED' and params.statusDate %}
+          {% elif params.goalStatus == 'REMOVED' and params.statusDate and not params.statusInformation %}
             <p>Removed on {{ params.statusDate }}.</p>
-            {% if params.removedNote %}
-              <p>{{ params.removedNote }}</p>
-            {% endif %}
-          {% elif params.targetDate and params.goalStatus != 'ACHIEVED' and params.goalStatus != 'REMOVED' %}
+          {% endif %}
+          {% if params.goalStatus == 'REMOVED' and params.removedNote %}
+            <p>{{ params.removedNote }}</p>
+          {% endif %}
+          {% if params.targetDate and params.goalStatus != 'ACHIEVED' and params.goalStatus != 'REMOVED' %}
             <p>Aim to achieve this by {{ params.targetDate }}.</p>
           {% endif %}
         </div>

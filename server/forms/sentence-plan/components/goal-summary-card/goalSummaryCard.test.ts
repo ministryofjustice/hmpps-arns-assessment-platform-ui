@@ -70,6 +70,91 @@ describe('goal summary card', () => {
     expect(html).toContain('Also relates to: employment and education; finances')
   })
 
+  it('renders status information on agreed and draft cards', async () => {
+    const agreedHtml = await GoalSummaryCardAgreed.render(
+      {
+        ...baseBlock,
+        variant: 'goalSummaryCardAgreed',
+        statusInformation: 'Updated on 20 December 2026.',
+      } as EvaluatedBlock<GoalSummaryCardAgreed>,
+      nunjucksEnv,
+    )
+    const draftHtml = await GoalSummaryCardDraft.render(
+      {
+        ...baseBlock,
+        variant: 'goalSummaryCardDraft',
+        statusInformation: 'Added on 20 December 2026.',
+      } as EvaluatedBlock<GoalSummaryCardDraft>,
+      nunjucksEnv,
+    )
+
+    expect(agreedHtml).toContain('<p>Updated on 20 December 2026.</p>')
+    expect(draftHtml).toContain('<p>Added on 20 December 2026.</p>')
+  })
+
+  it('uses the lifecycle status information instead of duplicating the achieved date', async () => {
+    const html = await GoalSummaryCardAgreed.render(
+      {
+        ...baseBlock,
+        variant: 'goalSummaryCardAgreed',
+        goalStatus: 'ACHIEVED',
+        statusDate: '20 December 2026',
+        statusInformation: 'Achieved on 20 December 2026.',
+      } as EvaluatedBlock<GoalSummaryCardAgreed>,
+      nunjucksEnv,
+    )
+
+    expect(html).toContain('Achieved on 20 December 2026.')
+    expect(html).not.toContain('Marked as achieved on 20 December 2026.')
+  })
+
+  it('keeps the removed-goal note alongside lifecycle status information', async () => {
+    const html = await GoalSummaryCardAgreed.render(
+      {
+        ...baseBlock,
+        variant: 'goalSummaryCardAgreed',
+        goalStatus: 'REMOVED',
+        statusInformation: 'Removed on 20 December 2026.',
+        notes: [{ type: 'REMOVED', note: 'No longer relevant' }],
+      } as EvaluatedBlock<GoalSummaryCardAgreed>,
+      nunjucksEnv,
+    )
+
+    expect(html).toContain('Removed on 20 December 2026.')
+    expect(html).toContain('No longer relevant')
+  })
+
+  it('renders the history event status before the future-goal information', async () => {
+    const html = await GoalSummaryCardHistory.render(
+      {
+        ...baseBlock,
+        variant: 'goalSummaryCardHistory',
+        goalStatus: 'FUTURE',
+        statusInformation: 'Added on 20 December 2026.',
+      } as EvaluatedBlock<GoalSummaryCardHistory>,
+      nunjucksEnv,
+    )
+
+    expect(html).toContain('Added on 20 December 2026.')
+    expect(html.indexOf('Added on 20 December 2026.')).toBeLessThan(html.indexOf('This is a future goal.'))
+  })
+
+  it('does not duplicate achieved dates on history cards with status information', async () => {
+    const html = await GoalSummaryCardHistory.render(
+      {
+        ...baseBlock,
+        variant: 'goalSummaryCardHistory',
+        goalStatus: 'ACHIEVED',
+        statusDate: '20 December 2026',
+        statusInformation: 'Achieved on 20 December 2026.',
+      } as EvaluatedBlock<GoalSummaryCardHistory>,
+      nunjucksEnv,
+    )
+
+    expect(html).toContain('Achieved on 20 December 2026.')
+    expect(html).not.toContain('Marked as achieved on 20 December 2026.')
+  })
+
   it('uses "X of Y" wording for agreed card step counters', async () => {
     const html = await GoalSummaryCardAgreed.render(
       {

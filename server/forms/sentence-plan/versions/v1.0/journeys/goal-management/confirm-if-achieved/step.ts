@@ -13,6 +13,7 @@ import { pageHeading, goalCard, allStepsCompletedField, hasAchievedGoal, saveAnd
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
 import { redirectIfGoalNotFound, redirectUnlessAllStepsCompleted } from '../../../guards'
 import { CaseData } from '../../../constants'
+import { loadGoalCardStatus } from '../goalCardStatus'
 
 /**
  * Automatically asks the user to confirm a goal is achieved when they have
@@ -46,6 +47,7 @@ export const confirmIfAchievedStep = step({
     }),
     // Block direct access until every step on the goal is completed
     redirectUnlessAllStepsCompleted('../../plan/overview'),
+    loadGoalCardStatus(),
   ],
 
   onSubmission: [

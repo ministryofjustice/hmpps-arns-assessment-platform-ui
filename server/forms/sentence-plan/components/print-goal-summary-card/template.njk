@@ -7,13 +7,16 @@
     </div>
 
     <div class="govuk-summary-card__content">
+      {% if params.statusInformation %}
+        <p class="print-goal-summary-card__date">{{ params.statusInformation }}</p>
+      {% endif %}
       {% if params.goalStatus == 'FUTURE' %}
         <p class="print-goal-summary-card__date">This is a future goal.</p>
-      {% elif params.goalStatus == 'ACHIEVED' and params.statusDate %}
+      {% elif params.goalStatus == 'ACHIEVED' and params.statusDate and not params.statusInformation %}
         <p class="print-goal-summary-card__date">Marked as achieved on {{ params.statusDate }}.</p>
-      {% elif params.goalStatus == 'REMOVED' and params.statusDate %}
+      {% elif params.goalStatus == 'REMOVED' and params.statusDate and not params.statusInformation %}
         <p class="print-goal-summary-card__date">Removed on {{ params.statusDate }}.</p>
-      {% elif params.targetDate %}
+      {% elif params.targetDate and (not params.statusInformation or (params.goalStatus != 'ACHIEVED' and params.goalStatus != 'REMOVED')) %}
         <p class="print-goal-summary-card__date">Aim to achieve this by {{ params.targetDate }}.</p>
       {% endif %}
 

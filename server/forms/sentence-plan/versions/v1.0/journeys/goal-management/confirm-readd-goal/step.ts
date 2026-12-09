@@ -13,6 +13,7 @@ import { pageHeading, goalCard, readdNoteSection, canStartNowSection, buttonGrou
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
 import { CaseData } from '../../../constants'
 import { redirectIfGoalNotFound, redirectIfNotPostAgreement } from '../../../guards'
+import { loadGoalCardStatus } from '../goalCardStatus'
 
 /**
  * Confirm re-add goal page
@@ -52,6 +53,7 @@ export const confirmAddGoalStep = step({
       when: Data('activeGoal.status').not.match(Condition.Equals('REMOVED')),
       next: [redirect({ goto: '../../plan/overview' })],
     }),
+    loadGoalCardStatus(),
   ],
 
   onSubmission: [

@@ -18,6 +18,7 @@ import {
 } from '@ministryofjustice/hmpps-forge/govuk-components'
 import { GoalSummaryCardAgreed } from '../../../../../components'
 import { CaseData } from '../../../constants'
+import { activeGoalStatusInformation } from '../goalCardStatus'
 
 export const pageHeading = GovUKHeading({ text: 'Confirm you want to remove this goal' })
 
@@ -41,6 +42,7 @@ export const introText = GovUKGridRow({
 export const goalCard = GoalSummaryCardAgreed({
   goalTitle: Data('activeGoal.title'),
   goalStatus: Data('activeGoal.status'),
+  statusInformation: activeGoalStatusInformation,
   targetDate: Data('activeGoal.targetDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
   areaOfNeed: Data('activeGoal.areaOfNeedLabel'),
   relatedAreasOfNeed: Data('activeGoal.relatedAreasOfNeedLabels'),
