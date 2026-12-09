@@ -96,12 +96,26 @@ jobs:
       environment: 'test'
       app_version: '${{ needs.build_docker.outputs.app_version }}'
 
+  e2e_smoke_test:
+    name: Smoke tests
+    needs:
+      - deploy_test
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    uses: ./.github/workflows/e2e_smoke_test.yml
+    with:
+      environment: 'test'
+    secrets: inherit
+
   deploy_preprod:
     name: Deploy to the pre-production environment
     needs:
       - build_docker
       - deploy_dev
       - deploy_test
+      - e2e_smoke_test
     uses: ministryofjustice/hmpps-github-actions/.github/workflows/deploy_env.yml@v2
     secrets: inherit
     with:

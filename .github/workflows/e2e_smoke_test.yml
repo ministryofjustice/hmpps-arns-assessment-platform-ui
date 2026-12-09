@@ -1,0 +1,59 @@
+name: E2E Smoke Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment
+        type: string
+        required: true
+        default: 'dev'
+  workflow_call:
+    inputs:
+      environment:
+        description: Environment
+        type: string
+        required: true
+        default: 'dev'
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  run_e2e_tests:
+    name: Run e2e tests
+    if: contains(fromJSON('["dev", "test"]'), inputs.environment)
+    runs-on: [self-hosted, hmpps-github-actions-runner]
+    steps:
+      - name: Obtain Octo STS Token
+        uses: octo-sts/action@f603d3be9d8dd9871a265776e625a27b00effe05
+        id: octo_sts
+        with:
+          scope: ministryofjustice/hmpps-arns-integrations-test-playwright
+          identity: moj-hmpps-arns-assessment-platform-ui
+      - name: Checkout aap e2e tests
+        id: checkout_e2e_repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          token: ${{ steps.octo_sts.outputs.token }}
+          repository: ministryofjustice/hmpps-arns-integrations-test-playwright
+          path: smoke-tests
+      - uses: ./smoke-tests/.github/actions/playwright_setup
+        with:
+          directory: './smoke-tests'
+      - name: Run Playwright tests
+        id: playwright-tests
+        run: npm run ${{ inputs.environment }}:aap:ci
+        working-directory: ./smoke-tests
+        env:
+          AAP_CLIENT_ID: ${{ secrets.ARNS_ASSESSMENT_CLIENT_ID }}
+          AAP_CLIENT_SECRET: ${{ secrets.ARNS_ASSESSMENT_CLIENT_SECRET }}
+          TOKEN_URL: ${{ secrets.E2E_TOKEN_URL }}
+
+      - uses: ./smoke-tests/.github/actions/playwright_artefacts
+        if: always()
+        with:
+          directory: smoke-tests
