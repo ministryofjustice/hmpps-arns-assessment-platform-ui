@@ -8,14 +8,12 @@ import {
   Format,
   Condition,
   when,
-  and,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { planAgreementQuestion, notesField, saveButton } from './fields'
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../../effects'
 import { CaseData } from '../../../../constants'
 import {
   isPlanAgreementUpdatesEnabled,
-  isOasysAccess,
   redirectToOverviewIfReadOnly,
   redirectUnlessAllActiveGoalsHaveSteps,
 } from '../../../../guards'
@@ -30,7 +28,6 @@ export const agreePlanStep = step({
   view: {
     locals: {
       backlink: Format('overview?goalStatusTab=%1', Query('goalStatusTab').nullish('current')),
-      showReturnToOasys: and(isOasysAccess, isPlanAgreementUpdatesEnabled),
     },
   },
   onAccess: [
