@@ -1,5 +1,6 @@
-import { Answer, Condition, Self, validation } from '@ministryofjustice/hmpps-forge/core/authoring'
+import { Answer, Condition, Format, Self, validation } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { GovUKCharacterCount, GovUKSelectInput, GovUKTextInput } from '@ministryofjustice/hmpps-forge/govuk-components'
+import { HtmlBlock } from '@ministryofjustice/hmpps-forge/core/components'
 import {
   checkboxField,
   ParentOption,
@@ -90,16 +91,12 @@ const offenceElements = question({
         text: contentFor('question.offence_analysis_elements.option.EXCESSIVE_OR_SADISTIC_VIOLENCE'),
       },
       {
-        value: Option.hatred_of_identifiable_groups,
-        text: contentFor('question.offence_analysis_elements.option.HATRED_OF_IDENTIFIABLE_GROUPS'),
-      },
-      {
-        value: Option.physical_damage_to_property,
-        text: contentFor('question.offence_analysis_elements.option.PHYSICAL_DAMAGE_TO_PROPERTY'),
-      },
-      {
         value: Option.sexual_element,
         text: contentFor('question.offence_analysis_elements.option.SEXUAL_ELEMENT'),
+      },
+      {
+        value: Option.stalking,
+        text: contentFor('question.offence_analysis_elements.option.STAKING'),
       },
       {
         value: Option.victim_targeted,
@@ -122,7 +119,7 @@ const offenceElements = question({
       { divider: 'or' },
       {
         value: CommonOption.none,
-        text: commonContentFor('option.NONE'),
+        text: contentFor('question.offence_analysis_elements.option.NONE'),
         behaviour: 'exclusive' as const,
       },
     ],
@@ -176,7 +173,8 @@ const motivations = question({
       },
       {
         value: Option.hatred_of_identifiable_groups,
-        text: contentFor('question.offence_analysis_motivations.option.HATRED_OF_IDENTIFIABLE_GROUPS'),
+        text: contentFor('question.offence_analysis_motivations.option.HATRED_OF_IDENTIFIABLE_GROUPS.text'),
+        hint: contentFor('question.offence_analysis_motivations.option.HATRED_OF_IDENTIFIABLE_GROUPS.hint'),
       },
       {
         value: Option.seeking_or_exerting_power,
@@ -195,6 +193,12 @@ const motivations = question({
           validationMessage: commonContentFor('validation.enter_details'),
           maxLength: CharacterLimit.c128,
         }),
+      },
+      { divider: 'or' },
+      {
+        value: CommonOption.unknown,
+        text: commonContentFor('option.UNKNOWN'),
+        behaviour: 'exclusive' as const,
       },
     ],
     validationMessage: contentFor('question.offence_analysis_motivations.validation'),
@@ -246,7 +250,8 @@ const offenceCommitedAgainst = question({
     options: [
       {
         value: Option.one_or_more_person,
-        text: contentFor('question.offence_analysis_who_was_the_victim.option.ONE_OR_MORE_PERSON'),
+        text: contentFor('question.offence_analysis_who_was_the_victim.option.ONE_OR_MORE_PERSON.text'),
+        hint: contentFor('question.offence_analysis_who_was_the_victim.option.ONE_OR_MORE_PERSON.hint'),
       },
       {
         value: CommonOption.other,
@@ -293,7 +298,7 @@ const offenceAnalysisWhoWasTheOffenceCommittedAgainst = question({
     validationMessage: contentFor('question.offence_analysis_how_many_involved.validation'),
   },
   displayModes: {
-    field: radioField(),
+    field: radioField({ legendClasses: 'govuk-fieldset__legend--l' }),
     summaryRow: itemisedSummaryRow({
       changeHref: Step.offence_analysis_involved_parties.path,
     }),
@@ -407,16 +412,26 @@ const offenceAnalysisAcceptResponsibility = question({
     code: Question.offence_analysis_accept_responsibility,
     format: QuestionFormat.RADIO,
     text: contentFor('question.offence_analysis_accept_responsibility.text', CaseData.Forename),
-    options: yesNo({
-      yes: optionalDetails({
-        code: Question.offence_analysis_accept_responsibility_yes_details,
-        maxLength: CharacterLimit.c4000,
-      }),
-      no: optionalDetails({
-        code: Question.offence_analysis_accept_responsibility_no_details,
-        maxLength: CharacterLimit.c4000,
-      }),
-    }),
+    hint: contentFor('question.offence_analysis_accept_responsibility.hint'),
+    options: [
+      {
+        value: CommonOption.yes,
+        text: commonContentFor('option.YES'),
+        hint: contentFor('question.offence_analysis_accept_responsibility.option.YES.hint'),
+        reveals: optionalDetails({
+          code: Question.offence_analysis_accept_responsibility_yes_details,
+          maxLength: CharacterLimit.c4000,
+        }),
+      },
+      {
+        value: CommonOption.no,
+        text: commonContentFor('option.NO'),
+        reveals: optionalDetails({
+          code: Question.offence_analysis_accept_responsibility_no_details,
+          maxLength: CharacterLimit.c4000,
+        }),
+      },
+    ],
     validationMessage: contentFor('question.offence_analysis_accept_responsibility.validation'),
   },
   displayModes: {
@@ -431,13 +446,15 @@ const offenceAnalysisEscalation = question({
   content: {
     code: Question.offence_analysis_escalation,
     format: QuestionFormat.RADIO,
-    text: contentFor('question.offence_analysis_escalation.text'),
+    text: contentFor('question.offence_analysis_escalation.text', CaseData.ForenamePossessive),
+    hint: contentFor('question.offence_analysis_escalation.hint'),
     options: [
       {
         value: CommonOption.yes,
         text: commonContentFor('option.YES'),
         reveals: optionalDetails({
           code: Question.offence_analysis_escalation_yes_details,
+          hint: contentFor('question.offence_analysis_escalation.option.YES.hint'),
           maxLength: CharacterLimit.c2000,
         }),
       },
@@ -581,6 +598,10 @@ const victimType = question({
         ),
       },
       {
+        value: Option.friend,
+        text: contentFor('question.offence_analysis_victim_relationship.option.FRIEND', CaseData.ForenamePossessive),
+      },
+      {
         value: Option.other_family_member,
         text: contentFor('question.offence_analysis_victim_relationship.option.OTHER_FAMILY_MEMBER'),
       },
@@ -640,7 +661,14 @@ const victimAge = question({
         value: Option.age_65_and_over,
         text: contentFor('question.offence_analysis_victim_age.option.AGE_65_AND_OVER'),
       },
-      { value: CommonOption.unknown, text: commonContentFor('option.UNKNOWN') },
+      {
+        value: CommonOption.unknown,
+        text: commonContentFor('option.UNKNOWN'),
+        reveals: optionalDetails({
+          code: Question.offence_analysis_victim_age_unknown_details,
+          maxLength: CharacterLimit.c2000,
+        }),
+      },
     ],
     validationMessage: contentFor('question.offence_analysis_victim_age.validation'),
   },
@@ -775,6 +803,14 @@ const victimEthnicity = question({
         ],
       }),
   },
+})
+
+export const victimSubHeadHint = HtmlBlock({
+  content: Format('<p class="govuk-hint">%1</p>', contentFor('multiple_victims_hint')),
+})
+
+export const victimSummaryHeader = HtmlBlock({
+  content: Format('<h1 class="govuk-heading-l">%1</h1>', contentFor('victim_summary.header')),
 })
 
 // Exported separately (as well as via `collections` below) so the victim

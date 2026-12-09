@@ -1,6 +1,6 @@
 import { Condition, Post, redirect, step, submit, validation } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { SanAuditEvent, StrengthsAndNeedsEffects } from '../../../../../../effects'
-import { victimQuestions } from '../../section'
+import { victimQuestions, victimSubHeadHint } from '../../section'
 import { Step } from '../../constants/step'
 import { saveButton } from '../../../../constants/buttons'
 import { victimsCollection } from '../../constants/collections'
@@ -24,6 +24,7 @@ export const offenceAnalysisVictimStep = step({
     entryWhen: true,
   },
   blocks: [
+    victimSubHeadHint,
     victimQuestions.victimType.displayModes.field,
     victimQuestions.victimAge.displayModes.field,
     victimQuestions.victimSex.displayModes.field,

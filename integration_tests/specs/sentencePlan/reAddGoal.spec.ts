@@ -315,6 +315,13 @@ test.describe('Re-add goal journey', () => {
                 targetDate: getDatePlusDaysAsISO(90),
                 steps: [{ actor: 'probation_practitioner', description: 'Step 1', status: 'COMPLETED' }],
               },
+              {
+                title: 'Another goal',
+                areaOfNeed: 'accommodation',
+                status: 'ACTIVE',
+                targetDate: getDatePlusDaysAsISO(90),
+                steps: [{ actor: 'probation_practitioner', description: 'Step 1', status: 'COMPLETED' }],
+              },
             ])
             .withAgreementStatus('AGREED'),
       })

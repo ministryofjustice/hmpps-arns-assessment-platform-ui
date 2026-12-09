@@ -1,4 +1,4 @@
-import { convertToTitleCase, formatDate, initialiseName, possessive } from './utils'
+import { convertToTitleCase, escapeHtml, formatDate, initialiseName, possessive } from './utils'
 
 describe('convert to title case', () => {
   it.each([
@@ -71,5 +71,11 @@ describe('formatDate', () => {
   it('returns simple format for valid date with default format', () => {
     // @ts-expect-error we expect a linting error here, the second argument is intentionally invalid
     expect(formatDate('1990-01-01', 'unknown')).toBe('1 January 1990')
+  })
+})
+
+describe('escapeHtml()', () => {
+  it('should escape HTML special characters when given unsafe input', () => {
+    expect(escapeHtml(`<a href="x">'&'</a>`)).toBe('&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;')
   })
 })

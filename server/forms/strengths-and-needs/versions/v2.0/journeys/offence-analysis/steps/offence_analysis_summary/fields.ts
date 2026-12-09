@@ -4,6 +4,9 @@ import { offenceAnalysisSection } from '../../section'
 import { questionsOf } from '../../../../steps/view-all-answers/sections'
 import { victimCards } from '../offence-analysis-victim-summary/fields'
 import { Section } from '../../../../constants/section'
+import { practitionerAnalysisNotRequired } from '../../../../constants/content'
+import { goToPractitionerAnalysisButton, markAsCompleteButton } from '../../../../constants/buttons'
+import { Step } from '../../constants/step'
 
 export const questions = questionsOf({
   section: Section.offence_analysis,
@@ -34,7 +37,18 @@ export const offenceAnalysisSummaryTab = GovUKTabs({
       id: 'summary',
       label: commonContentFor('summary'),
       panel: {
-        blocks: [offenceAnalysisSummary, victimCards],
+        blocks: [
+          offenceAnalysisSummary,
+          victimCards,
+          goToPractitionerAnalysisButton(Step.offence_analysis_summary.path),
+        ],
+      },
+    },
+    {
+      id: 'practitioner-analysis',
+      label: commonContentFor('practitioner_analysis'),
+      panel: {
+        blocks: [practitionerAnalysisNotRequired(true), markAsCompleteButton],
       },
     },
   ],

@@ -4,8 +4,8 @@ export const Option = {
   domestic_abuse: 'DOMESTIC_ABUSE',
   excessive_or_sadistic_violence: 'EXCESSIVE_OR_SADISTIC_VIOLENCE',
   hatred_of_identifiable_groups: 'HATRED_OF_IDENTIFIABLE_GROUPS',
-  physical_damage_to_property: 'PHYSICAL_DAMAGE_TO_PROPERTY',
   sexual_element: 'SEXUAL_ELEMENT',
+  stalking: 'STAKING',
   victim_targeted: 'VICTIM_TARGETED',
   violence_or_coercion: 'VIOLENCE_OR_COERCION',
   weapon: 'WEAPON',
@@ -30,6 +30,7 @@ export const Option = {
   pop_ex_partner: 'POP_EX_PARTNER',
   pop_child_or_step_child: 'POP_CHILD_OR_STEP_CHILD',
   other_family_member: 'OTHER_FAMILY_MEMBER',
+  friend: 'FRIEND',
 
   // Victim age
   age_0_to_4_years: 'AGE_0_TO_4_YEARS',

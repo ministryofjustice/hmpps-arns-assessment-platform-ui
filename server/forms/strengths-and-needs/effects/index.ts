@@ -30,6 +30,7 @@ import { setSectionProgressV2 } from './assessment/setSectionProgressV2'
 import { commitPendingCommands } from './assessment/pendingCommands'
 import { clearFinanceConcernsDownstreamAnswers } from './assessment/clearFinanceConcernsDownstreamAnswers'
 import { clearFinanceDebtTypeAnswers } from './assessment/clearFinanceDebtTypeAnswers'
+import { runMigration } from './migration/runMigration'
 
 export const sanEffects = new EffectRegistry<StrengthsAndNeedsEffectsDeps>()
 
@@ -76,6 +77,7 @@ export const StrengthsAndNeedsEffects = {
     clearFinanceConcernsDownstreamAnswers,
   ),
   clearFinanceDebtTypeAnswers: sanEffects.register('clearFinanceDebtTypeAnswers', clearFinanceDebtTypeAnswers),
+  runMigration: sanEffects.register('runMigration', runMigration),
 }
 
 export { CommonAuditEvent } from '../../shared'

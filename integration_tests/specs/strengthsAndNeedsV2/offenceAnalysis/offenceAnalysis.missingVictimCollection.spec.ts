@@ -34,7 +34,7 @@ test.describe('Missing victim collection', () => {
       const { questions } = offenceAnalysisPage
 
       await questions.offence_analysis_description_of_offence.input.fill('Damage to a shop window.')
-      await questions.offence_analysis_elements.option(Option.physical_damage_to_property).check()
+      await questions.offence_analysis_elements.option(Option.stalking).check()
       await questions.offence_analysis_reason.input.fill('An argument with the business owner escalated.')
       await questions.offence_analysis_motivations.option(Option.emotional_state).check()
       await questions.offence_analysis_who_was_the_victim.option(CommonOption.other).check()
@@ -70,7 +70,7 @@ test.describe('Missing victim collection', () => {
       )
       await expect(
         page.getByRole('group', {
-          name: 'How many other people were involved with committing the current index offence(s)?',
+          name: 'How many other people were involved with committing the current index offences?',
           exact: true,
         }),
       ).toBeVisible()

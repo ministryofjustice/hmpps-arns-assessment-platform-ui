@@ -8,6 +8,7 @@ import { sectionPageTitle } from '../../../../locales'
 import { auditPageAction, auditPageView, SanAuditEvent } from '../../../../audit'
 import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const financeIncomeStep = step({
   path: `/${Step.finance_income.path}`,
@@ -15,6 +16,9 @@ export const financeIncomeStep = step({
   reachability: { entryWhen: true },
   blocks: [financeSection.questions.income.displayModes.field, saveButton],
   view: {
+    locals: {
+      sectionTitleClass: sectionTitleClassV2,
+    },
     template: 'strengths-and-needs/views/san-step',
   },
   onAccess: [auditPageView(SanAuditEvent.VIEW_QUESTION_PAGE, Section.finance, Step.finance_income)],

@@ -64,7 +64,7 @@ export const walkToFinanceSummary = async (
   await navigateToFinanceIncome(page, handoverLink, sanAssessmentId)
   const financesPage = new FinancesPage(page)
 
-  await financesPage.questions.finance_income.option(Option.employment).check()
+  await financesPage.questions.community_finance_income.option(Option.employment).check()
   await page.getByRole('button', { name: 'Save and continue' }).click()
   await expect(page).toHaveURL(new RegExp(Step.finance_concerns.path))
   await financesPage.questions.finance_concerns.option(CommonOption.yes).check()
@@ -79,9 +79,9 @@ export const walkToFinanceSummary = async (
   await expect(page).toHaveURL(/finance-summary/)
 }
 
-/** Fill the practitioner analysis tab of a section summary and mark it complete. */
+/** Fill practitioner analysis from the section summary and mark it complete. */
 export const markSectionComplete = async (page: Page): Promise<void> => {
-  await page.getByRole('tab', { name: 'Practitioner analysis' }).click()
+  await page.getByRole('tab', { name: 'Practitioner analysis', exact: true }).click()
   await page
     .getByRole('group', { name: /strengths or protective factors/i })
     .getByLabel('No')

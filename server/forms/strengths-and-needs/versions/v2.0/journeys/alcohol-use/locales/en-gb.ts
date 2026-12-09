@@ -15,7 +15,7 @@ export const english = {
       },
       validation: 'Select if there is evidence that they have had any issues with alcohol in the last 6 months',
     },
-    [Question.alcohol_evidence_of_excess_drinking]: {
+    [Question.community_alcohol_evidence_of_excess_drinking]: {
       text: 'Has %1 shown evidence of binge drinking or excessive alcohol use in the last 6 months?',
       option: {
         [Option.no_evidence]: 'No evidence',
