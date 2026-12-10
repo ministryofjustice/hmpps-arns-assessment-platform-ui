@@ -37,6 +37,14 @@ test.describe('Plan Overview Page', () => {
       await expect(planOverviewPage.createGoalLink).toBeVisible()
     })
 
+    test('shows return to oasys in empty state', async ({ page, openSentencePlan }) => {
+      await openSentencePlan()
+
+      const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
+
+      await expect(planOverviewPage.returnToOasys).toBeVisible()
+    })
+
     test('shows single line wording without about page link for SP users', async ({ page, openSentencePlan }) => {
       await openSentencePlan({ session: { assessmentType: 'SP' } })
 

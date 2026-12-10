@@ -3,6 +3,7 @@ import { pageHeading, goalCard, howHelpedField, buttonGroup } from './fields'
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../effects'
 import { redirectIfGoalNotFound, redirectIfNotPostAgreement, redirectUnlessGoalIsActiveOrFuture } from '../../../guards'
 import { CaseData } from '../../../constants'
+import { loadGoalCardStatus } from '../goalCardStatus'
 
 // This page is for manually marking a goal as achieved and is only accessible after a plan has been agreed.
 // Page is accessed through 'Mark as achieved' button on 'Update goal and steps' page
@@ -24,6 +25,7 @@ export const confirmAchievedGoalStep = step({
     redirectIfNotPostAgreement('../../plan/overview'),
     redirectIfGoalNotFound('../../plan/overview'),
     redirectUnlessGoalIsActiveOrFuture('../../plan/overview'),
+    loadGoalCardStatus(),
   ],
 
   onSubmission: [

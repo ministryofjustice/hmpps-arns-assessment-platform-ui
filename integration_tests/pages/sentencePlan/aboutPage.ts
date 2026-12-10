@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import SentencePlanPage from './sentencePlanPage'
+import { expectPlanAgreementUpdates } from '../../support/featureFlags'
 
 export default class AboutPage extends SentencePlanPage {
   readonly pageHeading: Locator
@@ -34,7 +35,7 @@ export default class AboutPage extends SentencePlanPage {
 
   readonly otherAreasAccordion: Locator
 
-  readonly returnToOasysButton: Locator
+  readonly returnToOasys: Locator
 
   readonly primaryNavigation: Locator
 
@@ -56,7 +57,7 @@ export default class AboutPage extends SentencePlanPage {
     this.lowScoringAreasAccordion = page.locator('#low-scoring-areas-accordion')
     this.otherAreasHeading = page.getByRole('heading', { name: 'Areas without a need score' })
     this.otherAreasAccordion = page.locator('#other-areas-accordion')
-    this.returnToOasysButton = page.getByRole('button', { name: /return to oasys/i })
+    this.returnToOasys = page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', { name: 'Return to OASys' })
     this.primaryNavigation = page.getByLabel('Primary navigation')
   }
 

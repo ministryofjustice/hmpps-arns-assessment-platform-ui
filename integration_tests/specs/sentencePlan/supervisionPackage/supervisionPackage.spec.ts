@@ -7,6 +7,7 @@ import {
   navigateToSentencePlan,
   sentencePlanV1URLs,
 } from '../sentencePlanUtils'
+import { expectPlanAgreementUpdates } from '../../../support/featureFlags'
 
 /**
  * Every CRN gets the fully populated default from the wiremock catch-alls: an early
@@ -42,6 +43,9 @@ test.describe('Supervision package', () => {
     await expect(page.getByText('Early engagement stage')).toBeVisible()
     await expect(page.getByText('3 of 8 appointments used')).toBeVisible()
 
+    await expect(
+      page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', { name: 'Return to OASys' }),
+    ).toBeVisible()
     await checkAccessibility(page)
   })
 

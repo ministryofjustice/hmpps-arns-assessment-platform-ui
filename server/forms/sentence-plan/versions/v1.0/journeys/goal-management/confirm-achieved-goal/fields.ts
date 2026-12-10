@@ -8,6 +8,7 @@ import {
 } from '@ministryofjustice/hmpps-forge/govuk-components'
 import { GoalSummaryCardDraft } from '../../../../../components'
 import { CaseData } from '../../../constants'
+import { activeGoalStatusInformation } from '../goalCardStatus'
 
 export const pageHeading = GovUKHeading({
   text: Format('Confirm %1 has achieved this goal', CaseData.Forename),
@@ -16,6 +17,7 @@ export const pageHeading = GovUKHeading({
 export const goalCard = GoalSummaryCardDraft({
   goalTitle: Data('activeGoal.title'),
   goalStatus: Data('activeGoal.status'),
+  statusInformation: activeGoalStatusInformation,
   targetDate: Data('activeGoal.targetDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
   areaOfNeed: Data('activeGoal.areaOfNeedLabel'),
   relatedAreasOfNeed: Data('activeGoal.relatedAreasOfNeedLabels'),

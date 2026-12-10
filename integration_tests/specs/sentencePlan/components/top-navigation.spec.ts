@@ -2,6 +2,7 @@ import { expect } from '@playwright/test'
 import { test, TargetService } from '../../../support/fixtures'
 import PlanOverviewPage from '../../../pages/sentencePlan/planOverviewPage'
 import { navigateToSentencePlan } from '../sentencePlanUtils'
+import { expectPlanAgreementUpdates } from '../../../support/featureFlags'
 
 test.describe('Top navigation', () => {
   test('should be accessible', async ({ page, createSession, makeAxeBuilder }) => {
@@ -84,7 +85,9 @@ test.describe('Top navigation', () => {
     await supervisionPackageLink.click()
 
     await expect(planOverviewPage.pageHeading).toHaveText('Supervision package')
-    await expect(page.getByRole('button', { name: 'Return to OASys' })).toBeVisible()
+    await expect(
+      page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', { name: 'Return to OASys' }),
+    ).toBeVisible()
     await expect(page.getByRole('button', { name: 'Create goal' })).toBeVisible()
   })
 })

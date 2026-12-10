@@ -36,10 +36,10 @@ export const viewHistoricStep = step({
       headerPageHeading: Format(`%1's plan`, CaseData.Forename),
       currentTab: Query('goalStatusTab'),
       buttons: {
-        showReturnToOasysButton: and(isOasysAccess, Data('navigationReferrer').not.match(Condition.IsRequired())),
         showCreateGoalButton: false,
         showAgreePlanButton: false,
       },
+      showReturnToOasys: and(isOasysAccess, Data('navigationReferrer').not.match(Condition.IsRequired())),
       hasPlanOverviewErrors: false,
       alert: {
         title: 'Plan version date',
@@ -67,6 +67,7 @@ export const viewHistoricStep = step({
         SentencePlanEffects.loadPlanTimeline(),
         SentencePlanEffects.loadHistoricPlan(),
         SentencePlanEffects.derivePlanLastUpdatedForHistoric(),
+        SentencePlanEffects.deriveGoalStatusInformation(),
       ],
       next: [
         redirect({

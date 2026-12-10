@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import SentencePlanPage from './sentencePlanPage'
+import { expectPlanAgreementUpdates } from '../../support/featureFlags'
 
 export default class HistoricPlanPage extends SentencePlanPage {
   readonly pageHeading: Locator
@@ -51,7 +52,9 @@ export default class HistoricPlanPage extends SentencePlanPage {
     this.banner = page.getByTestId('hmpps-header')
     this.primaryNavigation = page.getByLabel('Primary navigation')
     this.headerServiceName = page.locator('span.arns-common-header__title__organisation-name')
-    this.returnToOasysButton = page.getByRole('button', { name: /return to oasys/i })
+    this.returnToOasysButton = page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', {
+      name: 'Return to OASys',
+    })
     this.planAgreedMessage = page.locator('.govuk-body', { hasText: 'agreed to their plan on' })
     this.planCreatedMessage = page.locator('.govuk-body', { hasText: 'Plan created on' })
     this.planLastUpdatedMessage = page.locator('.govuk-body', { hasText: 'Last updated on' })
