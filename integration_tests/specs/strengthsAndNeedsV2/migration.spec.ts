@@ -93,6 +93,7 @@ test.describe('Migration', () => {
         - paragraph: Generally in employment but changes jobs often
         - paragraph: Employment periods of instability — free text answer.
         - paragraph: Employment unstable — free text answer.
+        - paragraph: Employment unknown — free text answer.
       - term: Does Test have any additional day-to-day commitments?
       - definition:
         - paragraph: Caring responsibilities
@@ -100,6 +101,15 @@ test.describe('Migration', () => {
         - paragraph: Employment child — free text answer.
         - paragraph: Employment volunteer — free text answer.
         - paragraph: Employment other — free text answer.
+      - term: Does Test want to make changes to their employment and education?
+      - definition:
+        - paragraph: Made changes details — free text answer.
+        - paragraph: Making changes details — free text answer.
+        - paragraph: Want to make changes details — free text answer.
+        - paragraph: Needs help making changes details — free text answer.
+        - paragraph: Thinking about making changes details — free text answer.
+        - paragraph: Does not want to make changes details — free text answer.
+        - paragraph: Does not want to answer details — free text answer.
       - heading "Finances" [level=2]
       - strong: Incomplete
       - heading "Summary" [level=3]
@@ -152,8 +162,16 @@ test.describe('Migration', () => {
       - term: Is Test aware of the consequences of their actions?
       - definition:
         - paragraph: Sometimes is aware of the consequences of their actions
+      - term: Is Test influenced by others in relation to their offending?
+      - definition:
+        - paragraph: Peer pressure yes details — free text answer.
+        - paragraph: Peer pressure no details — free text answer.
       - heading "Offence analysis" [level=2]
       - strong: Incomplete
+      - heading "Summary" [level=3]
+      - term: Did the current index offences have any of the following elements?
+      - definition:
+        - paragraph: Offence weapon details — free text answer.
   `)
   })
 })

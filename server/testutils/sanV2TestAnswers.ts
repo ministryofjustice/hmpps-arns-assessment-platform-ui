@@ -123,7 +123,7 @@ const employmentAnswers: Answer[] = [
     value: CommonOption.made_changes,
   },
   {
-    question: EmploymentQuestion.employment_education_changes_made_changes_details,
+    question: EmploymentQuestion.employment_changes_made_changes_details,
     value: details('Made changes details'),
   },
   {
@@ -693,7 +693,8 @@ export const v1AnswersShort: Answer[] = [
   { question: 'no_accommodation_reason', value: 'ALCOHOL_PROBLEMS' },
 
   // Employment & Education
-  { question: 'has_been_employed', value: 'has_been_employed' },
+  // TODO ACT-836 Special mapping case mapping
+  // { question: 'has_been_employed', value: 'YES' },
   { question: 'employment_other_responsibilities', value: 'CARER' },
   { question: 'employment_history', value: 'PERIODS_OF_INSTABILITY' },
   { question: 'employment_history_stable_details', value: details('Employment history') },
@@ -718,6 +719,28 @@ export const v1AnswersShort: Answer[] = [
   {
     question: 'employment_other_responsibilities_other_details',
     value: details('Employment other'),
+  },
+  { question: 'employment_changes_made_changes_details', value: details('Made changes details') },
+  { question: 'employment_changes_making_changes_details', value: details('Making changes details') },
+  {
+    question: 'employment_changes_want_to_make_changes_details',
+    value: details('Want to make changes details'),
+  },
+  {
+    question: 'employment_changes_needs_help_to_make_changes_details',
+    value: details('Needs help making changes details'),
+  },
+  {
+    question: 'employment_changes_thinking_about_making_changes_details',
+    value: details('Thinking about making changes details'),
+  },
+  {
+    question: 'employment_changes_does_not_want_to_make_changes_details',
+    value: details('Does not want to make changes details'),
+  },
+  {
+    question: 'employment_changes_does_not_want_to_answer_details',
+    value: details('Does not want to answer details'),
   },
 
   // Drug Use
@@ -758,6 +781,10 @@ export const v1AnswersShort: Answer[] = [
     question: 'offence_analysis_victim_of_domestic_abuse_type',
     value: 'FAMILY_MEMBER',
   },
+
+  // Thinking behaviours and attitudes
+  { question: 'thinking_behaviours_attitudes_peer_pressure_yes_details', value: details('Peer pressure yes details') },
+  { question: 'thinking_behaviours_attitudes_peer_pressure_no_details', value: details('Peer pressure no details') },
 
   // Offence
   { question: 'offence_weapon_details', value: details('Offence weapon details') },

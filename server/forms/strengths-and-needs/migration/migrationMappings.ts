@@ -1,60 +1,95 @@
+import { Question as AccommodationQuestion } from '../versions/v2.0/journeys/accommodation/constants/question'
+import { Question as EmploymentQuestion } from '../versions/v2.0/journeys/employment-and-education/constants/question'
+import { Question as DrugUseQuestion } from '../versions/v2.0/journeys/drug-use/constants/question'
+import { Question as FinanceQuestion } from '../versions/v2.0/journeys/finance/constants/question'
+import { Question as AlcoholQuestion } from '../versions/v2.0/journeys/alcohol-use/constants/question'
+import { Question as PersonalQuestion } from '../versions/v2.0/journeys/personal-relationships-and-community/constants/question'
+import { Question as OffenceQuestion } from '../versions/v2.0/journeys/offence-analysis/constants/question'
+import { Question as ThinkingQuestion } from '../versions/v2.0/journeys/thinking-behaviours-and-attitudes/constants/question'
+
 export const v1toV2Mappings: Record<string, string | undefined> = {
   // Accommodation
-  suitable_housing_location_concerns_other_details: 'community_suitable_housing_location_concerns_other_details',
-  suitable_housing_location_concerns: 'community_suitable_housing_location_concerns',
-  suitable_housing_location: 'community_suitable_housing_location',
-  suitable_housing_concerns_other_details: 'community_suitable_housing_concerns_other_details',
-  suitable_housing_concerns: 'community_suitable_housing_concerns',
-  unsuitable_housing_concerns_other_details: 'community_unsuitable_housing_concerns_other_details',
-  unsuitable_housing_concerns: 'community_unsuitable_housing_concerns',
-  suitable_housing: 'community_suitable_housing',
-  no_accommodation_reason_other_details: 'community_no_accommodation_reason_other_details',
-  no_accommodation_reason: 'community_no_accommodation_reason',
+  suitable_housing_location_concerns_other_details:
+    AccommodationQuestion.community_suitable_housing_location_concerns_other_details,
+  suitable_housing_location_concerns: AccommodationQuestion.community_suitable_housing_location_concerns,
+  suitable_housing_location: AccommodationQuestion.community_suitable_housing_location,
+  suitable_housing_concerns_other_details: AccommodationQuestion.community_suitable_housing_concerns_other_details,
+  suitable_housing_concerns: AccommodationQuestion.community_suitable_housing_concerns,
+  unsuitable_housing_concerns_other_details: AccommodationQuestion.community_unsuitable_housing_concerns_other_details,
+  unsuitable_housing_concerns: AccommodationQuestion.community_unsuitable_housing_concerns,
+  suitable_housing: AccommodationQuestion.community_suitable_housing,
+  no_accommodation_reason_other_details: AccommodationQuestion.community_no_accommodation_reason_other_details,
+  no_accommodation_reason: AccommodationQuestion.community_no_accommodation_reason,
 
   // Employment & Education
-  has_been_employed: 'community_ever_had_a_job',
-  employment_other_responsibilities: 'community_employment_other_responsibilities',
-  employment_history: 'community_employment_history',
-  employment_history_stable_details: 'community_employment_history_stable_details',
-  employment_history_periods_of_instability_details: 'community_employment_history_periods_of_instability_details',
-  employment_history_unstable_details: 'community_employment_history_unstable_details',
-  employment_history_unknown_details: 'community_employment_history_unknown_details',
-  employment_other_responsibilities_carer_details: 'community_employment_other_responsibilities_carer_details',
-  employment_other_responsibilities_child_details: 'community_employment_other_responsibilities_child_details',
-  employment_other_responsibilities_studying_details: 'community_employment_other_responsibilities_studying_details',
-  employment_other_responsibilities_volunteer_details: 'community_employment_other_responsibilities_volunteer_details',
-  employment_other_responsibilities_other_details: 'community_employment_other_responsibilities_other_details',
+  employment_other_responsibilities: EmploymentQuestion.community_employment_other_responsibilities,
+  employment_history: EmploymentQuestion.community_employment_history,
+  employment_history_stable_details: EmploymentQuestion.community_employment_history_stable_details,
+  employment_history_periods_of_instability_details:
+    EmploymentQuestion.community_employment_history_periods_of_instability_details,
+  employment_history_unstable_details: EmploymentQuestion.community_employment_history_unstable_details,
+  employment_history_unknown_details: EmploymentQuestion.community_employment_history_unknown_details,
+  employment_other_responsibilities_carer_details:
+    EmploymentQuestion.community_employment_other_responsibilities_carer_details,
+  employment_other_responsibilities_child_details:
+    EmploymentQuestion.community_employment_other_responsibilities_child_details,
+  employment_other_responsibilities_studying_details:
+    EmploymentQuestion.community_employment_other_responsibilities_studying_details,
+  employment_other_responsibilities_volunteer_details:
+    EmploymentQuestion.community_employment_other_responsibilities_volunteer_details,
+  employment_other_responsibilities_other_details:
+    EmploymentQuestion.community_employment_other_responsibilities_other_details,
+  employment_education_changes_does_not_want_to_answer_details:
+    EmploymentQuestion.employment_changes_does_not_want_to_answer_details,
+  employment_education_changes_does_not_want_to_make_changes_details:
+    EmploymentQuestion.employment_changes_does_not_want_to_make_changes_details,
+  employment_education_changes_thinking_about_making_changes_details:
+    EmploymentQuestion.employment_changes_thinking_about_making_changes_details,
+  employment_education_changes_needs_help_to_make_changes_details:
+    EmploymentQuestion.employment_changes_needs_help_to_make_changes_details,
+  employment_education_changes_want_to_make_changes_details:
+    EmploymentQuestion.employment_changes_want_to_make_changes_details,
+  employment_education_changes_making_changes_details: EmploymentQuestion.employment_changes_making_changes_details,
+  employment_education_changes_made_changes_details: EmploymentQuestion.employment_changes_made_changes_details,
 
   // Drug Use
-  'how_often_used_last_six_months_%1': 'how_often_used_%1',
-  'how_often_used_last_six_months_%1_details': 'how_often_used_%1_details',
+  'how_often_used_last_six_months_%1': DrugUseQuestion.how_often_used_value,
+  'how_often_used_last_six_months_%1_details': DrugUseQuestion.how_often_used_details,
 
   // Finance
-  finance_income: 'community_finance_income',
-  finance_income_no_money_details: 'community_finance_income_no_money_details',
-  finance_income_other_details: 'community_finance_income_other_details',
+  finance_income: FinanceQuestion.community_finance_income,
+  finance_income_no_money_details: FinanceQuestion.community_finance_income_no_money_details,
+  finance_income_other_details: FinanceQuestion.community_finance_income_other_details,
 
   // Alcohol
-  alcohol_evidence_of_excess_drinking: 'community_alcohol_evidence_of_excess_drinking',
+  alcohol_evidence_of_excess_drinking: AlcoholQuestion.community_alcohol_evidence_of_excess_drinking,
 
   // Personal Relationships & Community
   personal_relationships_community_parental_responsibilities:
-    'community_personal_relationships_community_manage_parental_responsibilities',
+    PersonalQuestion.community_personal_relationships_community_manage_parental_responsibilities,
   personal_relationships_community_parental_responsibilities_yes_details:
-    'community_personal_relationships_community_manage_parental_responsibilities_yes_details',
+    PersonalQuestion.community_personal_relationships_community_manage_parental_responsibilities_yes_details,
   personal_relationships_community_parental_responsibilities_sometimes_details:
-    'community_personal_relationships_community_manage_parental_responsibilities_sometimes_details',
+    PersonalQuestion.community_personal_relationships_community_manage_parental_responsibilities_sometimes_details,
   personal_relationships_community_parental_responsibilities_no_details:
-    'community_personal_relationships_community_manage_parental_responsibilities_no_details',
-  personal_relationships_community_children_details: 'community_personal_relationships_community_children_details',
+    PersonalQuestion.community_personal_relationships_community_manage_parental_responsibilities_no_details,
+  personal_relationships_community_children_details:
+    PersonalQuestion.community_personal_relationships_community_children_details,
   personal_relationships_community_children_details_yes_children_living_with_pop_details:
-    'community_personal_relationships_community_children_details_yes_children_living_with_details',
+    PersonalQuestion.community_personal_relationships_community_children_details_yes_children_living_with_details,
   personal_relationships_community_children_details_yes_children_not_living_with_pop_details:
-    'community_personal_relationships_community_children_details_yes_children_not_living_with_details',
-  offence_analysis_victim_of_domestic_abuse_type: 'offence_analysis_victim_of_domestic_abuse_who_committed_abuse',
+    PersonalQuestion.community_personal_relationships_community_children_details_yes_children_not_living_with_details,
+  offence_analysis_victim_of_domestic_abuse_type:
+    PersonalQuestion.offence_analysis_victim_of_domestic_abuse_who_committed_abuse,
+
+  // Thinking behaviours and attitudes
+  thinking_behaviours_attitudes_peer_pressure_yes_details:
+    ThinkingQuestion.thinking_behaviours_attitudes_peer_pressure_significant_influence_details,
+  thinking_behaviours_attitudes_peer_pressure_no_details:
+    ThinkingQuestion.thinking_behaviours_attitudes_peer_pressure_no_significant_influence_details,
 
   // Offence
-  offence_weapon_details: 'offence_analysis_elements_weapon_details',
+  offence_weapon_details: OffenceQuestion.offence_analysis_elements_weapon_details,
 
   // Not in v2
   short_term_accommodation_end_date: undefined,
@@ -97,6 +132,8 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   employment_experience_positive_and_negative_details: undefined,
   employment_experience_mostly_positive_details: undefined,
   employment_experience_positive_details: undefined,
+  // TODO ACT-836 Special mapping case mapping
+  has_been_employed: undefined,
   education_professional_or_vocational_qualifications: undefined,
   education_professional_or_vocational_qualifications_yes_details: undefined,
   education_highest_level_completed: undefined,

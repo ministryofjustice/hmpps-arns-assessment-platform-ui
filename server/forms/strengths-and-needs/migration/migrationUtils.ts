@@ -3,6 +3,10 @@ import { v1toV2Mappings } from './migrationMappings'
 import { Option as EmploymentOption } from '../versions/v2.0/journeys/employment-and-education/constants/option'
 
 export function shouldMigrate(maxUpliftVersion: string, formVersion: string): boolean {
+  if (!maxUpliftVersion) {
+    return false
+  }
+
   // Separate versions into its parts:
   // e.g. v1.2.4 -> [1,2,4] and v1.2.5 -> [1,2,5]
   // Compare arrays with each other and see which one is newer

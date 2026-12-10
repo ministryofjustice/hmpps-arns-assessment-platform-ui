@@ -153,7 +153,7 @@ test.describe('Questions', () => {
           question: Question.thinking_behaviours_attitudes_offending_activities,
           value: Option.no_offending_activities,
         },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure_yes_details, value: '' },
+        { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
         { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
         { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
       ])
@@ -224,7 +224,7 @@ test.describe('Questions', () => {
           question: Question.thinking_behaviours_attitudes_offending_activities,
           value: Option.no_offending_activities,
         },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure_yes_details, value: '' },
+        { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
         { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
         { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
       ])
@@ -288,7 +288,7 @@ test.describe('Questions', () => {
           question: Question.thinking_behaviours_attitudes_offending_activities,
           value: Option.no_offending_activities,
         },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure_yes_details, value: '' },
+        { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
         { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
         { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
       ])
@@ -353,7 +353,7 @@ test.describe('Questions', () => {
           question: Question.thinking_behaviours_attitudes_offending_activities,
           value: Option.no_offending_activities,
         },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure_yes_details, value: '' },
+        { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
         { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
         { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
         { question: Question.thinking_behaviours_attitudes_risk_sexual_harm, value: CommonOption.yes },

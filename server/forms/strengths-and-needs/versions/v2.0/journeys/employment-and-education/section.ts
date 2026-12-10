@@ -161,6 +161,9 @@ const employmentHistory = question({
       {
         value: CommonOption.unknown,
         text: commonContentFor('option.UNKNOWN'),
+        reveals: optionalDetails({
+          code: Question.community_employment_history_unknown_details,
+        }),
       },
     ],
     validationMessage: contentFor('question.community_employment_history.validation'),
@@ -409,37 +412,37 @@ const changes = question({
       {
         value: CommonOption.made_changes,
         text: commonContentFor('option.MADE_CHANGES'),
-        reveals: optionalDetails({ code: Question.employment_education_changes_made_changes_details }),
+        reveals: optionalDetails({ code: Question.employment_changes_made_changes_details }),
       },
       {
         value: CommonOption.making_changes,
         text: commonContentFor('option.MAKING_CHANGES'),
-        reveals: optionalDetails({ code: Question.employment_education_changes_making_changes_details }),
+        reveals: optionalDetails({ code: Question.employment_changes_making_changes_details }),
       },
       {
         value: CommonOption.want_to_make_changes,
         text: commonContentFor('option.WANT_TO_MAKE_CHANGES'),
-        reveals: optionalDetails({ code: Question.employment_education_changes_want_to_make_changes_details }),
+        reveals: optionalDetails({ code: Question.employment_changes_want_to_make_changes_details }),
       },
       {
         value: CommonOption.needs_help_to_make_changes,
         text: commonContentFor('option.NEEDS_HELP_TO_MAKE_CHANGES'),
-        reveals: optionalDetails({ code: Question.employment_education_changes_needs_help_to_make_changes_details }),
+        reveals: optionalDetails({ code: Question.employment_changes_needs_help_to_make_changes_details }),
       },
       {
         value: CommonOption.thinking_about_making_changes,
         text: commonContentFor('option.THINKING_ABOUT_MAKING_CHANGES'),
-        reveals: optionalDetails({ code: Question.employment_education_changes_thinking_about_making_changes_details }),
+        reveals: optionalDetails({ code: Question.employment_changes_thinking_about_making_changes_details }),
       },
       {
         value: CommonOption.does_not_want_to_make_changes,
         text: commonContentFor('option.DOES_NOT_WANT_TO_MAKE_CHANGES'),
-        reveals: optionalDetails({ code: Question.employment_education_changes_does_not_want_to_make_changes_details }),
+        reveals: optionalDetails({ code: Question.employment_changes_does_not_want_to_make_changes_details }),
       },
       {
         value: CommonOption.does_not_want_to_answer,
         text: commonContentFor('option.DOES_NOT_WANT_TO_ANSWER'),
-        reveals: optionalDetails({ code: Question.employment_education_changes_does_not_want_to_answer_details }),
+        reveals: optionalDetails({ code: Question.employment_changes_does_not_want_to_answer_details }),
       },
       { divider: commonContentFor('or') },
       { value: CommonOption.not_present, text: commonContentFor('option.NOT_PRESENT', CaseData.Forename) },

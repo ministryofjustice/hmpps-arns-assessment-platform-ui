@@ -56,7 +56,7 @@ test.describe('Summary', () => {
           value: CommonOption.made_changes,
         },
         {
-          question: Question.employment_education_changes_made_changes_details,
+          question: Question.employment_changes_made_changes_details,
           value: details('Made changes details'),
         },
       ])
@@ -196,7 +196,7 @@ test.describe('Summary', () => {
           value: CommonOption.made_changes,
         },
         {
-          question: Question.employment_education_changes_made_changes_details,
+          question: Question.employment_changes_made_changes_details,
           value: details('Made changes details'),
         },
       ])
@@ -278,7 +278,7 @@ test.describe('Summary', () => {
           value: CommonOption.made_changes,
         },
         {
-          question: Question.employment_education_changes_made_changes_details,
+          question: Question.employment_changes_made_changes_details,
           value: details('Made changes details'),
         },
         {

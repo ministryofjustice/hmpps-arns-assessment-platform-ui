@@ -2,7 +2,7 @@ export const Question = {
   offence_analysis_description_of_offence: 'offence_analysis_description_of_offence',
   offence_analysis_elements: 'offence_analysis_elements',
   offence_analysis_elements_victim_targeted_details: 'offence_analysis_elements_victim_targeted_details',
-  offence_weapon_details: 'offence_weapon_details',
+  offence_analysis_elements_weapon_details: 'offence_analysis_elements_weapon_details',
   offence_analysis_reason: 'offence_analysis_reason',
   offence_analysis_motivations: 'offence_analysis_motivations',
   offence_analysis_motivations_other_details: 'offence_analysis_motivations_other_details',
