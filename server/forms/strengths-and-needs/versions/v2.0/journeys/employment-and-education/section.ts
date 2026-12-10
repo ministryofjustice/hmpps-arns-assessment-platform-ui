@@ -163,7 +163,6 @@ const employmentHistory = question({
         text: commonContentFor('option.UNKNOWN'),
         reveals: optionalDetails({
           code: Question.community_employment_history_unknown_details,
-          hint: contentFor('question.community_employment_history_unknown_details.hint'),
         }),
       },
     ],
