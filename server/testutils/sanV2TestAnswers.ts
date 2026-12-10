@@ -693,7 +693,8 @@ export const v1AnswersShort: Answer[] = [
   { question: 'no_accommodation_reason', value: 'ALCOHOL_PROBLEMS' },
 
   // Employment & Education
-  { question: 'has_been_employed', value: 'YES' },
+  // TODO ACT-836 Special mapping case mapping
+  // { question: 'has_been_employed', value: 'YES' },
   { question: 'employment_other_responsibilities', value: 'CARER' },
   { question: 'employment_history', value: 'PERIODS_OF_INSTABILITY' },
   { question: 'employment_history_stable_details', value: details('Employment history') },

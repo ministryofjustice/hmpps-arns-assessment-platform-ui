@@ -132,6 +132,8 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   employment_experience_positive_and_negative_details: undefined,
   employment_experience_mostly_positive_details: undefined,
   employment_experience_positive_details: undefined,
+  // TODO ACT-836 Special mapping case mapping
+  has_been_employed: undefined,
   education_professional_or_vocational_qualifications: undefined,
   education_professional_or_vocational_qualifications_yes_details: undefined,
   education_highest_level_completed: undefined,
