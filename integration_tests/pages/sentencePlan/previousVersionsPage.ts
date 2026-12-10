@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import SentencePlanPage from './sentencePlanPage'
+import { expectPlanAgreementUpdates } from '../../support/featureFlags'
 
 export default class PreviousVersionsPage extends SentencePlanPage {
   readonly pageHeading: Locator
@@ -10,12 +11,15 @@ export default class PreviousVersionsPage extends SentencePlanPage {
 
   readonly tableCaption: Locator
 
+  readonly returnToOasys: Locator
+
   private constructor(page: Page) {
     super(page)
     this.pageHeading = page.locator('h1')
     this.mainContent = page.getByTestId('main-form')
     this.table = page.locator('.previous-versions-table')
     this.tableCaption = this.table.locator('.govuk-table__caption--m')
+    this.returnToOasys = page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', { name: 'Return to OASys' })
   }
 
   static async verifyOnPage(page: Page): Promise<PreviousVersionsPage> {

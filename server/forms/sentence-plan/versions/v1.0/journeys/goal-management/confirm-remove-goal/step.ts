@@ -8,6 +8,7 @@ import {
   redirectUnlessGoalIsActiveOrFuture,
   redirectIfNoOtherActiveFutureOrAchievedGoal,
 } from '../../../guards'
+import { loadGoalCardStatus } from '../goalCardStatus'
 
 /**
  * Confirm remove goal page
@@ -40,6 +41,7 @@ export const removeGoalStep = step({
     redirectIfGoalNotFound('../../plan/overview'),
     redirectUnlessGoalIsActiveOrFuture('../../plan/overview'),
     redirectIfNoOtherActiveFutureOrAchievedGoal('../../plan/overview'),
+    loadGoalCardStatus(),
   ],
 
   onSubmission: [

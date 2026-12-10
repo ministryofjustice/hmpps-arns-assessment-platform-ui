@@ -93,12 +93,18 @@ export interface DerivedNote {
   createdAt: string
 }
 
+export interface GoalStatusInformation {
+  label: 'Added on' | 'Updated on' | 'Achieved on' | 'Removed on'
+  date: string
+}
+
 export interface DerivedGoal {
   uuid: string
   title: string
   status: string
   targetDate?: string
   statusDate: string
+  statusInformation?: GoalStatusInformation
   areaOfNeed: string
   areaOfNeedLabel: string
   relatedAreasOfNeed: string[]

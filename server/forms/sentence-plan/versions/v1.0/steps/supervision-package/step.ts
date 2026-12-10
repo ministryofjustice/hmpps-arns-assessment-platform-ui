@@ -15,9 +15,9 @@ export const supervisionPackageStep = step({
     locals: {
       headerPageHeading: 'Supervision package',
       buttons: {
-        showReturnToOasysButton: isOasysAccess,
         showCreateGoalButton: not(isReadOnlyAccess),
       },
+      showReturnToOasys: isOasysAccess,
     },
   },
   blocks: [supervisionPackageSection, supervisionPackageErrorMessage],

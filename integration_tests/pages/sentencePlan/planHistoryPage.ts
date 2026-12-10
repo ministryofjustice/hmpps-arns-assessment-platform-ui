@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import SentencePlanPage from './sentencePlanPage'
+import { expectPlanAgreementUpdates } from '../../support/featureFlags'
 
 export default class PlanHistoryPage extends SentencePlanPage {
   readonly pageHeading: Locator
@@ -14,6 +15,8 @@ export default class PlanHistoryPage extends SentencePlanPage {
 
   readonly goalSummaryCards: Locator
 
+  readonly returnToOasys: Locator
+
   private constructor(page: Page) {
     super(page)
     this.pageHeading = page.locator('h1')
@@ -22,6 +25,7 @@ export default class PlanHistoryPage extends SentencePlanPage {
     this.viewGoalLink = page.getByRole('link', { name: 'View goal' })
     this.createGoalButton = page.getByRole('button', { name: 'Create goal' })
     this.goalSummaryCards = this.mainContent.locator('[data-qa="goal-summary-card-history"]')
+    this.returnToOasys = page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', { name: 'Return to OASys' })
   }
 
   static async verifyOnPage(page: Page): Promise<PlanHistoryPage> {

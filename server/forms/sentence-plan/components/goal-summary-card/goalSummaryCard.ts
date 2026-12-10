@@ -90,6 +90,9 @@ export interface GoalSummaryCardProps extends BasicBlockProps {
   /** Date the goal status changed (for achieved/removed goals) */
   statusDate?: ResolvableString
 
+  /** Latest lifecycle status information, shown when the feature is enabled */
+  statusInformation?: ResolvableString
+
   /** Main area of need label for the goal */
   areaOfNeed: ResolvableString
 
@@ -192,6 +195,7 @@ function buildParams(props: ResolvedPropsOf<GoalSummaryCardBlock>) {
     goalUuid: props.goalUuid,
     targetDate: props.targetDate,
     statusDate: props.statusDate,
+    statusInformation: props.statusInformation,
     areaOfNeed: props.areaOfNeed,
     relatedAreasText,
     steps,

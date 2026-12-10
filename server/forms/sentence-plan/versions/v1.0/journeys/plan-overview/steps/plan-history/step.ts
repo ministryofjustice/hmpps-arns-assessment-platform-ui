@@ -17,8 +17,8 @@ export const planHistoryStep = step({
       headerPageHeading: 'Plan history',
       buttons: {
         showCreateGoalButton: not(isReadOnlyAccess),
-        showReturnToOasysButton: isOasysAccess,
       },
+      showReturnToOasys: isOasysAccess,
     },
   },
   blocks: [subtitleText, agreementHistory],
