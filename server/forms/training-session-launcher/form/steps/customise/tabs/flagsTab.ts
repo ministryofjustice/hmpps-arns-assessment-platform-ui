@@ -126,6 +126,19 @@ export const flagsTabContent = [
         text: 'Tiering Assessment Private Beta',
         hint: 'Enables Tiering Assessment Private Beta features',
       },
+      {
+        value: 'SAN_PATHWAY',
+        text: 'SAN Pathway',
+        hint: 'Also turns on SAN Private Beta',
+        block: GovUKSelectInput({
+          code: 'sanAssessmentType',
+          label: 'Set the SAN pathway',
+          items: [
+            { value: 'COMMUNITY', text: 'Community' },
+            { value: 'CUSTODY', text: 'Custody' },
+          ],
+        }),
+      },
     ],
   }),
 ]

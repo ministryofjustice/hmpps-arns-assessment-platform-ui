@@ -124,6 +124,7 @@ const flagHandlers: Record<TrainingScenarioFlag, FlagHandler> = {
       },
     },
   },
+  SAN_PATHWAY: {},
 }
 
 /**
