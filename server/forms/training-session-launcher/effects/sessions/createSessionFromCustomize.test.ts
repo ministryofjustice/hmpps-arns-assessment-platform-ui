@@ -57,4 +57,22 @@ describe('createSessionFromCustomize', () => {
       }),
     ])
   })
+
+  it('should turn on SAN Private Beta when SAN Pathway is selected', async () => {
+    givenAnswers({ scenarioName: 'Custody', flags: ['SAN_PATHWAY'] })
+
+    await createSessionFromCustomize(deps)(context)
+
+    const session = jest.mocked(createInCoordinatorAndUpdatePreferences).mock.calls[0][2] as Session
+    expect(session.flags).toEqual(['SAN_PATHWAY', 'SAN_BETA'])
+  })
+
+  it('should not add SAN Private Beta twice when both flags are selected', async () => {
+    givenAnswers({ scenarioName: 'Custody', flags: ['SAN_BETA', 'SAN_PATHWAY'] })
+
+    await createSessionFromCustomize(deps)(context)
+
+    const session = jest.mocked(createInCoordinatorAndUpdatePreferences).mock.calls[0][2] as Session
+    expect(session.flags).toEqual(['SAN_BETA', 'SAN_PATHWAY'])
+  })
 })
