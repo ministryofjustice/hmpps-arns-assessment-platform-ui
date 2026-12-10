@@ -9,3 +9,4 @@ export type TrainingScenarioFlag =
   | 'MAX_UPLIFT_VERSION'
   | 'SAN_FORM_VERSION'
   | 'OASYS_DATA'
+  | 'SAN_PATHWAY'

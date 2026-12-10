@@ -95,6 +95,11 @@ export const scenarioFieldSchema = {
     group: 'subject',
     randomize: () => null,
   },
+  sanAssessmentType: {
+    label: 'SAN Assessment Type',
+    group: 'subject',
+    randomize: () => null,
+  },
   oasysData: {
     label: 'OASys data',
     group: 'subject',

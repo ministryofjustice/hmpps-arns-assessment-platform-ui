@@ -37,6 +37,8 @@ export function buildCoordinatorRequest(session: Session): OasysCreateRequest {
     },
     newPeriodOfSupervision: 'N',
     oasysData: values.oasysData,
+    sanAssessmentType:
+      flags.includes('SAN_PATHWAY') && values.sanAssessmentType ? values.sanAssessmentType : 'COMMUNITY',
   }
 
   return applyCreateSessionModifiers(flags, baseRequest)

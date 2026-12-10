@@ -28,7 +28,11 @@ function collectSessionData(context: TrainingSessionLauncherContext): {
 } {
   // The Customise step requires a scenario name before this effect runs
   const scenarioName = context.getAnswer('scenarioName')
-  const flags = context.getAnswer('flags') ?? []
+  const selectedFlags: TrainingScenarioFlag[] = context.getAnswer('flags') ?? []
+  const flags =
+    selectedFlags.includes('SAN_PATHWAY') && !selectedFlags.includes('SAN_BETA')
+      ? [...selectedFlags, 'SAN_BETA' as const]
+      : selectedFlags
 
   const values: Partial<ScenarioValues> = {}
 
