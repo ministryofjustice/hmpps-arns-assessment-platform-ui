@@ -19,6 +19,13 @@ const answersList: Record<string, Values> = {
   },
 }
 
+const answersDefaultValue: Record<string, Values> = {
+  [Question.thinking_behaviours_attitudes_risk_sexual_harm]: {
+    type: 'Single',
+    value: CommonOption.no,
+  },
+}
+
 jest.mock('../assessment/pendingCommands', () => ({
   queueCommands: jest.fn(),
 }))
@@ -38,52 +45,23 @@ const setup = (answers?: Record<string, Values>, maxUpliftVersion?: string, form
 }
 
 describe('Should migrate version check', () => {
-  it('should not migrate if maxUpliftVersion is older than formVersion', async () => {
-    const { context } = setup(answersList, 'v1.0', 'v2.0')
+  test.each([
+    { answers: answersList, maxUpliftVersion: 'v1.0', formVersion: 'v2.0' },
+    { answers: answersList, maxUpliftVersion: 'v2.0', formVersion: 'v3.0' },
+    { answers: answersList, maxUpliftVersion: 'v1.0', formVersion: 'v1.0' },
+    { answers: answersList, maxUpliftVersion: null, formVersion: 'v2.0' },
+    { answers: answersList, maxUpliftVersion: undefined, formVersion: 'v2.0' },
+    { answers: answersList, maxUpliftVersion: '', formVersion: 'v2.0' },
+    { answers: {}, maxUpliftVersion: 'v1.0', formVersion: 'v2.0' },
+    { answers: answersDefaultValue, maxUpliftVersion: 'v1.0', formVersion: 'v2.0' },
+  ])(
+    'commands should not be executed when answers are $answers and maxUpliftVersion is $maxUpliftVersion and formVersion is $formVersion',
+    async ({ answers, maxUpliftVersion, formVersion }) => {
+      const { context } = setup(answers, maxUpliftVersion, formVersion)
 
-    await runMigration()(context)
+      await runMigration()(context)
 
-    expect(queueCommands).not.toHaveBeenCalled()
-  })
-  it('should not migrate if maxUpliftVersion is equal to formVersion', async () => {
-    const { context } = setup(answersList, 'v2.0', 'v2.0')
-
-    await runMigration()(context)
-
-    expect(queueCommands).not.toHaveBeenCalled()
-  })
-  it('should not migrate if maxUpliftVersion is null', async () => {
-    const { context } = setup(answersList, undefined, 'v1.0')
-
-    await runMigration()(context)
-
-    expect(queueCommands).not.toHaveBeenCalled()
-  })
-  it('should not migrate if answers are empty', async () => {
-    const { context } = setup({}, 'v2.0', 'v1.0')
-
-    await runMigration()(context)
-
-    expect(queueCommands).not.toHaveBeenCalled()
-  })
-  it('should not migrate if answers only have thinking_behaviours_attitudes_risk_sexual_harm', async () => {
-    const answer: Record<string, Values> = {
-      [Question.thinking_behaviours_attitudes_risk_sexual_harm]: {
-        type: 'Single',
-        value: CommonOption.no,
-      },
-    }
-    const { context } = setup(answer, 'v2.0', 'v1.0')
-
-    await runMigration()(context)
-
-    expect(queueCommands).not.toHaveBeenCalled()
-  })
-  it('should not migrate if version does not exist for migration', async () => {
-    const { context } = setup(undefined, 'v2.0', 'v3.0')
-
-    await runMigration()(context)
-
-    expect(queueCommands).not.toHaveBeenCalled()
-  })
+      expect(queueCommands).not.toHaveBeenCalled()
+    },
+  )
 })

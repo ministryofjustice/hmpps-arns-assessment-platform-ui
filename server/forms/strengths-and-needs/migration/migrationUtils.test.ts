@@ -21,39 +21,24 @@ import { v1Answers } from '../../../testutils/sanV2TestAnswers'
 
 describe('Migration utils', () => {
   describe('Should migrate version check', () => {
-    it('should return true if maxUpliftVersion is newer than current form version', () => {
-      // Arrange
-      const maxUpliftVersion = 'v2.0'
-      const formVersion = 'v1.0'
+    test.each([
+      { maxUpliftVersion: 'v2.0', formVersion: 'v1.0', expected: true },
+      { maxUpliftVersion: 'v1.0', formVersion: 'v2.0', expected: false },
+      { maxUpliftVersion: 'v1.0', formVersion: 'v1.0', expected: false },
+      { maxUpliftVersion: undefined, formVersion: 'v2.0', expected: false },
+      { maxUpliftVersion: null, formVersion: 'v2.0', expected: false },
+      { maxUpliftVersion: '', formVersion: 'v2.0', expected: false },
+    ])(
+      'should return $expected when maxUpliftVersion is $maxUpliftVersion and formVersion is $formVersion',
+      ({ maxUpliftVersion, formVersion, expected }) => {
+        // Act
 
-      // Act
-      const result: boolean = shouldMigrate(maxUpliftVersion, formVersion)
+        const result: boolean = shouldMigrate(maxUpliftVersion, formVersion)
 
-      // Assert
-      expect(result).toBeTruthy()
-    })
-    it('should return false if maxUpliftVersion is older than current formVersion', () => {
-      // Arrange
-      const maxUpliftVersion = 'v1.0'
-      const formVersion = 'v2.0'
-
-      // Act
-      const result: boolean = shouldMigrate(maxUpliftVersion, formVersion)
-
-      // Assert
-      expect(result).toBeFalsy()
-    })
-    it('should return false if maxUpliftVersion is equal current formVersion', () => {
-      // Arrange
-      const maxUpliftVersion = 'v1.0'
-      const formVersion = 'v1.0'
-
-      // Act
-      const result: boolean = shouldMigrate(maxUpliftVersion, formVersion)
-
-      // Assert
-      expect(result).toBeFalsy()
-    })
+        // Assert
+        expect(result).toEqual(expected)
+      },
+    )
   })
   describe('Migrate answers', () => {
     it('Should migrate v1 answers to v2', () => {
