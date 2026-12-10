@@ -47,7 +47,7 @@ down: ## Stops and removes all containers in the project.
 	docker compose down
 
 test: ## Runs the unit test suite.
-	docker compose exec ${SERVICE_NAME} npm run test -- server/forms/strengths-and-needs/effects/migration/runMigration.test.ts
+	docker compose exec ${SERVICE_NAME} npm run test
 
 e2e: ## Run Playwright tests locally (dev environment must be running).
 	npx playwright test --reporter=list
