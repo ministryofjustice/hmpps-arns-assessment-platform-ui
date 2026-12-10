@@ -19,8 +19,8 @@ import { test } from '../../fixtures'
  * Page order:
  *   1. finance-income        → "Where does [Name] currently get their money from?"
  *   2. community-finance-income-friends-family (conditional: when family_or_friends income selected)
- *                            → "Is [Name] over reliant on family or friends for money?"
- *   3. finance-concerns      → "Does [Name] have any financial issues or worries?"
+ *                            → "Is [Name] over-reliant on family or friends for money?"
+ *   3. finance-concerns      → "Is there anything about [Name]'s financial situation that may need further assessment?"
  *   4. finance-money-management (conditional: when finance_concerns = yes)
  *                            → "How good is [Name] at managing their money?"
  *   5. finance-debt          → "Is [Name] affected by debt?" (radio, not checkbox)

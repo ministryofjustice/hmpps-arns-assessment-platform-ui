@@ -56,7 +56,7 @@ test.describe('Validation', () => {
 
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, 'finance-concerns')
 
-    const financesPage = await FinancesPage.verifyOnPage(page, 'financial issues or worries')
+    const financesPage = await FinancesPage.verifyOnPage(page, 'financial situation')
 
     const { questions } = financesPage
 
@@ -67,7 +67,7 @@ test.describe('Validation', () => {
         - list:
           - /children: equal
           - listitem:
-            - link "Select if they have any financial issues or worries":
+            - link "Select if there is anything about their financial situation that may need further assessment":
               - /url: "#finance_concerns"
     `)
 
@@ -75,7 +75,7 @@ test.describe('Validation', () => {
     await expect(questions.finance_concerns.input).toBeFocused()
   })
 
-  test('validation: over reliant on family or friends page requires a selection', async ({
+  test('validation: over-reliant on family or friends page requires a selection', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -98,7 +98,7 @@ test.describe('Validation', () => {
       'community-finance-income-friends-family',
     )
 
-    const financesPage = await FinancesPage.verifyOnPage(page, 'over reliant on family or friends')
+    const financesPage = await FinancesPage.verifyOnPage(page, 'over-reliant on family or friends')
 
     const { questions } = financesPage
 
@@ -109,7 +109,7 @@ test.describe('Validation', () => {
         - list:
           - /children: equal
           - listitem:
-            - link "Select if they are over reliant on family or friends for money":
+            - link "Select if they are over-reliant on family or friends for money":
               - /url: "#community_finance_income_friends_family"
     `)
 
@@ -117,7 +117,7 @@ test.describe('Validation', () => {
     await expect(questions.community_finance_income_friends_family.input).toBeFocused()
   })
 
-  test('validation: over reliant on family or friends requires details when Yes is selected', async ({
+  test('over reliant details are optional when Yes is selected', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -143,17 +143,12 @@ test.describe('Validation', () => {
     const financesPage = new FinancesPage(page)
     const overReliant = financesPage.questions.community_finance_income_friends_family
     await overReliant.option(CommonOption.yes).check()
+    await expect(financesPage.mainForm).toContainText('Give details (optional)')
+    await expect(financesPage.mainForm).toContainText(
+      'Include who supports them, how often support is provided and why it is needed.',
+    )
     await financesPage.saveAndContinue.click()
-
-    await expect(financesPage.alert).toMatchAriaSnapshot(`
-      - alert:
-        - heading "There is a problem" [level=2]
-        - list:
-          - /children: equal
-          - listitem:
-            - link "Give details on how they are over reliant on family or friends for money":
-              - /url: "#community_finance_income_friends_family_yes_details"
-    `)
+    await expect(page).toHaveURL(new RegExp(Step.finance_concerns.path))
   })
 
   test('validation: money management page requires answers to both questions', async ({

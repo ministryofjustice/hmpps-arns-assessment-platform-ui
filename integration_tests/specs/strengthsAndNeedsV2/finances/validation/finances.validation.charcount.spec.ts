@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test'
 import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/step'
 import { CommonOption } from '@server/forms/strengths-and-needs/versions/v2.0/constants/commonOption'
 import { Option } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/finance/constants/option'
@@ -15,9 +16,9 @@ import { changeOptions, finances } from '../../sanUtils'
  * Pages are now split across multiple steps (no longer a single /finance step):
  *   finance-income        → income (with family_or_friends details) + income_other_details
  *   community-finance-income-friends-family → over reliant (with yes_details)
- *   finance-concerns      → financial concerns (no_details optional)
- *   finance-money-management → money management (details per option) + debt question
- *   finance-debt          → type of debt details (debt_to_others, formal_debt)
+ *   finance-concerns      → financial assessment (optional No details field)
+ *   finance-money-management → money management (details per tagged option) + debt question
+ *   finance-debt          → type of debt (details per option)
  *   finance-changes       → changes (details per option)
  *   finance-summary       → practitioner analysis
  */
@@ -84,7 +85,10 @@ test.describe('Finances character counts', () => {
     await expectTheLimitsOnThePage(financesPage)
   })
 
-  test('finance-concerns: no details (optional)', async ({ page, openSection }) => {
+  test('finance-concerns: No displays the further-assessment hint and optional details field', async ({
+    page,
+    openSection,
+  }) => {
     const section = await openSection(finances, answers, userSubmittedSteps)
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
@@ -92,11 +96,13 @@ test.describe('Finances character counts', () => {
 
     await questions.finance_concerns.option(CommonOption.no).check()
 
+    await expect(financesPage.mainForm).toContainText('You will not see any further finance questions.')
+    await expect(questions.finance_concerns_no_details.input).toBeVisible()
     await expectTheLimitsOnThePage(financesPage)
   })
 
   // a test per option, because each one reveals its own details field
-  for (const option of [Option.good, Option.fairly_good, Option.fairly_bad, Option.bad]) {
+  for (const option of [Option.good, Option.fairly_good, Option.fairly_bad]) {
     test(`finance-money-management: money management ${option}`, async ({ page, openSection }) => {
       const section = await openSection(finances, answers, userSubmittedSteps)
       const financesPage = new FinancesPage(page)
@@ -132,10 +138,7 @@ test.describe('Finances character counts', () => {
     await expectTheLimitsOnThePage(financesPage)
   })
 
-  test("finance-debt: type of debt — someone else's (debt_to_others and formal_debt)", async ({
-    page,
-    openSection,
-  }) => {
+  test("finance-debt: someone else's type of debt details", async ({ page, openSection }) => {
     const someoneElsesDebtAnswers = answers.map(answer =>
       answer.question === Question.finance_debt ? { ...answer, value: Option.yes_someone_elses_debt } : answer,
     )
@@ -144,8 +147,8 @@ test.describe('Finances character counts', () => {
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_debt.path}`)
 
-    await questions.yes_someone_elses_type_of_debt.option(Option.debt_to_others).check()
-    await questions.yes_someone_elses_type_of_debt.option(Option.formal_debt).check()
+    await questions.yes_type_of_debt.option(Option.debt_to_others).check()
+    await questions.yes_type_of_debt.option(Option.formal_debt).check()
 
     await expectTheLimitsOnThePage(financesPage)
   })

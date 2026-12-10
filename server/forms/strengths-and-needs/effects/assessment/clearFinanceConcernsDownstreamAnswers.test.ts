@@ -9,7 +9,6 @@ const downstreamAnswers = [
   Question.finance_money_management_good_details,
   Question.finance_money_management_fairly_good_details,
   Question.finance_money_management_fairly_bad_details,
-  Question.finance_money_management_bad_details,
   Question.finance_debt,
   Question.finance_debt_unknown_details,
   Question.yes_type_of_debt,
