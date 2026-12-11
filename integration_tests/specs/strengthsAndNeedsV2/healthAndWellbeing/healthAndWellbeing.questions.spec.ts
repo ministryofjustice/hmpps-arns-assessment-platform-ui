@@ -21,7 +21,10 @@ test.describe('Questions', () => {
 
     await HealthAndWellbeingPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
-    const healthAndWellbeingPage = await HealthAndWellbeingPage.verifyOnPage(page, 'any physical health conditions')
+    const healthAndWellbeingPage = await HealthAndWellbeingPage.verifyOnPage(
+      page,
+      'Does Test have any physical health conditions?',
+    )
 
     await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.healthAndWellbeing))
 
@@ -35,13 +38,13 @@ test.describe('Questions', () => {
           - radio "Unknown"
           - text: Unknown
         - group "Does Test have any mental health conditions?":
-          - text: "Does Test have any mental health conditions?"
+          - text: Does Test have any mental health conditions? Include diagnosed and self-reported mental health conditions.
           - radio "Yes"
           - text: "Yes"
           - radio "No"
           - text: "No"
           - radio "Unknown"
-          - text: "Unknown"
+          - text: Unknown
         - button "Save and continue"
     `)
   })
@@ -54,7 +57,7 @@ test.describe('Questions', () => {
       .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.yes },
         { question: Question.health_wellbeing_physical_health_condition_yes_details, value: '' },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([Step.health_wellbeing_status.code, Step.health_wellbeing_details.code])
       .save()
@@ -83,50 +86,52 @@ test.describe('Questions', () => {
         - text: In the past and diagnosed or documented
         - radio "Undiagnosed, self reported or waiting for a consultation"
         - text: Undiagnosed, self reported or waiting for a consultation
-      - group "Is Test currently having psychiatric treatment?":
-        - text: Is Test currently having psychiatric treatment?
+        - radio "No"
+        - text: "No"
+      - group "Is Test currently having, or waiting for, psychiatric treatment?":
+        - text: Is Test currently having, or waiting for, psychiatric treatment?
         - radio "Yes"
         - text: "Yes"
-        - radio "Pending treatment"
-        - text: Pending treatment
         - radio "No"
         - text: "No"
         - radio "Unknown"
         - text: Unknown
-      - group "Does Test have any conditions or disabilities that impact their ability to learn? (optional)":
-        - text: Does Test have any conditions or disabilities that impact their ability to learn? (optional) This refers to both learning disabilities (reduced intellectual ability) and learning difficulties (such as dyslexia or ADHD).
-        - radio "Yes, their ability to learn is significantly impacted"
-        - text: Yes, their ability to learn is significantly impacted
-        - radio "Yes, their ability to learn is slightly impacted"
-        - text: Yes, their ability to learn is slightly impacted
-        - radio "No, they do not have any conditions or disabilities that impact their ability to learn"
-        - text: No, they do not have any conditions or disabilities that impact their ability to learn
+      - group "Does Test have any conditions that affect how they learn, understand or process information?":
+        - text: Does Test have any conditions that affect how they learn, understand or process information? This includes learning disabilities, learning difficulties, neurodivergent conditions (such as ADHD, autism or dyslexia), acquired brain injury and other illnesses affecting the brain.
+        - radio "Yes, significantly impacted"
+        - text: Yes, significantly impacted
+        - radio "Yes, somewhat impacted"
+        - text: Yes, somewhat impacted
+        - radio "No"
+        - text: "No"
+        - radio "Unknown"
+        - text: Unknown
       - group "Is Test able to cope with day-to-day life?":
         - text: Is Test able to cope with day-to-day life?
         - radio "Yes, able to cope well"
-        - text: Yes, able to cope well
-        - radio "Has some difficulties coping"
-        - text: Has some difficulties coping
+        - text: Yes, able to cope well Their day-to-day life is not significantly affected by stress, worries or emotional difficulties.
+        - radio "Sometimes unable to cope"
+        - text: Sometimes unable to cope Their day-to-day life is sometimes affected by stress, worries or emotional difficulties.
         - radio "Not able to cope"
-        - text: Not able to cope
+        - text: Not able to cope Their day-to-day life is significantly affected by stress, worries or emotional difficulties.
       - group "Is Test affected by gambling?":
-        - text: Is Test affected by gambling? Select all that apply.
+        - text: Is Test affected by gambling? Consider any impact on their health, wellbeing, relationships, finances or day-to-day life. Select all that apply.
         - checkbox "Yes, their own gambling"
         - text: Yes, their own gambling
         - checkbox "Yes, someone else’s gambling"
-        - text: Yes, someone else’s gambling or
-        - checkbox "No"
-        - text: "No"
+        - text: Yes, someone else’s gambling
+        - checkbox "No, not affected by gambling"
+        - text: No, not affected by gambling
         - checkbox "Unknown"
         - text: Unknown
-      - group "What is Test's attitude towards themselves?":
-        - text: What is Test's attitude towards themselves?
-        - radio "Positive and reasonably happy"
-        - text: Positive and reasonably happy
-        - radio "There are some aspects they would like to change or do not like"
-        - text: There are some aspects they would like to change or do not like
-        - radio "Negative self-image and unhappy"
-        - text: Negative self-image and unhappy This includes if they have an overly positive or unrealistic self-image which in reality is not true.
+      - group "How would you describe how Test sees themselves?":
+        - text: How would you describe how Test sees themselves?
+        - radio "Generally positive and realistic"
+        - text: Generally positive and realistic Reasonably happy with themselves and their self-image is based on normal social values.
+        - radio "Some negative or unhealthy views of themselves"
+        - text: Some negative or unhealthy views of themselves Dislikes or would like to change some parts of themselves or gets some self-worth from unhealthy or antisocial values.
+        - radio "Negative or unrealistic"
+        - text: Negative or unrealistic Has a very negative view of themselves, a view of themselves that is not based on reality or an inflated self-worth based on unhealthy or antisocial values.
       - group "Has Test ever self-harmed?":
         - text: Has Test ever self-harmed? Consider what factors or circumstances are associated and if it’s recurring.
         - radio "Yes"
@@ -143,6 +148,83 @@ test.describe('Questions', () => {
     `)
   })
 
+  test('shows optional details only for the first three mental health condition options', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+    await strengthsAndNeedsBuilder
+      .extend(sanAssessmentId)
+      .withAnswers([
+        { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
+      ])
+      .withUserSubmittedSteps([Step.health_wellbeing_status.code, Step.health_wellbeing_details.code])
+      .save()
+
+    await HealthAndWellbeingPage.navigateTo(
+      page,
+      handoverLink,
+      baseURL,
+      sanAssessmentId,
+      Step.health_wellbeing_details.path,
+    )
+
+    const healthAndWellbeingPage = new HealthAndWellbeingPage(page)
+    const detailsByOption = [
+      {
+        option: Option.yes_ongoing_severe,
+        detailsCode: Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details,
+      },
+      {
+        option: Option.yes_ongoing,
+        detailsCode: Question.health_wellbeing_mental_health_condition_yes_ongoing_details,
+      },
+      {
+        option: Option.yes_in_the_past,
+        detailsCode: Question.health_wellbeing_mental_health_condition_yes_in_the_past_details,
+      },
+    ] as const
+
+    const verifyDetailsForOption = async ({ option, detailsCode }: (typeof detailsByOption)[number]) => {
+      await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition_description.option(option).check()
+
+      const detailsField = page.locator(`#${detailsCode}`)
+      await expect(detailsField).toBeVisible()
+      await expect(page.locator(`label[for="${detailsCode}"]`)).toHaveText('Give details (optional)')
+      await expect(page.locator(`#${detailsCode}-hint`)).toHaveText(
+        'Include details of the condition, duration and any prescribed medication or treatment.',
+      )
+      await expect(page.locator('[data-maxlength]').filter({ has: detailsField })).toHaveAttribute(
+        'data-maxlength',
+        '2000',
+      )
+    }
+
+    await detailsByOption.reduce(
+      (sequence, details) => sequence.then(() => verifyDetailsForOption(details)),
+      Promise.resolve(),
+    )
+
+    await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition_description
+      .option(Option.undiagnosed)
+      .check()
+    await expect(
+      page.locator(`#${Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details}`),
+    ).toBeHidden()
+
+    await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition_description
+      .option(CommonOption.no)
+      .check()
+    await expect(
+      page.locator(`#${Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details}`),
+    ).toBeHidden()
+  })
+
   test('shows no physical mental health questions', async ({
     page,
     createSession,
@@ -155,7 +237,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.no },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.no },
       ])
       .withUserSubmittedSteps([Step.health_wellbeing_status.code, Step.health_wellbeing_details.code])
       .save()
@@ -170,14 +252,14 @@ test.describe('Questions', () => {
 
     const healthAndWellbeingPage = await HealthAndWellbeingPage.verifyOnPage(
       page,
-      'Does Test have any conditions or disabilities that impact their ability to learn? (optional)',
+      'Does Test have any conditions that affect how they learn, understand or process information?',
     )
 
     await expect(healthAndWellbeingPage.mainForm).toMatchAriaSnapshot(`
-      - group "Does Test have any conditions or disabilities that impact their ability to learn? (optional)"
+      - group "Does Test have any conditions that affect how they learn, understand or process information?"
       - group "Is Test able to cope with day-to-day life?"
       - group "Is Test affected by gambling?"
-      - group "What is Test's attitude towards themselves?"
+      - group "How would you describe how Test sees themselves?"
       - group "Has Test ever self-harmed?"
       - group "Has Test ever attempted suicide or had suicidal thoughts?"
       - button "Save and continue"
@@ -192,8 +274,8 @@ test.describe('Questions', () => {
       .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.yes },
         { question: Question.health_wellbeing_physical_health_condition_yes_details, value: 'Some details' },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
-        { question: Question.health_wellbeing_mental_health_condition, value: Option.yes_ongoing_severe },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
+        { question: Question.health_wellbeing_mental_health_condition_description, value: Option.yes_ongoing_severe },
         {
           question: Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details,
           value: 'Some details',
@@ -201,7 +283,7 @@ test.describe('Questions', () => {
         { question: Question.health_wellbeing_psychiatric_treatment, value: CommonOption.yes },
         { question: Question.health_wellbeing_learning_difficulties, value: Option.yes_significant_difficulties },
         {
-          question: Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details,
+          question: Question.health_wellbeing_learning_difficulties_significantly_details,
           value: 'Some details',
         },
         { question: Question.health_wellbeing_coping_day_to_day_life, value: CommonOption.yes },
