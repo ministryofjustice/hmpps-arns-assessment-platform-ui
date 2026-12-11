@@ -45,16 +45,20 @@
                 <dd>{{ person.dateOfBirth | formatSimpleDate }}</dd>
               </div>
             </dl>
-            {% if not hidePreviousVersions or buttons.showReturnToOasysLink %}
+
+            {% set showNewReturnToOasysLink = showReturnToOasys and data.featureFlags.planAgreementUpdatesEnabled %}
+            {% set showOldReturnToOasysButton = showReturnToOasys and not data.featureFlags.planAgreementUpdatesEnabled %}
+
+            {% if not hidePreviousVersions or showNewReturnToOasysLink %}
               <div class ="plan-header__subject-details__navigation-links" >
-                {% if buttons.showReturnToOasysLink %}
+                {% if showNewReturnToOasysLink %}
                   <a href="{{ data.sessionDetails.oasysRedirectUrl }}"
                      class="govuk-link--no-visited-state govuk-!-display-none-print"
                      data-ai-id="return-to-oasys-link">
                     Return to OASys
                   </a>
                 {% endif %}
-                {% if not hidePreviousVersions and buttons.showReturnToOasysLink %}
+                {% if not hidePreviousVersions and showNewReturnToOasysLink %}
                   <span class="plan-header__subject-details__navigation-separator govuk-!-display-none-print" aria-hidden="true"></span>
                 {% endif %}
                 {% if not hidePreviousVersions %}
@@ -85,7 +89,7 @@
         </div>
       {% endif %}
 
-      {% set hasButtons = buttons.showPrintAllGoalsButton or buttons.showExportAsPdfButton or buttons.showPrintButton or buttons.showReturnToOasysButton or buttons.showCreateGoalButton or buttons.showAgreePlanButton %}
+      {% set hasButtons = buttons.showPrintAllGoalsButton or buttons.showExportAsPdfButton or buttons.showPrintButton or showOldReturnToOasysButton or buttons.showCreateGoalButton or buttons.showAgreePlanButton %}
       {% if headerPageHeading or hasButtons %}
         <div class="plan-header__header-actions">
           <div class="moj-page-header-actions">
@@ -129,7 +133,7 @@
                       }
                     }) }}
                   {% endif %}
-                  {% if buttons.showReturnToOasysButton %}
+                  {% if showOldReturnToOasysButton %}
                     {{ govukButton({
                       text: 'Return to OASys',
                       href: data.sessionDetails.oasysRedirectUrl,

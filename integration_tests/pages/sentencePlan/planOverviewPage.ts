@@ -47,6 +47,8 @@ export default class PlanOverviewPage extends SentencePlanPage {
 
   readonly planLastUpdatedMessage: Locator
 
+  readonly returnToOasys: Locator
+
   private constructor(page: Page) {
     super(page)
     this.pageHeading = page.locator('h1')
@@ -65,6 +67,7 @@ export default class PlanOverviewPage extends SentencePlanPage {
       exact: true,
     })
     this.printAllGoalsButton = page.getByRole('button', { name: 'Print all goals' })
+    this.returnToOasys = page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', { name: 'Return to OASys' })
     this.header = page.getByTestId('plan-header')
     this.footer = page.locator('footer')
     this.banner = page.getByTestId('hmpps-header')

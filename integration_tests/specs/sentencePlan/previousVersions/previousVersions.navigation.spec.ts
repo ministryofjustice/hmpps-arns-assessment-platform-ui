@@ -17,7 +17,7 @@ test.describe('Previous Versions - Navigation', () => {
     // Click the link
     await viewPreviousVersionsLinkOn(page).click()
 
-    // Verify we're on the plan history page
+    // Verify we're on the previous versions page
     await expect(page).toHaveURL(/previous-versions/)
     await expect(viewPreviousVersionsLinkOn(page)).toHaveCount(0)
 
@@ -31,5 +31,8 @@ test.describe('Previous Versions - Navigation', () => {
 
     // Verify no previous versions tables are shown
     await expect(previousVersionsPage.table).toHaveCount(0)
+
+    // Verify Return to OASys link is visible
+    await expect(previousVersionsPage.returnToOasys).toBeVisible()
   })
 })

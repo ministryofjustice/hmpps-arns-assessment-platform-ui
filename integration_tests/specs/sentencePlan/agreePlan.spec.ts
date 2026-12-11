@@ -259,7 +259,7 @@ test.describe('Plan agreement journey', () => {
       if (expectPlanAgreementUpdates) {
         await expect(agreePlanPage.agreementQuestionLegend).toHaveText(agreementPageTitle)
         const header = page.getByTestId('plan-header')
-        await expect(header.getByRole('link', { name: 'Return to OASys' })).toBeVisible()
+        await expect(header.getByRole('link', { name: 'Return to OASys' })).toHaveCount(0)
         await expect(header.getByRole('link', { name: 'View previous versions' })).toBeVisible()
       }
 
@@ -351,7 +351,7 @@ test.describe('Plan agreement journey', () => {
   test.describe('updated draft plan overview', () => {
     test.skip(!expectPlanAgreementUpdates, 'Requires the plan agreement updates flag')
 
-    test('displays OASys navigation and a secondary Confirm plan button', async ({ page, openSentencePlan }) => {
+    test('displays a secondary Confirm plan button', async ({ page, openSentencePlan }) => {
       await openSentencePlan()
       const overview = await PlanOverviewPage.verifyOnPage(page)
       await expect(overview.header.getByRole('link', { name: 'Return to OASys' })).toBeVisible()

@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test'
 import { test, TargetService } from '../../../support/fixtures'
 import { navigateToPlanOverviewViaMpop, sentencePlanV1URLs } from '../sentencePlanUtils'
+import AboutPage from '../../../pages/sentencePlan/aboutPage'
 
 test.describe('About Person Tab', () => {
   test.describe('SAN_SP assessment type (private beta)', () => {
@@ -11,11 +12,14 @@ test.describe('About Person Tab', () => {
       await expect(primaryNavigation.getByRole('link', { name: /^About /i })).toBeVisible()
     })
 
-    test('can navigate to About page', async ({ page, openSentencePlan }) => {
+    test('shows Return to oasys on About page', async ({ page, openSentencePlan }) => {
       await openSentencePlan({ session: { assessmentType: 'SAN_SP' } })
 
       await page.goto(sentencePlanV1URLs.ABOUT_PERSON)
       await expect(page).toHaveURL(sentencePlanV1URLs.ABOUT_PERSON)
+
+      const aboutPage = await AboutPage.verifyOnPage(page)
+      await expect(aboutPage.returnToOasys).toBeVisible()
     })
 
     test('shows "view information from assessment" link on plan overview', async ({
