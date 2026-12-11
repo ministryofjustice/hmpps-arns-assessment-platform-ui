@@ -28,6 +28,7 @@ import { trackBusinessEvent } from '../telemetry/trackBusinessEvent'
  * - plan_agreement_details_no: Details when "No" is selected
  * - plan_agreement_details_could_not_answer: Details when "Could not answer" is selected
  * - plan_agreement_notes: Optional notes
+ * - plan_agreement_notes_yes: Optional notes when "Yes" is selected (plan agreement updates flag on)
  */
 export const updatePlanAgreementStatus = (deps: SentencePlanEffectsDeps) => async (context: SentencePlanContext) => {
   const { user, assessmentUuid } = getRequiredEffectContext(context, 'updatePlanAgreementStatus')
@@ -93,8 +94,10 @@ export const updatePlanAgreementStatus = (deps: SentencePlanEffectsDeps) => asyn
     answers.details_could_not_answer = detailsCouldNotAnswer
   }
 
-  // Add notes if present
-  const notes = context.getAnswer('plan_agreement_notes') as string | undefined
+  // Add notes if present (the "yes" conditional notes replace the standalone field when plan agreement updates are on)
+  const notes = (context.getAnswer('plan_agreement_notes_yes') || context.getAnswer('plan_agreement_notes')) as
+    | string
+    | undefined
   if (notes) {
     answers.notes = notes
   }
