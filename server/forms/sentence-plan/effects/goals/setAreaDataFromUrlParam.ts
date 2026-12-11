@@ -6,7 +6,7 @@ import { deriveAreasOfNeedData } from './goalUtils'
  *
  * Reads the `areaOfNeed` URL param and derives:
  * - currentAreaOfNeed: The full area object matching the URL slug
- * - otherAreasOfNeed: All other areas sorted alphabetically (for "related areas" checkboxes)
+ * - otherAreasOfNeed: All other areas (for "related areas" checkboxes)
  * - areaOfNeedSlugs: Slugs for all areas of need
  *
  * Used on pages where the area comes from the URL (e.g., add-goal).
