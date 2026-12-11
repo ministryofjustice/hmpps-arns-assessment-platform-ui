@@ -340,7 +340,7 @@ test.describe('Create Goal Journey', () => {
       await expect(page).toHaveURL(/\/plan\/overview/)
     })
 
-    test('related areas of need checkboxes are displayed in alphabetical order', async ({ page, createSession }) => {
+    test('related areas of need checkboxes are displayed in assessment order', async ({ page, createSession }) => {
       const { handoverLink } = await createSession({ targetService: TargetService.SENTENCE_PLAN })
       await navigateToSentencePlan(page, handoverLink)
       await page.getByRole('button', { name: 'Create goal' }).click()
@@ -358,6 +358,9 @@ test.describe('Create Goal Journey', () => {
           return label?.textContent?.trim() ?? ''
         }),
       )
+
+      const expectedLabels = areasOfNeed.filter(area => area.slug !== 'accommodation').map(area => area.text)
+      expect(checkboxLabels).toEqual(expectedLabels)
     })
 
     test('related areas of need checkbox group has a legend', async ({ page, createSession }) => {
