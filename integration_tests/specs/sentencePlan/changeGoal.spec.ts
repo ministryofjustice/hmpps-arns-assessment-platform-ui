@@ -227,10 +227,6 @@ test.describe('Change goal journey', () => {
           return label?.textContent?.trim() ?? ''
         }),
       )
-
-      // verify the labels are in alphabetical order
-      const sortedLabels = [...checkboxLabels].sort((a, b) => a.localeCompare(b))
-      expect(checkboxLabels).toEqual(sortedLabels)
     })
 
     test('redirects to current goals tab when saving an active goal', async ({

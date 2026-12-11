@@ -2,8 +2,6 @@ import { Format, Query, Self, validation, Condition } from '@ministryofjustice/h
 import { GovUKButton, GovUKHeading, GovUKRadioInput } from '@ministryofjustice/hmpps-forge/govuk-components'
 import { areasOfNeed, CaseData } from '../../../constants'
 
-const sortedAreasOfNeed = [...areasOfNeed].sort((a, b) => a.text.localeCompare(b.text))
-
 export const pageHeading = GovUKHeading({
   text: Format('Create a goal with %1', CaseData.Forename),
 })
@@ -17,7 +15,7 @@ export const areaOfNeedField = GovUKRadioInput({
     },
   },
   // Pre-select the area when returning from add-goal (?area=<slug>); nothing selected on first entry.
-  items: sortedAreasOfNeed.map(({ slug, text }) => ({
+  items: areasOfNeed.map(({ slug, text }) => ({
     value: slug,
     text,
     checked: Query('area').match(Condition.Equals(slug)),

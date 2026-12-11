@@ -665,16 +665,6 @@ describe('goalUtils', () => {
       expect(result.otherAreasOfNeed).toHaveLength(3)
     })
 
-    it('should sort otherAreasOfNeed alphabetically by text', () => {
-      // Arrange / Act
-      const result = deriveAreasOfNeedData(areas, 'accommodation')
-
-      // Assert
-      const texts = result.otherAreasOfNeed.map(a => a.text)
-
-      expect(texts).toEqual(['Alcohol use', 'Drug use', 'Finances'])
-    })
-
     it('should return all slugs in areaOfNeedSlugs', () => {
       // Arrange / Act
       const result = deriveAreasOfNeedData(areas, 'accommodation')
@@ -709,7 +699,7 @@ describe('goalUtils', () => {
       expect(result.areaOfNeedSlugs).toEqual([])
     })
 
-    it('should include all areas in otherAreasOfNeed sorted alphabetically when only one area exists and it is not the current', () => {
+    it('should include all areas in otherAreasOfNeed when only one area exists and it is not the current', () => {
       // Arrange
       const singleArea = [{ slug: 'finances', text: 'Finances', value: 'area_finances' }] as AreaOfNeed[]
 

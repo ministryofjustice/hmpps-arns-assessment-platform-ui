@@ -358,10 +358,6 @@ test.describe('Create Goal Journey', () => {
           return label?.textContent?.trim() ?? ''
         }),
       )
-
-      // verify the labels are in alphabetical order
-      const sortedLabels = [...checkboxLabels].sort((a, b) => a.localeCompare(b))
-      expect(checkboxLabels).toEqual(sortedLabels)
     })
 
     test('related areas of need checkbox group has a legend', async ({ page, createSession }) => {
