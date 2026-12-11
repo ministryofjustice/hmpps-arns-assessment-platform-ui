@@ -1,4 +1,6 @@
+import { asSystem } from '@ministryofjustice/hmpps-rest-client'
 import { expect } from '@playwright/test'
+import type { QueriesResponse } from '@server/interfaces/aap-api/response'
 import { test, TargetService } from '../../support/fixtures'
 import { expectPlanAgreementUpdates } from '../../support/featureFlags'
 import AgreePlanPage from '../../pages/sentencePlan/agreePlanPage'
@@ -379,11 +381,7 @@ test.describe('Plan agreement journey', () => {
       await expect(page.locator('.govuk-accordion__section-content', { hasText: agreementNotes })).toBeVisible()
     })
 
-    test('can agree to plan with No option and details', async ({
-      page,
-
-      openSentencePlan,
-    }) => {
+    test('can agree to plan with No option and details', async ({ page, openSentencePlan }) => {
       await openSentencePlan({
         plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)),
       })
@@ -392,7 +390,6 @@ test.describe('Plan agreement journey', () => {
       await page.goto(sentencePlanV1URLs.PLAN_AGREE)
       const agreePlanPage = await AgreePlanPage.verifyOnPage(page)
 
-      // Select No
       await agreePlanPage.selectAgreeNo()
 
       // Enter required details
@@ -408,6 +405,53 @@ test.describe('Plan agreement journey', () => {
       const planCreatedMessage = page.locator('.govuk-body', { hasText: 'Plan created on' })
       await expect(planCreatedMessage).toBeVisible()
       await expect(planCreatedMessage).toContainText('View plan history')
+    })
+
+    test('does not save optional Yes notes after switching to No', async ({ page, openSentencePlan, aapClient }) => {
+      test.skip(!expectPlanAgreementUpdates, 'Requires the plan agreement updates flag')
+
+      const { plan } = await openSentencePlan({
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)),
+      })
+
+      await page.goto(sentencePlanV1URLs.PLAN_AGREE)
+      const agreePlanPage = await AgreePlanPage.verifyOnPage(page)
+      const noReason = 'They want to focus on different priorities first.'
+
+      await agreePlanPage.selectAgreeYes()
+      await agreePlanPage.enterNotesForYes('Notes entered before changing the answer.')
+      await agreePlanPage.selectAgreeNo()
+      await agreePlanPage.enterDetailsForNo(noReason)
+      await agreePlanPage.clickSave()
+
+      const response: QueriesResponse = await aapClient.post(
+        {
+          path: '/query',
+          data: {
+            queries: [
+              {
+                type: 'AssessmentVersionQuery',
+                assessmentIdentifier: { type: 'UUID', uuid: plan.uuid },
+                user: { id: 'e2e-test', name: 'E2E Test', authSource: 'HMPPS_AUTH' },
+              },
+            ],
+          },
+        },
+        asSystem(),
+      )
+      const assessment = response.queries[0].result
+      if (assessment.type !== 'AssessmentVersionQueryResult') {
+        throw new Error(`Expected assessment version, received ${assessment.type}`)
+      }
+
+      const agreements = assessment.collections.find(collection => collection.name === 'PLAN_AGREEMENTS')
+      const savedAgreement = agreements?.items[0]
+      if (!savedAgreement) {
+        throw new Error('Expected a saved plan agreement')
+      }
+
+      expect(savedAgreement.answers.details_no).toEqual({ type: 'Single', value: noReason })
+      expect(savedAgreement.answers).not.toHaveProperty('notes')
     })
 
     test('can agree to plan with Could not answer option and details', async ({
