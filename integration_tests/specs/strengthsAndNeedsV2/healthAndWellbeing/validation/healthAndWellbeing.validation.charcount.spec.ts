@@ -17,13 +17,13 @@ import { changeOptions, health } from '../../sanUtils'
 const answers = [
   { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.yes },
   { question: Question.health_wellbeing_physical_health_condition_yes_details, value: 'Some details' },
-  { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
-  { question: Question.health_wellbeing_mental_health_condition, value: Option.yes_ongoing_severe },
+  { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
+  { question: Question.health_wellbeing_mental_health_condition_description, value: Option.yes_ongoing_severe },
   { question: Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details, value: 'Some details' },
   { question: Question.health_wellbeing_psychiatric_treatment, value: CommonOption.yes },
   { question: Question.health_wellbeing_learning_difficulties, value: Option.yes_significant_difficulties },
   {
-    question: Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details,
+    question: Question.health_wellbeing_learning_difficulties_significantly_details,
     value: 'Some details',
   },
   { question: Question.health_wellbeing_coping_day_to_day_life, value: CommonOption.yes },
@@ -110,10 +110,7 @@ test.describe('Health and wellbeing character counts', () => {
     await expect(
       page.locator(`label[for="${Question.health_wellbeing_attempted_suicide_or_suicidal_thoughts_yes_details}"]`),
     ).toHaveText('Give details (optional)')
-    await expectDetailsLimitOf2000(
-      page,
-      Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details,
-    )
+    await expectDetailsLimitOf2000(page, Question.health_wellbeing_learning_difficulties_significantly_details)
     await expectDetailsLimitOf2000(page, Question.health_wellbeing_coping_day_to_day_life_no_details)
     await expectDetailsLimitOf2000(page, Question.health_wellbeing_gambling_yes_their_gambling_details)
     await expectDetailsLimitOf2000(page, Question.health_wellbeing_self_harmed_yes_details)
@@ -128,7 +125,7 @@ test.describe('Health and wellbeing character counts', () => {
       const { questions } = healthPage
       await page.goto(`${section}/${Step.health_wellbeing_details.path}`)
 
-      await questions.health_wellbeing_mental_health_condition.option(option).check()
+      await questions.health_wellbeing_mental_health_condition_description.option(option).check()
 
       const detailsCode = {
         [Option.yes_ongoing_severe]: Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details,
@@ -150,9 +147,8 @@ test.describe('Health and wellbeing character counts', () => {
       await questions.health_wellbeing_learning_difficulties.option(option).check()
 
       const detailsCode = {
-        [Option.yes_significant_difficulties]:
-          Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details,
-        [Option.yes_some_difficulties]: Question.health_wellbeing_learning_difficulties_yes_some_difficulties_details,
+        [Option.yes_significant_difficulties]: Question.health_wellbeing_learning_difficulties_significantly_details,
+        [Option.yes_some_difficulties]: Question.health_wellbeing_learning_difficulties_slightly_details,
       }[option]
       await expectDetailsLimitOf2000(page, detailsCode)
       await expectTheLimitsOnThePage(healthPage)

@@ -21,7 +21,7 @@ import { CommonOption } from '../../constants/commonOption'
 // The physical treatment question only applies once physical health conditions
 // are confirmed; the mental treatment questions apply unless mental health
 // problems are ruled out (or unknown).
-const mayHaveMentalHealthConditions = Answer(Question.health_wellbeing_any_mental_health_conditions).match(
+const mayHaveMentalHealthConditions = Answer(Question.health_wellbeing_mental_health_condition).match(
   Condition.Equals(CommonOption.yes),
 )
 
@@ -52,7 +52,7 @@ const healthConditions = question({
 
 const anyMentalHealthConditions = question({
   content: {
-    code: Question.health_wellbeing_any_mental_health_conditions,
+    code: Question.health_wellbeing_mental_health_condition,
     format: QuestionFormat.RADIO,
     text: contentFor('question.health_wellbeing_mental_health_condition.text', CaseData.Forename),
     hint: contentFor('question.health_wellbeing_mental_health_condition.hint'),
@@ -71,7 +71,7 @@ const anyMentalHealthConditions = question({
 
 const mentalHealthProblems = question({
   content: {
-    code: Question.health_wellbeing_mental_health_condition,
+    code: Question.health_wellbeing_mental_health_condition_description,
     format: QuestionFormat.RADIO,
     text: contentFor('question.health_wellbeing_mental_health_condition_description.text', CaseData.ForenamePossessive),
     options: [
@@ -111,7 +111,7 @@ const mentalHealthProblems = question({
     field: radioField({ dependentWhen: mayHaveMentalHealthConditions, visibleWhen: mayHaveMentalHealthConditions }),
     summaryRow: itemisedSummaryRow({
       changeHref: Step.health_wellbeing_details.path,
-      visibleWhen: Answer(Question.health_wellbeing_mental_health_condition).match(Condition.IsRequired()),
+      visibleWhen: Answer(Question.health_wellbeing_mental_health_condition_description).match(Condition.IsRequired()),
     }),
   },
 })
@@ -148,14 +148,14 @@ const impactOnLearningAbilities = question({
         value: Option.yes_significant_difficulties,
         text: contentFor('question.health_wellbeing_learning_difficulties.option.YES_SIGNIFICANT_DIFFICULTIES'),
         reveals: optionalDetails({
-          code: Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details,
+          code: Question.health_wellbeing_learning_difficulties_significantly_details,
         }),
       },
       {
         value: Option.yes_some_difficulties,
         text: contentFor('question.health_wellbeing_learning_difficulties.option.YES_SOME_DIFFICULTIES'),
         reveals: optionalDetails({
-          code: Question.health_wellbeing_learning_difficulties_yes_some_difficulties_details,
+          code: Question.health_wellbeing_learning_difficulties_slightly_details,
         }),
       },
       {

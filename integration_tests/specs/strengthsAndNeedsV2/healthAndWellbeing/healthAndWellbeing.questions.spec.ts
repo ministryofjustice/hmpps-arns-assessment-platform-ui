@@ -57,7 +57,7 @@ test.describe('Questions', () => {
       .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.yes },
         { question: Question.health_wellbeing_physical_health_condition_yes_details, value: '' },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([Step.health_wellbeing_status.code, Step.health_wellbeing_details.code])
       .save()
@@ -161,7 +161,7 @@ test.describe('Questions', () => {
       .extend(sanAssessmentId)
       .withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([Step.health_wellbeing_status.code, Step.health_wellbeing_details.code])
       .save()
@@ -191,7 +191,7 @@ test.describe('Questions', () => {
     ] as const
 
     const verifyDetailsForOption = async ({ option, detailsCode }: (typeof detailsByOption)[number]) => {
-      await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition.option(option).check()
+      await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition_description.option(option).check()
 
       const detailsField = page.locator(`#${detailsCode}`)
       await expect(detailsField).toBeVisible()
@@ -210,12 +210,16 @@ test.describe('Questions', () => {
       Promise.resolve(),
     )
 
-    await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition.option(Option.undiagnosed).check()
+    await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition_description
+      .option(Option.undiagnosed)
+      .check()
     await expect(
       page.locator(`#${Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details}`),
     ).toBeHidden()
 
-    await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition.option(CommonOption.no).check()
+    await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition_description
+      .option(CommonOption.no)
+      .check()
     await expect(
       page.locator(`#${Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details}`),
     ).toBeHidden()
@@ -233,7 +237,7 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.no },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.no },
       ])
       .withUserSubmittedSteps([Step.health_wellbeing_status.code, Step.health_wellbeing_details.code])
       .save()
@@ -270,8 +274,8 @@ test.describe('Questions', () => {
       .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.yes },
         { question: Question.health_wellbeing_physical_health_condition_yes_details, value: 'Some details' },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
-        { question: Question.health_wellbeing_mental_health_condition, value: Option.yes_ongoing_severe },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
+        { question: Question.health_wellbeing_mental_health_condition_description, value: Option.yes_ongoing_severe },
         {
           question: Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details,
           value: 'Some details',
@@ -279,7 +283,7 @@ test.describe('Questions', () => {
         { question: Question.health_wellbeing_psychiatric_treatment, value: CommonOption.yes },
         { question: Question.health_wellbeing_learning_difficulties, value: Option.yes_significant_difficulties },
         {
-          question: Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details,
+          question: Question.health_wellbeing_learning_difficulties_significantly_details,
           value: 'Some details',
         },
         { question: Question.health_wellbeing_coping_day_to_day_life, value: CommonOption.yes },

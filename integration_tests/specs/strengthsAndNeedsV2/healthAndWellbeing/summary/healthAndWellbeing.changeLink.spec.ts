@@ -30,13 +30,13 @@ const fullyAnswered: Scenario = {
   answers: [
     { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.yes },
     { question: Question.health_wellbeing_physical_health_condition_yes_details, value: 'Some details' },
-    { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
-    { question: Question.health_wellbeing_mental_health_condition, value: Option.yes_ongoing_severe },
+    { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
+    { question: Question.health_wellbeing_mental_health_condition_description, value: Option.yes_ongoing_severe },
     { question: Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details, value: 'Some details' },
     { question: Question.health_wellbeing_psychiatric_treatment, value: CommonOption.yes },
     { question: Question.health_wellbeing_learning_difficulties, value: Option.yes_significant_difficulties },
     {
-      question: Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details,
+      question: Question.health_wellbeing_learning_difficulties_significantly_details,
       value: 'Some details',
     },
     { question: Question.health_wellbeing_coping_day_to_day_life, value: CommonOption.yes },
@@ -70,8 +70,8 @@ const fullyAnswered: Scenario = {
   ],
   summaryChangeLinks: [
     changeLink(Step.health_wellbeing_status.path, Question.health_wellbeing_physical_health_condition),
-    changeLink(Step.health_wellbeing_status.path, Question.health_wellbeing_any_mental_health_conditions),
-    changeLink(Step.health_wellbeing_details.path, Question.health_wellbeing_mental_health_condition),
+    changeLink(Step.health_wellbeing_status.path, Question.health_wellbeing_mental_health_condition),
+    changeLink(Step.health_wellbeing_details.path, Question.health_wellbeing_mental_health_condition_description),
     changeLink(Step.health_wellbeing_details.path, Question.health_wellbeing_psychiatric_treatment),
     changeLink(Step.health_wellbeing_details.path, Question.health_wellbeing_learning_difficulties),
     changeLink(Step.health_wellbeing_details.path, Question.health_wellbeing_coping_day_to_day_life),

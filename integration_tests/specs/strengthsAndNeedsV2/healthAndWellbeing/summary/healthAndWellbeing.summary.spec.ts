@@ -15,7 +15,7 @@ const walkToHealthAndWellbeingSummary = async (
   const healthAndWellbeingPage = new HealthAndWellbeingPage(page)
 
   await healthAndWellbeingPage.questions.health_wellbeing_physical_health_condition.option(CommonOption.no).check()
-  await healthAndWellbeingPage.questions.health_wellbeing_any_mental_health_conditions.option(CommonOption.no).check()
+  await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition.option(CommonOption.no).check()
   await healthAndWellbeingPage.saveAndContinue.click()
   await expect(page).toHaveURL(new RegExp(Step.health_wellbeing_details.path))
 

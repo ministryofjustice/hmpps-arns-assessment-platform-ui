@@ -9,12 +9,12 @@ export const english = {
       details_hint: 'Include details of the condition and any prescribed medication or treatment.',
       validation: 'Select if they have any physical health conditions',
     },
-    [Question.health_wellbeing_any_mental_health_conditions]: {
+    [Question.health_wellbeing_mental_health_condition]: {
       text: 'Does %1 have any mental health conditions?',
       hint: 'Include diagnosed and self-reported mental health conditions.',
       validation: 'Select if they have any mental health conditions',
     },
-    [Question.health_wellbeing_mental_health_condition]: {
+    [Question.health_wellbeing_mental_health_condition_description]: {
       text: 'How would you describe %1 mental health conditions?',
       details_hint: 'Include details of the condition, duration and any prescribed medication or treatment.',
       option: {

@@ -136,7 +136,7 @@ describe('Migration utils', () => {
         [HealthQuestion.health_wellbeing_changes]: CommonOption.thinking_about_making_changes,
         [HealthQuestion.health_wellbeing_coping_day_to_day_life]: CommonOption.no,
         [HealthQuestion.health_wellbeing_learning_difficulties]: CommonOption.no,
-        [HealthQuestion.health_wellbeing_any_mental_health_conditions]: CommonOption.no,
+        [HealthQuestion.health_wellbeing_mental_health_condition]: CommonOption.no,
         [HealthQuestion.health_wellbeing_physical_health_condition]: CommonOption.no,
         [HealthQuestion.health_wellbeing_self_harmed]: CommonOption.no,
         [HealthQuestion.health_wellbeing_practitioner_analysis_strengths_or_protective_factors]: CommonOption.no,
