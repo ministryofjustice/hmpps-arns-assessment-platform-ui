@@ -10,12 +10,14 @@ import { saveButton } from '../../../../constants/buttons'
 import { createRoute } from '../../../../../../generators'
 import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const drugUseTypesStep = step({
   path: `/${Step.drug_use_types.path}`,
   title: sectionPageTitle(Section.drug_use),
   view: {
     locals: {
+      sectionTitleClass: sectionTitleClassV2,
       backlink: createRoute([...baseSanRoute, Section.drug_use.path]),
     },
   },

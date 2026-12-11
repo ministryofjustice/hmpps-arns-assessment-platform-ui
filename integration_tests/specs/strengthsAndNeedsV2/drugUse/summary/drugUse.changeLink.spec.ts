@@ -66,6 +66,7 @@ const drugsUsedAndInjected: Scenario = {
     changeLink('drug-use-details', 'how_often_used_cocaine'),
     changeLink('drug-use-details', 'how_often_used_cocaine_details'),
     changeLink('drug-use-details', 'drugs_injected'),
+    changeLink('drug-use-last-injected', 'drugs_injected_cocaine'),
     changeLink('drug-use-types', 'select_misused_drugs'),
     changeLink('drug-use-last-used', 'drug_last_used_heroin'),
     changeLink('drug-use-details', 'how_often_used_heroin'),

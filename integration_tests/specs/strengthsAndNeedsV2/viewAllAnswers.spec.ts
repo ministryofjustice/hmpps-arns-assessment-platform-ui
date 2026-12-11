@@ -93,7 +93,7 @@ test.describe('View all answers', () => {
     expect(page.getByText('Used more than 6 months ago').first()).toBeVisible()
     expect(page.getByText('How often').nth(2)).toBeVisible()
     expect(page.getByText('Monthly').first()).toBeVisible()
-    expect(page.getByText('Ketamine').first()).toBeVisible()
+    expect(page.getByText('calpol').first()).toBeVisible()
     expect(page.getByText('Last used').nth(3)).toBeVisible()
     expect(page.getByText('Used in the last 6 months').nth(2)).toBeVisible()
     expect(page.getByText('How often').nth(3)).toBeVisible()
@@ -102,10 +102,9 @@ test.describe('View all answers', () => {
     expect(page.getByText('Heroin').nth(1)).toBeVisible()
     expect(page.getByText('Last injected').first()).toBeVisible()
     expect(page.getByText('More than 6 months ago').first()).toBeVisible()
-    expect(page.getByText('Ketamine').nth(1)).toBeVisible()
+    expect(page.getByText('calpol').nth(1)).toBeVisible()
     expect(page.getByText('Last injected').nth(1)).toBeVisible()
-    expect(page.getByText('In the last 6 months').first()).toBeVisible()
-    expect(page.getByText('More than 6 months ago').nth(1)).toBeVisible()
+    await expect(page.getByText('In the last 6 months', { exact: true })).toBeVisible()
 
     // A section stopped before its practitioner analysis shows none.
     const textHealthAndWellbeing = page.locator('div:has-text("Health and wellbeing") ~ dl').first()

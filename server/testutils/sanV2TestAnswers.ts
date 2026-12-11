@@ -185,7 +185,7 @@ const drugUseAnswers: Answer[] = [
   { question: 'drug_last_used_cocaine', value: 'LAST_SIX' },
   // Used more than 6 months ago, so it is never asked when it was injected.
   { question: 'drug_last_used_heroin', value: 'MORE_THAN_SIX' },
-  { question: 'other_drug_name', value: 'Ketamine' },
+  { question: 'other_drug_name', value: 'calpol' },
   { question: 'drug_last_used_other_drug', value: 'LAST_SIX' },
   // Asked once per drug on a later step, so they read under the drug itself.
   { question: 'how_often_used_cannabis', value: 'DAILY' },
@@ -196,8 +196,8 @@ const drugUseAnswers: Answer[] = [
   { question: 'how_often_used_other_drug', value: 'WEEKLY' },
   // Cocaine is injectable but not injected; heroin was, before the last 6 months.
   { question: 'drugs_injected', value: ['HEROIN', 'OTHER_DRUG'] },
-  { question: 'drugs_injected_heroin', value: ['MORE_THAN_SIX'] },
-  { question: 'drugs_injected_other_drug', value: ['LAST_SIX', 'MORE_THAN_SIX'] },
+  { question: 'drugs_injected_heroin', value: 'MORE_THAN_SIX' },
+  { question: 'drugs_injected_other_drug', value: 'LAST_SIX' },
   { question: 'drugs_anything_helped_stop_or_reduce_use', value: 'YES' },
   { question: 'drugs_anything_helped_stop_or_reduce_use_details', value: details('in treatment') },
   { question: 'drugs_motivated_to_stop_or_reduce_use', value: 'PARTIAL_MOTIVATION' },

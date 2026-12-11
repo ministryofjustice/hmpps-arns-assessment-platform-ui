@@ -14,12 +14,11 @@ import {
 import {
   GovUKBody,
   GovUKCharacterCount,
-  GovUKCheckboxInput,
   GovUKRadioInput,
   GovUKSummaryList,
   GovUKTextInput,
 } from '@ministryofjustice/hmpps-forge/govuk-components'
-import { ResolvableString } from '@ministryofjustice/hmpps-forge/core/components'
+import { HtmlBlock, ResolvableString } from '@ministryofjustice/hmpps-forge/core/components'
 
 import { CaseData } from '../../../../constants/common'
 import { CommonOption } from '../../constants/commonOption'
@@ -134,16 +133,15 @@ export const drugLastUsed = questionTemplate({
 export const drugsLastInjected = questionTemplate({
   content: {
     code: drugValue => fieldCodeString(Question.drugs_injected_months, drugValue),
-    format: QuestionFormat.CHECKBOX,
+    format: QuestionFormat.RADIO,
     codeOver: drugValue => Format(Question.drugs_injected_value, drugValue),
     text: () => '',
-    hint: commonContentFor('select_one_or_both'),
     options: drugsLastInjectedOptions,
     validationMessage: contentFor('question.drugs_injected_months.validation'),
   },
   displayModes: {
     collectionField: content =>
-      GovUKCheckboxInput({
+      GovUKRadioInput({
         code: content.code,
         formGroup: questionFormGroupOf(content.code),
         fieldset: {
@@ -152,7 +150,6 @@ export const drugsLastInjected = questionTemplate({
             classes: 'govuk-visually-hidden',
           },
         },
-        hint: content.hint,
         items: content.options,
         validWhen: [
           ...requiredValidationOf(content),
@@ -163,7 +160,7 @@ export const drugsLastInjected = questionTemplate({
                   Condition.Equals(Option.more_than_six),
                 ),
               ),
-              not(Self().match(Condition.Array.Contains(Option.last_six))),
+              not(Self().match(Condition.Equals(Option.last_six))),
             ),
             message: contentFor(
               'question.drugs_injected_months.over_six_months_validation',
@@ -210,6 +207,7 @@ export const drugHowOftenUsed = questionTemplate({
         fieldset: {
           legend: {
             text: content.text,
+            classes: 'govuk-fieldset__legend--s',
           },
         },
         items: content.options,
@@ -235,14 +233,22 @@ export const drugHowOftenUsedDetails = questionTemplate({
     code: drugValue => Question.how_often_used_details.replace('%1', drugValue.toLowerCase()),
     format: QuestionFormat.TEXT,
     codeOver: drugValue => Format(Question.how_often_used_details, drugValue),
-    text: () => commonContentFor('optional_details'),
+    text: drugValue => {
+      const drugValueFormat = Format('%1', drugValue)
+      return contentFor(
+        'question.how_often_used_%1_details.text',
+        when(drugValueFormat.match(Condition.Equals(Option.other_drug.toLowerCase())))
+          .then(Answer(Question.other_drug_name))
+          .else(drugValueFormat),
+      )
+    },
   },
   displayModes: {
     collectionField: content =>
       GovUKCharacterCount({
         code: content.code,
         formGroup: questionFormGroupOf(content.code),
-        label: content.text,
+        label: { text: content.text, classes: 'govuk-label--s' },
         maxLength: CharacterLimit.c2000,
         dependentWhen: or(drugUsedInLastSixMonths(content.param), drugUsedMoreThanSixMonths(content.param)),
         validWhen: [
@@ -309,7 +315,6 @@ const drugUse = question({
     code: Question.drug_use,
     format: QuestionFormat.RADIO,
     text: contentFor('question.drug_use.text', CaseData.Forename),
-    hint: contentFor('question.drug_use.hint'),
     options: [
       { value: CommonOption.yes, text: commonContentFor('option.YES') },
       { value: CommonOption.no, text: commonContentFor('option.NO') },
@@ -317,7 +322,7 @@ const drugUse = question({
     validationMessage: contentFor('question.drug_use.validation'),
   },
   displayModes: {
-    field: radioField(),
+    field: radioField({ legendClasses: 'govuk-fieldset__legend--l' }),
     summaryRow: summaryRow({ changeHref: Step.drug_use_status.path }),
   },
 })
@@ -379,9 +384,15 @@ const selectMisusedDrugs = question({
       { value: Option.ecstasy, text: contentFor('option.ECSTASY') },
       { value: Option.hallucinogenics, text: contentFor('option.HALLUCINOGENICS') },
       { value: Option.heroin, text: contentFor('option.HEROIN') },
+      { value: Option.ketamine, text: contentFor('option.KETAMINE') },
+      { value: Option.mephedrone, text: contentFor('option.MEPHEDRONE') },
       { value: Option.methadone_not_prescribed, text: contentFor('option.METHADONE_NOT_PRESCRIBED') },
-      { value: Option.misused_prescribed_drugs, text: contentFor('option.MISUSED_PRESCRIBED_DRUGS') },
       { value: Option.other_opiates, text: contentFor('option.OTHER_OPIATES') },
+      {
+        value: Option.misused_prescribed_drugs,
+        text: contentFor('option.MISUSED_PRESCRIBED_DRUGS.text'),
+        hint: contentFor('option.MISUSED_PRESCRIBED_DRUGS.hint'),
+      },
       { value: Option.solvents, text: contentFor('option.SOLVENTS') },
       { value: Option.steroids, text: contentFor('option.STEROIDS') },
       { value: Option.spice, text: contentFor('option.SPICE') },
@@ -390,7 +401,7 @@ const selectMisusedDrugs = question({
     validationMessage: contentFor('question.select_misused_drugs.validation'),
   },
   displayModes: {
-    field: checkboxField(),
+    field: checkboxField({ legendClasses: 'govuk-fieldset__legend--l' }),
     answerRow: (content): SummaryRow => ({
       key: { html: content.text },
       visibleWhen: Answer(content.code).match(Condition.IsRequired()),
@@ -419,7 +430,7 @@ const injectedDrugAnswers = (drugValue: string) => {
               text: option.text,
               size: 's',
               visibleWhen: Answer(Format(Question.drugs_injected_value, drugValue.toLowerCase())).match(
-                Condition.Array.Contains(option.value),
+                Condition.Equals(option.value),
               ),
             }),
           ),
@@ -439,18 +450,20 @@ const drugsInjected = question({
     text: contentFor('question.drugs_injected.text', CaseData.Forename),
     hint: commonContentFor('select_all_that_apply'),
     options: [
-      { value: CommonOption.none, text: commonContentFor('option.NONE'), behaviour: 'exclusive' as const },
-      { divider: 'or', visibleWhen: anyInjectableSelectedDrugs },
       injectedDrugOption(Option.amphetamines, contentFor('option.AMPHETAMINES')),
       injectedDrugOption(Option.benzodiazepines, contentFor('option.BENZODIAZEPINES')),
       injectedDrugOption(Option.cocaine, contentFor('option.COCAINE')),
       injectedDrugOption(Option.crack, contentFor('option.CRACK')),
       injectedDrugOption(Option.heroin, contentFor('option.HEROIN')),
+      injectedDrugOption(Option.ketamine, contentFor('option.KETAMINE')),
+      injectedDrugOption(Option.mephedrone, contentFor('option.MEPHEDRONE')),
       injectedDrugOption(Option.methadone_not_prescribed, contentFor('option.METHADONE_NOT_PRESCRIBED')),
-      injectedDrugOption(Option.misused_prescribed_drugs, contentFor('option.MISUSED_PRESCRIBED_DRUGS')),
+      injectedDrugOption(Option.misused_prescribed_drugs, contentFor('option.MISUSED_PRESCRIBED_DRUGS.text')),
       injectedDrugOption(Option.other_opiates, contentFor('option.OTHER_OPIATES')),
       injectedDrugOption(Option.steroids, contentFor('option.STEROIDS')),
       injectedDrugOption(Option.other_drug, Answer(Question.other_drug_name)),
+      { divider: 'or', visibleWhen: anyInjectableSelectedDrugs },
+      { value: CommonOption.none, text: commonContentFor('option.NONE'), behaviour: 'exclusive' as const },
     ],
     validationMessage: contentFor('question.drugs_injected.validation', CaseData.Forename),
   },
@@ -723,6 +736,10 @@ const drugCollectionQuestions = Object.fromEntries(
     [drugHowOftenUsedDetails.codeOf(drug.value), { content: drugHowOftenUsedDetails.contentOf(drug.value) }],
   ]),
 )
+
+export const drugUseBackgroundHeader = HtmlBlock({
+  content: Format('<h1 class="govuk-heading-l">%1</h1>', contentFor('heading.drug_use_background')),
+})
 
 export const drugUseSection = {
   code: Section.drug_use.code,

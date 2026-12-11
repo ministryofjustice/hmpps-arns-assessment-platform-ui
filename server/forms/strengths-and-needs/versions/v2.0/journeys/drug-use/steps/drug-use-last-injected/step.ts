@@ -18,18 +18,20 @@ import { saveButton } from '../../../../constants/buttons'
 import { createRoute } from '../../../../../../generators'
 import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const drugUseLastInjectedStep = step({
   path: `/${Step.drug_use_last_injected.path}`,
   title: sectionPageTitle(Section.drug_use),
   view: {
     locals: {
+      sectionTitleClass: sectionTitleClassV2,
       backlink: createRoute([...baseSanRoute, Section.drug_use.path, Step.drug_use_details.path]),
     },
   },
   onAccess: [
     access({
-      effects: [StrengthsAndNeedsEffects.deriveDrugCategories()],
+      effects: [StrengthsAndNeedsEffects.deriveDrugCategoriesV2()],
     }),
     auditPageView(SanAuditEvent.VIEW_QUESTION_PAGE, Section.drug_use, Step.drug_use_last_used),
   ],
