@@ -4,6 +4,8 @@ export type AssessmentType = 'SAN_SP' | 'SP'
 
 export type UserLocation = 'PRISON' | 'COMMUNITY'
 
+export type SanAssessmentType = 'COMMUNITY' | 'CUSTODY'
+
 export interface OasysUserDetails {
   id: string
   name: string
@@ -25,6 +27,8 @@ export interface OasysCreateRequest {
   previousOasysSanPk?: string
   previousOasysSpPk?: string
   regionPrisonCode?: string
+  oasysData?: Record<string, any>
+  sanAssessmentType?: SanAssessmentType
 }
 
 export interface OasysCreateResponse {

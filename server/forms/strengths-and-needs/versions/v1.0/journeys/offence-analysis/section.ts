@@ -21,7 +21,7 @@ import {
   textSummaryRow,
   yesNo,
 } from '../../constants/questionContent'
-import { CaseData } from '../../constants/formVersion'
+import { CaseData } from '../../../../constants/common'
 import { CommonOption } from '../../constants/commonOption'
 import { CharacterLimit } from '../../../../constants/characterLimit'
 import { Section } from '../../constants/section'
@@ -55,9 +55,9 @@ const indexOffenceDescription = question({
 // standard character-count reveal, so it's written by hand.
 const weaponDetailsRevealed = revealedQuestion({
   content: {
-    code: Question.offence_weapon_details,
+    code: Question.offence_analysis_elements_weapon_details,
     format: QuestionFormat.TEXT,
-    text: contentFor('question.offence_weapon_details.text'),
+    text: contentFor('question.offence_analysis_elements_weapon_details.text'),
   },
   displayModes: {
     field: (content, parent) =>
@@ -69,7 +69,7 @@ const weaponDetailsRevealed = revealedQuestion({
         validWhen: [
           validation({
             condition: whenAnswered(Self().match(Condition.String.HasMaxLength(CharacterLimit.c200))),
-            message: contentFor('question.offence_weapon_details.validation', CharacterLimit.c200),
+            message: contentFor('question.offence_analysis_elements_weapon_details.validation', CharacterLimit.c200),
           }),
         ],
       }),
