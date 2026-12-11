@@ -110,7 +110,7 @@ test.describe('Select Area of Need', () => {
         }),
       )
 
-      const expectedLabels = areasOfNeed.map(area => area.text).sort((a, b) => a.localeCompare(b))
+      const expectedLabels = areasOfNeed.map(area => area.text)
       expect(radioLabels).toEqual(expectedLabels)
 
       await expect(page.locator('[name="area_of_need"]:checked')).toHaveCount(0)

@@ -36,8 +36,7 @@ export const loadActiveGoalForEdit = () => async (context: SentencePlanContext) 
 
   // Set up area of need data based on the effective area
   const currentAreaOfNeed = areasOfNeed?.find(area => area.slug === effectiveAreaOfNeed)
-  const otherAreasOfNeed =
-    areasOfNeed?.filter(area => area.slug !== effectiveAreaOfNeed).sort((a, b) => a.text.localeCompare(b.text)) ?? []
+  const otherAreasOfNeed = areasOfNeed?.filter(area => area.slug !== effectiveAreaOfNeed) ?? []
 
   context.setData('currentAreaOfNeed', currentAreaOfNeed)
   context.setData('otherAreasOfNeed', otherAreasOfNeed)

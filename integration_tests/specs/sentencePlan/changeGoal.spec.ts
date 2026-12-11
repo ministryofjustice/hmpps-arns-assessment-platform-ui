@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test'
+import { areasOfNeed } from '@server/forms/sentence-plan/versions/v1.0/constants'
 import { test } from '../../support/fixtures'
 import ChangeGoalPage from '../../pages/sentencePlan/changeGoalPage'
 import PlanOverviewPage from '../../pages/sentencePlan/planOverviewPage'
@@ -208,7 +209,7 @@ test.describe('Change goal journey', () => {
       await expect(page).toHaveURL(/plan\/overview/)
     })
 
-    test('related areas of need checkboxes are displayed in alphabetical order', async ({ page, openSentencePlan }) => {
+    test('related areas of need checkboxes are displayed in assessment order', async ({ page, openSentencePlan }) => {
       await openSentencePlan({
         plan: builder => builder.withGoals(currentGoals(1)),
       })
@@ -228,9 +229,8 @@ test.describe('Change goal journey', () => {
         }),
       )
 
-      // verify the labels are in alphabetical order
-      const sortedLabels = [...checkboxLabels].sort((a, b) => a.localeCompare(b))
-      expect(checkboxLabels).toEqual(sortedLabels)
+      const expectedLabels = areasOfNeed.filter(area => area.slug !== 'accommodation').map(area => area.text)
+      expect(checkboxLabels).toEqual(expectedLabels)
     })
 
     test('redirects to current goals tab when saving an active goal', async ({
