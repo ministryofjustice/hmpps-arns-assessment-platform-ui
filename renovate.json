@@ -31,6 +31,19 @@
       "enabled": false
     },
     {
+      "description": "Keep @tsconfig/nodeXX in step with the Node major manually",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["/^@tsconfig/node\\d+$/"],
+      "matchUpdateTypes": ["replacement"],
+      "enabled": false
+    },
+    {
+      "description": "OTel overrides must stay compatible with hmpps-azure-telemetry; update manually",
+      "matchDepTypes": ["overrides"],
+      "matchPackageNames": ["@opentelemetry/**"],
+      "enabled": false
+    },
+    {
       "description": "Group and automerge minor and patch updates",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "groupName": "all non-major dependencies",
@@ -42,6 +55,7 @@
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions",
       "groupSlug": "github-actions",
+      "separateMajorMinor": false,
       "automerge": true,
       "platformAutomerge": false
     }
