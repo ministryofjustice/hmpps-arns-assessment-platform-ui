@@ -5,6 +5,7 @@ import { SanMigration } from './sanMigration'
 import { Properties } from '../../../interfaces/aap-api/dataModel'
 import { goLiveDate } from '../versions/v2.0/constants/formConfig'
 import { propertiesValueToDate } from '../../../utils/utils'
+import { create } from 'node:domain'
 
 export function shouldMigrate(
   migrationConfig: SanMigration,
@@ -17,13 +18,13 @@ export function shouldMigrate(
     return false
   }
 
-  return compareDates(Date.parse(createdDate), properties) && compareVersions(maxUpliftVersion, formVersion)
+  return compareDates(createdDate, properties) && compareVersions(maxUpliftVersion, formVersion)
 }
 
-function compareDates(createdDate: number, properties: Properties): boolean {
+function compareDates(createdDate: string, properties: Properties): boolean {
   const goLiveDateParsed = Date.parse(goLiveDate)
 
-  if (createdDate > goLiveDateParsed) {
+  if (Date.parse(createdDate) > goLiveDateParsed) {
     return true
   }
 
