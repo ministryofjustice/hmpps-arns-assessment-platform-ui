@@ -17,7 +17,7 @@ import { Question as AlcoholQuestion } from '../versions/v2.0/journeys/alcohol-u
 import { Question as DrugUseQuestion } from '../versions/v2.0/journeys/drug-use/constants/question'
 import { Option as DrugUseOption } from '../versions/v2.0/journeys/drug-use/constants/option'
 import { CommonOption } from '../versions/v2.0/constants/commonOption'
-import { v1Answers } from '../../../testutils/sanV2TestAnswers'
+import { customHandlerCases, v1Answers } from '../../../testutils/sanV2TestAnswers'
 import { v1ToV2Migration } from './registry'
 import { Properties } from '../../../interfaces/aap-api/dataModel'
 
@@ -44,21 +44,6 @@ describe('Migration utils', () => {
       PATHWAY_CHANGED: {
         type: 'Single',
         value: dateAfterGoLiveDate,
-      },
-    }
-
-    const allAfterGoLiveDateProperties: Properties = {
-      OASYS_CREATED: {
-        type: 'Single',
-        value: dateBeforeGoLiveDate,
-      },
-      OASYS_LINKED: {
-        type: 'Single',
-        value: dateBeforeGoLiveDate,
-      },
-      PATHWAY_CHANGED: {
-        type: 'Single',
-        value: dateBeforeGoLiveDate,
       },
     }
 
@@ -96,7 +81,7 @@ describe('Migration utils', () => {
       {
         // No sanMigration
         sanMigration: undefined,
-        properties: allAfterGoLiveDateProperties,
+        properties: oneAfterGoLiveDateProperties,
         maxUpliftVersion: 'v2.0',
         formVersion: 'v1.0',
         expected: false,
@@ -104,7 +89,7 @@ describe('Migration utils', () => {
       {
         // No maxUpliftVersion, formVersion === latestVersion
         sanMigration: v1ToV2Migration,
-        properties: allAfterGoLiveDateProperties,
+        properties: oneAfterGoLiveDateProperties,
         maxUpliftVersion: undefined,
         formVersion: 'v2.0',
         expected: false,
@@ -112,7 +97,7 @@ describe('Migration utils', () => {
       {
         // No maxUpliftVersion, formVersion > latestVersion
         sanMigration: v1ToV2Migration,
-        properties: allAfterGoLiveDateProperties,
+        properties: oneAfterGoLiveDateProperties,
         maxUpliftVersion: undefined,
         formVersion: 'v3.0',
         expected: false,
@@ -120,7 +105,7 @@ describe('Migration utils', () => {
       {
         // maxUpliftVersion < formVersion
         sanMigration: v1ToV2Migration,
-        properties: allAfterGoLiveDateProperties,
+        properties: oneAfterGoLiveDateProperties,
         maxUpliftVersion: 'v1.0',
         formVersion: 'v2.0',
         expected: false,
@@ -128,13 +113,13 @@ describe('Migration utils', () => {
       {
         // maxUpliftVersion === formVersion
         sanMigration: v1ToV2Migration,
-        properties: allAfterGoLiveDateProperties,
+        properties: oneAfterGoLiveDateProperties,
         maxUpliftVersion: 'v1.0',
         formVersion: 'v1.0',
         expected: false,
       },
       {
-        // createdDate < goLiveDate && all properties dates < goLiveDate
+        // all properties' dates < goLiveDate
         sanMigration: v1ToV2Migration,
         properties: allBeforeGoLiveDateProperties,
         maxUpliftVersion: 'v2.0',
@@ -150,7 +135,7 @@ describe('Migration utils', () => {
         expected: false,
       },
       {
-        // oasysCreated <  goLiveDate but one property date after goLiveDate
+        // oasysCreated >  goLiveDate but rest before goLiveDate
         sanMigration: v1ToV2Migration,
         properties: oneAfterGoLiveDateProperties,
         maxUpliftVersion: 'v2.0',
@@ -192,6 +177,22 @@ describe('Migration utils', () => {
         expect(result).toEqual(expected)
       },
     )
+  })
+  describe('should handle custom cases', () => {
+    test.each(
+      Object.entries(customHandlerCases).flatMap(([field, cases]) =>
+        cases.map(({ value, expected }) => ({
+          input: { [field]: value },
+          expected,
+        })),
+      ),
+    )('Should migrate custom handler $input to $expected', ({ input, expected }) => {
+      // Act
+      const result = migrateAnswers(input)
+
+      // Assert
+      expect(result).toEqual(expected)
+    })
   })
   describe('Migrate answers', () => {
     it('Should migrate v1 answers to v2', () => {

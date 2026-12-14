@@ -340,7 +340,10 @@ const healthAnswers: Answer[] = [
   { question: HealthV2Question.health_wellbeing_physical_health_condition, value: CommonOption.yes },
   { question: HealthV2Question.health_wellbeing_physical_health_condition_yes_details, value: 'health conditions' },
   { question: HealthV2Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
-  { question: HealthV2Question.health_wellbeing_mental_health_condition_description, value: HealthV2Option.yes_ongoing_severe },
+  {
+    question: HealthV2Question.health_wellbeing_mental_health_condition_description,
+    value: HealthV2Option.yes_ongoing_severe,
+  },
   {
     question: HealthV2Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details,
     value: 'severe mental health',
@@ -1089,3 +1092,66 @@ export const v1AnswersShort: Answer[] = [
   { question: FinanceV1Question.finance_bank_account, value: CommonOption.no },
   { question: PersonalRelationshipsV1Question.personal_relationships_community_belonging, value: details('belonging') },
 ]
+
+export const customHandlerCases = {
+  [AccommodationV1Question.current_accommodation]: [
+    {
+      value: AccommodationV1Option.settled,
+      expected: {
+        [AccommodationV2Question.community_current_accommodation]: CommonOption.yes,
+        [AccommodationV2Question.community_current_accommodation_settled]: CommonOption.yes,
+      },
+    },
+    {
+      value: AccommodationV1Option.temporary,
+      expected: {
+        [AccommodationV2Question.community_current_accommodation]: CommonOption.yes,
+        [AccommodationV2Question.community_current_accommodation_settled]: CommonOption.no,
+      },
+    },
+    {
+      value: CommonOption.no,
+      expected: {
+        [AccommodationV2Question.community_current_accommodation]: CommonOption.no,
+      },
+    },
+  ],
+  [EmploymentV1Question.employment_status]: [
+    {
+      value: EmploymentV1Option.employed,
+      expected: {
+        [EmploymentV2Question.community_employment_status]: EmploymentV2Option.employed_or_self_employed,
+      },
+    },
+    {
+      value: EmploymentV1Option.self_employed,
+      expected: {
+        [EmploymentV2Question.community_employment_status]: EmploymentV2Option.employed_or_self_employed,
+      },
+    },
+    {
+      value: EmploymentV1Option.retired,
+      expected: {
+        [EmploymentV2Question.community_employment_status]: EmploymentV2Option.retired,
+      },
+    },
+    {
+      value: EmploymentV1Option.currently_unavailable_for_work,
+      expected: {
+        [EmploymentV2Question.community_employment_status]: EmploymentV2Option.currently_unavailable_for_work,
+      },
+    },
+    {
+      value: EmploymentV1Option.unemployed_not_looking_for_work,
+      expected: {
+        [EmploymentV2Question.community_employment_status]: EmploymentV2Option.unemployed,
+      },
+    },
+    {
+      value: EmploymentV1Option.unemployed_looking_for_work,
+      expected: {
+        [EmploymentV2Question.community_employment_status]: EmploymentV2Option.unemployed,
+      },
+    },
+  ],
+}
