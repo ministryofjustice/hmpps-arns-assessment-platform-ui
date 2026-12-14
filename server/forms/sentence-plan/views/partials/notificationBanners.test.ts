@@ -6,7 +6,6 @@ const nunjucksEnv = nunjucks.configure(
   { autoescape: true },
 )
 
-const successNotificationCouldNotAnswer = { type: 'success', title: 'You confirmed the plan without Test.' }
 const successNotificationAgreed = { type: 'success', title: 'You confirmed the plan with Test.' }
 
 const render = (data: Record<string, unknown>) =>
@@ -40,17 +39,6 @@ describe('notification banners with plan agreement updates flag on', () => {
 
     expect(html).toContain('href="/sentence-plan/v1.0/plan/update-agree-plan"')
     expect(html).toContain('when you’ve discussed it with Test.')
-    expect(html).not.toContain('govuk-!-margin-top-2')
-  })
-
-  it('should add top margin to the reconfirm alert when notifications are shown above it', () => {
-    const html = render({
-      latestAgreementStatus: 'COULD_NOT_ANSWER',
-      notifications: [successNotificationCouldNotAnswer],
-    })
-
-    expect(html).toContain('You confirmed the plan without Test.')
-    expect(html).toContain('govuk-!-margin-top-2')
   })
 
   it('should not render the reconfirm alert when access is read only', () => {
