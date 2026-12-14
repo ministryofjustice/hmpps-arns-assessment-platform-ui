@@ -184,11 +184,12 @@ export const redirectUnlessAllStepsCompleted = (goto: string) =>
   })
 
 /**
- * Redirect users unless latest status is COULD_NOT_ANSWER.
+ * Redirect users unless latest status is COULD_NOT_ANSWER, or any post-agreement status when
+ * plan agreement updates are enabled (so an agreed plan can be reconfirmed).
  */
-export const redirectUnlessCouldNotAnswer = (goto: string) =>
+export const redirectUnlessAgreementCanBeUpdated = (goto: string) =>
   access({
-    when: not(hasCouldNotAnswerStatus),
+    when: not(or(hasCouldNotAnswerStatus, and(isPlanAgreementUpdatesEnabled, hasPostAgreementStatus))),
     next: [redirect({ goto })],
   })
 
