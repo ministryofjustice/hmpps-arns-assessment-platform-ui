@@ -224,7 +224,7 @@ export const setActiveGoalData = (
 /**
  * Derive area of need data from a list of areas and a current area slug.
  *
- * Returns the current area, other areas (sorted alphabetically), and all slugs.
+ * Returns the current area, other areas and all slugs.
  * This is a pure function that can be used by multiple effects.
  */
 export const deriveAreasOfNeedData = (
@@ -237,9 +237,7 @@ export const deriveAreasOfNeedData = (
 } => {
   return {
     currentAreaOfNeed: areasOfNeed.find(a => a.slug === currentAreaSlug),
-    otherAreasOfNeed: areasOfNeed
-      .filter(a => a.slug !== currentAreaSlug)
-      .sort((a, b) => a.text.localeCompare(b.text)),
+    otherAreasOfNeed: areasOfNeed.filter(a => a.slug !== currentAreaSlug),
     areaOfNeedSlugs: areasOfNeed.map(a => a.slug),
   }
 }

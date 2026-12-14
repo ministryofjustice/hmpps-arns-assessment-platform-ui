@@ -2,8 +2,6 @@ import { Data, Query, Self, validation, Condition } from '@ministryofjustice/hmp
 import { GovUKButton, GovUKHeading, GovUKRadioInput } from '@ministryofjustice/hmpps-forge/govuk-components'
 import { areasOfNeed } from '../../../constants'
 
-const sortedAreasOfNeed = [...areasOfNeed].sort((a, b) => a.text.localeCompare(b.text))
-
 export const pageHeading = GovUKHeading({
   text: 'Change area of need',
 })
@@ -17,7 +15,7 @@ export const areaOfNeedField = GovUKRadioInput({
     },
   },
   // Pre-select the area carried in the query
-  items: sortedAreasOfNeed.map(({ slug, text }) => ({
+  items: areasOfNeed.map(({ slug, text }) => ({
     value: slug,
     text,
     checked: Query('area').nullish(Data('activeGoal.areaOfNeed')).match(Condition.Equals(slug)),
