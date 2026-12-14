@@ -20,10 +20,7 @@ export interface AddCollectionItemCommandResult extends CommandResult {
 }
 
 export type CommandResults =
-  | CommandResult
-  | CreateAssessmentCommandResult
-  | CreateCollectionCommandResult
-  | AddCollectionItemCommandResult
+  CommandResult | CreateAssessmentCommandResult | CreateCollectionCommandResult | AddCollectionItemCommandResult
 
 /**
  * Maps command types to their corresponding result types.
