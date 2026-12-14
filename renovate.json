@@ -55,6 +55,7 @@
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions",
       "groupSlug": "github-actions",
+      "separateMajorMinor": false,
       "automerge": true,
       "platformAutomerge": false
     }
