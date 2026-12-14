@@ -9,8 +9,6 @@ export interface AssessmentSnapshot {
   properties: Record<string, unknown>
 }
 
-export type MigrationInputs = Record<string, unknown>
-
 /**
  * Moves an assessment from one SAN form version to the next. Each migration
  * has its own page at `${migrationPath}/${codeOf(migration)}`, which runs it,
@@ -24,6 +22,3 @@ export interface SanMigration {
   to: string
   migrate(snapshot: AssessmentSnapshot): AssessmentSnapshot
 }
-
-/** Names a migration in URLs, e.g. `v1.0-to-v2.0`. */
-export const codeOf = (migration: SanMigration): string => `${migration.from}-to-${migration.to}`

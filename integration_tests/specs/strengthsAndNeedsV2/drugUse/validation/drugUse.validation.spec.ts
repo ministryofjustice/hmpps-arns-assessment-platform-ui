@@ -4,7 +4,7 @@ import { Question } from '@server/forms/strengths-and-needs/versions/v2.0/journe
 import { expect } from '@playwright/test'
 import DrugUsePage from 'pages/strengthsAndNeedsV2/drugUsePage'
 import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/drug-use/constants/step'
-import { forDrug } from '../../sanUtils'
+import { forDrug } from '@server/testutils/sanV2TestAnswers'
 import { test, TargetService } from '../../../../support/fixtures'
 
 test.describe('Validation', () => {

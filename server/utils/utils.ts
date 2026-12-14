@@ -1,3 +1,5 @@
+import { Values } from '../interfaces/aap-api/dataModel'
+
 const properCase = (word: string): string =>
   word.length >= 1 ? word[0].toUpperCase() + word.toLowerCase().slice(1) : word
 
@@ -52,6 +54,10 @@ export const formatDate = (date: string, format: 'iso' | 'simple') => {
         year: 'numeric',
       })
   }
+}
+
+export function propertiesValueToDate(value: Values): number {
+  return value?.type === 'Single' ? Date.parse(value.value) : NaN
 }
 
 export const escapeHtml = (value: string): string =>
