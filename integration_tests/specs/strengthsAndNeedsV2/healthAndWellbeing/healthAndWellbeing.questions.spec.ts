@@ -110,12 +110,14 @@ test.describe('Questions', () => {
         - text: Is Test able to cope with day-to-day life?
         - radio "Yes, able to cope well"
         - text: Yes, able to cope well Their day-to-day life is not significantly affected by stress, worries or emotional difficulties.
-        - radio "Sometimes unable to cope"
-        - text: Sometimes unable to cope Their day-to-day life is sometimes affected by stress, worries or emotional difficulties.
+        - radio "Has some difficulties coping"
+        - text: Has some difficulties coping Their day-to-day life is sometimes affected by stress, worries or emotional difficulties.
         - radio "Not able to cope"
         - text: Not able to cope Their day-to-day life is significantly affected by stress, worries or emotional difficulties.
       - group "Is Test affected by gambling?":
-        - text: Is Test affected by gambling? Consider any impact on their health, wellbeing, relationships, finances or day-to-day life. Select all that apply.
+        - text: Is Test affected by gambling?
+        - paragraph: Consider any impact on their health, wellbeing, relationships, finances or day-to-day life.
+        - paragraph: Select all that apply.
         - checkbox "Yes, their own gambling"
         - text: Yes, their own gambling
         - checkbox "Yes, someone else’s gambling"

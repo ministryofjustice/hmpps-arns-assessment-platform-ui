@@ -215,11 +215,13 @@ const gambling = question({
     code: Question.health_wellbeing_gambling,
     format: QuestionFormat.CHECKBOX,
     text: contentFor('question.health_wellbeing_gambling.text', CaseData.Forename),
-    hint: Format(
-      '%1 %2',
-      contentFor('question.health_wellbeing_gambling.hint'),
-      commonContentFor('select_all_that_apply'),
-    ),
+    hint: {
+      html: Format(
+        '<p class="govuk-hint">%1</p><p class="govuk-hint govuk-!-margin-bottom-0">%2</p>',
+        contentFor('question.health_wellbeing_gambling.hint'),
+        commonContentFor('select_all_that_apply'),
+      ),
+    },
     options: [
       {
         value: Option.yes_their_gambling,

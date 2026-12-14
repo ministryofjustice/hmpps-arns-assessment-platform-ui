@@ -44,7 +44,7 @@ export const english = {
       option: {
         [CommonOption.yes]: 'Yes, able to cope well',
         [Option.yes_some_difficulties]: {
-          text: 'Sometimes unable to cope',
+          text: 'Has some difficulties coping',
           hint: 'Their day-to-day life is sometimes affected by stress, worries or emotional difficulties.',
         },
         [CommonOption.no]: 'Not able to cope',
