@@ -1,12 +1,38 @@
 import { CommonOption } from '../versions/v2.0/constants/commonOption'
 import { v1toV2Mappings } from './migrationMappings'
 import { Option as EmploymentOption } from '../versions/v2.0/journeys/employment-and-education/constants/option'
+import { SanMigration } from './sanMigration'
+import { Properties } from '../../../interfaces/aap-api/dataModel'
+import { goLiveDate } from '../versions/v2.0/constants/formConfig'
+import { propertiesValueToDate } from '../../../utils/utils'
 
-export function shouldMigrate(maxUpliftVersion: string, formVersion: string): boolean {
-  if (!maxUpliftVersion) {
+export function shouldMigrate(
+  migrationConfig: SanMigration,
+  createdDate: string,
+  properties: Properties,
+  maxUpliftVersion: string,
+  formVersion: string,
+): boolean {
+  if (!migrationConfig || !maxUpliftVersion) {
     return false
   }
 
+  return compareDates(Date.parse(createdDate), properties) && compareVersions(maxUpliftVersion, formVersion)
+}
+
+function compareDates(createdDate: number, properties: Properties): boolean {
+  const goLiveDateParsed = Date.parse(goLiveDate)
+
+  if (createdDate > goLiveDateParsed) {
+    return true
+  }
+
+  return ['OASYS_CREATED', 'OASYS_LINKED', 'PATHWAY_CHANGED'].some(
+    key => propertiesValueToDate(properties?.[key]) > goLiveDateParsed,
+  )
+}
+
+function compareVersions(maxUpliftVersion: string, formVersion: string): boolean {
   // Separate versions into its parts:
   // e.g. v1.2.4 -> [1,2,4] and v1.2.5 -> [1,2,5]
   // Compare arrays with each other and see which one is newer

@@ -18,22 +18,186 @@ import { Question as DrugUseQuestion } from '../versions/v2.0/journeys/drug-use/
 import { Option as DrugUseOption } from '../versions/v2.0/journeys/drug-use/constants/option'
 import { CommonOption } from '../versions/v2.0/constants/commonOption'
 import { v1Answers } from '../../../testutils/sanV2TestAnswers'
+import { v1ToV2Migration } from './registry'
+import { Properties } from '../../../interfaces/aap-api/dataModel'
 
 describe('Migration utils', () => {
   describe('Should migrate version check', () => {
+    const dateBeforeGoLiveDate = '2026-12-11T09:30:45.951Z'
+    const dateAfterGoLiveDate = '2028-12-11T09:30:45.951Z'
+
+    const oasysCreated: Properties = {
+      OASYS_CREATED: {
+        type: 'Single',
+        value: dateAfterGoLiveDate,
+      },
+    }
+
+    const oasysLinked: Properties = {
+      OASYS_LINKED: {
+        type: 'Single',
+        value: dateAfterGoLiveDate,
+      },
+    }
+
+    const pathwayChanged: Properties = {
+      PATHWAY_CHANGED: {
+        type: 'Single',
+        value: dateAfterGoLiveDate,
+      },
+    }
+
+    const allAfterGoLiveDateProperties: Properties = {
+      OASYS_CREATED: {
+        type: 'Single',
+        value: dateBeforeGoLiveDate,
+      },
+      OASYS_LINKED: {
+        type: 'Single',
+        value: dateBeforeGoLiveDate,
+      },
+      PATHWAY_CHANGED: {
+        type: 'Single',
+        value: dateBeforeGoLiveDate,
+      },
+    }
+
+    const allBeforeGoLiveDateProperties: Properties = {
+      OASYS_CREATED: {
+        type: 'Single',
+        value: dateBeforeGoLiveDate,
+      },
+      OASYS_LINKED: {
+        type: 'Single',
+        value: dateBeforeGoLiveDate,
+      },
+      PATHWAY_CHANGED: {
+        type: 'Single',
+        value: dateBeforeGoLiveDate,
+      },
+    }
+
+    const oneAfterGoLiveDateProperties: Properties = {
+      OASYS_CREATED: {
+        type: 'Single',
+        value: dateAfterGoLiveDate,
+      },
+      OASYS_LINKED: {
+        type: 'Single',
+        value: dateBeforeGoLiveDate,
+      },
+      PATHWAY_CHANGED: {
+        type: 'Single',
+        value: dateBeforeGoLiveDate,
+      },
+    }
+
     test.each([
-      { maxUpliftVersion: 'v2.0', formVersion: 'v1.0', expected: true },
-      { maxUpliftVersion: 'v1.0', formVersion: 'v2.0', expected: false },
-      { maxUpliftVersion: 'v1.0', formVersion: 'v1.0', expected: false },
-      { maxUpliftVersion: undefined, formVersion: 'v2.0', expected: false },
-      { maxUpliftVersion: null, formVersion: 'v2.0', expected: false },
-      { maxUpliftVersion: '', formVersion: 'v2.0', expected: false },
+      {
+        // No sanMigration
+        sanMigration: undefined,
+        createdDate: dateAfterGoLiveDate,
+        properties: allAfterGoLiveDateProperties,
+        maxUpliftVersion: 'v2.0',
+        formVersion: 'v1.0',
+        expected: false,
+      },
+      {
+        // No maxUpliftVersion
+        sanMigration: v1ToV2Migration,
+        createdDate: dateAfterGoLiveDate,
+        properties: allAfterGoLiveDateProperties,
+        maxUpliftVersion: undefined,
+        formVersion: 'v1.0',
+        expected: false,
+      },
+      {
+        // maxUpliftVersion < formVersion
+        sanMigration: v1ToV2Migration,
+        createdDate: dateAfterGoLiveDate,
+        properties: allAfterGoLiveDateProperties,
+        maxUpliftVersion: 'v1.0',
+        formVersion: 'v2.0',
+        expected: false,
+      },
+      {
+        // maxUpliftVersion === formVersion
+        sanMigration: v1ToV2Migration,
+        createdDate: dateAfterGoLiveDate,
+        properties: allAfterGoLiveDateProperties,
+        maxUpliftVersion: 'v1.0',
+        formVersion: 'v1.0',
+        expected: false,
+      },
+      {
+        // createdDate < goLiveDate && all properties dates < goLiveDate
+        sanMigration: v1ToV2Migration,
+        createdDate: dateBeforeGoLiveDate,
+        properties: allBeforeGoLiveDateProperties,
+        maxUpliftVersion: 'v2.0',
+        formVersion: 'v1.0',
+        expected: false,
+      },
+      {
+        // No properties
+        sanMigration: v1ToV2Migration,
+        createdDate: dateBeforeGoLiveDate,
+        properties: {},
+        maxUpliftVersion: 'v2.0',
+        formVersion: 'v1.0',
+        expected: false,
+      },
+      {
+        // createdDate > goLiveDate
+        sanMigration: v1ToV2Migration,
+        createdDate: dateAfterGoLiveDate,
+        properties: allBeforeGoLiveDateProperties,
+        maxUpliftVersion: 'v2.0',
+        formVersion: 'v1.0',
+        expected: true,
+      },
+      {
+        // oasysCreated <  goLiveDate but one property date after goLiveDate
+        sanMigration: v1ToV2Migration,
+        createdDate: dateBeforeGoLiveDate,
+        properties: oneAfterGoLiveDateProperties,
+        maxUpliftVersion: 'v2.0',
+        formVersion: 'v1.0',
+        expected: true,
+      },
+      {
+        // oasysCreated > goLiveDate
+        sanMigration: v1ToV2Migration,
+        createdDate: dateBeforeGoLiveDate,
+        properties: oasysCreated,
+        maxUpliftVersion: 'v2.0',
+        formVersion: 'v1.0',
+        expected: true,
+      },
+      {
+        // oasysCreated > goLiveDate
+        sanMigration: v1ToV2Migration,
+        createdDate: dateBeforeGoLiveDate,
+        properties: oasysLinked,
+        maxUpliftVersion: 'v2.0',
+        formVersion: 'v1.0',
+        expected: true,
+      },
+      {
+        // oasysCreated > goLiveDate
+        sanMigration: v1ToV2Migration,
+        createdDate: dateBeforeGoLiveDate,
+        properties: pathwayChanged,
+        maxUpliftVersion: 'v2.0',
+        formVersion: 'v1.0',
+        expected: true,
+      },
     ])(
-      'should return $expected when maxUpliftVersion is $maxUpliftVersion and formVersion is $formVersion',
-      ({ maxUpliftVersion, formVersion, expected }) => {
+      'shouldMigrate(%j, %s, %j, %s, %s) returns %s ',
+      ({ sanMigration, createdDate, properties, maxUpliftVersion, formVersion, expected }) => {
         // Act
 
-        const result: boolean = shouldMigrate(maxUpliftVersion, formVersion)
+        const result: boolean = shouldMigrate(sanMigration, createdDate, properties, maxUpliftVersion, formVersion)
 
         // Assert
         expect(result).toEqual(expected)

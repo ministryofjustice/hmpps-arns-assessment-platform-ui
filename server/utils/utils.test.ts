@@ -1,4 +1,5 @@
-import { convertToTitleCase, escapeHtml, formatDate, initialiseName, possessive } from './utils'
+import { convertToTitleCase, escapeHtml, formatDate, initialiseName, possessive, propertiesValueToDate } from './utils'
+import { Values } from '../interfaces/aap-api/dataModel'
 
 describe('convert to title case', () => {
   it.each([
@@ -71,6 +72,16 @@ describe('formatDate', () => {
   it('returns simple format for valid date with default format', () => {
     // @ts-expect-error we expect a linting error here, the second argument is intentionally invalid
     expect(formatDate('1990-01-01', 'unknown')).toBe('1 January 1990')
+  })
+})
+
+describe('propertiesValueToDate', () => {
+  it.each<[Values | undefined, number]>([
+    [{ type: 'Single', value: '2026-12-11T09:30:45.951Z' }, 1796981445951],
+    [{ type: 'Single', value: 'Not a date' }, NaN],
+    [{ type: 'Multi', values: ['2026-12-11T09:30:45.951Z'] }, NaN],
+  ])('propertiesValueToDate($value) should return $expected', (value: Values, expected: number) => {
+    expect(propertiesValueToDate(value)).toEqual(expected)
   })
 })
 

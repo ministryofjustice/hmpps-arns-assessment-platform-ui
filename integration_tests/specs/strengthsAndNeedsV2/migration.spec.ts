@@ -35,9 +35,12 @@ test.describe('Migration', () => {
       .withAnswers(v1AnswersShort)
       .save()
 
-    const withStatuses = assessmentBuilder.extend(sanAssessmentId)
-    Object.entries(statuses).forEach(([key, value]) => withStatuses.withProperty(key, value))
-    await withStatuses.save()
+    const assessmentBuilderInstance = assessmentBuilder
+      .extend(sanAssessmentId)
+      .withProperty('OASYS_LINKED', '2028-12-11T09:30:45.951Z')
+
+    Object.entries(statuses).forEach(([key, value]) => assessmentBuilderInstance.withProperty(key, value))
+    await assessmentBuilderInstance.save()
 
     await navigateToStrengthsAndNeeds(page, handoverLink, '/strengths-and-needs/')
     await page.goto(buildEditUrl(baseURL, sanAssessmentId, viewAllAnswers))
@@ -168,10 +171,6 @@ test.describe('Migration', () => {
         - paragraph: Peer pressure no details — free text answer.
       - heading "Offence analysis" [level=2]
       - strong: Incomplete
-      - heading "Summary" [level=3]
-      - term: Did the current index offences have any of the following elements?
-      - definition:
-        - paragraph: Offence weapon details — free text answer.
   `)
   })
 })

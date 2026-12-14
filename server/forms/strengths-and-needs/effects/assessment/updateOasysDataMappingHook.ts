@@ -11,7 +11,7 @@ export class UpdateOasysDataMappingHook implements Hook {
   formConfig: FormConfig
 
   constructor(assessment: AssessmentVersionQueryResult) {
-    const version = formVersionOf(assessment)
+    const version = formVersionOf(assessment.formVersion)
     const formConfig = formConfigsByVersion[version]
 
     if (!formConfig) {
