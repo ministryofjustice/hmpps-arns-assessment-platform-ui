@@ -4,8 +4,9 @@ import { Option } from '@server/forms/strengths-and-needs/versions/v2.0/journeys
 import { Question } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/drug-use/constants/question'
 import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/drug-use/constants/step'
 import DrugUsePage from 'pages/strengthsAndNeedsV2/drugUsePage'
+import { forDrug } from '@server/testutils/sanV2TestAnswers'
 import { test, TargetService } from '../../../support/fixtures'
-import { forDrug, storedAnswers } from '../sanUtils'
+import { storedAnswers } from '../sanUtils'
 
 test.describe('Stale answers', () => {
   test('drug use types: deselecting a drug removes what was said about it', async ({

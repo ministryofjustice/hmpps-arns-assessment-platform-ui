@@ -4,8 +4,8 @@ import { CommonOption } from '@server/forms/strengths-and-needs/versions/v2.0/co
 import { expect } from '@playwright/test'
 import DrugUsePage from 'pages/strengthsAndNeedsV2/drugUsePage'
 import { Option } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/drug-use/constants/option'
+import { forDrug } from '@server/testutils/sanV2TestAnswers'
 import { test, TargetService } from '../../../../support/fixtures'
-import { forDrug } from '../../sanUtils'
 
 test.describe('Summary', () => {
   test('shows summary page, never misused drugs', async ({

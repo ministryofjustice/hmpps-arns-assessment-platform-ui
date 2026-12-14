@@ -47,8 +47,6 @@ export const changeOptions = [
   CommonOption.does_not_want_to_answer,
 ]
 
-export const forDrug = (code: string, drug: string) => code.replace('%1', drug.toLowerCase())
-
 export const sanServiceName = 'Strengths and needs'
 
 type AccessibilityCheckOptions = {

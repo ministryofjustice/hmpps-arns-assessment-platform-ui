@@ -4,9 +4,10 @@ import { CommonOption } from '@server/forms/strengths-and-needs/versions/v2.0/co
 import { Option } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/drug-use/constants/option'
 import { Question } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/drug-use/constants/question'
 import DrugUsePage from 'pages/strengthsAndNeedsV2/drugUsePage'
+import { forDrug } from '@server/testutils/sanV2TestAnswers'
 import { expectTheLimitsOnThePage } from '../../characterCounts'
 import { test } from '../../fixtures'
-import { changeOptions, drugUse, forDrug } from '../../sanUtils'
+import { changeOptions, drugUse } from '../../sanUtils'
 
 /**
  * Some drug use fields have character limits. These tests exercise the page to reveal the character count fields,

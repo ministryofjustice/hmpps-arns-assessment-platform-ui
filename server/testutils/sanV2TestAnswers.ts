@@ -35,10 +35,9 @@ import { Question as DrugUseV1Question } from '../forms/strengths-and-needs/vers
 import { Question as OffenceV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/offence-analysis/constants/question'
 import { Option as OffenceV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/offence-analysis/constants/option'
 
-import { forDrug } from '../../integration_tests/specs/strengthsAndNeedsV2/sanUtils'
-
 export type Answer = { question: string; value: string | string[] }
 export const details = (label: string) => `${label} — free text answer.`
+export const forDrug = (code: string, drug: string) => code.replace('%1', drug.toLowerCase())
 
 const accommodationAnswers: Answer[] = [
   { question: AccommodationV2Question.community_current_accommodation, value: CommonOption.yes },
