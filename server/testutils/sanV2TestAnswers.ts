@@ -252,16 +252,19 @@ const alcoholAnswers: Answer[] = [
 const healthAnswers: Answer[] = [
   { question: HealthQuestion.health_wellbeing_physical_health_condition, value: CommonOption.yes },
   { question: HealthQuestion.health_wellbeing_physical_health_condition_yes_details, value: 'health conditions' },
-  { question: HealthQuestion.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
-  { question: HealthQuestion.health_wellbeing_mental_health_condition, value: HealthOption.yes_ongoing_severe },
+  { question: HealthQuestion.health_wellbeing_mental_health_condition, value: CommonOption.yes },
+  {
+    question: HealthQuestion.health_wellbeing_mental_health_condition_description,
+    value: HealthOption.yes_ongoing_severe,
+  },
   {
     question: HealthQuestion.health_wellbeing_mental_health_condition_yes_ongoing_severe_details,
     value: 'severe mental health',
   },
-  { question: HealthQuestion.health_wellbeing_psychiatric_treatment, value: HealthOption.pending_treatment },
+  { question: HealthQuestion.health_wellbeing_psychiatric_treatment, value: CommonOption.yes },
   { question: HealthQuestion.health_wellbeing_learning_difficulties, value: HealthOption.yes_some_difficulties },
   {
-    question: HealthQuestion.health_wellbeing_learning_difficulties_yes_some_difficulties_details,
+    question: HealthQuestion.health_wellbeing_learning_difficulties_slightly_details,
     value: 'slight learning impact',
   },
   { question: HealthQuestion.health_wellbeing_coping_day_to_day_life, value: HealthOption.yes_some_difficulties },

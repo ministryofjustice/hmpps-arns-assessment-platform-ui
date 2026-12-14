@@ -37,7 +37,7 @@ test.describe('Validation', () => {
               - /url: "#health_wellbeing_physical_health_condition"
           - listitem:
             - link "Select if they have any mental health conditions":
-              - /url: "#health_wellbeing_any_mental_health_conditions"
+              - /url: "#health_wellbeing_mental_health_condition"
     `)
   })
 
@@ -54,7 +54,7 @@ test.describe('Validation', () => {
       .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.yes },
         { question: Question.health_wellbeing_physical_health_condition_yes_details, value: '' },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.yes },
+        { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.yes },
       ])
       .withUserSubmittedSteps([Step.health_wellbeing_status.code, Step.health_wellbeing_details.code])
       .save()
@@ -76,10 +76,10 @@ test.describe('Validation', () => {
         - list:
           - /children: equal
           - listitem:
-            - link "Select how would you describe their mental health conditions":
-              - /url: "#health_wellbeing_mental_health_condition"
+            - link "Select how you would describe their mental health conditions":
+              - /url: "#health_wellbeing_mental_health_condition_description"
           - listitem:
-            - link "Select if they are currently having psychiatric treatment":
+            - link "Select if they are currently having or waiting for psychiatric treatment":
               - /url: "#health_wellbeing_psychiatric_treatment"
           - listitem:
             - link "Select if they are able to cope with day-to-day life":
@@ -98,8 +98,8 @@ test.describe('Validation', () => {
               - /url: "#health_wellbeing_attempted_suicide_or_suicidal_thoughts"
     `)
 
-    await questions.health_wellbeing_mental_health_condition.errorLink.click()
-    await expect(questions.health_wellbeing_mental_health_condition.input).toBeFocused()
+    await questions.health_wellbeing_mental_health_condition_description.errorLink.click()
+    await expect(questions.health_wellbeing_mental_health_condition_description.input).toBeFocused()
     await questions.health_wellbeing_psychiatric_treatment.errorLink.click()
     await expect(questions.health_wellbeing_psychiatric_treatment.input).toBeFocused()
     await questions.health_wellbeing_coping_day_to_day_life.errorLink.click()
@@ -123,36 +123,28 @@ test.describe('Validation', () => {
     const { handoverLink, sanAssessmentId } = await createSession({
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
-    await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
-        { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
-        { question: Question.health_wellbeing_any_mental_health_conditions, value: CommonOption.no },
-        { question: Question.health_wellbeing_learning_difficulties, value: CommonOption.no },
-        { question: Question.health_wellbeing_coping_day_to_day_life, value: CommonOption.no },
-        { question: Question.health_wellbeing_gambling, value: CommonOption.no },
-        { question: Question.health_wellbeing_attitude_towards_self, value: Option.negative },
-        { question: Question.health_wellbeing_self_harmed, value: CommonOption.no },
-        { question: Question.health_wellbeing_attempted_suicide_or_suicidal_thoughts, value: CommonOption.no },
-      ])
-      .withUserSubmittedSteps([
-        Step.health_wellbeing_status.code,
-        Step.health_wellbeing_details.code,
-        Step.health_wellbeing_want_to_make_changes.code,
-      ])
-      .save()
+    await strengthsAndNeedsBuilder.fresh().save()
 
-    await HealthAndWellbeingPage.navigateTo(
-      page,
-      handoverLink,
-      baseURL,
-      sanAssessmentId,
-      Step.health_wellbeing_want_to_make_changes.path,
-    )
+    await HealthAndWellbeingPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
-    const healthAndWellbeingPage = await HealthAndWellbeingPage.verifyOnPage(
-      page,
-      'Does Test want to make changes to their health and wellbeing?',
-    )
+    const healthAndWellbeingPage = new HealthAndWellbeingPage(page)
+    await healthAndWellbeingPage.questions.health_wellbeing_physical_health_condition.option(CommonOption.no).check()
+    await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition.option(CommonOption.no).check()
+    await healthAndWellbeingPage.saveAndContinue.click()
+    await expect(page).toHaveURL(new RegExp(Step.health_wellbeing_details.path))
+
+    await healthAndWellbeingPage.questions.health_wellbeing_learning_difficulties.option(CommonOption.no).check()
+    await healthAndWellbeingPage.questions.health_wellbeing_coping_day_to_day_life.option(CommonOption.no).check()
+    await healthAndWellbeingPage.questions.health_wellbeing_gambling.option(CommonOption.no).check()
+    await healthAndWellbeingPage.questions.health_wellbeing_attitude_towards_self.option(Option.negative).check()
+    await healthAndWellbeingPage.questions.health_wellbeing_self_harmed.option(CommonOption.no).check()
+    await healthAndWellbeingPage.questions.health_wellbeing_attempted_suicide_or_suicidal_thoughts
+      .option(CommonOption.no)
+      .check()
+    await healthAndWellbeingPage.saveAndContinue.click()
+    await expect(page).toHaveURL(new RegExp(Step.health_wellbeing_want_to_make_changes.path))
+
+    await HealthAndWellbeingPage.verifyOnPage(page, 'Does Test want to make changes to their health and wellbeing?')
 
     const { questions } = healthAndWellbeingPage
 
