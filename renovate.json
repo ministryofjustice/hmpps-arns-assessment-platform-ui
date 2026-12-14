@@ -31,6 +31,13 @@
       "enabled": false
     },
     {
+      "description": "Keep @tsconfig/nodeXX in step with the Node major manually",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["/^@tsconfig/node\\d+$/"],
+      "matchUpdateTypes": ["replacement"],
+      "enabled": false
+    },
+    {
       "description": "Group and automerge minor and patch updates",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "groupName": "all non-major dependencies",
