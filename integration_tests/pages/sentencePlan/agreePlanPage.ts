@@ -18,6 +18,8 @@ export default class AgreePlanPage extends SentencePlanPage {
 
   readonly notesTextarea: Locator
 
+  readonly notesForYesTextarea: Locator
+
   readonly saveButton: Locator
 
   private validation: ValidationHelper
@@ -31,7 +33,11 @@ export default class AgreePlanPage extends SentencePlanPage {
     this.detailsForNoTextarea = page.locator('#plan_agreement_details_no')
     this.detailsForCouldNotAnswerTextarea = page.locator('#plan_agreement_details_could_not_answer')
     this.notesTextarea = page.locator('#plan_agreement_notes')
-    this.saveButton = page.getByRole('button', { name: 'Save' })
+    this.notesForYesTextarea = page.locator('#plan_agreement_notes_yes')
+    this.saveButton = page.getByRole('button', {
+      name: expectPlanAgreementUpdates ? 'Confirm plan' : 'Save',
+      exact: true,
+    })
     this.validation = new ValidationHelper(page)
   }
 
@@ -69,6 +75,10 @@ export default class AgreePlanPage extends SentencePlanPage {
 
   async enterNotes(notes: string): Promise<void> {
     await this.notesTextarea.fill(notes)
+  }
+
+  async enterNotesForYes(notes: string): Promise<void> {
+    await this.notesForYesTextarea.fill(notes)
   }
 
   async clickSave(): Promise<void> {
