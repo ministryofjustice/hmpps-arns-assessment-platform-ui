@@ -11,7 +11,7 @@ import {
 import { updatePlanAgreementQuestion, buttonGroup, notesField } from './fields'
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../../effects'
 import { sentencePlanOverviewPath } from '../../../../constants'
-import { redirectUnlessCouldNotAnswer, redirectToOverviewIfReadOnly } from '../../../../guards'
+import { redirectUnlessAgreementCanBeUpdated, redirectToOverviewIfReadOnly } from '../../../../guards'
 
 export const updateAgreePlanStep = step({
   path: '/update-agree-plan',
@@ -19,7 +19,7 @@ export const updateAgreePlanStep = step({
   blocks: [updatePlanAgreementQuestion, notesField, buttonGroup],
   onAccess: [
     redirectToOverviewIfReadOnly(),
-    redirectUnlessCouldNotAnswer(sentencePlanOverviewPath),
+    redirectUnlessAgreementCanBeUpdated(sentencePlanOverviewPath),
     access({
       effects: [SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.VIEW_PLAN_AGREEMENT_UPDATE)],
     }),

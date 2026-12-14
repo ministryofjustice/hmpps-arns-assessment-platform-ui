@@ -26,6 +26,7 @@ import {
   isReadOnlyAccess,
   isPlanAgreementUpdatesEnabled,
 } from '../../../../guards'
+import { POST_AGREEMENT_PROCESS_STATUSES } from '../../../../../../effects'
 
 const isMissingStepsOnAgreePlan = and(
   Post('action').match(Condition.Equals('agree-plan')),
@@ -61,12 +62,46 @@ const achievedGoalsCount = Data('goals').each(Iterator.Count(Item().path('status
 
 const removedGoalsCount = Data('goals').each(Iterator.Count(Item().path('status').match(Condition.Equals('REMOVED'))))
 
-export const planLastUpdatedMessage = GovUKBody({
-  visibleWhen: not(
-    or(
-      Data('isUpdatedAfterAgreement').not.match(Condition.Equals(true)),
-      and(hasCouldNotAnswerStatus, not(isReadOnlyAccess)),
+export const lastUpdatedMessage = GovUKBody({
+  visibleWhen: and(isPlanAgreementUpdatesEnabled, Data('lastUpdatedDate').match(Condition.IsRequired())),
+  text: Format(
+    'Last updated on %1 by %2.',
+    Data('lastUpdatedDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+    Data('lastUpdatedByName'),
+  ),
+  classes: when(hasPostAgreementStatus).then('govuk-!-margin-bottom-0').else(''),
+})
+
+export const planConfirmedMessage = GovUKBody({
+  visibleWhen: and(
+    isPlanAgreementUpdatesEnabled,
+    Data('latestAgreementStatus').match(Condition.Array.IsIn(POST_AGREEMENT_PROCESS_STATUSES)),
+  ),
+  text: when(hasCouldNotAnswerStatus)
+    .then(
+      Format(
+        'Last confirmed on %1 by %2.',
+        Data('latestAgreementDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+        Data('planAgreements').pipe(Transformer.Array.First()).path('createdBy'),
+      ),
+    )
+    .else(
+      Format(
+        'Last confirmed on %1 by %2 and %3.',
+        Data('latestAgreementDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+        Data('planAgreements').pipe(Transformer.Array.First()).path('createdBy'),
+        CaseData.Forename,
+      ),
     ),
+})
+
+// only to show when flag is off
+// TODO: to be removed once feature flag is gone
+export const planLastUpdatedMessage = GovUKBody({
+  visibleWhen: and(
+    not(isPlanAgreementUpdatesEnabled),
+    Data('isUpdatedAfterAgreement').match(Condition.Equals(true)),
+    not(and(hasCouldNotAnswerStatus, not(isReadOnlyAccess))),
   ),
   text: Format(
     'Last updated on %1 by %2. <a href="plan-history" class="govuk-link govuk-link--no-visited-state govuk-!-display-none-print" data-ai-id="plan-overview-view-plan-history">View plan history</a>',
@@ -75,25 +110,13 @@ export const planLastUpdatedMessage = GovUKBody({
   ),
 })
 
-export const draftPlanLastUpdatedMessage = GovUKBody({
-  visibleWhen: and(
-    isPlanAgreementUpdatesEnabled,
-    Data('latestAgreementStatus').match(Condition.Equals('DRAFT')),
-    Data('lastUpdatedDate').match(Condition.IsRequired()),
-  ),
-  text: Format(
-    'Last updated on %1 by %2.',
-    Data('lastUpdatedDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
-    Data('lastUpdatedByName'),
-  ),
-})
-
+// only to show when flag is off
+// TODO: to be removed once feature flag is gone
 export const planAgreedMessage = GovUKBody({
-  visibleWhen: not(
-    or(
-      Data('latestAgreementStatus').not.match(Condition.Array.IsIn(['UPDATED_AGREED', 'AGREED'])),
-      Data('isUpdatedAfterAgreement').match(Condition.Equals(true)),
-    ),
+  visibleWhen: and(
+    not(isPlanAgreementUpdatesEnabled),
+    Data('latestAgreementStatus').match(Condition.Array.IsIn(['UPDATED_AGREED', 'AGREED'])),
+    Data('isUpdatedAfterAgreement').not.match(Condition.Equals(true)),
   ),
   text: Format(
     '%1 agreed to their plan on %2. <a href="plan-history" class="govuk-link govuk-link--no-visited-state govuk-!-display-none-print" data-ai-id="plan-overview-view-plan-history">View plan history</a>',
@@ -102,12 +125,13 @@ export const planAgreedMessage = GovUKBody({
   ),
 })
 
+// only to show when flag is off
+// TODO: to be removed once feature flag is gone
 export const planCreatedMessage = GovUKBody({
-  visibleWhen: not(
-    or(
-      Data('latestAgreementStatus').not.match(Condition.Array.IsIn(['DO_NOT_AGREE', 'UPDATED_DO_NOT_AGREE'])),
-      Data('isUpdatedAfterAgreement').match(Condition.Equals(true)),
-    ),
+  visibleWhen: and(
+    not(isPlanAgreementUpdatesEnabled),
+    Data('latestAgreementStatus').match(Condition.Array.IsIn(['DO_NOT_AGREE', 'UPDATED_DO_NOT_AGREE'])),
+    Data('isUpdatedAfterAgreement').not.match(Condition.Equals(true)),
   ),
   text: Format(
     'Plan created on %1. <a href="plan-history" class="govuk-link govuk-link--no-visited-state govuk-!-display-none-print" data-ai-id="plan-overview-view-plan-history">View plan history</a>',
@@ -115,8 +139,10 @@ export const planCreatedMessage = GovUKBody({
   ),
 })
 
+// only to show when flag is off (will be replaced by notification banner)
+// TODO: to be removed once feature flag is gone
 export const updateAgreementMessage = GovUKBody({
-  visibleWhen: and(not(isReadOnlyAccess), hasCouldNotAnswerStatus),
+  visibleWhen: and(not(isReadOnlyAccess), hasCouldNotAnswerStatus, not(isPlanAgreementUpdatesEnabled)),
   text: Format(
     '<a href="update-agree-plan" class="govuk-link govuk-link--no-visited-state" data-ai-id="plan-overview-update-plan-agreement">Update %1\'s agreement</a> when you\'ve shared the plan with them.',
     CaseData.Forename,
@@ -173,6 +199,7 @@ export const notificationBanners = CollectionBlock({
       }),
     ),
   ),
+  visibleWhen: not(isPlanAgreementUpdatesEnabled),
 })
 
 /**
