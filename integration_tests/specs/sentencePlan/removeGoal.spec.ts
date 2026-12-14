@@ -60,7 +60,11 @@ test.describe('Remove goal journey', () => {
       const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
 
       // update agreement to 'Yes, I agree'
-      await planOverviewPage.updateAgreementLink.click()
+      if (expectPlanAgreementUpdates) {
+        await planOverviewPage.reconfirmPlanButton.click()
+      } else {
+        await planOverviewPage.updateAgreementLink.click()
+      }
       const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
       await updateAgreePlanPage.selectAgreeYes()
       await updateAgreePlanPage.clickSave()

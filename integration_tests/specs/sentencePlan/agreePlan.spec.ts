@@ -9,9 +9,12 @@ import {
   buildPageTitle,
   checkAccessibility,
   navigateToSentencePlan,
+  oneDayAgoMs,
+  postAgreementProcessStatuses,
   sentencePlanPageTitles,
   sentencePlanV1URLs,
 } from './sentencePlanUtils'
+import UpdateAgreePlanPage from '../../pages/sentencePlan/updateAgreePlanPage'
 
 const agreementPageTitle = expectPlanAgreementUpdates
   ? 'Have you discussed this plan with Test?'
@@ -19,6 +22,8 @@ const agreementPageTitle = expectPlanAgreementUpdates
 const noGoalsError = expectPlanAgreementUpdates
   ? 'To confirm the plan, create a goal to work on now'
   : 'To agree the plan, create a goal to work on now'
+
+const oneDay = 24 * 60 * 60 * 1000
 
 test.describe('Plan agreement journey', () => {
   test.describe('access validation - plan overview errors', () => {
@@ -161,6 +166,35 @@ test.describe('Plan agreement journey', () => {
       await expect(page).toHaveURL(/\/overview/)
       await PlanOverviewPage.verifyOnPage(page)
     })
+
+    postAgreementProcessStatuses.forEach(status => {
+      test(`should redirect to plan overview when plan has ${status} status`, async ({ page, openSentencePlan }) => {
+        await openSentencePlan({
+          plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus(status),
+        })
+
+        await page.goto(sentencePlanV1URLs.PLAN_AGREE)
+
+        await expect(page).toHaveURL(/\/overview/)
+        await PlanOverviewPage.verifyOnPage(page)
+      })
+    })
+    ;(['UPDATED_AGREED', 'UPDATED_DO_NOT_AGREE'] as const).forEach(status => {
+      test(`should redirect to plan overview when plan has ${status} status`, async ({ page, openSentencePlan }) => {
+        await openSentencePlan({
+          plan: builder =>
+            builder.withGoals(currentGoalsWithCompletedSteps(1)).withPlanAgreements([
+              { status: 'COULD_NOT_ANSWER', dateOffset: oneDayAgoMs },
+              { status, dateOffset: 0 },
+            ]),
+        })
+
+        await page.goto(sentencePlanV1URLs.PLAN_AGREE)
+
+        await expect(page).toHaveURL(/\/overview/)
+        await PlanOverviewPage.verifyOnPage(page)
+      })
+    })
   })
 
   test.describe('agree plan form validation', () => {
@@ -272,10 +306,19 @@ test.describe('Plan agreement journey', () => {
       // Verify we're on plan overview
       await PlanOverviewPage.verifyOnPage(page)
 
-      // Should show "{name} agreed to their plan on [date]" message for agreed plans
-      const agreedMessage = page.locator('.govuk-body', { hasText: 'agreed to their plan on' })
-      await expect(agreedMessage).toBeVisible()
-      await expect(agreedMessage).toContainText('View plan history')
+      if (expectPlanAgreementUpdates) {
+        const confirmedMessage = page.locator('.govuk-body', { hasText: 'Last confirmed on' })
+        await expect(confirmedMessage).toBeVisible()
+        await expect(confirmedMessage).toContainText('and Test.')
+        await expect(overview.reconfirmPlanButton).toBeVisible()
+        await expect(overview.notificationBanners).toContainText('You confirmed the plan with Test.')
+        await expect(overview.reconfirmPlanAlertLink).toHaveCount(0)
+      } else {
+        const agreedMessage = page.locator('.govuk-body', { hasText: 'agreed to their plan on' })
+        await expect(agreedMessage).toBeVisible()
+        await expect(agreedMessage).toContainText('View plan history')
+      }
+
       await expect(overview.agreePlanButton).toHaveCount(0)
     })
 
@@ -304,10 +347,17 @@ test.describe('Plan agreement journey', () => {
       // Verify we're on plan overview
       await PlanOverviewPage.verifyOnPage(page)
 
-      // Should show "Plan created on [date]" message for non-agreement plans
-      const planCreatedMessage = page.locator('.govuk-body', { hasText: 'Plan created on' })
-      await expect(planCreatedMessage).toBeVisible()
-      await expect(planCreatedMessage).toContainText('View plan history')
+      if (expectPlanAgreementUpdates) {
+        const confirmedMessage = page.locator('.govuk-body', { hasText: 'Last confirmed on' })
+        await expect(confirmedMessage).toBeVisible()
+        await expect(confirmedMessage).toContainText('and Test.')
+        await expect(page.getByTestId('notification-banners')).toContainText('You confirmed the plan with Test.')
+      } else {
+        // Should show "Plan created on [date]" message for non-agreement plans
+        const planCreatedMessage = page.locator('.govuk-body', { hasText: 'Plan created on' })
+        await expect(planCreatedMessage).toBeVisible()
+        await expect(planCreatedMessage).toContainText('View plan history')
+      }
     })
 
     test('can agree to plan with Could not answer option and details', async ({
@@ -341,17 +391,23 @@ test.describe('Plan agreement journey', () => {
       // Verify we're on plan overview
       await PlanOverviewPage.verifyOnPage(page)
 
-      // Should show "Update [name]'s agreement" message for could not answer
-      const updateAgreementMessage = page.locator('.govuk-body', { hasText: 'agreement' })
-      await expect(updateAgreementMessage).toBeVisible()
-      await expect(updateAgreementMessage).toContainText("when you've shared the plan with them")
+      if (expectPlanAgreementUpdates) {
+        const confirmedMessage = page.locator('.govuk-body', { hasText: 'Last confirmed on' })
+        await expect(confirmedMessage).toBeVisible()
+        await expect(confirmedMessage).not.toContainText('and Test.')
+      } else {
+        // Should show "Update [name]'s agreement" message for could not answer
+        const updateAgreementMessage = page.locator('.govuk-body', { hasText: 'agreement' })
+        await expect(updateAgreementMessage).toBeVisible()
+        await expect(updateAgreementMessage).toContainText("when you've shared the plan with them")
+      }
     })
   })
 
-  test.describe('updated draft plan overview', () => {
+  test.describe('plan overview with updated agreement flag on', () => {
     test.skip(!expectPlanAgreementUpdates, 'Requires the plan agreement updates flag')
 
-    test('displays a secondary Confirm plan button', async ({ page, openSentencePlan }) => {
+    test('(draft) displays a secondary Confirm plan button', async ({ page, openSentencePlan }) => {
       await openSentencePlan()
       const overview = await PlanOverviewPage.verifyOnPage(page)
       await expect(overview.header.getByRole('link', { name: 'Return to OASys' })).toBeVisible()
@@ -359,6 +415,24 @@ test.describe('Plan agreement journey', () => {
       await expect(overview.header.getByRole('button', { name: 'Return to OASys' })).toHaveCount(0)
       await expect(overview.agreePlanButton).toBeVisible()
       await expect(overview.agreePlanButton).toHaveClass(/govuk-button--secondary/)
+    })
+
+    test('(post agreement) displays a secondary Reconfirm plan button which navigates to update agree plan', async ({
+      page,
+      openSentencePlan,
+    }) => {
+      await openSentencePlan({
+        plan: builder =>
+          builder.withGoals(currentGoalsWithCompletedSteps(1))
+            .withAgreementStatus('AGREED'),
+      })
+      const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
+
+      await expect(planOverviewPage.reconfirmPlanButton).toBeVisible()
+
+      await planOverviewPage.reconfirmPlanButton.click()
+
+      await UpdateAgreePlanPage.verifyOnPage(page)
     })
 
     test('has no accessibility violations in the main content', async ({ page, openSentencePlan }) => {
@@ -370,7 +444,7 @@ test.describe('Plan agreement journey', () => {
       await checkAccessibility(page, { include: '#main-content' })
     })
 
-    test('shows the draft last updated date and updater without a plan history link', async ({
+    test('(draft) shows the "last updated on" message without a plan history link', async ({
       page,
       openSentencePlan,
     }) => {
@@ -389,6 +463,81 @@ test.describe('Plan agreement journey', () => {
       await expect(overview.planLastUpdatedMessage).toBeVisible()
       await expect(overview.planLastUpdatedMessage).toHaveText('Last updated on 18 June 2024 by Jane Smith.')
       await expect(overview.planLastUpdatedMessage.getByRole('link')).toHaveCount(0)
+    })
+
+    test('(post agreement) shows the "last updated on" message without a plan history link', async ({
+      page,
+      openSentencePlan,
+    }) => {
+      await openSentencePlan({
+        plan: builder =>
+          builder
+            .withPlanAgreements([
+              {
+                status: 'AGREED',
+                createdBy: 'Jane Smith',
+                dateOffset: -oneDay,
+              },
+            ])
+            .withGoal({
+              title: 'Find stable housing',
+              areaOfNeed: 'accommodation',
+              status: 'ACTIVE',
+              createdBy: 'Someone',
+            }),
+      })
+      const overview = await PlanOverviewPage.verifyOnPage(page)
+      await expect(overview.planLastUpdatedMessage).toBeVisible()
+      await expect(overview.planLastUpdatedMessage).toContainText('by Someone.')
+      await expect(overview.planLastUpdatedMessage.getByRole('link')).toHaveCount(0)
+    })
+
+    test('(could not answer) shows success banner once and keeps the reconfirm alert', async ({
+      page,
+      openSentencePlan,
+    }) => {
+      await openSentencePlan({
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)),
+      })
+
+      await page.goto(sentencePlanV1URLs.PLAN_AGREE)
+      const agreePlanPage = await AgreePlanPage.verifyOnPage(page)
+      await agreePlanPage.selectCouldNotAnswer()
+      await agreePlanPage.enterDetailsForCouldNotAnswer('Unable to contact - will discuss at next appointment.')
+      await agreePlanPage.clickSave()
+
+      const overview = await PlanOverviewPage.verifyOnPage(page)
+      await expect(overview.notificationBanners).toContainText('You confirmed the plan without Test.')
+      await expect(overview.notificationBanners).toContainText('Reconfirm the plan when you’ve discussed it with Test.')
+
+      await page.reload()
+
+      await expect(overview.notificationBanners).not.toContainText('You confirmed the plan without Test.')
+      await expect(overview.reconfirmPlanAlertLink).toBeVisible()
+    })
+
+    test('(could not answer) reconfirm alert link navigates to update agree plan', async ({
+      page,
+      openSentencePlan,
+    }) => {
+      await openSentencePlan({
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('COULD_NOT_ANSWER'),
+      })
+      const overview = await PlanOverviewPage.verifyOnPage(page)
+
+      await overview.reconfirmPlanAlertLink.click()
+
+      await UpdateAgreePlanPage.verifyOnPage(page)
+    })
+
+    test('(could not answer) hides the reconfirm alert for read only access', async ({ page, openSentencePlan }) => {
+      await openSentencePlan({
+        session: { planAccessMode: 'READ_ONLY' },
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('COULD_NOT_ANSWER'),
+      })
+      const overview = await PlanOverviewPage.verifyOnPage(page)
+
+      await expect(overview.reconfirmPlanAlertLink).toHaveCount(0)
     })
   })
 })

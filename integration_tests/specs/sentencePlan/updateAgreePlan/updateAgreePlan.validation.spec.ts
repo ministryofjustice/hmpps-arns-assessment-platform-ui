@@ -4,6 +4,7 @@ import UpdateAgreePlanPage from '../../../pages/sentencePlan/updateAgreePlanPage
 import PlanOverviewPage from '../../../pages/sentencePlan/planOverviewPage'
 import { currentGoalsWithCompletedSteps } from '../../../builders/sentencePlanFactories'
 import { buildErrorPageTitle, sentencePlanPageTitles } from '../sentencePlanUtils'
+import { expectPlanAgreementUpdates } from '../../../support/featureFlags'
 
 test.describe('Update agree plan - Validation', () => {
   test.beforeEach(async ({ openSentencePlan }) => {
@@ -17,7 +18,11 @@ test.describe('Update agree plan - Validation', () => {
   test('shows validation error when submitting without selecting an option', async ({ page }) => {
     // Navigate to update agree plan via plan overview link
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
 
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
     await updateAgreePlanPage.clickSave()
@@ -31,7 +36,11 @@ test.describe('Update agree plan - Validation', () => {
   test('shows error when selecting No without entering details', async ({ page }) => {
     // Navigate to update agree plan via plan overview link
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     // Select No option
