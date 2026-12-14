@@ -87,13 +87,7 @@ describe('runMigration', () => {
     await runMigration()(context)
 
     expect(formVersionOf).toHaveBeenCalledWith(assessment.formVersion)
-    expect(shouldMigrate).toHaveBeenCalledWith(
-      mockSanMigration,
-      assessment.createdAt,
-      assessment.properties,
-      'v2.0',
-      'v1.0',
-    )
+    expect(shouldMigrate).toHaveBeenCalledWith(mockSanMigration, assessment.properties, 'v2.0', 'v1.0')
     expect(mockSanMigration.migrate).not.toHaveBeenCalled()
     expect(queueCommands).not.toHaveBeenCalled()
   })

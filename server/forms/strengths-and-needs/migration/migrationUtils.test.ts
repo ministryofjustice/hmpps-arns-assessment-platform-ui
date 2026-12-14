@@ -96,25 +96,30 @@ describe('Migration utils', () => {
       {
         // No sanMigration
         sanMigration: undefined,
-        createdDate: dateAfterGoLiveDate,
         properties: allAfterGoLiveDateProperties,
         maxUpliftVersion: 'v2.0',
         formVersion: 'v1.0',
         expected: false,
       },
       {
-        // No maxUpliftVersion
+        // No maxUpliftVersion, formVersion === latestVersion
         sanMigration: v1ToV2Migration,
-        createdDate: dateAfterGoLiveDate,
         properties: allAfterGoLiveDateProperties,
         maxUpliftVersion: undefined,
-        formVersion: 'v1.0',
+        formVersion: 'v2.0',
+        expected: false,
+      },
+      {
+        // No maxUpliftVersion, formVersion > latestVersion
+        sanMigration: v1ToV2Migration,
+        properties: allAfterGoLiveDateProperties,
+        maxUpliftVersion: undefined,
+        formVersion: 'v3.0',
         expected: false,
       },
       {
         // maxUpliftVersion < formVersion
         sanMigration: v1ToV2Migration,
-        createdDate: dateAfterGoLiveDate,
         properties: allAfterGoLiveDateProperties,
         maxUpliftVersion: 'v1.0',
         formVersion: 'v2.0',
@@ -123,7 +128,6 @@ describe('Migration utils', () => {
       {
         // maxUpliftVersion === formVersion
         sanMigration: v1ToV2Migration,
-        createdDate: dateAfterGoLiveDate,
         properties: allAfterGoLiveDateProperties,
         maxUpliftVersion: 'v1.0',
         formVersion: 'v1.0',
@@ -132,7 +136,6 @@ describe('Migration utils', () => {
       {
         // createdDate < goLiveDate && all properties dates < goLiveDate
         sanMigration: v1ToV2Migration,
-        createdDate: dateBeforeGoLiveDate,
         properties: allBeforeGoLiveDateProperties,
         maxUpliftVersion: 'v2.0',
         formVersion: 'v1.0',
@@ -141,25 +144,14 @@ describe('Migration utils', () => {
       {
         // No properties
         sanMigration: v1ToV2Migration,
-        createdDate: dateBeforeGoLiveDate,
         properties: {},
         maxUpliftVersion: 'v2.0',
         formVersion: 'v1.0',
         expected: false,
       },
       {
-        // createdDate > goLiveDate
-        sanMigration: v1ToV2Migration,
-        createdDate: dateAfterGoLiveDate,
-        properties: allBeforeGoLiveDateProperties,
-        maxUpliftVersion: 'v2.0',
-        formVersion: 'v1.0',
-        expected: true,
-      },
-      {
         // oasysCreated <  goLiveDate but one property date after goLiveDate
         sanMigration: v1ToV2Migration,
-        createdDate: dateBeforeGoLiveDate,
         properties: oneAfterGoLiveDateProperties,
         maxUpliftVersion: 'v2.0',
         formVersion: 'v1.0',
@@ -168,7 +160,6 @@ describe('Migration utils', () => {
       {
         // oasysCreated > goLiveDate
         sanMigration: v1ToV2Migration,
-        createdDate: dateBeforeGoLiveDate,
         properties: oasysCreated,
         maxUpliftVersion: 'v2.0',
         formVersion: 'v1.0',
@@ -177,7 +168,6 @@ describe('Migration utils', () => {
       {
         // oasysCreated > goLiveDate
         sanMigration: v1ToV2Migration,
-        createdDate: dateBeforeGoLiveDate,
         properties: oasysLinked,
         maxUpliftVersion: 'v2.0',
         formVersion: 'v1.0',
@@ -186,18 +176,17 @@ describe('Migration utils', () => {
       {
         // oasysCreated > goLiveDate
         sanMigration: v1ToV2Migration,
-        createdDate: dateBeforeGoLiveDate,
         properties: pathwayChanged,
         maxUpliftVersion: 'v2.0',
         formVersion: 'v1.0',
         expected: true,
       },
     ])(
-      'shouldMigrate(%j, %s, %j, %s, %s) returns %s ',
-      ({ sanMigration, createdDate, properties, maxUpliftVersion, formVersion, expected }) => {
+      'shouldMigrate(%j, %j, %s, %s) returns %s ',
+      ({ sanMigration, properties, maxUpliftVersion, formVersion, expected }) => {
         // Act
 
-        const result: boolean = shouldMigrate(sanMigration, createdDate, properties, maxUpliftVersion, formVersion)
+        const result: boolean = shouldMigrate(sanMigration, properties, maxUpliftVersion, formVersion)
 
         // Assert
         expect(result).toEqual(expected)

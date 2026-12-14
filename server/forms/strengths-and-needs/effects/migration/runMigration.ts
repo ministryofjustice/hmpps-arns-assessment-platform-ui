@@ -14,17 +14,16 @@ import { shouldMigrate } from '../../migration/migrationUtils'
  */
 export const runMigration = () => async (context: StrengthsAndNeedsContext) => {
   const user = context.getState('user')
-  const { assessmentUuid, answers, properties, createdAt, formVersion } = context.getData('assessment')
-  const assessmentFromVersion = formVersionOf(formVersion)
-  const sanMigration = sanMigrations.find(m => m.from === assessmentFromVersion)
+  const { assessmentUuid, answers, properties, formVersion } = context.getData('assessment')
+  const assessmentFormVersion = formVersionOf(formVersion)
+  const sanMigration = sanMigrations.find(m => m.from === assessmentFormVersion)
 
   if (
     !shouldMigrate(
       sanMigration,
-      createdAt,
       properties,
       context.getSession().handoverContext.maxUpliftVersion,
-      assessmentFromVersion,
+      assessmentFormVersion,
     )
   ) {
     return
@@ -43,7 +42,7 @@ export const runMigration = () => async (context: StrengthsAndNeedsContext) => {
     },
   ]
 
-  if (properties?.SAN_ASSESSMENT_TYPE?.type === 'Single' && properties.SAN_ASSESSMENT_TYPE?.value === 'CUSTODY') {
+  if (Object.keys(answers).length === 0) {
     queueCommands(context, pendingCommands)
     return
   }

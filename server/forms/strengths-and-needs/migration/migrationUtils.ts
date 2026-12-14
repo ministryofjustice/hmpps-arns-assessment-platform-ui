@@ -5,28 +5,23 @@ import { SanMigration } from './sanMigration'
 import { Properties } from '../../../interfaces/aap-api/dataModel'
 import { goLiveDate } from '../versions/v2.0/constants/formConfig'
 import { propertiesValueToDate } from '../../../utils/utils'
-import { create } from 'node:domain'
+import { latestVersion } from '../constants/formVersion'
 
 export function shouldMigrate(
   migrationConfig: SanMigration,
-  createdDate: string,
   properties: Properties,
   maxUpliftVersion: string,
   formVersion: string,
 ): boolean {
-  if (!migrationConfig || !maxUpliftVersion) {
+  if (!migrationConfig) {
     return false
   }
 
-  return compareDates(createdDate, properties) && compareVersions(maxUpliftVersion, formVersion)
+  return compareDates(properties) && compareVersions(maxUpliftVersion, formVersion)
 }
 
-function compareDates(createdDate: string, properties: Properties): boolean {
+function compareDates(properties: Properties): boolean {
   const goLiveDateParsed = Date.parse(goLiveDate)
-
-  if (Date.parse(createdDate) > goLiveDateParsed) {
-    return true
-  }
 
   return ['OASYS_CREATED', 'OASYS_LINKED', 'PATHWAY_CHANGED'].some(
     key => propertiesValueToDate(properties?.[key]) > goLiveDateParsed,
@@ -34,18 +29,20 @@ function compareDates(createdDate: string, properties: Properties): boolean {
 }
 
 function compareVersions(maxUpliftVersion: string, formVersion: string): boolean {
+  const version = maxUpliftVersion ?? latestVersion
+
   // Separate versions into its parts:
   // e.g. v1.2.4 -> [1,2,4] and v1.2.5 -> [1,2,5]
   // Compare arrays with each other and see which one is newer
-  const maxUpliftVersionParts = maxUpliftVersion.replace(/^v/i, '').split('.').map(Number)
+  const versionParts = version.replace(/^v/i, '').split('.').map(Number)
   const formVersionParts = formVersion.replace(/^v/i, '').split('.').map(Number)
-  const maxLength = Math.max(maxUpliftVersionParts.length, formVersionParts.length)
+  const maxLength = Math.max(versionParts.length, formVersionParts.length)
 
   for (let i = 0; i < maxLength; i++) {
-    const maxUpliftVersionPart = maxUpliftVersionParts[i] ?? 0
+    const versionPart = versionParts[i] ?? 0
     const formVersionPart = formVersionParts[i] ?? 0
-    if (maxUpliftVersionPart > formVersionPart) return true
-    if (maxUpliftVersionPart < formVersionPart) return false // If maxUpliftVersion is older than formVersion, do not migrate
+    if (versionPart > formVersionPart) return true
+    if (versionPart < formVersionPart) return false // If version is older than formVersion, do not migrate
   }
 
   return false // Versions are equal so don't migrate
