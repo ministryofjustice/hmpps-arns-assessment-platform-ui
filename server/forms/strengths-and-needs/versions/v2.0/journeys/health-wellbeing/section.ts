@@ -103,7 +103,6 @@ const mentalHealthProblems = question({
         value: Option.undiagnosed,
         text: contentFor('question.health_wellbeing_mental_health_condition_description.option.UNDIAGNOSED'),
       },
-      { value: CommonOption.no, text: commonContentFor('option.NO') },
     ],
     validationMessage: contentFor('question.health_wellbeing_mental_health_condition_description.validation'),
   },

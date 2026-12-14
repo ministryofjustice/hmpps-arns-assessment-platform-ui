@@ -86,8 +86,6 @@ test.describe('Questions', () => {
         - text: In the past and diagnosed or documented
         - radio "Undiagnosed, self reported or waiting for a consultation"
         - text: Undiagnosed, self reported or waiting for a consultation
-        - radio "No"
-        - text: "No"
       - group "Is Test currently having, or waiting for, psychiatric treatment?":
         - text: Is Test currently having, or waiting for, psychiatric treatment?
         - radio "Yes"
@@ -218,13 +216,14 @@ test.describe('Questions', () => {
     await expect(
       page.locator(`#${Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details}`),
     ).toBeHidden()
-
-    await healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition_description
-      .option(CommonOption.no)
-      .check()
+    await expect(page.locator(`#${Question.health_wellbeing_mental_health_condition_yes_ongoing_details}`)).toBeHidden()
     await expect(
-      page.locator(`#${Question.health_wellbeing_mental_health_condition_yes_ongoing_severe_details}`),
+      page.locator(`#${Question.health_wellbeing_mental_health_condition_yes_in_the_past_details}`),
     ).toBeHidden()
+
+    await expect(
+      healthAndWellbeingPage.questions.health_wellbeing_mental_health_condition_description.option(CommonOption.no),
+    ).toHaveCount(0)
   })
 
   test('shows no physical mental health questions', async ({
