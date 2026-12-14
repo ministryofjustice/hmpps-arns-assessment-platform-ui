@@ -92,9 +92,9 @@ describe('runMigration', () => {
     expect(queueCommands).not.toHaveBeenCalled()
   })
 
-  test('queues only UpdateFormVersionCommand and skips migration when SAN_ASSESSMENT_TYPE is CUSTODY', async () => {
+  test('queues only UpdateFormVersionCommand and skips migration when answers are empty', async () => {
     const { context } = setup({
-      properties: { SAN_ASSESSMENT_TYPE: { type: 'Single', value: 'CUSTODY' } },
+      answers: {},
     })
     jest.mocked(shouldMigrate).mockReturnValue(true)
 
