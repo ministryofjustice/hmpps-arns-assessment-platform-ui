@@ -200,5 +200,26 @@ describe('plan header', () => {
       expect(html).toContain('Confirm plan')
       expect(html).not.toContain('Agree plan')
     })
+
+    it('renders Reconfirm plan button when the plan has already been agreed', () => {
+      const html = nunjucksEnv.render(template, {
+        data: {
+          caseData: {
+            name: { forename: 'Joan', surname: 'Smith' },
+            crn: 'X000000',
+            dateOfBirth: '1990-01-01',
+          },
+          featureFlags: { planAgreementUpdatesEnabled: true },
+        },
+        headerPageHeading: "Joan's plan",
+        buttons: {
+          showAgreePlanButton: true,
+          isReconfirmPlan: true,
+        },
+      })
+
+      expect(html).toContain('Reconfirm plan')
+      expect(html).not.toMatch(/>\s*Confirm plan\s*</)
+    })
   })
 })
