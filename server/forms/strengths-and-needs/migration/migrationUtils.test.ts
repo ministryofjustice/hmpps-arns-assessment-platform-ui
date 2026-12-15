@@ -264,7 +264,7 @@ describe('Migration utils', () => {
         [AlcoholQuestion.alcohol_stopped_or_reduced]: CommonOption.yes,
         [AlcoholQuestion.alcohol_stopped_or_reduced_yes_details]: 'test',
         [AlcoholQuestion.alcohol_use_changes]: CommonOption.does_not_want_to_answer,
-        [AlcoholQuestion.alcohol_use_changes_does_not_want_to_answer_details]: 'test',
+        [AlcoholQuestion.alcohol_changes_does_not_want_to_answer_details]: 'test',
         [AlcoholQuestion.alcohol_use_practitioner_analysis_risk_of_reoffending]: CommonOption.no,
         [AlcoholQuestion.alcohol_use_practitioner_analysis_risk_of_serious_harm]: CommonOption.no,
         [AlcoholQuestion.alcohol_use_practitioner_analysis_strengths_or_protective_factors]: CommonOption.no,

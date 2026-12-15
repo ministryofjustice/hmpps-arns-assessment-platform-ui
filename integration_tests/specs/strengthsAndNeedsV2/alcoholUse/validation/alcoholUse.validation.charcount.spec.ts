@@ -20,7 +20,7 @@ const answers = [
   { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
   { question: Question.alcohol_stopped_or_reduced_yes_details, value: 'Some details' },
   { question: Question.alcohol_use_changes, value: CommonOption.does_not_want_to_make_changes },
-  { question: Question.alcohol_use_changes_does_not_want_to_make_changes_details, value: 'Some details' },
+  { question: Question.alcohol_changes_does_not_want_to_make_changes_details, value: 'Some details' },
   { question: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors, value: CommonOption.no },
   {
     question: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors_no_details,

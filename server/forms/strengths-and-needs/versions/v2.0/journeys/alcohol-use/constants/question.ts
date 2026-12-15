@@ -11,15 +11,13 @@ export const Question = {
 
   // Want to make changes
   alcohol_use_changes: 'alcohol_use_changes',
-  alcohol_use_changes_made_changes_details: 'alcohol_use_changes_made_changes_details',
-  alcohol_use_changes_making_changes_details: 'alcohol_use_changes_making_changes_details',
-  alcohol_use_changes_want_to_make_changes_details: 'alcohol_use_changes_want_to_make_changes_details',
-  alcohol_use_changes_needs_help_to_make_changes_details: 'alcohol_use_changes_needs_help_to_make_changes_details',
-  alcohol_use_changes_thinking_about_making_changes_details:
-    'alcohol_use_changes_thinking_about_making_changes_details',
-  alcohol_use_changes_does_not_want_to_make_changes_details:
-    'alcohol_use_changes_does_not_want_to_make_changes_details',
-  alcohol_use_changes_does_not_want_to_answer_details: 'alcohol_use_changes_does_not_want_to_answer_details',
+  alcohol_changes_made_changes_details: 'alcohol_changes_made_changes_details',
+  alcohol_changes_making_changes_details: 'alcohol_changes_making_changes_details',
+  alcohol_changes_want_to_make_changes_details: 'alcohol_changes_want_to_make_changes_details',
+  alcohol_changes_needs_help_to_make_changes_details: 'alcohol_changes_needs_help_to_make_changes_details',
+  alcohol_changes_thinking_about_making_changes_details: 'alcohol_changes_thinking_about_making_changes_details',
+  alcohol_changes_does_not_want_to_make_changes_details: 'alcohol_changes_does_not_want_to_make_changes_details',
+  alcohol_changes_does_not_want_to_answer_details: 'alcohol_changes_does_not_want_to_answer_details',
 
   // Practitioner analysis
   alcohol_use_practitioner_analysis_strengths_or_protective_factors:

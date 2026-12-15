@@ -81,6 +81,19 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   // Alcohol
   [AlcoholV1Question.alcohol_evidence_of_excess_drinking]:
     AlcoholV2Question.community_alcohol_evidence_of_excess_drinking,
+  [AlcoholV1Question.alcohol_use_changes_made_changes_details]: AlcoholV2Question.alcohol_changes_made_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_making_changes_details]:
+    AlcoholV2Question.alcohol_changes_making_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_want_to_make_changes_details]:
+    AlcoholV2Question.alcohol_changes_want_to_make_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_needs_help_to_make_changes_details]:
+    AlcoholV2Question.alcohol_changes_needs_help_to_make_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_thinking_about_making_changes_details]:
+    AlcoholV2Question.alcohol_changes_thinking_about_making_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_does_not_want_to_make_changes_details]:
+    AlcoholV2Question.alcohol_changes_does_not_want_to_make_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_does_not_want_to_answer_details]:
+    AlcoholV2Question.alcohol_changes_does_not_want_to_answer_details,
 
   // Personal Relationships & Community
   [PersonalV1Question.personal_relationships_community_parental_responsibilities]:

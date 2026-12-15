@@ -141,6 +141,15 @@ test.describe('Migration', () => {
       - term: Does Test have any past issues with alcohol?
       - definition:
         - paragraph: "Yes"
+      - term: Does Test want to make changes to their alcohol use?
+      - definition:
+        - paragraph: Made changes details — free text answer.
+        - paragraph: Making changes details — free text answer.
+        - paragraph: Want to make changes details — free text answer.
+        - paragraph: Needs help to make changes details — free text answer.
+        - paragraph: Thinking about making changes details — free text answer.
+        - paragraph: Does not want to make changes details — free text answer.
+        - paragraph: Does not want to answer details — free text answer.
       - heading "Health and wellbeing" [level=2]
       - strong: Incomplete
       - heading "Personal relationships and community" [level=2]

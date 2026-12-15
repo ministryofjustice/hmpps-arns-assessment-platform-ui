@@ -27,7 +27,7 @@ test.describe('Summary', () => {
         { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
         { question: Question.alcohol_stopped_or_reduced_yes_details, value: 'Cut down last year' },
         { question: Question.alcohol_use_changes, value: CommonOption.made_changes },
-        { question: Question.alcohol_use_changes_made_changes_details, value: 'Stopped drinking spirits' },
+        { question: Question.alcohol_changes_made_changes_details, value: 'Stopped drinking spirits' },
       ])
       .withUserSubmittedSteps([
         Step.alcohol_use_current_issues.code,
@@ -97,7 +97,7 @@ test.describe('Summary', () => {
         { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
         { question: Question.alcohol_stopped_or_reduced_yes_details, value: 'Cut down last year' },
         { question: Question.alcohol_use_changes, value: CommonOption.made_changes },
-        { question: Question.alcohol_use_changes_made_changes_details, value: 'Stopped drinking spirits' },
+        { question: Question.alcohol_changes_made_changes_details, value: 'Stopped drinking spirits' },
       ])
       .withUserSubmittedSteps([
         Step.alcohol_use_current_issues.code,
@@ -128,7 +128,7 @@ test.describe('Summary', () => {
         { question: Question.alcohol_stopped_or_reduced_past, value: CommonOption.yes },
         { question: Question.alcohol_stopped_or_reduced_past_yes_details, value: 'Cut down last year' },
         { question: Question.alcohol_use_changes, value: CommonOption.made_changes },
-        { question: Question.alcohol_use_changes_made_changes_details, value: 'Stopped drinking spirits' },
+        { question: Question.alcohol_changes_made_changes_details, value: 'Stopped drinking spirits' },
       ])
       .withUserSubmittedSteps([
         Step.alcohol_use_current_issues.code,
