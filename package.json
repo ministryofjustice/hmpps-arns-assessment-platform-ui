@@ -78,12 +78,12 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "@opentelemetry/core": "2.11.0",
-    "@opentelemetry/sdk-logs": {
-      "@opentelemetry/core": "2.11.0",
-      "@opentelemetry/resources": "2.11.0"
+    "@azure/monitor-opentelemetry-exporter": {
+      "@opentelemetry/sdk-logs": {
+        "@opentelemetry/core": "2.12.1",
+        "@opentelemetry/resources": "2.12.1"
+      }
     },
-    "@opentelemetry/instrumentation-http": "^0.223.2",
     "@yikes2000/prettier-plugin-merge-extras": {
       "diff": "9.0.0"
     },
