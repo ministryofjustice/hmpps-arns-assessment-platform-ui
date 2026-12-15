@@ -246,7 +246,9 @@ describe('Migration utils', () => {
         [DrugUseQuestion.drug_use_practitioner_analysis_risk_of_reoffending]: CommonOption.no,
         [DrugUseQuestion.drug_use_practitioner_analysis_risk_of_serious_harm]: CommonOption.no,
         [DrugUseQuestion.drug_use_practitioner_analysis_strengths_or_protective_factors]: CommonOption.no,
-        [DrugUseQuestion.drugs_anything_helped_stop_or_reduce_use]: 'test',
+        // was an optional text field in v1, now its a radio, if yes selected then textbox
+        [DrugUseQuestion.drugs_anything_helped_stop_or_reduce_use]: CommonOption.yes,
+        [DrugUseQuestion.drugs_anything_helped_stop_or_reduce_use_yes_details]: 'test',
         [DrugUseQuestion.drugs_injected]: [DrugUseOption.amphetamines, DrugUseOption.other_drug],
         [DrugUseQuestion.other_drug_name]: 'other',
         [DrugUseQuestion.select_misused_drugs]: [DrugUseOption.amphetamines, DrugUseOption.other_drug],

@@ -45,8 +45,7 @@ export const deriveDrugCategoriesV2 =
         injectableSelected.push(drug)
 
         const injectedWhen = context.getAnswer(fieldCodeString(Question.drugs_injected, drugValue)) as
-          | string[]
-          | undefined
+          string[] | undefined
 
         if (injectedWhen?.includes(Option.last_six)) {
           injectedInLastSix.push(drug)

@@ -34,7 +34,7 @@ export const english = {
       },
       validation: 'Select which drugs they’ve misused',
     },
-    [Question.how_often_used]: {
+    [Question.how_often_used_last_six_months]: {
       text: 'How often was %1 using this drug?',
       summaryText: 'How to record frequency',
       summaryHtml:
@@ -50,7 +50,7 @@ export const english = {
       },
       validation: 'Select how often they’re using this drug',
     },
-    [Question.how_often_used_details]: {
+    [Question.how_often_used_last_six_months_details]: {
       text: 'Give details about their use of %1 (optional)',
     },
     [Question.drugs_injected]: {
@@ -77,10 +77,10 @@ export const english = {
         validation: 'Select if anything helped them stop or reduce their drug use',
       },
     },
-    [Question.drugs_anything_helped_stop_or_reduce_use_details]: {
+    [Question.drugs_anything_helped_stop_or_reduce_use_yes_details]: {
       validation: 'Enter details on what has helped stop or reduce their drug use',
     },
-    [Question.drugs_motivated_to_stop_or_reduce_use]: {
+    [Question.drugs_practitioner_analysis_motivated_to_stop]: {
       text: 'Does %1 seem motivated to stop or reduce their drug use?',
       option: {
         [Option.no_motivation]: 'Does not show motivation to stop or reduce',

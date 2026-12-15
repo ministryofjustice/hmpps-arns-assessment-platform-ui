@@ -83,18 +83,24 @@ test.describe('Summary', () => {
         { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.cannabis] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.cannabis), value: Option.more_than_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.cannabis), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.cannabis), value: 'cannabis usage details' },
+        { question: forDrug(Question.how_often_not_used_last_six_months_value, Option.cannabis), value: Option.daily },
+        {
+          question: forDrug(Question.not_used_in_the_last_six_months_details, Option.cannabis),
+          value: 'cannabis usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
         { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-        { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
-        { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
+        {
+          question: Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+          value: 'stop or reduce usage details',
+        },
+        { question: Question.drugs_practitioner_analysis_motivated_to_stop, value: Option.no_motivation },
         { question: Question.drug_use_changes, value: CommonOption.made_changes },
         { question: Question.drug_use_changes_made_changes_details, value: 'Support from family' },
       ])
@@ -136,12 +142,12 @@ test.describe('Summary', () => {
         - definition: Daily
         - definition:
           - link "Change How often (Amphetamines (including speed, methamphetamine))":
-            - /url: drug-use-details#how_often_used_amphetamines-question
+            - /url: drug-use-details#how_often_used_last_six_months_amphetamines-question
         - term: Give details
         - definition: amphetamines usage details
         - definition:
           - link "Change Give details about their use of amphetamines (optional) (Amphetamines (including speed, methamphetamine))":
-            - /url: drug-use-details#how_often_used_amphetamines_details-question
+            - /url: drug-use-details#how_often_used_last_six_months_amphetamines_details-question
         - term: Injected
         - definition:
           - paragraph: "Yes"
@@ -168,12 +174,12 @@ test.describe('Summary', () => {
         - definition: Daily
         - definition:
           - link "Change How often (Cannabis)":
-            - /url: drug-use-details#how_often_used_cannabis-question
+            - /url: drug-use-details#how_often_not_used_last_six_months_cannabis-question
         - term: Give details
         - definition: cannabis usage details
         - definition:
           - link "Change Give details about their use of cannabis (optional) (Cannabis)":
-            - /url: drug-use-details#how_often_used_cannabis_details-question
+            - /url: drug-use-details#not_used_in_the_last_six_months_cannabis_details-question
         - heading "More information" [level=2]
         - term: Does anything help Test to stop or reduce their drug use?
         - definition:
@@ -187,7 +193,7 @@ test.describe('Summary', () => {
           - paragraph: Does not show motivation to stop or reduce
         - definition:
           - link "Change Does Test seem motivated to stop or reduce their drug use?":
-            - /url: drug-use-reduce-use#drugs_motivated_to_stop_or_reduce_use-question
+            - /url: drug-use-reduce-use#drugs_practitioner_analysis_motivated_to_stop-question
         - term: Does Test want to make changes to their drug use?
         - definition:
           - paragraph: I have already made positive changes and want to maintain them
@@ -215,18 +221,24 @@ test.describe('Summary', () => {
         { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.cannabis] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.cannabis), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.cannabis), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.cannabis), value: 'cannabis usage details' },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.cannabis), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.cannabis),
+          value: 'cannabis usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
         { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-        { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
-        { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
+        {
+          question: Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+          value: 'stop or reduce usage details',
+        },
+        { question: Question.drugs_practitioner_analysis_motivated_to_stop, value: Option.no_motivation },
         { question: Question.drug_use_changes, value: CommonOption.made_changes },
         { question: Question.drug_use_changes_made_changes_details, value: 'Support from family' },
       ])
@@ -286,18 +298,24 @@ test.describe('Summary', () => {
         { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.cannabis] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.cannabis), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.cannabis), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.cannabis), value: 'cannabis usage details' },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.cannabis), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.cannabis),
+          value: 'cannabis usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
         { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-        { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
-        { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
+        {
+          question: Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+          value: 'stop or reduce usage details',
+        },
+        { question: Question.drugs_practitioner_analysis_motivated_to_stop, value: Option.no_motivation },
         { question: Question.drug_use_changes, value: CommonOption.made_changes },
         { question: Question.drug_use_changes_made_changes_details, value: 'Support from family' },
       ])

@@ -195,13 +195,16 @@ test.describe('Questions', () => {
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.other_drug), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.other_drug),
+          value: 'other drug usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
       ])
       .withUserSubmittedSteps([
@@ -244,13 +247,16 @@ test.describe('Questions', () => {
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.other_drug), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.other_drug),
+          value: 'other drug usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
       ])
@@ -304,13 +310,22 @@ test.describe('Questions', () => {
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.more_than_six },
         { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.more_than_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_not_used_last_six_months_value, Option.amphetamines),
+          value: Option.daily,
+        },
+        {
+          question: forDrug(Question.not_used_in_the_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+        {
+          question: forDrug(Question.how_often_not_used_last_six_months_value, Option.other_drug),
+          value: Option.daily,
+        },
+        {
+          question: forDrug(Question.not_used_in_the_last_six_months_details, Option.other_drug),
+          value: 'other drug usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.more_than_six] },
       ])
@@ -349,18 +364,24 @@ test.describe('Questions', () => {
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.other_drug), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.other_drug),
+          value: 'other drug usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
         { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-        { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
-        { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
+        {
+          question: Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+          value: 'stop or reduce usage details',
+        },
+        { question: Question.drugs_practitioner_analysis_motivated_to_stop, value: Option.no_motivation },
       ])
       .withUserSubmittedSteps([
         Step.drug_use_status.code,

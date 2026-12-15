@@ -184,19 +184,19 @@ export const drugsLastInjected = questionTemplate({
   },
 })
 
-export const drugHowOftenUsed = questionTemplate({
+export const drugHowOftenUsedLast6Months = questionTemplate({
   content: {
-    code: drugValue => fieldCodeString(Question.how_often_used, drugValue),
+    code: drugValue => fieldCodeString(Question.how_often_used_last_six_months, drugValue),
     format: QuestionFormat.RADIO,
-    codeOver: drugValue => Format(Question.how_often_used_value, drugValue),
-    text: () => contentFor('question.how_often_used.text', CaseData.Forename),
+    codeOver: drugValue => Format(Question.how_often_used_last_six_months_value, drugValue),
+    text: () => contentFor('question.how_often_used_last_six_months.text', CaseData.Forename),
     options: [
-      { value: Option.daily, text: contentFor('question.how_often_used.option.DAILY') },
-      { value: Option.weekly, text: contentFor('question.how_often_used.option.WEEKLY') },
-      { value: Option.monthly, text: contentFor('question.how_often_used.option.MONTHLY') },
-      { value: Option.occasionally, text: contentFor('question.how_often_used.option.OCCASIONALLY') },
+      { value: Option.daily, text: contentFor('question.how_often_used_last_six_months.option.DAILY') },
+      { value: Option.weekly, text: contentFor('question.how_often_used_last_six_months.option.WEEKLY') },
+      { value: Option.monthly, text: contentFor('question.how_often_used_last_six_months.option.MONTHLY') },
+      { value: Option.occasionally, text: contentFor('question.how_often_used_last_six_months.option.OCCASIONALLY') },
     ],
-    validationMessage: contentFor('question.how_often_used.validation'),
+    validationMessage: contentFor('question.how_often_used_last_six_months.validation'),
   },
   displayModes: {
     collectionField: content =>
@@ -211,7 +211,8 @@ export const drugHowOftenUsed = questionTemplate({
           },
         },
         items: content.options,
-        dependentWhen: or(drugUsedInLastSixMonths(content.param), drugUsedMoreThanSixMonths(content.param)),
+        visibleWhen: drugUsedInLastSixMonths(content.param),
+        dependentWhen: drugUsedInLastSixMonths(content.param),
         validWhen: requiredValidationOf(content),
       }),
     collectionSummaryRow: content => ({
@@ -228,15 +229,60 @@ export const drugHowOftenUsed = questionTemplate({
   },
 })
 
-export const drugHowOftenUsedDetails = questionTemplate({
+export const drugHowOftenUsedMoreThan6MonthsAgo = questionTemplate({
   content: {
-    code: drugValue => Question.how_often_used_details.replace('%1', drugValue.toLowerCase()),
+    code: drugValue => fieldCodeString(Question.how_often_not_used_last_six_months, drugValue),
+    format: QuestionFormat.RADIO,
+    codeOver: drugValue => Format(Question.how_often_not_used_last_six_months_value, drugValue),
+    text: () => contentFor('question.how_often_used_last_six_months.text', CaseData.Forename),
+    options: [
+      { value: Option.daily, text: contentFor('question.how_often_used_last_six_months.option.DAILY') },
+      { value: Option.weekly, text: contentFor('question.how_often_used_last_six_months.option.WEEKLY') },
+      { value: Option.monthly, text: contentFor('question.how_often_used_last_six_months.option.MONTHLY') },
+      { value: Option.occasionally, text: contentFor('question.how_often_used_last_six_months.option.OCCASIONALLY') },
+    ],
+    validationMessage: contentFor('question.how_often_used_last_six_months.validation'),
+  },
+  displayModes: {
+    collectionField: content =>
+      GovUKRadioInput({
+        code: content.code,
+        formGroup: questionFormGroupOf(content.code),
+        classes: 'govuk-radios--inline',
+        fieldset: {
+          legend: {
+            text: content.text,
+            classes: 'govuk-fieldset__legend--s',
+          },
+        },
+        items: content.options,
+        dependentWhen: drugUsedMoreThanSixMonths(content.param),
+        visibleWhen: drugUsedMoreThanSixMonths(content.param),
+        validWhen: requiredValidationOf(content),
+      }),
+    collectionSummaryRow: content => ({
+      key: { text: contentFor('text.howOften.text') },
+      value: {
+        text: SANGenerators.getTextFromListDefinition(content.options, Answer(content.code)),
+      },
+      visibleWhen: Answer(content.code).match(Condition.IsRequired()),
+      actions: changeLinkActions(Step.drug_use_details.path, {
+        code: content.code,
+        text: contentFor('text.howOften.text'),
+      }),
+    }),
+  },
+})
+
+export const drugHowOftenUsedLast6MonthsDetails = questionTemplate({
+  content: {
+    code: drugValue => Question.how_often_used_last_six_months_details.replace('%1', drugValue.toLowerCase()),
     format: QuestionFormat.TEXT,
-    codeOver: drugValue => Format(Question.how_often_used_details, drugValue),
+    codeOver: drugValue => Format(Question.how_often_used_last_six_months_details, drugValue),
     text: drugValue => {
       const drugValueFormat = Format('%1', drugValue)
       return contentFor(
-        'question.how_often_used_%1_details.text',
+        'question.how_often_used_last_six_months_%1_details.text',
         when(drugValueFormat.match(Condition.Equals(Option.other_drug.toLowerCase())))
           .then(Answer(Question.other_drug_name))
           .else(drugValueFormat),
@@ -250,7 +296,52 @@ export const drugHowOftenUsedDetails = questionTemplate({
         formGroup: questionFormGroupOf(content.code),
         label: { text: content.text, classes: 'govuk-label--s' },
         maxLength: CharacterLimit.c2000,
-        dependentWhen: or(drugUsedInLastSixMonths(content.param), drugUsedMoreThanSixMonths(content.param)),
+        visibleWhen: drugUsedInLastSixMonths(content.param),
+        dependentWhen: drugUsedInLastSixMonths(content.param),
+        validWhen: [
+          validation({
+            condition: Self().match(StrengthsAndNeedsConditions.HasMaxLength(CharacterLimit.c2000)),
+            message: commonContentFor('validation.details_must_be_less_than', CharacterLimit.c2000),
+          }),
+        ],
+        parsers: [StrengthsAndNeedsTransformers.DecodeHtmlEntities()],
+        formatters: [StrengthsAndNeedsTransformers.EncodeHtmlEntities()],
+      }),
+    collectionSummaryRow: content => ({
+      key: { text: content.text },
+      value: {
+        text: Answer(content.code),
+      },
+      visibleWhen: Answer(content.code).match(Condition.IsRequired()),
+      actions: changeLinkActions(Step.drug_use_details.path, content),
+    }),
+  },
+})
+
+export const drugHowOftenUsedMoreThan6MonthsAgoDetails = questionTemplate({
+  content: {
+    code: drugValue => Question.not_used_in_the_last_six_months_details.replace('%1', drugValue.toLowerCase()),
+    format: QuestionFormat.TEXT,
+    codeOver: drugValue => Format(Question.not_used_in_the_last_six_months_details, drugValue),
+    text: drugValue => {
+      const drugValueFormat = Format('%1', drugValue)
+      return contentFor(
+        'question.how_often_used_last_six_months_%1_details.text',
+        when(drugValueFormat.match(Condition.Equals(Option.other_drug.toLowerCase())))
+          .then(Answer(Question.other_drug_name))
+          .else(drugValueFormat),
+      )
+    },
+  },
+  displayModes: {
+    collectionField: content =>
+      GovUKCharacterCount({
+        code: content.code,
+        formGroup: questionFormGroupOf(content.code),
+        label: { text: content.text, classes: 'govuk-label--s' },
+        maxLength: CharacterLimit.c2000,
+        visibleWhen: drugUsedMoreThanSixMonths(content.param),
+        dependentWhen: drugUsedMoreThanSixMonths(content.param),
         validWhen: [
           validation({
             condition: Self().match(StrengthsAndNeedsConditions.HasMaxLength(CharacterLimit.c2000)),
@@ -348,8 +439,13 @@ const drugAnswers = (drugValue: string) => {
   })
 
   const lastUsed = fieldCodeString(Question.drug_last_used, drugValue)
-  const howOften = fieldCodeString(Question.how_often_used, drugValue)
-  const details = Question.how_often_used_details.replace('%1', drugValue.toLowerCase())
+  const howOftenLastSixMonths = fieldCodeString(Question.how_often_used_last_six_months, drugValue)
+  const howOftenNotLastSixMonths = fieldCodeString(Question.how_often_not_used_last_six_months, drugValue)
+  const detailsLastSixMonths = Question.how_often_used_last_six_months_details.replace('%1', drugValue.toLowerCase())
+  const detailsNotLastSixMonths = Question.not_used_in_the_last_six_months_details.replace(
+    '%1',
+    drugValue.toLowerCase(),
+  )
 
   return GovUKSummaryList({
     classes: 'govuk-summary-list--no-border summary-answer-list',
@@ -361,10 +457,19 @@ const drugAnswers = (drugValue: string) => {
       ),
       named(
         contentFor('text.howOften.text'),
-        howOften,
-        SANGenerators.getTextFromListDefinition(drugHowOftenUsed.options, Answer(howOften)),
+        howOftenLastSixMonths,
+        SANGenerators.getTextFromListDefinition(drugHowOftenUsedLast6Months.options, Answer(howOftenLastSixMonths)),
       ),
-      named(contentFor('text.howOftenDetails.text'), details, Answer(details)),
+      named(
+        contentFor('text.howOften.text'),
+        howOftenNotLastSixMonths,
+        SANGenerators.getTextFromListDefinition(
+          drugHowOftenUsedMoreThan6MonthsAgo.options,
+          Answer(howOftenNotLastSixMonths),
+        ),
+      ),
+      named(contentFor('text.howOftenDetails.text'), detailsLastSixMonths, Answer(detailsLastSixMonths)),
+      named(contentFor('text.howOftenDetails.text'), detailsNotLastSixMonths, Answer(detailsNotLastSixMonths)),
     ],
   })
 }
@@ -509,8 +614,8 @@ const anythingHelpedStopOrReduce = question({
         value: CommonOption.yes,
         text: commonContentFor('option.YES'),
         reveals: requiredDetails({
-          code: Question.drugs_anything_helped_stop_or_reduce_use_details,
-          validationMessage: contentFor('question.drugs_anything_helped_stop_or_reduce_use_details.validation'),
+          code: Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+          validationMessage: contentFor('question.drugs_anything_helped_stop_or_reduce_use_yes_details.validation'),
         }),
       },
       {
@@ -533,28 +638,28 @@ const anythingHelpedStopOrReduce = question({
 
 const motivatedToStopOrReduce = question({
   content: {
-    code: Question.drugs_motivated_to_stop_or_reduce_use,
+    code: Question.drugs_practitioner_analysis_motivated_to_stop,
     format: QuestionFormat.RADIO,
-    text: contentFor('question.drugs_motivated_to_stop_or_reduce_use.text', CaseData.Forename),
+    text: contentFor('question.drugs_practitioner_analysis_motivated_to_stop.text', CaseData.Forename),
     options: [
       {
         value: Option.no_motivation,
-        text: contentFor('question.drugs_motivated_to_stop_or_reduce_use.option.NO_MOTIVATION'),
+        text: contentFor('question.drugs_practitioner_analysis_motivated_to_stop.option.NO_MOTIVATION'),
       },
       {
         value: Option.partial_motivation,
-        text: contentFor('question.drugs_motivated_to_stop_or_reduce_use.option.PARTIAL_MOTIVATION'),
+        text: contentFor('question.drugs_practitioner_analysis_motivated_to_stop.option.PARTIAL_MOTIVATION'),
       },
       {
         value: Option.full_motivation,
-        text: contentFor('question.drugs_motivated_to_stop_or_reduce_use.option.FULL_MOTIVATION'),
+        text: contentFor('question.drugs_practitioner_analysis_motivated_to_stop.option.FULL_MOTIVATION'),
       },
       {
         value: CommonOption.unknown,
         text: commonContentFor('option.UNKNOWN'),
       },
     ],
-    validationMessage: contentFor('question.drugs_motivated_to_stop_or_reduce_use.validation'),
+    validationMessage: contentFor('question.drugs_practitioner_analysis_motivated_to_stop.validation'),
   },
   displayModes: {
     field: radioField({
@@ -563,7 +668,7 @@ const motivatedToStopOrReduce = question({
     }),
     summaryRow: summaryRow({
       changeHref: Step.drug_use_reduce_use.path,
-      visibleWhen: Answer(Question.drugs_motivated_to_stop_or_reduce_use).match(Condition.IsRequired()),
+      visibleWhen: Answer(Question.drugs_practitioner_analysis_motivated_to_stop).match(Condition.IsRequired()),
     }),
   },
 })
@@ -732,8 +837,19 @@ const riskOfReoffending = question({
 // still show up as stable questions (e.g. for FormConfig).
 const drugCollectionQuestions = Object.fromEntries(
   drugsList.flatMap(drug => [
-    [drugHowOftenUsed.codeOf(drug.value), { content: drugHowOftenUsed.contentOf(drug.value) }],
-    [drugHowOftenUsedDetails.codeOf(drug.value), { content: drugHowOftenUsedDetails.contentOf(drug.value) }],
+    [drugHowOftenUsedLast6Months.codeOf(drug.value), { content: drugHowOftenUsedLast6Months.contentOf(drug.value) }],
+    [
+      drugHowOftenUsedLast6MonthsDetails.codeOf(drug.value),
+      { content: drugHowOftenUsedLast6MonthsDetails.contentOf(drug.value) },
+    ],
+    [
+      drugHowOftenUsedMoreThan6MonthsAgo.codeOf(drug.value),
+      { content: drugHowOftenUsedMoreThan6MonthsAgo.contentOf(drug.value) },
+    ],
+    [
+      drugHowOftenUsedMoreThan6MonthsAgoDetails.codeOf(drug.value),
+      { content: drugHowOftenUsedMoreThan6MonthsAgoDetails.contentOf(drug.value) },
+    ],
   ]),
 )
 

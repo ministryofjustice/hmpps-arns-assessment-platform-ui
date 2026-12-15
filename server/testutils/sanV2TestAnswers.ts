@@ -236,46 +236,52 @@ const drugUseAnswers: Answer[] = [
     question: forDrug(DrugUseV2Question.drug_last_used_value, DrugUseV2Option.heroin),
     value: DrugUseV2Option.more_than_six,
   },
-  { question: DrugUseV2Question.other_drug_name, value: 'Ketamine' },
+  { question: DrugUseV2Question.other_drug_name, value: 'Calpol' },
   {
     question: forDrug(DrugUseV2Question.drug_last_used_value, DrugUseV2Option.other_drug),
     value: DrugUseV2Option.last_six,
   },
   // Asked once per drug on a later step, so they read under the drug itself.
-  { question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.cannabis), value: DrugUseV2Option.daily },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_details, DrugUseV2Option.cannabis),
+    question: forDrug(DrugUseV2Question.how_often_used_last_six_months_value, DrugUseV2Option.cannabis),
+    value: DrugUseV2Option.daily,
+  },
+  {
+    question: forDrug(DrugUseV2Question.how_often_used_last_six_months_details, DrugUseV2Option.cannabis),
     value: details('cannabis frequency'),
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.cocaine),
+    question: forDrug(DrugUseV2Question.how_often_used_last_six_months_value, DrugUseV2Option.cocaine),
     value: DrugUseV2Option.occasionally,
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_details, DrugUseV2Option.heroin),
+    question: forDrug(DrugUseV2Question.how_often_not_used_last_six_months_value, DrugUseV2Option.heroin),
     value: DrugUseV2Option.monthly,
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.heroin),
+    question: forDrug(DrugUseV2Question.not_used_in_the_last_six_months_details, DrugUseV2Option.heroin),
     value: details('heroin frequency'),
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.other_drug),
+    question: forDrug(DrugUseV2Question.how_often_used_last_six_months_value, DrugUseV2Option.other_drug),
     value: DrugUseV2Option.weekly,
   },
   // aCocaine is injectable but not injected; heroin was, before the last 6 months.
   { question: DrugUseV2Question.drugs_injected, value: [DrugUseV2Option.heroin, DrugUseV2Option.other_drug] },
   {
     question: forDrug(DrugUseV2Question.drugs_injected_value, DrugUseV2Option.heroin),
-    value: [DrugUseV2Option.more_than_six],
+    value: DrugUseV2Option.more_than_six,
   },
   {
     question: forDrug(DrugUseV2Question.drugs_injected_value, DrugUseV2Option.other_drug),
-    value: [DrugUseV2Option.last_six, DrugUseV2Option.more_than_six],
+    value: DrugUseV2Option.last_six,
   },
   { question: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-  { question: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use_details, value: details('in treatment') },
-  { question: DrugUseV2Question.drugs_motivated_to_stop_or_reduce_use, value: DrugUseV2Option.partial_motivation },
+  { question: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use_yes_details, value: details('in treatment') },
+  {
+    question: DrugUseV2Question.drugs_practitioner_analysis_motivated_to_stop,
+    value: DrugUseV2Option.partial_motivation,
+  },
   { question: DrugUseV2Question.drug_use_changes, value: CommonOption.making_changes },
   { question: DrugUseV2Question.drug_use_changes_making_changes_details, value: details('making changes') },
   {

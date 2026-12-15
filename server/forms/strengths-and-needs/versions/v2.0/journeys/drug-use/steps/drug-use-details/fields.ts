@@ -11,7 +11,13 @@ import { GovUKDetails } from '@ministryofjustice/hmpps-forge/govuk-components'
 import { CollectionBlock, TemplateWrapper } from '@ministryofjustice/hmpps-forge/core/components'
 
 import { SANGenerators } from '../../../../../../generators'
-import { drugHowOftenUsed, drugHowOftenUsedDetails, drugUseSection } from '../../section'
+import {
+  drugHowOftenUsedLast6Months,
+  drugHowOftenUsedLast6MonthsDetails,
+  drugHowOftenUsedMoreThan6MonthsAgo,
+  drugHowOftenUsedMoreThan6MonthsAgoDetails,
+  drugUseSection,
+} from '../../section'
 import { contentFor } from '../../locales'
 import { Question } from '../../constants/question'
 import { drugsList } from '../../constants'
@@ -24,8 +30,8 @@ export const drugUseDetailsSection = TemplateWrapper({
   slots: {
     content: [
       GovUKDetails({
-        summaryText: contentFor('question.how_often_used.summaryText'),
-        html: contentFor('question.how_often_used.summaryHtml'),
+        summaryText: contentFor('question.how_often_used_last_six_months.summaryText'),
+        html: contentFor('question.how_often_used_last_six_months.summaryHtml'),
       }),
       CollectionBlock({
         collection: Literal(drugsList).each(
@@ -48,7 +54,12 @@ export const drugUseDetailsSection = TemplateWrapper({
                   ),
               },
               slots: {
-                fields: [drugHowOftenUsed.over(drugValueLower), drugHowOftenUsedDetails.over(drugValueLower)],
+                fields: [
+                  drugHowOftenUsedLast6Months.over(drugValueLower),
+                  drugHowOftenUsedLast6MonthsDetails.over(drugValueLower),
+                  drugHowOftenUsedMoreThan6MonthsAgo.over(drugValueLower),
+                  drugHowOftenUsedMoreThan6MonthsAgoDetails.over(drugValueLower),
+                ],
               },
               visibleWhen: Answer(Question.select_misused_drugs).match(Condition.Array.Contains(Item().path('value'))),
             }),

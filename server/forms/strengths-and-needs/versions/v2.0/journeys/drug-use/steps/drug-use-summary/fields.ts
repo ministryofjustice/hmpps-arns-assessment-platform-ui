@@ -19,7 +19,15 @@ import { MOJBanner } from '@ministryofjustice/hmpps-forge/moj-components'
 import { commonContentFor } from '../../../../locales'
 import { goToPractitionerAnalysisButton, markAsCompleteButton } from '../../../../constants/buttons'
 import { Step } from '../../constants/step'
-import { drugHowOftenUsed, drugHowOftenUsedDetails, drugLastUsed, drugUseSection, noDrugUse } from '../../section'
+import {
+  drugHowOftenUsedLast6Months,
+  drugHowOftenUsedLast6MonthsDetails,
+  drugHowOftenUsedMoreThan6MonthsAgo,
+  drugHowOftenUsedMoreThan6MonthsAgoDetails,
+  drugLastUsed,
+  drugUseSection,
+  noDrugUse,
+} from '../../section'
 import { questionsOf } from '../../../../steps/view-all-answers/sections'
 import { anyAnswered } from '../../../../steps/view-all-answers/fields'
 import { Section } from '../../../../constants/section'
@@ -66,9 +74,14 @@ export const drugsSummaryCards = (drugValue: ChainableExpr) => {
     },
     rows: [
       drugLastUsed.summaryRowOver(drugValueLower),
-      drugHowOftenUsed.summaryRowOver(drugValueLower),
+      drugHowOftenUsedLast6Months.summaryRowOver(drugValueLower),
+      drugHowOftenUsedMoreThan6MonthsAgo.summaryRowOver(drugValueLower),
       {
-        ...drugHowOftenUsedDetails.summaryRowOver(drugValueLower),
+        ...drugHowOftenUsedLast6MonthsDetails.summaryRowOver(drugValueLower),
+        key: { text: commonContentFor('required_details') },
+      },
+      {
+        ...drugHowOftenUsedMoreThan6MonthsAgoDetails.summaryRowOver(drugValueLower),
         key: { text: commonContentFor('required_details') },
       },
       {
