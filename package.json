@@ -91,7 +91,7 @@
     },
     "glob": "^14.0.8",
     "minimatch@3.1.5": {
-      "brace-expansion": "^1.1.22"
+      "brace-expansion": "^5.1.4"
     },
     "mocha": {
       "diff": "^8.0.4",
@@ -106,7 +106,7 @@
     },
     "moment": "^2.31.0",
     "node-gyp": {
-      "tar": "^8.1.4"
+      "tar": "^8.1.5"
     }
   },
   "devDependencies": {
