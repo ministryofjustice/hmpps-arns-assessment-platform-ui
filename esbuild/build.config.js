@@ -1,5 +1,5 @@
-const path = require('path')
-const { globSync } = require('node:fs')
+import path from 'path'
+import { globSync } from 'node:fs'
 
 /**
  * Configuration for build steps
@@ -45,4 +45,4 @@ const getBuildConfig = () => {
   }
 }
 
-module.exports = { getBuildConfig }
+export { getBuildConfig }

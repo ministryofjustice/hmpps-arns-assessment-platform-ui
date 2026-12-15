@@ -1,7 +1,7 @@
-const path = require('node:path')
-const { sassPlugin } = require('esbuild-sass-plugin')
-const manifestPlugin = require('esbuild-plugin-manifest')
-const { buildNotificationPlugin } = require('./utils')
+import path from 'node:path'
+import { sassPlugin } from 'esbuild-sass-plugin'
+import manifestPlugin from 'esbuild-plugin-manifest'
+import { buildNotificationPlugin } from './utils.js'
 
 /**
  * Build form-specific scss and javascript assets
@@ -47,4 +47,4 @@ const getFormAssetsConfig = buildConfig => {
   }
 }
 
-module.exports = { getFormAssetsConfig }
+export { getFormAssetsConfig }
