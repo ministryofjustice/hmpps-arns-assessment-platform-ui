@@ -6,11 +6,11 @@ import { CaseDetails } from '../../../interfaces/delius-api/caseDetails'
 import { AccessSessionDetails } from '../../access/effects/types'
 import { HandoverContext } from '../../../interfaces/handover-api/response'
 import { AssessmentPlatformApiClient, CoordinatorApiClient } from '../../../data'
-import AuditService from '../../../services/auditService'
 import { PreviousVersionDisplay } from './assessment/loadPreviousVersions'
 import { VersionDetails } from '../../../interfaces/coordinator-api/previousVersions'
 import type { EntryRoute } from './session/resolveEntryRoute'
 import type { PendingCommand } from './assessment/pendingCommands'
+import { AuditService } from '@ministryofjustice/hmpps-audit-client'
 
 export interface StrengthsAndNeedsSessionDetails extends AccessSessionDetails {
   assessmentIdentifier: AssessmentIdentifiers

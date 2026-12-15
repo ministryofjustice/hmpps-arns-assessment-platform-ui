@@ -1,4 +1,4 @@
-import AuditService from '../../../services/auditService'
+import { AuditService } from '@ministryofjustice/hmpps-audit-client'
 
 export interface AuditEffectContext {
   getState(key: string): unknown
@@ -20,8 +20,8 @@ export const sendFormAuditEvent = async (
   const requestId = context.getState('requestId') as string | undefined
   const crn = context.getSession()?.caseDetails?.crn
 
-  await auditService.send({
-    action,
+  await auditService.logAuditEvent({
+    what: action,
     who: user?.id ?? 'unknown',
     subjectId: crn,
     subjectType: crn ? 'CRN' : undefined,

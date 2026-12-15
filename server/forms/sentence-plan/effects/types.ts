@@ -10,7 +10,6 @@ import {
   MPoPComponents,
   ArnsApiClient,
 } from '../../../data'
-import AuditService from '../../../services/auditService'
 import DomainEventsService from '../../../services/domainEventsService'
 import { HandoverContext } from '../../../interfaces/handover-api/response'
 import { SessionDetails } from '../../../interfaces/sessionDetails'
@@ -23,6 +22,7 @@ import { AssessmentArea } from '../../../interfaces/coordinator-api/entityAssess
 import { AuthSource } from '../../../interfaces/hmppsUser'
 import { PreviousVersionsResponse } from '../../../interfaces/coordinator-api/previousVersions'
 import FeatureFlagService from '../../../services/featureFlagService'
+import { AuditService } from '@ministryofjustice/hmpps-audit-client';
 
 /**
  * Status of the assessment info loading operation.
