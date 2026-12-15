@@ -13,6 +13,10 @@ export function hashGoalText(text: string): string {
   return crypto.createHash('sha256').update(normalised).digest('hex')
 }
 
+export function getGoalTitleCharacterCount(text: string): number {
+  return normalise(text).length
+}
+
 /**
  * Compares a submitted goal title against the list of suggested goal templates.
  * Returns the best match with a confidence rating and percentage.
