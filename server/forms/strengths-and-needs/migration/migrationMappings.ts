@@ -99,6 +99,18 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
     PersonalV2Question.community_personal_relationships_community_children_details_yes_children_not_living_with_details,
   [OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type]:
     PersonalV2Question.offence_analysis_victim_of_domestic_abuse_who_committed_abuse,
+  [PersonalV1Question.personal_relationships_community_childhood_positive_childhood_details]:
+    PersonalV2Question.personal_relationships_community_childhood_positive_details,
+  [PersonalV1Question.personal_relationships_community_childhood_mixed_childhood_details]:
+    PersonalV2Question.personal_relationships_community_childhood_mixed_details,
+  [PersonalV1Question.personal_relationships_community_childhood_negative_childhood_details]:
+    PersonalV2Question.personal_relationships_community_childhood_negative_details,
+  [PersonalV1Question.personal_relationships_community_intimate_relationship_stable_relationships_details]:
+    PersonalV2Question.personal_relationships_community_intimate_relationship_stable_history_details,
+  [PersonalV1Question.personal_relationships_community_intimate_relationship_positive_and_negative_relationships_details]:
+    PersonalV2Question.personal_relationships_community_intimate_relationship_mixed_history_details,
+  [PersonalV1Question.personal_relationships_community_intimate_relationship_unstable_relationships_details]:
+    PersonalV2Question.personal_relationships_community_intimate_relationship_unstable_history_details,
 
   // Thinking behaviours and attitudes
   [ThinkingV1Question.thinking_behaviours_attitudes_peer_pressure_yes_details]:

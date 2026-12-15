@@ -156,6 +156,16 @@ test.describe('Migration', () => {
         - paragraph: Sometimes manages parenting responsibilities well
         - paragraph: sometimes parental — free text answer.
         - paragraph: Personal parental responsibilities no — free text answer.
+      - term: What was Test's experience of their childhood?
+      - definition:
+        - paragraph: Positive childhood details — free text answer.
+        - paragraph: Mixed childhood details — free text answer.
+        - paragraph: Negative childhood details — free text answer.
+      - term: How would you describe Test's history of intimate relationships?
+      - definition:
+        - paragraph: Stable intimate relationships details — free text answer.
+        - paragraph: Positive and negative intimate relationships details — free text answer.
+        - paragraph: Unstable intimate relationship details — free text answer.
       - term: Who committed the abuse against Test?
       - definition:
         - paragraph: Family member

@@ -23,7 +23,10 @@ import { Question as EmploymentV1Question } from '../forms/strengths-and-needs/v
 import { Option as EmploymentV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/employment-and-education/constants/option'
 import { Question as HealthV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/health-wellbeing/constants/question'
 import { Option as HealthV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/health-wellbeing/constants/option'
-import { Question as PersonalRelationshipsV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/question'
+import {
+  Question as PersonalV1Question,
+  Question as PersonalRelationshipsV1Question,
+} from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/question'
 import { Option as PersonalRelationshipsV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/option'
 import { Question as AlcoholV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/alcohol-use/constants/question'
 import { Option as AlcoholV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/alcohol-use/constants/option'
@@ -405,7 +408,7 @@ const personalAnswers: Answer[] = [
     value: PersonalRelationshipsV2Option.negative_childhood,
   },
   {
-    question: PersonalRelationshipsV2Question.personal_relationships_community_childhood_negative_childhood_details,
+    question: PersonalRelationshipsV2Question.personal_relationships_community_childhood_negative_details,
     value: details('childhood'),
   },
   {
@@ -439,7 +442,7 @@ const personalAnswers: Answer[] = [
   },
   {
     question:
-      PersonalRelationshipsV2Question.personal_relationships_community_intimate_relationship_unstable_relationships_details,
+      PersonalRelationshipsV2Question.personal_relationships_community_intimate_relationship_unstable_history_details,
     value: details('unstable relationships'),
   },
   {
@@ -1059,6 +1062,31 @@ export const v1AnswersShort: Answer[] = [
   {
     question: OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type,
     value: OffenceV1Option.family_member,
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_childhood_positive_childhood_details,
+    value: details('Positive childhood details'),
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_childhood_mixed_childhood_details,
+    value: details('Mixed childhood details'),
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_childhood_negative_childhood_details,
+    value: details('Negative childhood details'),
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+    value: details('Stable intimate relationships details'),
+  },
+  {
+    question:
+      PersonalV1Question.personal_relationships_community_intimate_relationship_positive_and_negative_relationships_details,
+    value: details('Positive and negative intimate relationships details'),
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_intimate_relationship_unstable_relationships_details,
+    value: details('Unstable intimate relationship details'),
   },
 
   // Thinking behaviours and attitudes
