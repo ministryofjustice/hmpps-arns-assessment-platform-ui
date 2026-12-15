@@ -117,7 +117,7 @@ export const areasOfNeed = [
       'I will learn more about why I use drugs when [add reasons for drug use]',
       'I will increase the days I do not use drugs each week from [number of days] to [number of days]',
       'I will learn how drugs affect my body when driving',
-      'I will reduce my [Methadone/Subtuex] prescription so that [add why]',
+      'I will reduce my [Methadone/Subutex] prescription so that [add why]',
     ],
   },
   {
