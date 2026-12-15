@@ -1,0 +1,18 @@
+export const Option = {
+  criminal_associates: 'CRIMINAL_ASSOCIATES',
+  victimisation: 'VICTIMISATION',
+  victim_proximity: 'VICTIM_PROXIMITY',
+  neighbour_difficulty: 'NEIGHBOUR_DIFFICULTY',
+  area_safety: 'AREA_SAFETY',
+  facilities: 'FACILITIES',
+  overcrowding: 'OVERCROWDING',
+  exploitation: 'EXPLOITATION',
+  safety: 'SAFETY',
+  lives_with_victim: 'LIVES_WITH_VICTIM',
+  yes_with_concerns: 'YES_WITH_CONCERNS',
+  alcohol_problems: 'ALCOHOL_PROBLEMS',
+  drug_problems: 'DRUG_PROBLEMS',
+  financial_difficulties: 'FINANCIAL_DIFFICULTIES',
+  risk_to_others: 'RISK_TO_OTHERS',
+  prison_release: 'PRISON_RELEASE',
+} as const

@@ -30,7 +30,7 @@ export const english = {
       },
       validation: 'Select if the offence(s) had any of the elements',
     },
-    [Question.offence_weapon_details]: {
+    [Question.offence_analysis_elements_weapon_details]: {
       text: 'What was the weapon? (optional)',
       validation: 'Weapon must be %1 characters or less',
     },

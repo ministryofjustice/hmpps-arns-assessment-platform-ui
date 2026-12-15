@@ -5,7 +5,7 @@ import { Step } from '@server/forms/strengths-and-needs/versions/v1.0/journeys/o
 import { offence } from '../../sanUtils'
 import {
   changeLink,
-  expectSucessAfterEditChanges,
+  expectSuccessAfterEditChanges,
   expectChangeLinksListed,
   expectEachChangeLinkToLandOnItsQuestion,
   Scenario,
@@ -29,7 +29,7 @@ const summaryPage = 'offence-analysis-summary'
 const answers = [
   { question: Question.offence_analysis_description_of_offence, value: 'Some details' },
   { question: Question.offence_analysis_elements, value: [Option.arson, Option.weapon] },
-  { question: Question.offence_weapon_details, value: 'A knife' },
+  { question: Question.offence_analysis_elements_weapon_details, value: 'A knife' },
   { question: Question.offence_analysis_reason, value: 'Some details' },
   { question: Question.offence_analysis_motivations, value: [Option.emotional_state] },
   { question: Question.offence_analysis_who_was_the_victim_other_details, value: 'Some details' },
@@ -154,7 +154,7 @@ test.describe('Offence analysis change links', () => {
         withVictim.userSubmittedSteps,
         withVictim.collections,
       )
-      await expectSucessAfterEditChanges(
+      await expectSuccessAfterEditChanges(
         page,
         `${section}/${victimSummaryPage}`,
         changeLink('offence-analysis-victim/edit/0', 'offence_analysis_victim_relationship'),
