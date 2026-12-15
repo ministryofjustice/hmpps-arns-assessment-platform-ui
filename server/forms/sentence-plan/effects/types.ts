@@ -1,5 +1,6 @@
 import { EffectFunctionContext } from '@ministryofjustice/hmpps-forge/core'
 import { Resolvable } from '@ministryofjustice/hmpps-forge/core/authoring'
+import { AuditService } from '@ministryofjustice/hmpps-audit-client'
 import { User } from '../../../interfaces/user'
 import { Answers, Properties, TimelineItem } from '../../../interfaces/aap-api/dataModel'
 import { areasOfNeed, AreaOfNeedSlug } from '../versions/v1.0/constants'
@@ -22,7 +23,6 @@ import { AssessmentArea } from '../../../interfaces/coordinator-api/entityAssess
 import { AuthSource } from '../../../interfaces/hmppsUser'
 import { PreviousVersionsResponse } from '../../../interfaces/coordinator-api/previousVersions'
 import FeatureFlagService from '../../../services/featureFlagService'
-import { AuditService } from '@ministryofjustice/hmpps-audit-client';
 
 /**
  * Status of the assessment info loading operation.

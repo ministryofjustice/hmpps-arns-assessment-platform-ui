@@ -1,9 +1,9 @@
+import { AuditServiceFactory } from '@ministryofjustice/hmpps-audit-client'
 import { dataAccess } from '../data'
 import config from '../config'
 import AssessmentService from './assessmentService'
 import FeatureFlagService from './featureFlagService'
 import DomainEventsService from './domainEventsService'
-import { AuditServiceFactory } from '@ministryofjustice/hmpps-audit-client'
 import logger from '../../logger'
 
 export const services = () => {
@@ -31,7 +31,7 @@ export const services = () => {
     handoverApiClient,
     mpopComponents,
     preferencesStore,
-    auditService: AuditServiceFactory.configureFromEnv(logger),
+    auditService: AuditServiceFactory.createInstance(config.sqs.audit, logger),
     assessmentService: new AssessmentService(assessmentPlatformApiClient),
     featureFlagService: new FeatureFlagService(),
     domainEventsService: new DomainEventsService(config.sns),

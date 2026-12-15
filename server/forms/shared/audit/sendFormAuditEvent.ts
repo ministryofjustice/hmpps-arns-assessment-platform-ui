@@ -20,17 +20,20 @@ export const sendFormAuditEvent = async (
   const requestId = context.getState('requestId') as string | undefined
   const crn = context.getSession()?.caseDetails?.crn
 
-  await auditService.logAuditEvent({
-    what: action,
-    who: user?.id ?? 'unknown',
-    subjectId: crn,
-    subjectType: crn ? 'CRN' : undefined,
-    correlationId: requestId ?? 'unknown',
-    details: {
-      form,
-      assessmentUuid: context.getData('assessmentUuid'),
-      formVersion: context.getData('formVersion'),
-      ...details,
+  await auditService.logAuditEvent(
+    {
+      what: action,
+      who: user?.id ?? 'unknown',
+      subjectId: crn,
+      subjectType: crn ? 'CRN' : undefined,
+      correlationId: requestId ?? 'unknown',
+      details: {
+        form,
+        assessmentUuid: context.getData('assessmentUuid'),
+        formVersion: context.getData('formVersion'),
+        ...details,
+      },
     },
-  })
+    { logOnError: true, throwOnError: false },
+  )
 }

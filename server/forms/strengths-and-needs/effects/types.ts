@@ -1,4 +1,5 @@
 import type { EffectFunctionContext } from '@ministryofjustice/hmpps-forge/core'
+import { AuditService } from '@ministryofjustice/hmpps-audit-client'
 import { User } from '../../../interfaces/user'
 import { AssessmentVersionQueryResult } from '../../../interfaces/aap-api/queryResult'
 import { AssessmentIdentifiers } from '../../../interfaces/aap-api/identifier'
@@ -10,7 +11,6 @@ import { PreviousVersionDisplay } from './assessment/loadPreviousVersions'
 import { VersionDetails } from '../../../interfaces/coordinator-api/previousVersions'
 import type { EntryRoute } from './session/resolveEntryRoute'
 import type { PendingCommand } from './assessment/pendingCommands'
-import { AuditService } from '@ministryofjustice/hmpps-audit-client'
 
 export interface StrengthsAndNeedsSessionDetails extends AccessSessionDetails {
   assessmentIdentifier: AssessmentIdentifiers
