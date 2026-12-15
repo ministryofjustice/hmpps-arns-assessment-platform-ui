@@ -64,6 +64,13 @@ export default [
     },
   },
   {
+    // Native ESM scripts run directly by Node, so relative imports need file extensions
+    files: ['esbuild/**/*.js'],
+    rules: {
+      'import-x/extensions': ['error', 'ignorePackages'],
+    },
+  },
+  {
     files: ['assets/js/**/*.js', 'assets/js/**/*.mjs'],
     rules: {
       'import-x/namespace': 'off',

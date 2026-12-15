@@ -1,10 +1,10 @@
-const esbuild = require('esbuild')
-const { styleText } = require('node:util')
-const { emojis } = require('./utils')
-const { getAppConfig } = require('./app.config')
-const { getAssetsConfig } = require('./assets.config')
-const { getFormAssetsConfig } = require('./formAssets.config')
-const { getBuildConfig } = require('./build.config')
+import esbuild from 'esbuild'
+import { styleText } from 'node:util'
+import { emojis } from './utils.js'
+import { getAppConfig } from './app.config.js'
+import { getAssetsConfig } from './assets.config.js'
+import { getFormAssetsConfig } from './formAssets.config.js'
+import { getBuildConfig } from './build.config.js'
 
 /**
  * Run ESBuild process, if `--watch` provided, run in watch mode.

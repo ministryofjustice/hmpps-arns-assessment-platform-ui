@@ -4,6 +4,7 @@
   "description": "HMPPS Arns Assessment Platform Ui",
   "repository": "git@github.com:ministryofjustice/hmpps-arns-assessment-platform-ui.git",
   "license": "MIT",
+  "type": "module",
   "scripts": {
     "prepare": "hmpps-precommit-hooks-prepare",
     "watch-ts": "tsc -w",
