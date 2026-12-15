@@ -239,7 +239,7 @@ services:
       - SPRING_DATA_REDIS_HOST=redis
 
   wiremock:
-    image: wiremock/wiremock:3.13.2
+    image: wiremock/wiremock:3.13.3
     networks:
       - hmpps
     depends_on:
