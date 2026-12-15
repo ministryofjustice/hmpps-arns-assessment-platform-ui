@@ -17,10 +17,8 @@ if (clusterEnabled && cluster.isPrimary) {
   })
 } else {
   // Single process mode, or we're a cluster worker
-  // eslint-disable-next-line @typescript-eslint/no-require-imports, n/global-require
-  const app = require('./server/index').default
-  // eslint-disable-next-line @typescript-eslint/no-require-imports, n/global-require
-  const { attachForgeDevTools } = require('./server/forgeDevTools')
+  const { default: app } = await import('./server/index')
+  const { attachForgeDevTools } = await import('./server/forgeDevTools')
 
   const server = app.listen(app.get('port'), () => {
     const mode = clusterEnabled ? `worker ${process.pid}` : 'single process'
