@@ -125,7 +125,7 @@
     "@types/express-session": "^1.19.0",
     "@types/http-errors": "^2.0.5",
     "@types/jest": "^30.0.0",
-    "@types/jest-when": "^3.5.5",
+    "@types/jest-when": "^4.0.0",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/luxon": "^3.7.6",
     "@types/markdown-it": "^14.2.0",
