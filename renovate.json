@@ -2,26 +2,20 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>ministryofjustice/hmpps-renovate-config:node"],
   "prBodyTemplate": "{{{table}}}{{{notes}}}{{{warnings}}}{{{controls}}}",
+  "prCreation": "immediate",
+  "rebaseWhen": "behind-base-branch",
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "packageRules": [
     {
       "matchManagers": ["npm"],
       "rangeStrategy": "bump"
     },
     {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "all non major NPM dependencies",
-      "groupSlug": "all-npm-minor-patch",
-      "stabilityDays": 5
-    },
-    {
-      "matchDepTypes": ["engines"],
-      "enabled": false
-    },
-    {
       "matchPackageNames": ["typescript", "govuk-frontend"],
       "rangeStrategy": "bump",
-      "stabilityDays": 0
+      "minimumReleaseAge": null
     },
     {
       "matchManagers": ["npm"],
@@ -30,17 +24,40 @@
       "enabled": false
     },
     {
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["node"],
+      "description": "Keep Node major version changes manual across Dockerfile and .nvmrc",
+      "matchManagers": ["dockerfile", "nvm"],
+      "matchPackageNames": ["node", "ghcr.io/ministryofjustice/hmpps-node"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
     {
+      "description": "Keep @tsconfig/nodeXX in step with the Node major manually",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["/^@tsconfig/node\\d+$/"],
+      "matchUpdateTypes": ["replacement"],
+      "enabled": false
+    },
+    {
+      "description": "OTel overrides must stay compatible with hmpps-azure-telemetry; update manually",
+      "matchDepTypes": ["overrides"],
+      "matchPackageNames": ["@opentelemetry/**"],
+      "enabled": false
+    },
+    {
+      "description": "Group and automerge minor and patch updates",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "all non-major dependencies",
+      "automerge": true,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Group and automerge all GitHub Actions updates",
       "matchManagers": ["github-actions"],
-      "matchFileNames": ["**/.github/workflows/**/*.ya?ml", "**/.github/actions/**/*.ya?ml"]
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions",
+      "separateMajorMinor": false,
+      "automerge": true,
+      "platformAutomerge": false
     }
-  ],
-  "vulnerabilityAlerts": {
-    "stabilityDays": 0
-  }
+  ]
 }
