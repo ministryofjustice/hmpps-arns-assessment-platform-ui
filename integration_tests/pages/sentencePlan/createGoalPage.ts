@@ -49,7 +49,9 @@ export default class CreateGoalPage extends SentencePlanPage {
     this.addStepsButton = page.getByRole('button', { name: /add steps/i })
     this.saveWithoutStepsButton = page.getByRole('button', { name: /save without steps/i })
     this.goalTitles = page.getByTestId('autocomplete-data-goal_title')
-    this.findAccomodationGoal = page.getByRole('option', { name: 'I will find accommodation' })
+    this.findAccomodationGoal = page.getByRole('option', {
+      name: 'I will find a place to live so that I am no longer homeless',
+    })
     this.errorSummary = page.locator('[data-module="govuk-error-summary"]')
     this.backLink = page.locator('.govuk-back-link')
     this.areaOfNeedInset = page.locator('.govuk-inset-text')
