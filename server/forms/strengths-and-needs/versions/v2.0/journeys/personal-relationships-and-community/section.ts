@@ -269,7 +269,7 @@ const childhood = question({
         text: contentFor('question.personal_relationships_community_childhood.option.POSITIVE_CHILDHOOD.text'),
         hint: contentFor('question.personal_relationships_community_childhood.option.POSITIVE_CHILDHOOD.hint'),
         reveals: optionalDetails({
-          code: Question.personal_relationships_community_childhood_positive_childhood_details,
+          code: Question.personal_relationships_community_childhood_positive_details,
         }),
       },
       {
@@ -277,7 +277,7 @@ const childhood = question({
         text: contentFor('question.personal_relationships_community_childhood.option.MIXED_CHILDHOOD.text'),
         hint: contentFor('question.personal_relationships_community_childhood.option.MIXED_CHILDHOOD.hint'),
         reveals: optionalDetails({
-          code: Question.personal_relationships_community_childhood_mixed_childhood_details,
+          code: Question.personal_relationships_community_childhood_mixed_details,
         }),
       },
       {
@@ -285,7 +285,7 @@ const childhood = question({
         text: contentFor('question.personal_relationships_community_childhood.option.NEGATIVE_CHILDHOOD.text'),
         hint: contentFor('question.personal_relationships_community_childhood.option.NEGATIVE_CHILDHOOD.hint'),
         reveals: optionalDetails({
-          code: Question.personal_relationships_community_childhood_negative_childhood_details,
+          code: Question.personal_relationships_community_childhood_negative_details,
         }),
       },
       { value: CommonOption.unknown, text: commonContentFor('option.UNKNOWN') },
@@ -439,7 +439,7 @@ const intimateRelationship = question({
           'question.personal_relationships_community_intimate_relationship.option.STABLE_RELATIONSHIPS.hint',
         ),
         reveals: optionalDetails({
-          code: Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+          code: Question.personal_relationships_community_intimate_relationship_stable_history_details,
           hint: contentFor(
             'question.personal_relationships_community_intimate_relationship.option.STABLE_RELATIONSHIPS.detailsHint',
           ),
@@ -451,7 +451,7 @@ const intimateRelationship = question({
           'question.personal_relationships_community_intimate_relationship.option.POSITIVE_AND_NEGATIVE_RELATIONSHIPS.text',
         ),
         reveals: optionalDetails({
-          code: Question.personal_relationships_community_intimate_relationship_positive_and_negative_relationships_details,
+          code: Question.personal_relationships_community_intimate_relationship_mixed_history_details,
           hint: contentFor(
             'question.personal_relationships_community_intimate_relationship.option.POSITIVE_AND_NEGATIVE_RELATIONSHIPS.detailsHint',
           ),
@@ -466,7 +466,7 @@ const intimateRelationship = question({
           'question.personal_relationships_community_intimate_relationship.option.UNSTABLE_RELATIONSHIPS.hint',
         ),
         reveals: optionalDetails({
-          code: Question.personal_relationships_community_intimate_relationship_unstable_relationships_details,
+          code: Question.personal_relationships_community_intimate_relationship_unstable_history_details,
           hint: contentFor(
             'question.personal_relationships_community_intimate_relationship.option.UNSTABLE_RELATIONSHIPS.detailsHint',
           ),
