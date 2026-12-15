@@ -11,7 +11,7 @@ import {
   getPractitionerName,
 } from './goalUtils'
 import { GoalSnapshotData } from './goalSnapshot'
-import { hashGoalText, matchSuggestedGoal } from '../../../../utils/goalTelemetry'
+import { getGoalTitleCharacterCount, hashGoalText, matchSuggestedGoal } from '../../../../utils/goalTelemetry'
 import { areasOfNeed } from '../../versions/v1.0/constants'
 import { publishGoalsAddedEvent } from '../domain-events/publishGoalsDomainEvent'
 
@@ -125,6 +125,7 @@ export const createGoal = (deps: SentencePlanEffectsDeps) => async (context: Sen
       goalMatch.matchRating === 'exact' || goalMatch.matchRating === 'high'
         ? (goalMatch.suggestedGoalTitle ?? '')
         : 'N/A',
+    goalTitleCharacterCount: String(getGoalTitleCharacterCount(goalTitle as string)),
   })
 
   await publishGoalsAddedEvent(deps, context, addResult.collectionItemUuid)
