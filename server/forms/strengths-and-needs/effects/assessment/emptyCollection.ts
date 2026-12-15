@@ -23,13 +23,11 @@ export const emptyCollection =
     }
 
     await deps.api.executeCommands(
-      ...foundCollection.items.map(
-        (item): RemoveCollectionItemCommand => ({
-          type: 'RemoveCollectionItemCommand',
-          collectionItemUuid: item.uuid,
-          assessmentUuid,
-          user,
-        }),
-      ),
+      ...foundCollection.items.map((item): RemoveCollectionItemCommand => ({
+        type: 'RemoveCollectionItemCommand',
+        collectionItemUuid: item.uuid,
+        assessmentUuid,
+        user,
+      })),
     )
   }
