@@ -19,6 +19,7 @@ import {
   redirectToOverviewIfReadOnly,
   redirectUnlessAllActiveGoalsHaveSteps,
 } from '../../../../guards'
+import { CaseData } from '../../../../constants'
 
 export const agreePlanStep = step({
   path: '/agree-plan',

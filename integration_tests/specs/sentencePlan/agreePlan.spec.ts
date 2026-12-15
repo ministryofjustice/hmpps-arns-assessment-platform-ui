@@ -418,7 +418,7 @@ test.describe('Plan agreement journey', () => {
       await expect(overview.agreePlanButton).toHaveCount(0)
 
       // Notes are saved against the agreement
-      await agreedMessage.getByRole('link', { name: 'View plan history' }).click()
+      await overview.clickPrimaryNavPlanHistory()
       await PlanHistoryPage.verifyOnPage(page)
       await page.locator('.govuk-accordion__section-button', { hasText: /Plan agreed/ }).click()
       await expect(page.locator('.govuk-accordion__section-content', { hasText: agreementNotes })).toBeVisible()
