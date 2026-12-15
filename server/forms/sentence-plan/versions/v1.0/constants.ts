@@ -62,11 +62,12 @@ export const areasOfNeed = [
     upperBound: 6 as number | null,
     threshold: 1 as number | null,
     goals: [
-      'I will maintain my current accommodation so that [add why]',
-      'I will find accommodation that is more suitable for me because [add why]',
-      "I will reduce how much rent I owe ('arrears'), so that [add why]",
-      'I will comply with the conditions of my tenancy agreement',
-      'I will work towards finding accommodation, so that I am no longer homeless',
+      'I will find a place to live so that I am no longer homeless',
+      'I will find a place to live that better meets my needs because [add why]',
+      'I will keep the place where I live so that [add why]',
+      'I will follow the rules in my tenancy agreement',
+      'I will work towards moving to a [add category] prison',
+      'I will work with [add who] to find a place to live when I leave prison',
     ],
   },
   {
@@ -79,10 +80,13 @@ export const areasOfNeed = [
     upperBound: 4 as number | null,
     threshold: 1 as number | null,
     goals: [
-      'I will look to improve my confidence which will help me when looking for a job',
-      'I will improve my skills in [add skill area] to help me find a better job',
       'I will find a job, so that [add why]',
       'I will complete [add course or qualification]',
+      'I will [give back to or help] my local community through my [add unpaid work project]',
+      'I will build my skills in [add skill area] to help me find a better job',
+      'I will build my confidence so I can find a job',
+      'I will take part in learning while in prison',
+      'I will [get/keep] a job while in prison',
     ],
   },
   {
@@ -95,11 +99,8 @@ export const areasOfNeed = [
     upperBound: null as number | null,
     threshold: null as number | null,
     goals: [
-      'I will reduce my current debt from [a number] to [a number]',
-      'I will find new ways to budget my money and keep to my income',
-      'I will reduce my [court fines, debts or bills] by [add amount], so that I can improve my finances',
-      'I will reduce my gambling by [number of days/financial amount]',
-      'I will continue to reduce my gambling so that [add why]',
+      'I will learn new ways to manage my money and not spend more than I get',
+      'I will reduce my [debts, fines or bills - add amount if known] to help me manage my money better',
     ],
   },
   {
@@ -112,12 +113,11 @@ export const areasOfNeed = [
     upperBound: 8 as number | null,
     threshold: 0 as number | null,
     goals: [
-      'I will increase the number of days I am drug-free each week from [number of days] to [number of days]',
-      'I will continue to [add activity or behaviour] to help me stay drug free',
-      'I will improve my understanding of why I use drugs when [add reasons for drug use]',
-      'I will reduce my methadone script, so that [add why]',
-      'I will reduce my Subutex script, so that [add why]',
-      'I will improve my knowledge about safe driving and how drugs affect my body while driving',
+      'I will keep [add activity or behaviour] to help me stay off drugs',
+      'I will learn more about why I use drugs when [add reasons for drug use]',
+      'I will increase the days I do not use drugs each week from [number of days] to [number of days]',
+      'I will learn how drugs affect my body when driving',
+      'I will reduce my [Methadone/Subutex] prescription so that [add why]',
     ],
   },
   {
@@ -130,11 +130,10 @@ export const areasOfNeed = [
     upperBound: 4 as number | null,
     threshold: 1 as number | null,
     goals: [
-      'I will become alcohol-free, so that [add why]',
-      'I will continue to be alcohol-free, so that [add why]',
-      'I will reduce the number of days I drink alcohol each week from [number of days] to [number of days]',
-      'I will improve my knowledge about safe driving and the effects of alcohol on driving',
-      'I will improve my understanding of how drinking alcohol affects my body and behaviour',
+      'I will learn how drinking affects my body and my behaviour',
+      'I will [stop/stay off] alcohol so that [add why]',
+      'I will increase the number of days each week when I do not drink alcohol from [number] to [number]',
+      'I will learn how alcohol affects my driving',
     ],
   },
   {
@@ -147,13 +146,16 @@ export const areasOfNeed = [
     upperBound: null as number | null,
     threshold: null as number | null,
     goals: [
-      'I will learn/find new ways to manage my emotions better so that I can improve my overall wellbeing',
-      'I will set aside [add minutes or hours] each week for exercise to help reduce stress and improve my overall wellbeing',
+      'I will learn ways to manage my feelings so that I can understand my behaviour and feel better',
+      'I will learn how things that happened in the past affect me so I can manage my feelings better',
       'I will improve my mental health, so that [add why]',
+      'I will learn how to talk and listen with my [partner, family, children or friends] to build safer relationships',
+      "I will [work / keep working] with Children's Services to help me build a better relationship with my children",
       'I will improve my physical health, so that [add why]',
-      'I will prioritise my wellbeing, so that [add why]',
-      'I will improve recognising my emotions, so that I can understand my behaviour better',
-      'I will work to better understand my past experiences, so that I can manage my emotions in a safer way',
+      'I will exercise for [add minutes or hours] each week to help me feel less stressed and healthier',
+      'I will increase the number of days each week when I do not gamble from [x] days to [y] days',
+      'I will think about why I gamble and how it affects my life',
+      'I will explore how gambling affects others [so that ]',
     ],
   },
   {
@@ -166,14 +168,11 @@ export const areasOfNeed = [
     upperBound: 6 as number | null,
     threshold: 1 as number | null,
     goals: [
-      "I will engage with Children's Services as part of my Children in Need (CIN)/Child Protection (CP) plan, so that I can have a better relationship with my children ",
-      "I will continue to engage with Children's Services as part of my Child Protection (CP) plan, so that I can have a better relationship with my children",
-      "I will better understand my [partner's, family's, children's, or friends'] needs to help me communicate with them better in a healthy way",
-      'I will be a more helpful and supportive [neighbour, partner, mother, father, or friend]',
-      'I will identify and address areas of my behaviour I need to improve, so that I have a healthier relationship with my [partner, family, friends or children]',
-      'I will gain skills and experience through my [add unpaid work project]',
-      'I will [repay or help] my local community through my [add unpaid work project]',
-      'I will improve my parenting skills, so that I can work towards [regaining contact with or getting access to] my children',
+      'I will work on [add behaviour] to build a healthier relationship with my [partner, friends, children]',
+      "I will learn how to better meet my children's needs so that I can [get back in touch with /see] my children",
+      'I will build positive and supportive relationships within my local community',
+      'I will work with [add role] to improve how we work together',
+      'I will [build/keep] a relationship with [add who] while I am in prison',
     ],
   },
   {
@@ -186,12 +185,12 @@ export const areasOfNeed = [
     upperBound: 10 as number | null,
     threshold: 2 as number | null,
     goals: [
-      'I will understand my own values to give me a better sense of purpose and motivation to achieve my goals',
-      'I will learn more about what I enjoy and find things I can spend quality time doing, so that [add why]',
-      'I will attend and participate in [add intervention], so that [add why]',
-      'I will better understand the impact of my actions when I [add behaviour] and how this makes [others, my family, my partner, or my friends] feel',
-      'I will identify people I can talk to when I have a problem, so they can help me deal with it in a positive way',
-      'I will follow my [add licence conditions, curfew or exclusion zone]',
+      'I will think about how what I do affects [others, my family, my partner or my friends] and how it makes them feel',
+      'I will take part in [add programme or support sessions] so that [add why]',
+      'I will follow my licence conditions in order to [add why]',
+      'I will find people I can talk to when I have a problem so that I can get help',
+      'I will think about what is important to me so that I know what I want to achieve',
+      'I will find things I enjoy doing and make time for them so that [add why]',
     ],
   },
 ]
@@ -211,5 +210,3 @@ export const subAreasOfNeed = [
 export const areaOfNeedSlugs = areasOfNeed.map(a => a.slug)
 
 export type AreaOfNeedSlug = (typeof areaOfNeedSlugs)[number]
-
-export const defaultAreaOfNeed: AreaOfNeedSlug = 'accommodation'
