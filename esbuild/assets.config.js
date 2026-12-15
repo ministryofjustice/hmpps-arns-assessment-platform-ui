@@ -1,10 +1,10 @@
-const path = require('node:path')
-const { copy } = require('esbuild-plugin-copy')
-const { sassPlugin } = require('esbuild-sass-plugin')
-const { clean } = require('esbuild-plugin-clean')
-const manifestPlugin = require('esbuild-plugin-manifest')
-const { globSync } = require('node:fs')
-const { buildNotificationPlugin } = require('./utils')
+import path from 'node:path'
+import { copy } from 'esbuild-plugin-copy'
+import { sassPlugin } from 'esbuild-sass-plugin'
+import { clean } from 'esbuild-plugin-clean'
+import manifestPlugin from 'esbuild-plugin-manifest'
+import { globSync } from 'node:fs'
+import { buildNotificationPlugin } from './utils.js'
 
 /**
  * Build scss and javascript assets
@@ -41,4 +41,4 @@ const getAssetsConfig = buildConfig => ({
   ],
 })
 
-module.exports = { getAssetsConfig }
+export { getAssetsConfig }

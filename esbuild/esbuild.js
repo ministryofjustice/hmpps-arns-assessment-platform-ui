@@ -1,4 +1,4 @@
-const { ESBuildManager, ServerManager } = require('./utils')
+import { ESBuildManager, ServerManager } from './utils.js'
 
 function main() {
   const args = process.argv
