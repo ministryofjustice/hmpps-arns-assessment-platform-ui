@@ -21,12 +21,11 @@ export const someOrSignificantIssues = or(
   Answer(Question.alcohol_current_issues).match(Condition.Equals(Option.some_problems)),
   Answer(Question.alcohol_current_issues).match(Condition.Equals(Option.significant)),
 )
-const noCurrentIssues = Answer(Question.alcohol_current_issues).match(Condition.Equals(Option.no_current_problems))
-
-export const noAlcoholIssues = or(
-  not(drankAlcohol),
-  and(noCurrentIssues, Answer(Question.alcohol_past_issues).match(Condition.Equals(CommonOption.no))),
+export const noCurrentIssues = Answer(Question.alcohol_current_issues).match(
+  Condition.Equals(Option.no_current_problems),
 )
+export const noPastIssues = Answer(Question.alcohol_past_issues).match(Condition.Equals(CommonOption.no))
+export const noAlcoholIssues = or(not(drankAlcohol), and(noCurrentIssues, noPastIssues))
 
 const currentIssues = question({
   content: {
