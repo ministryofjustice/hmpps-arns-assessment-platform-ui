@@ -155,7 +155,7 @@ export const areasOfNeed = [
       'I will exercise for [add minutes or hours] each week to help me feel less stressed and healthier',
       'I will increase the number of days each week when I do not gamble from [x] days to [y] days',
       'I will think about why I gamble and how it affects my life',
-      'I will explore how gambling affects others [so that ]',
+      'I will explore how gambling affects others [so that]',
     ],
   },
   {
@@ -169,7 +169,7 @@ export const areasOfNeed = [
     threshold: 1 as number | null,
     goals: [
       'I will work on [add behaviour] to build a healthier relationship with my [partner, friends, children]',
-      "I will learn how to better meet my children's needs so that I can [get back in touch with /see] my children",
+      "I will learn how to better meet my children's needs so that I can [get back in touch with/see] my children",
       'I will build positive and supportive relationships within my local community',
       'I will work with [add role] to improve how we work together',
       'I will [build/keep] a relationship with [add who] while I am in prison',
