@@ -45,7 +45,7 @@
     "@ministryofjustice/frontend": "^12.0.2",
     "@ministryofjustice/hmpps-audit-client": "^2.3.0",
     "@ministryofjustice/hmpps-auth-clients": "^3.1.0",
-    "@ministryofjustice/hmpps-azure-telemetry": "^2.0.0",
+    "@ministryofjustice/hmpps-azure-telemetry": "^2.1.0",
     "@ministryofjustice/hmpps-forge": "^0.4.5",
     "@ministryofjustice/hmpps-monitoring": "^2.2.0",
     "@ministryofjustice/hmpps-mpop-frontend-components-lib": "^0.0.57",
@@ -78,34 +78,13 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "@azure/monitor-opentelemetry-exporter": {
-      "@opentelemetry/sdk-logs": {
-        "@opentelemetry/core": "2.12.1",
-        "@opentelemetry/resources": "2.12.1"
-      }
-    },
     "@yikes2000/prettier-plugin-merge-extras": {
       "diff": "9.0.0"
     },
-    "express": {
-      "proxy-addr": "^2.0.8"
-    },
     "glob": "^15.0.3",
-    "minimatch@3.1.5": {
-      "brace-expansion": "^5.1.4"
-    },
-    "mocha": {
-      "diff": "^9.0.0",
-      "minimatch": {
-        ".": "^11.0.12",
-        "brace-expansion": "^5.1.4"
-      },
-      "serialize-javascript": "^7.1.5"
-    },
     "jest": {
       "minimatch": "^11.0.12"
     },
-    "moment": "^2.31.0",
     "node-gyp": {
       "tar": "^8.1.5"
     }
@@ -142,7 +121,6 @@
     "audit-ci": "^7.1.1",
     "aws-sdk-client-mock": "^4.1.0",
     "esbuild": "^0.28.2",
-    "esbuild-plugin-clean": "^1.0.1",
     "esbuild-plugin-copy": "^2.1.1",
     "esbuild-plugin-manifest": "^1.0.5",
     "esbuild-sass-plugin": "^3.7.0",
@@ -154,7 +132,6 @@
     "jest-when": "^4.0.3",
     "jsonwebtoken": "^9.0.3",
     "lint-staged": "^17.7.0",
-    "mocha-junit-reporter": "^2.2.1",
     "pg": "^8.23.1",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
