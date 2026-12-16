@@ -34,7 +34,7 @@ const getBuildConfig = () => {
           to: path.join(cwd, 'dist/assets/images'),
         },
       ],
-      clear: globSync([path.join(cwd, 'dist/assets/{css,js}')]),
+      clear: [path.join(cwd, 'dist/assets/{css,js}')],
     },
 
     formAssets: {
