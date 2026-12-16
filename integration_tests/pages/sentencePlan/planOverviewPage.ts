@@ -5,6 +5,10 @@ import SentencePlanPage from './sentencePlanPage'
 export default class PlanOverviewPage extends SentencePlanPage {
   readonly pageHeading: Locator
 
+  readonly notificationBanners: Locator
+
+  readonly reconfirmPlanAlertLink: Locator
+
   readonly createGoalLink: Locator
 
   readonly createGoalButton: Locator
@@ -24,6 +28,8 @@ export default class PlanOverviewPage extends SentencePlanPage {
   readonly noFutureGoalsMessage: Locator
 
   readonly agreePlanButton: Locator
+
+  readonly reconfirmPlanButton: Locator
 
   readonly printAllGoalsButton: Locator
 
@@ -47,11 +53,15 @@ export default class PlanOverviewPage extends SentencePlanPage {
 
   readonly planLastUpdatedMessage: Locator
 
+  readonly planLastConfirmedMessage: Locator
+
   readonly returnToOasys: Locator
 
   private constructor(page: Page) {
     super(page)
     this.pageHeading = page.locator('h1')
+    this.notificationBanners = page.getByTestId('notification-banners')
+    this.reconfirmPlanAlertLink = page.getByRole('link', { name: 'Reconfirm the plan', exact: true })
     this.createGoalLink = page.getByRole('link', { name: /create a goal/i })
     this.createGoalButton = page.getByRole('button', { name: /create goal/i })
     this.goalCards = page.locator('[data-qa="goal-summary-card"]')
@@ -66,6 +76,7 @@ export default class PlanOverviewPage extends SentencePlanPage {
       name: expectPlanAgreementUpdates ? 'Confirm plan' : 'Agree plan',
       exact: true,
     })
+    this.reconfirmPlanButton = page.getByRole('button', { name: 'Reconfirm plan', exact: true })
     this.printAllGoalsButton = page.getByRole('button', { name: 'Print all goals' })
     this.returnToOasys = page.getByRole(expectPlanAgreementUpdates ? 'link' : 'button', { name: 'Return to OASys' })
     this.header = page.getByTestId('plan-header')
@@ -77,12 +88,17 @@ export default class PlanOverviewPage extends SentencePlanPage {
     this.planAgreedMessage = page.locator('.govuk-body', { hasText: 'agreed to their plan on' })
     this.planCreatedMessage = page.locator('.govuk-body', { hasText: 'Plan created on' })
     this.planLastUpdatedMessage = page.locator('.govuk-body', { hasText: 'Last updated on' })
+    this.planLastConfirmedMessage = page.locator('.govuk-body', { hasText: 'Last confirmed on' })
   }
 
   static async verifyOnPage(page: Page): Promise<PlanOverviewPage> {
     const planOverviewPage = new PlanOverviewPage(page)
     await expect(planOverviewPage.pageHeading).toContainText(/'s plan$/i)
     return planOverviewPage
+  }
+
+  async clickPrimaryNavPlanHistory(): Promise<void> {
+    await this.primaryNavigation.getByRole('link', { name: /Plan history/i }).click()
   }
 
   async clickCreateGoal(): Promise<void> {

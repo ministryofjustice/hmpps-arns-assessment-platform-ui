@@ -165,7 +165,13 @@
                       data-module="govuk-button"
                       id="agree-plan-button"
                       data-ai-id="agree-plan-button">
-                      {{ 'Confirm plan' if data.featureFlags.planAgreementUpdatesEnabled else 'Agree plan' }}
+                      {% if buttons.isReconfirmPlan %}
+                        Reconfirm plan
+                      {% elif data.featureFlags.planAgreementUpdatesEnabled %}
+                        Confirm plan
+                      {% else %}
+                        Agree plan
+                      {% endif %}
                     </button>
                   {% endif %}
                 </div>

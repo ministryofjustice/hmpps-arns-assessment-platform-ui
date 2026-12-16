@@ -5,6 +5,7 @@ import PlanOverviewPage from '../../../pages/sentencePlan/planOverviewPage'
 import PlanHistoryPage from '../../../pages/sentencePlan/planHistoryPage'
 import { currentGoalsWithCompletedSteps } from '../../../builders/sentencePlanFactories'
 import { sentencePlanV1URLs } from '../sentencePlanUtils'
+import { expectPlanAgreementUpdates } from '../../../support/featureFlags'
 
 test.describe('Update agree plan - Plan history', () => {
   test.beforeEach(async ({ openSentencePlan }) => {
@@ -18,7 +19,11 @@ test.describe('Update agree plan - Plan history', () => {
   test('plan history shows agreement entry after Yes update', async ({ page }) => {
     // Complete Yes flow
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     await updateAgreePlanPage.selectAgreeYes()
@@ -39,7 +44,11 @@ test.describe('Update agree plan - Plan history', () => {
   test('plan history shows agreement entry after No update', async ({ page }) => {
     // Complete No flow with details
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     await updateAgreePlanPage.selectAgreeNo()
@@ -64,7 +73,11 @@ test.describe('Update agree plan - Plan history', () => {
   test('plan history shows notes after Yes update with notes', async ({ page }) => {
     // Complete Yes flow with notes
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     await updateAgreePlanPage.selectAgreeYes()
@@ -89,7 +102,11 @@ test.describe('Update agree plan - Plan history', () => {
   test('plan history shows notes after No update with notes', async ({ page }) => {
     // Complete No flow with details and notes
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     await updateAgreePlanPage.selectAgreeNo()
@@ -116,7 +133,11 @@ test.describe('Update agree plan - Plan history', () => {
   test('plan history shows "No additional notes." when notes omitted on Yes update', async ({ page }) => {
     // Complete Yes flow without notes
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     await updateAgreePlanPage.selectAgreeYes()

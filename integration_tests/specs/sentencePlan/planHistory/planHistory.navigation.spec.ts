@@ -2,6 +2,7 @@ import { expect } from '@playwright/test'
 import { test, TargetService } from '../../../support/fixtures'
 import PlanHistoryPage from '../../../pages/sentencePlan/planHistoryPage'
 import { handlePrivacyScreenIfPresent } from '../sentencePlanUtils'
+import PlanOverviewPage from '../../../pages/sentencePlan/planOverviewPage'
 
 test.describe('Plan History - Navigation', () => {
   test('can navigate to plan history from plan overview', async ({ page, createSession, sentencePlanBuilder }) => {
@@ -20,7 +21,8 @@ test.describe('Plan History - Navigation', () => {
     await page.goto(handoverLink)
     await handlePrivacyScreenIfPresent(page)
 
-    const viewHistoryLink = page.getByRole('link', { name: /View plan history/i })
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    const viewHistoryLink = planOverview.primaryNavigation.getByRole('link', { name: /Plan history/i })
     await expect(viewHistoryLink).toBeVisible()
 
     await viewHistoryLink.click()

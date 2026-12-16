@@ -22,6 +22,12 @@
   padding-top: 0;
 }
 
+// The notification banner for plan overview (moved to the top of main content) should have top border.
+.sp-notification-banners {
+  box-shadow: inset 0 1px 0 govuk-functional-colour(border);
+  padding-top: govuk-spacing(2);
+}
+
 // Render a field hint in standard body text colour rather than the muted grey hint
 // colour (design decision SP2-2263: goal-detail field labels match body text).
 .govuk-hint.app-label--body-text {

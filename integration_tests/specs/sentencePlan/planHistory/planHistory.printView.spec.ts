@@ -2,6 +2,7 @@ import { expect } from '@playwright/test'
 import { test, TargetService } from '../../../support/fixtures'
 import PlanHistoryPage from '../../../pages/sentencePlan/planHistoryPage'
 import { handlePrivacyScreenIfPresent, sentencePlanV1URLs } from '../sentencePlanUtils'
+import PlanOverviewPage from '../../../pages/sentencePlan/planOverviewPage'
 
 test.describe(`Plan History - Print view`, () => {
   test.beforeEach(async ({ page, createSession, sentencePlanBuilder }) => {
@@ -15,7 +16,8 @@ test.describe(`Plan History - Print view`, () => {
 
     await page.goto(handoverLink)
     await handlePrivacyScreenIfPresent(page)
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
     await PlanHistoryPage.verifyOnPage(page)
   })
 

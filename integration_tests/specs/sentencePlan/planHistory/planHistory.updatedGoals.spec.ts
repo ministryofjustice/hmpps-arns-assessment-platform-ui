@@ -47,7 +47,8 @@ test.describe('Plan History - Updated Goals', () => {
 
     await page.goto(handoverLink)
     await handlePrivacyScreenIfPresent(page)
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
 
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
     await expect(planHistoryPage.mainContent).toMatchAriaSnapshot(`
@@ -95,7 +96,8 @@ test.describe('Plan History - Updated Goals', () => {
 
     await page.goto(handoverLink)
     await handlePrivacyScreenIfPresent(page)
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
 
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
     await expect(planHistoryPage.mainContent).toMatchAriaSnapshot(`
@@ -137,7 +139,8 @@ test.describe('Plan History - Updated Goals', () => {
 
     await expect(page).toHaveURL(`${sentencePlanV1URLs.PLAN_OVERVIEW}?goalStatusTab=current`)
 
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
 
     await expect(
@@ -178,7 +181,8 @@ test.describe('Plan History - Updated Goals', () => {
 
     await expect(page).toHaveURL(`${sentencePlanV1URLs.PLAN_OVERVIEW}?goalStatusTab=current`)
 
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
 
     await expect(

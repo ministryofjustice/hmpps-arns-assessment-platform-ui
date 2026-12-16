@@ -85,6 +85,9 @@
   {% if not hidePhaseBanner %}
     {% include "sentence-plan/views/partials/phase-banner.njk" %}
   {% endif %}
+  {% if data.featureFlags.planAgreementUpdatesEnabled %}
+    {% include "sentence-plan/views/partials/notification-banners.njk" %}
+  {% endif %}
   {% include "sentence-plan/views/partials/plan-header.njk" %}
 
   <div class="govuk-grid-row" data-qa-assessment-uuid="{{ data.assessmentUuid }}">
