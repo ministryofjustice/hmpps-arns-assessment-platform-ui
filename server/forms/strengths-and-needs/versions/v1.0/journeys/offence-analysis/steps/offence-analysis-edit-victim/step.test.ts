@@ -66,7 +66,7 @@ const setUp = () => {
   const executeCommand = jest.fn().mockResolvedValue({})
   const deps = {
     api: { executeCommand, executeCommands: jest.fn().mockResolvedValue([]) },
-    auditService: { send: jest.fn() },
+    auditService: { logAuditEvent: jest.fn() },
   } as unknown as StrengthsAndNeedsEffectsDeps
   const testEffects = new EffectRegistry<StrengthsAndNeedsEffectsDeps>()
   const seed = testEffects.register('Seed', () => async (context: StrengthsAndNeedsContext) => {

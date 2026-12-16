@@ -23,7 +23,7 @@ const user = { username: 'test.user', displayName: 'Test User' }
 const post = async (body: Record<string, unknown>, executeCommands = jest.fn().mockResolvedValue([])) => {
   const deps = {
     api: { executeCommand: jest.fn().mockResolvedValue(undefined), executeCommands },
-    auditService: { send: jest.fn() },
+    auditService: { logAuditEvent: jest.fn() },
   } as unknown as StrengthsAndNeedsEffectsDeps
 
   const testEffects = new EffectRegistry<StrengthsAndNeedsEffectsDeps>()

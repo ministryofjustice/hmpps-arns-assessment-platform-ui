@@ -1,10 +1,22 @@
 import path from 'node:path'
 import { copy } from 'esbuild-plugin-copy'
 import { sassPlugin } from 'esbuild-sass-plugin'
-import { clean } from 'esbuild-plugin-clean'
+import { NodePackageImporter } from 'sass'
 import manifestPlugin from 'esbuild-plugin-manifest'
-import { globSync } from 'node:fs'
+import { globSync, rmSync } from 'node:fs'
 import { buildNotificationPlugin } from './utils.js'
+
+/**
+ * Remove previous build output before each (re)build
+ */
+const cleanPlugin = patterns => ({
+  name: 'clean',
+  setup(build) {
+    build.onStart(() => {
+      globSync(patterns).forEach(target => rmSync(target, { recursive: true, force: true }))
+    })
+  },
+})
 
 /**
  * Build scss and javascript assets
@@ -20,9 +32,7 @@ const getAssetsConfig = buildConfig => ({
   external: ['/assets/*'],
   bundle: true,
   plugins: [
-    clean({
-      patterns: globSync(buildConfig.assets.clear),
-    }),
+    cleanPlugin(buildConfig.assets.clear),
     manifestPlugin({
       append: true,
       generate: entries =>
@@ -31,6 +41,7 @@ const getAssetsConfig = buildConfig => ({
     sassPlugin({
       quietDeps: true,
       silenceDeprecations: ['import'],
+      importers: [new NodePackageImporter()],
       loadPaths: [process.cwd(), path.join(process.cwd(), 'node_modules')],
     }),
     copy({

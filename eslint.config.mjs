@@ -4,7 +4,7 @@ import prettierConfig from './prettier.config.mjs'
 export default [
   ...hmppsConfig({
     extraIgnorePaths: ['test_results/', 'server/forms/**/components/**/*.mjs'],
-    extraPathsAllowingDevDependencies: ['**/*.ct.ts', '**/*.fixtures.ts'],
+    extraPathsAllowingDevDependencies: ['**/*.ct.ts', '**/*.fixtures.ts', 'prettier-plugins/**'],
   }),
   {
     ignores: ['test_results/**'],
