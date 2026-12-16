@@ -12,7 +12,8 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.personal_relationships_community_children_details,
           value: [Option.yes_children_living_with_pop],
@@ -143,7 +144,8 @@ test.describe('Summary', () => {
       subject: { gender: '1' },
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.personal_relationships_community_children_details,
           value: [Option.yes_children_living_with_pop],
@@ -216,7 +218,8 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.personal_relationships_community_children_details,
           value: [Option.yes_children_living_with_pop],
@@ -296,7 +299,8 @@ test.describe('Summary', () => {
       'strengths or protective factors',
     )
 
-    await personalRelationshipsAndCommunityPage.questions.personal_relationships_community_practitioner_analysis_risk_of_reoffending.option(CommonOption.no)
+    await personalRelationshipsAndCommunityPage.questions.personal_relationships_community_practitioner_analysis_risk_of_reoffending
+      .option(CommonOption.no)
       .click()
     await personalRelationshipsAndCommunityPage.markComplete.click()
     await expect(personalRelationshipsAndCommunityPage.complete).toBeVisible()

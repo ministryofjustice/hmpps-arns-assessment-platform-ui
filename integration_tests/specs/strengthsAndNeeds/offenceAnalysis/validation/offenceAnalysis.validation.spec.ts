@@ -12,7 +12,8 @@ test.describe('Validation', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.offence_analysis_who_was_the_victim,
           value: [CommonOption.other],
@@ -21,7 +22,8 @@ test.describe('Validation', () => {
           question: Question.offence_analysis_motivations,
           value: [CommonOption.other],
         },
-      ]).save()
+      ])
+      .save()
 
     await OffenceAnalysisPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
@@ -115,7 +117,8 @@ test.describe('Validation', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.offence_analysis_description_of_offence,
           value: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',

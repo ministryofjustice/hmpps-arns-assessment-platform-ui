@@ -7,9 +7,7 @@ import { SentencePlanAuditEvent, expectAuditEvent } from './helpers'
 test.describe('View Add a goal back to plan confirmation', () => {
   test('visiting confirm re-add page', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn, plan } = await openSentencePlan({
-      plan: builder =>
-        builder.withGoals(removedGoals(1))
-          .withAgreementStatus('AGREED'),
+      plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
     })
     const goalUuid = plan.goals[0].uuid
 

@@ -8,9 +8,7 @@ import { SentencePlanAuditEvent, expectAuditEvent } from './helpers'
 test.describe('Update Agreement', () => {
   test('updating agreement with yes', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn } = await openSentencePlan({
-      plan: builder =>
-        builder.withGoals(currentGoalsWithCompletedSteps(1))
-          .withAgreementStatus('COULD_NOT_ANSWER'),
+      plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('COULD_NOT_ANSWER'),
     })
 
     await page.goto(sentencePlanV1URLs.PLAN_UPDATE_AGREE)
@@ -27,9 +25,7 @@ test.describe('Update Agreement', () => {
 
   test('updating agreement with no', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn } = await openSentencePlan({
-      plan: builder =>
-        builder.withGoals(currentGoalsWithCompletedSteps(1))
-          .withAgreementStatus('COULD_NOT_ANSWER'),
+      plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('COULD_NOT_ANSWER'),
     })
 
     await page.goto(sentencePlanV1URLs.PLAN_UPDATE_AGREE)

@@ -35,9 +35,7 @@ export const saveReorderedSteps = (deps: SentencePlanEffectsDeps) => async (cont
 
   // Apply the draft order to stepChanges.steps
   const byId = new Map(goalChanges.steps.map(s => [s.id, s]))
-  const reorderedSteps = draft
-    .map(id => byId.get(id))
-    .filter((s): s is NonNullable<typeof s> => s !== undefined)
+  const reorderedSteps = draft.map(id => byId.get(id)).filter((s): s is NonNullable<typeof s> => s !== undefined)
 
   const commands: Commands[] = reorderedSteps.map((step, index) => ({
     type: 'ReorderCollectionItemCommand' as const,

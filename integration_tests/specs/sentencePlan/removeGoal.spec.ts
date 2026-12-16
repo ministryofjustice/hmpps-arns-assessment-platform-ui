@@ -21,9 +21,7 @@ test.describe('Remove goal journey', () => {
   test.describe('confirm goal removal', () => {
     test('can confirm goal removal with required note', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -53,9 +51,7 @@ test.describe('Remove goal journey', () => {
       openSentencePlan,
     }) => {
       await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('COULD_NOT_ANSWER'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('COULD_NOT_ANSWER'),
       })
       const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
 
@@ -82,9 +78,7 @@ test.describe('Remove goal journey', () => {
 
     test('shows validation error when removal note is empty', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -109,9 +103,7 @@ test.describe('Remove goal journey', () => {
 
     test('can cancel and return to update goal steps page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -131,9 +123,7 @@ test.describe('Remove goal journey', () => {
   test.describe('page content', () => {
     test('displays page heading', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -189,9 +179,7 @@ test.describe('Remove goal journey', () => {
 
     test('removal note field is required and starts empty', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -315,9 +303,7 @@ test.describe('Remove goal journey', () => {
 
     test('removed goals tab only appears when there are removed goals', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
 
       // Verify removed goals tab is not visible initially
@@ -338,9 +324,7 @@ test.describe('Remove goal journey', () => {
 
     test('removed goal card shows "View details" action instead of "Update"', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 

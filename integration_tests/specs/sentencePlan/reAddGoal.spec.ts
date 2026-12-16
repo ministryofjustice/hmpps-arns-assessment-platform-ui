@@ -11,9 +11,7 @@ test.describe('Re-add goal journey', () => {
   test.describe('confirm goal re-add', () => {
     test('can confirm re-adding a goal as a current goal', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -33,9 +31,7 @@ test.describe('Re-add goal journey', () => {
 
     test('can confirm re-adding a goal as a future goal', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -51,9 +47,7 @@ test.describe('Re-add goal journey', () => {
 
     test('shows validation error when re-add note is empty', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -72,9 +66,7 @@ test.describe('Re-add goal journey', () => {
 
     test('shows validation error when can start now is not selected', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -93,9 +85,7 @@ test.describe('Re-add goal journey', () => {
 
     test('can cancel and return to view inactive goal page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -111,9 +101,7 @@ test.describe('Re-add goal journey', () => {
   test.describe('page content', () => {
     test('displays page heading with person name', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -156,9 +144,7 @@ test.describe('Re-add goal journey', () => {
 
     test('re-add note field starts empty', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -171,9 +157,7 @@ test.describe('Re-add goal journey', () => {
 
     test('can start now radio options are not pre-selected', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -189,9 +173,7 @@ test.describe('Re-add goal journey', () => {
   test.describe('navigation from view inactive goal', () => {
     test('clicking Add to plan navigates to confirm re-add page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(removedGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 

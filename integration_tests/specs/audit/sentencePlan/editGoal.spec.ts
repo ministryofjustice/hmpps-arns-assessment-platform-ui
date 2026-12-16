@@ -26,9 +26,7 @@ test.describe('Change a Goal', () => {
 
   test('changing goal in post-agree plan', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn, plan } = await openSentencePlan({
-      plan: builder =>
-        builder.withGoals(activeGoalWithSteps())
-          .withAgreementStatus('AGREED'),
+      plan: builder => builder.withGoals(activeGoalWithSteps()).withAgreementStatus('AGREED'),
     })
     const goalUuid = plan.goals[0].uuid
 

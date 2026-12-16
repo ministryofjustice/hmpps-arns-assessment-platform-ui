@@ -293,16 +293,15 @@ test.describe('Plan Overview Page', () => {
     test('shows only View details for achieved goal cards in agreed plans', async ({ page, openSentencePlan }) => {
       await openSentencePlan({
         plan: builder =>
-          builder.withAgreementStatus('AGREED')
-            .withGoals([
-              {
-                title: 'Achieved Goal 1',
-                areaOfNeed: 'accommodation',
-                status: 'ACHIEVED',
-                targetDate: '2025-06-01',
-                steps: [{ actor: 'probation_practitioner', description: 'Completed step', status: 'COMPLETED' }],
-              },
-            ]),
+          builder.withAgreementStatus('AGREED').withGoals([
+            {
+              title: 'Achieved Goal 1',
+              areaOfNeed: 'accommodation',
+              status: 'ACHIEVED',
+              targetDate: '2025-06-01',
+              steps: [{ actor: 'probation_practitioner', description: 'Completed step', status: 'COMPLETED' }],
+            },
+          ]),
       })
 
       const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)

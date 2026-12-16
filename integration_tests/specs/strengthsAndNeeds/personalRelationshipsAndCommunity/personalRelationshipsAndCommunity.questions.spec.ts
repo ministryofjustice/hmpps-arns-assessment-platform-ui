@@ -42,7 +42,8 @@ test.describe('Questions', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.personal_relationships_community_children_details,
           value: [Option.yes_children_living_with_pop],
@@ -92,7 +93,8 @@ test.describe('Questions', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.personal_relationships_community_children_details,
           value: [Option.yes_children_living_with_pop],

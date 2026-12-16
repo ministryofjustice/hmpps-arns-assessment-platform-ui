@@ -66,8 +66,7 @@ const visible = (node: any, found: any[] = []): any[] => {
 }
 
 const findBlocksOfType = (result: TestRenderResult, match: (block: any) => boolean) =>
-  visible(result.context.blocks)
-    .filter(match)
+  visible(result.context.blocks).filter(match)
 
 const extractText = (block: any) => String(block.text ?? block.content)
 
@@ -84,17 +83,11 @@ const headings = (result: TestRenderResult, level: number) =>
     .filter(block => block.level === level)
     .map(extractText)
 
-const rows = (result: TestRenderResult) =>
-  findBlocksOfType(result, isRow)
-    .map(extractText)
+const rows = (result: TestRenderResult) => findBlocksOfType(result, isRow).map(extractText)
 
-const tags = (result: TestRenderResult) =>
-  findBlocksOfType(result, isGovUKTag)
-    .map(extractText)
+const tags = (result: TestRenderResult) => findBlocksOfType(result, isGovUKTag).map(extractText)
 
-const bodyText = (result: TestRenderResult) =>
-  findBlocksOfType(result, isGovUKBody)
-    .map(extractText)
+const bodyText = (result: TestRenderResult) => findBlocksOfType(result, isGovUKBody).map(extractText)
 
 describe('view all answers', () => {
   it('can be reached whatever state the assessment is in', async () => {

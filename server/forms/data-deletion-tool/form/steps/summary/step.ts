@@ -66,10 +66,10 @@ export const summaryStep = step({
                     Iterator.Map(
                       GovUKSummaryList({
                         visibleWhen: and(
-                          Answer(Format('event-action-%1', Item().path('uuid')))
-                            .match(Condition.IsRequired()),
-                          Answer(Format('event-action-%1', Item().path('uuid')))
-                            .match(Condition.Array.ContainsAny(['UPDATE', 'DELETE'])),
+                          Answer(Format('event-action-%1', Item().path('uuid'))).match(Condition.IsRequired()),
+                          Answer(Format('event-action-%1', Item().path('uuid'))).match(
+                            Condition.Array.ContainsAny(['UPDATE', 'DELETE']),
+                          ),
                         ),
                         card: {
                           title: { text: Item().path('data.type') },
@@ -98,7 +98,9 @@ export const summaryStep = step({
                           {
                             key: { text: 'Data' },
                             value: {
-                              html: Item().path('data').pipe(
+                              html: Item()
+                                .path('data')
+                                .pipe(
                                   DataDeletionToolTransformers.Diff(
                                     when(
                                       and(
@@ -109,7 +111,8 @@ export const summaryStep = step({
                                           Condition.Array.Contains('UPDATE'),
                                         ),
                                       ),
-                                    ).then(
+                                    )
+                                      .then(
                                         Answer(Format('event-data-%1', Item().path('uuid'))).pipe(
                                           DataDeletionToolTransformers.JSONParse(),
                                         ),
@@ -143,10 +146,10 @@ export const summaryStep = step({
                     Iterator.Map(
                       GovUKSummaryList({
                         visibleWhen: and(
-                          Answer(Format('timeline-action-%1', Item().path('uuid')))
-                            .match(Condition.IsRequired()),
-                          Answer(Format('timeline-action-%1', Item().path('uuid')))
-                            .match(Condition.Array.ContainsAny(['UPDATE', 'DELETE'])),
+                          Answer(Format('timeline-action-%1', Item().path('uuid'))).match(Condition.IsRequired()),
+                          Answer(Format('timeline-action-%1', Item().path('uuid'))).match(
+                            Condition.Array.ContainsAny(['UPDATE', 'DELETE']),
+                          ),
                         ),
                         card: {
                           title: { text: Item().path('event') },
@@ -175,7 +178,8 @@ export const summaryStep = step({
                           {
                             key: { text: 'Event' },
                             value: {
-                              html: Item().path('event')
+                              html: Item()
+                                .path('event')
                                 .pipe(
                                   DataDeletionToolTransformers.Diff(
                                     when(
@@ -201,7 +205,8 @@ export const summaryStep = step({
                           {
                             key: { text: 'Data' },
                             value: {
-                              html: Item().path('data')
+                              html: Item()
+                                .path('data')
                                 .pipe(
                                   DataDeletionToolTransformers.Diff(
                                     when(
@@ -231,7 +236,8 @@ export const summaryStep = step({
                           {
                             key: { text: 'Custom type' },
                             value: {
-                              html: Item().path('customType')
+                              html: Item()
+                                .path('customType')
                                 .pipe(
                                   DataDeletionToolTransformers.Diff(
                                     when(
@@ -257,7 +263,8 @@ export const summaryStep = step({
                           {
                             key: { text: 'Custom data' },
                             value: {
-                              html: Item().path('customData')
+                              html: Item()
+                                .path('customData')
                                 .pipe(
                                   DataDeletionToolTransformers.Diff(
                                     when(

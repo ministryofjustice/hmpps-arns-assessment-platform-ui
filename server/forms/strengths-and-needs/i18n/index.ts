@@ -46,8 +46,7 @@ export const contentFrom =
   }
 
 export const getDisplayTextForItems = (fieldCode: string, items: any[], options: { size?: 's' | 'l' } = {}) =>
-  items.filter(item => !item.divider)
-    .map(item => getDisplayTextForItem(fieldCode, item, options))
+  items.filter(item => !item.divider).map(item => getDisplayTextForItem(fieldCode, item, options))
 
 export const getDisplayTextForSpecificItem = (
   fieldCode: string,
@@ -55,7 +54,8 @@ export const getDisplayTextForSpecificItem = (
   value: string,
   options: { size?: 's' | 'l' } = {},
 ) =>
-  items.filter(item => !item.divider && item.value === value)
+  items
+    .filter(item => !item.divider && item.value === value)
     .map(item => getDisplayTextForItem(fieldCode, item, options))
 
 export const getDisplayTextForItem = (

@@ -154,7 +154,6 @@ test.describe('Previous Versions - Countersigned', () => {
     const allVersionsColumns = allVersionsRows.first().locator('td')
     await expect(allVersionsColumns.nth(dateColumnIndex)).toContainText(expectedCountersignedDate)
     await expect(allVersionsColumns.nth(dateColumnIndex)).toContainText('Assessment and plan updated')
-
   })
 
   test('should not show countersigned table when only countersigned version is from today', async ({
@@ -239,6 +238,5 @@ test.describe('Previous Versions - Countersigned', () => {
 
     await expect(allVersionsColumns.first()).toContainText(expectedDate)
     await expect(allVersionsColumns.first()).toContainText('Plan updated')
-
   })
 })

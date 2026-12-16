@@ -108,38 +108,42 @@ export const RandomizableField = jsxComponent<RandomizableField>('randomizableFi
 
     // For radio/checkbox fields, the client JS will inject the "Random" option
     if (isRadioType) {
-      return <randomizable-field-wrapper {...wrapperAttributes}>
-        {raw(props.field.html)}
-        {hiddenInput}
-      </randomizable-field-wrapper>
+      return (
+        <randomizable-field-wrapper {...wrapperAttributes}>
+          {raw(props.field.html)}
+          {hiddenInput}
+        </randomizable-field-wrapper>
+      )
     }
 
     // For text/select fields, use the checkbox suffix approach
     const checkboxId = `${fieldKey}-randomize-checkbox`
 
-    return <randomizable-field-wrapper {...wrapperAttributes}>
-      <div class="randomizable-field__input-wrapper">
-        {raw(props.field.html)}
-        <div class="randomizable-field__suffix">
-          <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
-            <div class="govuk-checkboxes__item">
-              <input
-                class="govuk-checkboxes__input randomizable-field__checkbox"
-                id={checkboxId}
-                name={`${randomizeInputName}_checkbox`}
-                type="checkbox"
-                value="true"
-                aria-label={ariaLabel}
-                checked={isRandomized}
-              />
-              <label class="govuk-label govuk-checkboxes__label" for={checkboxId}>
-                {randomizeLabel}
-              </label>
+    return (
+      <randomizable-field-wrapper {...wrapperAttributes}>
+        <div class="randomizable-field__input-wrapper">
+          {raw(props.field.html)}
+          <div class="randomizable-field__suffix">
+            <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+              <div class="govuk-checkboxes__item">
+                <input
+                  class="govuk-checkboxes__input randomizable-field__checkbox"
+                  id={checkboxId}
+                  name={`${randomizeInputName}_checkbox`}
+                  type="checkbox"
+                  value="true"
+                  aria-label={ariaLabel}
+                  checked={isRandomized}
+                />
+                <label class="govuk-label govuk-checkboxes__label" for={checkboxId}>
+                  {randomizeLabel}
+                </label>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      {hiddenInput}
-    </randomizable-field-wrapper>
+        {hiddenInput}
+      </randomizable-field-wrapper>
+    )
   },
 })

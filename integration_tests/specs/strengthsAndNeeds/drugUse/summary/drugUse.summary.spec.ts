@@ -62,7 +62,8 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         { question: Question.drug_use, value: CommonOption.no },
         { question: Question.drug_use_practitioner_analysis_strengths_or_protective_factors, value: CommonOption.no },
         { question: Question.drug_use_practitioner_analysis_strengths_or_protective_factors_no_details, value: '' },
@@ -76,8 +77,7 @@ test.describe('Summary', () => {
 
     const drugUsePage = await DrugUsePage.verifyOnPage(page, 'strengths or protective factors')
 
-    await drugUsePage.questions.drug_use_practitioner_analysis_risk_of_reoffending.option(CommonOption.no)
-      .click()
+    await drugUsePage.questions.drug_use_practitioner_analysis_risk_of_reoffending.option(CommonOption.no).click()
     await drugUsePage.markComplete.click()
     await expect(drugUsePage.complete).toBeVisible()
     expect(page.url()).toContain('drug-use-analysis')

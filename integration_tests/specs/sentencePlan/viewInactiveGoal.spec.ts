@@ -65,9 +65,7 @@ test.describe('View inactive goal page', () => {
 
     test('achieved goal does not show "Add to plan" button', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -88,9 +86,7 @@ test.describe('View inactive goal page', () => {
 
     test('back link navigates to achieved goals tab', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -170,9 +166,7 @@ test.describe('View inactive goal page', () => {
 
     test('removed goal shows "Add to plan" button', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -194,9 +188,7 @@ test.describe('View inactive goal page', () => {
 
     test('back link navigates to removed goals tab', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(2))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -274,9 +266,7 @@ test.describe('View inactive goal page', () => {
   test.describe('notes section', () => {
     test('displays "View all notes" section', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -306,9 +296,7 @@ test.describe('View inactive goal page', () => {
 
     test('shows message when goal has no notes', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 

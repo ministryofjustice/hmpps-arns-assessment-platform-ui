@@ -19,9 +19,7 @@ test.describe('Accessible Autocomplete Component', () => {
 
     await CreateGoalPage.verifyOnPage(page)
 
-    const accessibilityScanResults = await makeAxeBuilder()
-      .include('accessible-autocomplete-wrapper')
-      .analyze()
+    const accessibilityScanResults = await makeAxeBuilder().include('accessible-autocomplete-wrapper').analyze()
 
     expect(accessibilityScanResults.violations).toEqual([])
   })

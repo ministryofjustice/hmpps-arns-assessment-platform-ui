@@ -9,9 +9,7 @@ test.describe('Achieve goal journey', () => {
   test.describe('confirm goal as achieved', () => {
     test('can confirm goal as achieved with optional note', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -35,9 +33,7 @@ test.describe('Achieve goal journey', () => {
 
     test('can confirm goal as achieved without optional note', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -53,9 +49,7 @@ test.describe('Achieve goal journey', () => {
 
     test('can cancel and return to update goal steps page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -75,9 +69,7 @@ test.describe('Achieve goal journey', () => {
   test.describe('page content', () => {
     test('displays page title and page heading with person name', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -127,9 +119,7 @@ test.describe('Achieve goal journey', () => {
 
     test('how helped field is optional and starts empty', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 

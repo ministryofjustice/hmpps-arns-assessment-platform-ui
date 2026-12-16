@@ -22,9 +22,7 @@ test.describe('Update goal and steps page - access control', () => {
   for (const agreedPlanStatus of postAgreementProcessStatuses) {
     test(`allows access when plan status is ${agreedPlanStatus}`, async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoals(1))
-            .withAgreementStatus(agreedPlanStatus),
+        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus(agreedPlanStatus),
       })
       const goalUuid = plan.goals[0].uuid
 

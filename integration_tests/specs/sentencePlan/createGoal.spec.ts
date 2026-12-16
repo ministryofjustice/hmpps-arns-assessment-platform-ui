@@ -579,7 +579,6 @@ test.describe('Create Goal Journey', () => {
       const goalTitleInput = createGoalPage.goalTitleInput
       await expect(goalTitleInput).toHaveAttribute('aria-describedby', /goal_title-error/)
     })
-
   })
 
   test.describe('Different Areas of Need', () => {

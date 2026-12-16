@@ -20,9 +20,7 @@ test.describe('Plan History - Agreement event expanded content', () => {
   }
 
   async function expandSection(page, headingPattern: RegExp) {
-    await page
-      .locator('.govuk-accordion__section-button', { hasText: headingPattern })
-      .click()
+    await page.locator('.govuk-accordion__section-button', { hasText: headingPattern }).click()
   }
 
   test.describe('AGREED - notes present ', () => {
@@ -207,16 +205,15 @@ test.describe('Plan History - Agreement event expanded content', () => {
     }) => {
       await openSentencePlan({
         plan: builder =>
-          builder.withGoal({ title: 'Test goal', areaOfNeed: 'accommodation', status: 'ACTIVE' })
-            .withPlanAgreements([
-              {
-                status: 'COULD_NOT_ANSWER',
-                createdBy: 'Test Practitioner',
-                detailsCouldNotAnswer: `Person wasn't present`,
-                notes: `Person didn't attend appointment`,
-                dateOffset: 0,
-              },
-            ]),
+          builder.withGoal({ title: 'Test goal', areaOfNeed: 'accommodation', status: 'ACTIVE' }).withPlanAgreements([
+            {
+              status: 'COULD_NOT_ANSWER',
+              createdBy: 'Test Practitioner',
+              detailsCouldNotAnswer: `Person wasn't present`,
+              notes: `Person didn't attend appointment`,
+              dateOffset: 0,
+            },
+          ]),
       })
 
       await page.getByRole('link', { name: 'Plan history' }).click()
@@ -235,15 +232,14 @@ test.describe('Plan History - Agreement event expanded content', () => {
     }) => {
       await openSentencePlan({
         plan: builder =>
-          builder.withGoal({ title: 'Test goal', areaOfNeed: 'accommodation', status: 'ACTIVE' })
-            .withPlanAgreements([
-              {
-                status: 'COULD_NOT_ANSWER',
-                createdBy: 'Test Practitioner',
-                detailsCouldNotAnswer: `Person wasn't present`,
-                dateOffset: 0,
-              },
-            ]),
+          builder.withGoal({ title: 'Test goal', areaOfNeed: 'accommodation', status: 'ACTIVE' }).withPlanAgreements([
+            {
+              status: 'COULD_NOT_ANSWER',
+              createdBy: 'Test Practitioner',
+              detailsCouldNotAnswer: `Person wasn't present`,
+              dateOffset: 0,
+            },
+          ]),
       })
 
       await page.getByRole('link', { name: 'Plan history' }).click()

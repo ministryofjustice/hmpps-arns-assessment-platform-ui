@@ -13,7 +13,8 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         { question: Question.current_accommodation, value: Option.settled },
         { question: Question.type_of_settled_accommodation, value: Option.homeowner },
         { question: Question.living_with, value: [Option.family] },
@@ -75,7 +76,8 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         { question: Question.current_accommodation, value: Option.settled },
         { question: Question.type_of_settled_accommodation, value: Option.homeowner },
         { question: Question.living_with, value: [Option.family] },
@@ -136,7 +138,8 @@ test.describe('Summary', () => {
     const accommodationPage = await AccommodationPage.verifyOnPage(page, 'Summary')
 
     await accommodationPage.goToPractitionerAnalysis.click()
-    await accommodationPage.questions.accommodation_practitioner_analysis_risk_of_reoffending.option(CommonOption.no)
+    await accommodationPage.questions.accommodation_practitioner_analysis_risk_of_reoffending
+      .option(CommonOption.no)
       .click()
 
     await accommodationPage.markComplete.click()

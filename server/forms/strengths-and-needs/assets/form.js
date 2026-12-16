@@ -11,6 +11,5 @@ import './autosave.mjs'
 
 /* eslint-disable */
 document.addEventListener('DOMContentLoaded', function () {
-
   window.GOVUK.modules.start()
 })

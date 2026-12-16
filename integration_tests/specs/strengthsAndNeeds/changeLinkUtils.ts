@@ -103,5 +103,4 @@ export const expectSucessAfterEditChanges = async (
       await expect(page.locator(`[id="${link.question}"][value="${expectedAnswer.value}"]`)).toBeChecked()
     }
   }
-
 }

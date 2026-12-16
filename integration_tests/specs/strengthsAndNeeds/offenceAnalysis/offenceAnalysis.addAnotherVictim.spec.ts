@@ -5,16 +5,15 @@ import { Step } from '@server/forms/strengths-and-needs/versions/v1.0/journeys/o
 import { test, TargetService } from '../../../support/fixtures'
 
 test.describe('Add Victim', () => {
-
   test('add another victim', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
-
     // Setup session, initial victim data and navigate to page
     const { handoverLink, sanAssessmentId } = await createSession({
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
 
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: 'offence_analysis_index_offence_description',
           value: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
@@ -91,8 +90,7 @@ test.describe('Add Victim', () => {
     await questions.offence_analysis_victim_relationship.option(Option.stranger).click()
     await questions.offence_analysis_victim_age.option(Option.age_12_to_15_years).click()
     await questions.offence_analysis_victim_sex.option(Option.female).click()
-    await questions.offence_analysis_victim_race
-      .selectOption(Option.white_any_other_white_background)
+    await questions.offence_analysis_victim_race.selectOption(Option.white_any_other_white_background)
     await offenceAnalysisPage.saveAndContinue.click()
 
     // Verify page confirmation for second victim

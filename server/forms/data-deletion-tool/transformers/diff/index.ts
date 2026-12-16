@@ -147,9 +147,7 @@ ${children}
     }
 
     case 'array': {
-      const children = node.children
-        .map(child => renderDiff(child, indent + 1))
-        .join('')
+      const children = node.children.map(child => renderDiff(child, indent + 1)).join('')
 
       return `
 <div class="line unchanged">${pad}${key ? `"${key}": ` : ''}[</div>

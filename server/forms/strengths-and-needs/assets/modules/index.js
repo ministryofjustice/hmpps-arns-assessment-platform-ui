@@ -2,7 +2,6 @@ import '../../components/modal/modal'
 
 /* eslint-disable */
 ;(function (global) {
-
   var GOVUK = global.GOVUK || {}
   GOVUK.Modules = GOVUK.Modules || {}
 

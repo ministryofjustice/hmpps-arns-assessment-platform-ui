@@ -13,9 +13,9 @@ export const PRINT_PREVIEW_PDF_PATH = sentencePlanPrintPreviewPdfPath
 const getSessionCookie = (cookieHeader?: string): string | undefined => {
   const cookieName = `${SESSION_COOKIE_NAME}=`
   return cookieHeader
-      ?.split(';')
-      .map(cookie => cookie.trim())
-      .find(cookie => cookie.startsWith(cookieName))
+    ?.split(';')
+    .map(cookie => cookie.trim())
+    .find(cookie => cookie.startsWith(cookieName))
 }
 
 export default function pdfRoutes(gotenbergClient: GotenbergClient): Router {

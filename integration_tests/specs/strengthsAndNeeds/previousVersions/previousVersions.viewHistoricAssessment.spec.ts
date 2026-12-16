@@ -71,7 +71,6 @@ test.describe('View Historic Assessment', () => {
         'This version is from Thursday 1st January 2026 5:00pm',
       )
     })
-
   })
 
   test.describe('Offence analysis section', () => {
@@ -103,7 +102,8 @@ test.describe('View Historic Assessment', () => {
       const { sanAssessmentId, handoverLink } = await createSession({
         targetService: TargetService.STRENGTHS_AND_NEEDS,
       })
-      await strengthsAndNeedsBuilder.extend(sanAssessmentId)
+      await strengthsAndNeedsBuilder
+        .extend(sanAssessmentId)
         .withEventsBackdated(startOfDay, endOfDay)
         .withAnswers([
           {
@@ -135,7 +135,8 @@ test.describe('View Historic Assessment', () => {
       const { sanAssessmentId, handoverLink } = await createSession({
         targetService: TargetService.STRENGTHS_AND_NEEDS,
       })
-      await strengthsAndNeedsBuilder.extend(sanAssessmentId)
+      await strengthsAndNeedsBuilder
+        .extend(sanAssessmentId)
         .withEventsBackdated(startOfDay, endOfDay)
         .withAnswers([
           {

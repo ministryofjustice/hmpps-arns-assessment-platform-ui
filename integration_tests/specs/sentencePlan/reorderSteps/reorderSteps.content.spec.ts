@@ -10,7 +10,6 @@ import {
 } from '../sentencePlanUtils'
 
 test.describe('Reorder steps page - content', () => {
-
   test.beforeEach(async ({ page, openSentencePlan }) => {
     const { plan } = await openSentencePlan({
       plan: builder => builder.withGoals([threeStepGoal]),
@@ -39,13 +38,12 @@ test.describe('Reorder steps page - content', () => {
     test('should display related areas when goal has related areas', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder
-            .withGoals([
-              {
-                ...threeStepGoal,
-                relatedAreasOfNeed: ['finances', 'employment-and-education'],
-              },
-            ]),
+          builder.withGoals([
+            {
+              ...threeStepGoal,
+              relatedAreasOfNeed: ['finances', 'employment-and-education'],
+            },
+          ]),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -117,16 +115,15 @@ test.describe('Reorder steps page - content', () => {
     test('should redirect to plan overview when goal has only 1 step', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder
-            .withGoals([
-              {
-                title: 'Goal with one step',
-                areaOfNeed: 'accommodation',
-                status: 'ACTIVE',
-                targetDate,
-                steps: [{ actor: 'probation_practitioner', description: 'Only step', status: 'NOT_STARTED' }],
-              },
-            ]),
+          builder.withGoals([
+            {
+              title: 'Goal with one step',
+              areaOfNeed: 'accommodation',
+              status: 'ACTIVE',
+              targetDate,
+              steps: [{ actor: 'probation_practitioner', description: 'Only step', status: 'NOT_STARTED' }],
+            },
+          ]),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -138,16 +135,15 @@ test.describe('Reorder steps page - content', () => {
     test('should redirect to plan overview when goal has no steps', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder
-            .withGoals([
-              {
-                title: 'Goal with no steps',
-                areaOfNeed: 'accommodation',
-                status: 'ACTIVE',
-                targetDate,
-                steps: [],
-              },
-            ]),
+          builder.withGoals([
+            {
+              title: 'Goal with no steps',
+              areaOfNeed: 'accommodation',
+              status: 'ACTIVE',
+              targetDate,
+              steps: [],
+            },
+          ]),
       })
       const goalUuid = plan.goals[0].uuid
 

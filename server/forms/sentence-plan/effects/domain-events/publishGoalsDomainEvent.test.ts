@@ -57,7 +57,6 @@ describe('publishGoalsDomainEvent', () => {
 
   describe('publishGoalsCompletedEvent', () => {
     it('should publish the completed event when the changed goal was the last open goal on an agreed plan', async () => {
-
       const context = createMockContext({
         latestAgreementStatus: 'AGREED',
         goals: [makeGoal({ uuid: 'changed', status: 'ACHIEVED' }), makeGoal({ uuid: 'other', status: 'REMOVED' })],
@@ -75,7 +74,6 @@ describe('publishGoalsDomainEvent', () => {
     })
 
     it('should not publish when the plan is still DRAFT', async () => {
-
       const context = createMockContext({
         latestAgreementStatus: 'DRAFT',
         goals: [makeGoal({ uuid: 'changed', status: 'ACHIEVED' })],
@@ -87,7 +85,6 @@ describe('publishGoalsDomainEvent', () => {
     })
 
     it('should not publish when another goal is still open', async () => {
-
       const context = createMockContext({
         goals: [makeGoal({ uuid: 'changed', status: 'ACHIEVED' }), makeGoal({ uuid: 'other', status: 'ACTIVE' })],
       })
@@ -98,7 +95,6 @@ describe('publishGoalsDomainEvent', () => {
     })
 
     it('should not publish when the crn is missing', async () => {
-
       const context = createMockContext({
         crn: null,
         goals: [makeGoal({ uuid: 'changed', status: 'ACHIEVED' })],
@@ -110,7 +106,6 @@ describe('publishGoalsDomainEvent', () => {
     })
 
     it('should omit planUuid when the plan identifier is not a UUID (MPoP access)', async () => {
-
       const context = createMockContext({
         planIdentifier: { type: 'EXTERNAL' },
         goals: [makeGoal({ uuid: 'changed', status: 'ACHIEVED' })],
@@ -126,7 +121,6 @@ describe('publishGoalsDomainEvent', () => {
 
   describe('publishGoalsAddedEvent', () => {
     it('should publish the added event when the new goal is the only open goal on an agreed plan', async () => {
-
       const context = createMockContext({
         goals: [makeGoal({ uuid: 'new', status: 'ACTIVE' }), makeGoal({ uuid: 'other', status: 'ACHIEVED' })],
       })

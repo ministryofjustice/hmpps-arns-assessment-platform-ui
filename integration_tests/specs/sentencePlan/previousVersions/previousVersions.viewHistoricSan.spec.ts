@@ -38,7 +38,8 @@ test.describe('View Historic Plan', () => {
       strengthsAndNeedsBuilder,
     }) => {
       const { sanAssessmentId, handoverLink } = await createSession({ targetService: TargetService.SENTENCE_PLAN })
-      await strengthsAndNeedsBuilder.extend(sanAssessmentId)
+      await strengthsAndNeedsBuilder
+        .extend(sanAssessmentId)
         .withEventsBackdated(startOfDay, endOfDay)
         .withAnswers([
           { question: 'current_accommodation', value: 'SETTLED' },
@@ -66,9 +67,9 @@ test.describe('View Historic Plan', () => {
       const { sentencePlanId, sanAssessmentId, handoverLink } = await createSession({
         targetService: TargetService.SENTENCE_PLAN,
       })
-      await sentencePlanBuilder.extend(sentencePlanId)
-        .withEventsBackdated(spStartOfDay, spEndOfDay).save()
-      await strengthsAndNeedsBuilder.extend(sanAssessmentId)
+      await sentencePlanBuilder.extend(sentencePlanId).withEventsBackdated(spStartOfDay, spEndOfDay).save()
+      await strengthsAndNeedsBuilder
+        .extend(sanAssessmentId)
         .withEventsBackdated(startOfDay, endOfDay)
         .withAnswers([
           { question: 'current_accommodation', value: 'SETTLED' },

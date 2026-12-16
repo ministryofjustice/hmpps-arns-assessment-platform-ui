@@ -21,7 +21,6 @@ const makeGoal = (overrides: Partial<DerivedGoal> = {}): DerivedGoal => ({
 
 describe('hasNoOtherOpenGoals', () => {
   it('should return true when every other goal is closed', () => {
-
     const goals = [
       makeGoal({ uuid: 'changed', status: 'ACHIEVED' }),
       makeGoal({ uuid: 'other-1', status: 'ACHIEVED' }),
@@ -34,7 +33,6 @@ describe('hasNoOtherOpenGoals', () => {
   })
 
   it('should return false when another goal is still ACTIVE', () => {
-
     const goals = [
       makeGoal({ uuid: 'changed', status: 'ACHIEVED' }),
       makeGoal({ uuid: 'other-1', status: 'ACTIVE' }),
@@ -47,7 +45,6 @@ describe('hasNoOtherOpenGoals', () => {
   })
 
   it('should return false when another goal is FUTURE', () => {
-
     const goals = [
       makeGoal({ uuid: 'changed', status: 'ACHIEVED' }),
       makeGoal({ uuid: 'other-1', status: 'FUTURE' }),
@@ -60,7 +57,6 @@ describe('hasNoOtherOpenGoals', () => {
   })
 
   it('should return true when the changed goal is the only open one', () => {
-
     const goals = [
       makeGoal({ uuid: 'changed', status: 'ACTIVE' }),
       makeGoal({ uuid: 'other-1', status: 'ACHIEVED' }),
@@ -73,7 +69,6 @@ describe('hasNoOtherOpenGoals', () => {
   })
 
   it('should return true when the goals list is empty', () => {
-
     const goals: DerivedGoal[] = []
 
     const result = hasNoOtherOpenGoals(goals, 'changed')
@@ -82,7 +77,6 @@ describe('hasNoOtherOpenGoals', () => {
   })
 
   it('should return false when changedGoalUuid is omitted and an open goal is present', () => {
-
     const goals = [makeGoal({ uuid: 'other-1', status: 'ACTIVE' }), makeGoal({ uuid: 'other-2', status: 'ACHIEVED' })]
 
     const result = hasNoOtherOpenGoals(goals)

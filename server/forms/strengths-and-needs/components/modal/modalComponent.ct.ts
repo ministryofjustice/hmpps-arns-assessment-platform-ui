@@ -47,9 +47,7 @@ test.describe('Modal', () => {
     await page.$eval(modalDialogue, el => (el.style.display = 'flex'))
     await expect(page.getByRole('dialog')).toBeVisible()
 
-    const accessibilityScanResults = await makeAxeBuilder()
-      .include(modalDialogue)
-      .analyze()
+    const accessibilityScanResults = await makeAxeBuilder().include(modalDialogue).analyze()
     expect(accessibilityScanResults.violations).toEqual([])
   })
 })

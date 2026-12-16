@@ -202,8 +202,7 @@ test.describe('Summary', () => {
 
     const alcoholUsePage = await AlcoholUsePage.verifyOnPage(page, 'strengths or protective factors')
 
-    await alcoholUsePage.questions.alcohol_use_practitioner_analysis_risk_of_reoffending.option(CommonOption.no)
-      .click()
+    await alcoholUsePage.questions.alcohol_use_practitioner_analysis_risk_of_reoffending.option(CommonOption.no).click()
     await alcoholUsePage.markComplete.click()
     await expect(alcoholUsePage.complete).toBeVisible()
     expect(page.url()).toContain('alcohol-use-analysis')

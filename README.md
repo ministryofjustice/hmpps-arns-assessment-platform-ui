@@ -209,9 +209,7 @@ Axe is an accessibility testing engine for websites. [axe-core](https://www.npmj
 
 ```js
 test('should be accessible', async ({ page, makeAxeBuilder }) => {
-  const accessibilityScanResults = await makeAxeBuilder()
-    .include('#main-content')
-    .analyze()
+  const accessibilityScanResults = await makeAxeBuilder().include('#main-content').analyze()
   expect(accessibilityScanResults.violations).toEqual([])
 })
 ```

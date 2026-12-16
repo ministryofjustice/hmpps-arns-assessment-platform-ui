@@ -36,12 +36,12 @@ export const changeGoalStep = step({
       // !! as you can access 'change goal' (for both agreed/pre-agree) also through create goal > add steps > click 'back',
       //
       // Otherwise, return to plan overview on the appropriate tab (current or future goals).
-      backlink: when(Data("navigationReferrer").match(Condition.Equals("update-goal-steps")))
-        .then(Format("../../goal/%1/update-goal-steps", Data("activeGoal.uuid")))
+      backlink: when(Data('navigationReferrer').match(Condition.Equals('update-goal-steps')))
+        .then(Format('../../goal/%1/update-goal-steps', Data('activeGoal.uuid')))
         .else(
-          when(Data("activeGoal.status").match(Condition.Equals("ACTIVE")))
-            .then("../../plan/overview?goalStatusTab=current")
-            .else("../../plan/overview?goalStatusTab=future"),
+          when(Data('activeGoal.status').match(Condition.Equals('ACTIVE')))
+            .then('../../plan/overview?goalStatusTab=current')
+            .else('../../plan/overview?goalStatusTab=future'),
         ),
     },
   },
@@ -68,9 +68,7 @@ export const changeGoalStep = step({
         effects: [
           SentencePlanEffects.updateActiveGoal(),
           SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_GOAL, {
-            planStatus: when(hasPostAgreementStatus)
-              .then('POST_AGREE')
-              .else('PRE_AGREE'),
+            planStatus: when(hasPostAgreementStatus).then('POST_AGREE').else('PRE_AGREE'),
           }),
           SentencePlanEffects.addNotification({
             type: 'success',
@@ -123,9 +121,7 @@ export const changeGoalStep = step({
         effects: [
           SentencePlanEffects.updateActiveGoal(),
           SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_GOAL, {
-            planStatus: when(hasPostAgreementStatus)
-              .then('POST_AGREE')
-              .else('PRE_AGREE'),
+            planStatus: when(hasPostAgreementStatus).then('POST_AGREE').else('PRE_AGREE'),
           }),
           SentencePlanEffects.addNotification({
             type: 'success',

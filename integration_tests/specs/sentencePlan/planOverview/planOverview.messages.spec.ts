@@ -10,17 +10,16 @@ test.describe('Plan Overview - Agreement Status Messages', () => {
   test('shows "Last updated" when plan is agreed and then modified', async ({ page, openSentencePlan }) => {
     await openSentencePlan({
       plan: builder =>
-        builder.withPlanAgreements([{ status: 'AGREED', dateOffset: -oneDay, createdBy: 'Jane Smith' }])
-          .withGoals([
-            {
-              title: 'Find stable housing',
-              areaOfNeed: 'accommodation',
-              status: 'ACTIVE',
-              targetDate: '2025-06-01',
-              createdBy: 'Moses Hill',
-              steps: [{ actor: 'probation_practitioner', description: 'Contact housing services' }],
-            },
-          ]),
+        builder.withPlanAgreements([{ status: 'AGREED', dateOffset: -oneDay, createdBy: 'Jane Smith' }]).withGoals([
+          {
+            title: 'Find stable housing',
+            areaOfNeed: 'accommodation',
+            status: 'ACTIVE',
+            targetDate: '2025-06-01',
+            createdBy: 'Moses Hill',
+            steps: [{ actor: 'probation_practitioner', description: 'Contact housing services' }],
+          },
+        ]),
     })
 
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
@@ -37,7 +36,8 @@ test.describe('Plan Overview - Agreement Status Messages', () => {
   }) => {
     await openSentencePlan({
       plan: builder =>
-        builder.withPlanAgreements([{ status: 'DO_NOT_AGREE', dateOffset: -oneDay, createdBy: 'Jane Smith' }])
+        builder
+          .withPlanAgreements([{ status: 'DO_NOT_AGREE', dateOffset: -oneDay, createdBy: 'Jane Smith' }])
           .withGoals([
             {
               title: 'Get employment support',

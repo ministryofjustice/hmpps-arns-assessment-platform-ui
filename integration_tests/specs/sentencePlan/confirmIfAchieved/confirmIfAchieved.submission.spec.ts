@@ -19,9 +19,7 @@ test.describe('Confirm if achieved page - submission', () => {
   test.describe('validation', () => {
     test('shows inline error when no option is selected', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -48,9 +46,7 @@ test.describe('Confirm if achieved page - submission', () => {
   test.describe('selecting Yes', () => {
     test('can confirm goal as achieved with optional note', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -74,9 +70,7 @@ test.describe('Confirm if achieved page - submission', () => {
 
     test('can confirm goal as achieved without optional note', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -95,9 +89,7 @@ test.describe('Confirm if achieved page - submission', () => {
 
     test('how helped textarea appears when Yes is selected', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 

@@ -12,9 +12,7 @@ test.describe('Update agree plan - Navigation', () => {
       openSentencePlan,
     }) => {
       await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
       })
 
       await page.goto(sentencePlanV1URLs.PLAN_UPDATE_AGREE)
@@ -27,13 +25,12 @@ test.describe('Update agree plan - Navigation', () => {
     test.beforeEach(async ({ openSentencePlan }) => {
       await openSentencePlan({
         plan: builder =>
-          builder.withGoals(currentGoalsWithCompletedSteps(1))
-            .withPlanAgreements([
-              {
-                status: 'COULD_NOT_ANSWER',
-                detailsCouldNotAnswer: 'Person was not available to discuss the plan',
-              },
-            ]),
+          builder.withGoals(currentGoalsWithCompletedSteps(1)).withPlanAgreements([
+            {
+              status: 'COULD_NOT_ANSWER',
+              detailsCouldNotAnswer: 'Person was not available to discuss the plan',
+            },
+          ]),
       })
     })
 

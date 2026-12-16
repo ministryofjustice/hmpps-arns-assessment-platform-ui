@@ -23,10 +23,7 @@ test.describe('Previous Versions - Handover Redirect', () => {
     await coordinator.lock(association)
     const signed = await coordinator.sign(association)
 
-    const session = await handoverBuilder
-      .forAssociation(association)
-      .withPlanVersion(signed.sentencePlanVersion)
-      .save()
+    const session = await handoverBuilder.forAssociation(association).withPlanVersion(signed.sentencePlanVersion).save()
 
     const handoverUrl = new URL(session.handoverLink)
     handoverUrl.searchParams.set('clientId', 'sentence-plan')

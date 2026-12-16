@@ -124,7 +124,6 @@ export class StrengthsAndNeedsBuilderInstance {
    * Add a collection to the assessment
    */
   withCollectionItems(name: string, answer: AnswerConfig[]): this {
-
     this.assessmentBuilder.withCollection(name, (victimsCollection: CollectionBuilder) => {
       victimsCollection.withItem((victim: CollectionItemBuilder) => {
         answer.forEach(a => {

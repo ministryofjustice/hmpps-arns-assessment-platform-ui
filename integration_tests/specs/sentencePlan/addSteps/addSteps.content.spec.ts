@@ -132,9 +132,7 @@ test.describe('Add or update steps page', () => {
       openSentencePlan,
     }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -233,9 +231,7 @@ test.describe('Add or update steps page', () => {
 
     test('displays the area of need in the inset for a future goal', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(futureGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(futureGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -249,9 +245,7 @@ test.describe('Add or update steps page', () => {
 
     test('inset text is accessible', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder =>
-          builder.withGoals(currentGoals(1))
-            .withAgreementStatus('AGREED'),
+        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -298,19 +292,18 @@ test.describe('Add or update steps page', () => {
     test.beforeEach(async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
         plan: builder =>
-          builder
-            .withGoals([
-              {
-                title: 'Goal With Two Steps',
-                areaOfNeed: 'accommodation',
-                status: 'ACTIVE',
-                targetDate: getDatePlusDaysAsISO(90),
-                steps: [
-                  { actor: 'probation_practitioner', description: 'First step', status: 'NOT_STARTED' },
-                  { actor: 'person_on_probation', description: 'Second step', status: 'NOT_STARTED' },
-                ],
-              },
-            ]),
+          builder.withGoals([
+            {
+              title: 'Goal With Two Steps',
+              areaOfNeed: 'accommodation',
+              status: 'ACTIVE',
+              targetDate: getDatePlusDaysAsISO(90),
+              steps: [
+                { actor: 'probation_practitioner', description: 'First step', status: 'NOT_STARTED' },
+                { actor: 'person_on_probation', description: 'Second step', status: 'NOT_STARTED' },
+              ],
+            },
+          ]),
       })
       const goalUuid = plan.goals[0].uuid
       await page.goto(sentencePlanV1UrlBuilders.goalAddSteps(goalUuid))

@@ -7,9 +7,7 @@ import { SentencePlanAuditEvent, achievedGoals, expectAuditEvent } from './helpe
 test.describe('View Goal Details', () => {
   test('viewing achieved goal details', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn, plan } = await openSentencePlan({
-      plan: builder =>
-        builder.withGoals(achievedGoals())
-          .withAgreementStatus('AGREED'),
+      plan: builder => builder.withGoals(achievedGoals()).withAgreementStatus('AGREED'),
     })
     const goalUuid = plan.goals[0].uuid
 
@@ -22,9 +20,7 @@ test.describe('View Goal Details', () => {
 
   test('viewing removed goal details', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn, plan } = await openSentencePlan({
-      plan: builder =>
-        builder.withGoals(removedGoals(1))
-          .withAgreementStatus('AGREED'),
+      plan: builder => builder.withGoals(removedGoals(1)).withAgreementStatus('AGREED'),
     })
     const goalUuid = plan.goals[0].uuid
 

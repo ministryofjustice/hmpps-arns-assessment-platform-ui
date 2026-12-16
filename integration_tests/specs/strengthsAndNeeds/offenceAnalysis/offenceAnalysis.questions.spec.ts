@@ -84,7 +84,8 @@ test.describe('Questions', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.offence_analysis_description_of_offence,
           value: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
@@ -196,7 +197,8 @@ test.describe('Questions', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: Question.offence_analysis_description_of_offence,
           value: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
@@ -265,7 +267,8 @@ test.describe('Questions', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId).withAnswers([
+      .extend(sanAssessmentId)
+      .withAnswers([
         {
           question: 'offence_analysis_index_offence_description',
           value: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',

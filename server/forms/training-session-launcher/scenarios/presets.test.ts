@@ -98,6 +98,5 @@ describe('scenario presets', () => {
 
       expect(availableServices).toEqual(['sentence-plan', 'strengths-and-needs'])
     })
-
   })
 })

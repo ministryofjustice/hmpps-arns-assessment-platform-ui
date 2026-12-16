@@ -5,7 +5,6 @@ import AddStepsPage from '../../../pages/sentencePlan/addStepsPage'
 import { sentencePlanV1UrlBuilders } from '../sentencePlanUtils'
 
 test.describe('Reorder steps page - submission', () => {
-
   test.beforeEach(async ({ page, openSentencePlan }) => {
     const { plan } = await openSentencePlan({
       plan: builder => builder.withGoals([threeStepGoal]),

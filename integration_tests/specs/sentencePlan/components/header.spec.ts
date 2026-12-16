@@ -11,9 +11,7 @@ test.describe('Header', () => {
 
     await PlanOverviewPage.verifyOnPage(page)
 
-    const accessibilityScanResults = await makeAxeBuilder()
-      .include('header')
-      .analyze()
+    const accessibilityScanResults = await makeAxeBuilder().include('header').analyze()
 
     expect(accessibilityScanResults.violations).toEqual([])
   })

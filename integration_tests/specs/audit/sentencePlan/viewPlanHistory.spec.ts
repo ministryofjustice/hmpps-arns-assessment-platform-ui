@@ -7,9 +7,7 @@ import { SentencePlanAuditEvent, expectAuditEvent } from './helpers'
 test.describe('View Plan History Page', () => {
   test('visiting plan history page', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn } = await openSentencePlan({
-      plan: builder =>
-        builder.withGoals(currentGoalsWithCompletedSteps(1))
-          .withAgreementStatus('AGREED'),
+      plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
     })
 
     await page.goto(sentencePlanV1URLs.PLAN_HISTORY)
