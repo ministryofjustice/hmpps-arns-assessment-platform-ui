@@ -87,25 +87,13 @@
     "@yikes2000/prettier-plugin-merge-extras": {
       "diff": "9.0.0"
     },
-    "express": {
-      "proxy-addr": "^2.0.8"
-    },
     "glob": "^15.0.3",
-    "minimatch@3.1.5": {
-      "brace-expansion": "^5.1.4"
-    },
     "mocha": {
-      "diff": "^9.0.0",
-      "minimatch": {
-        ".": "^11.0.12",
-        "brace-expansion": "^5.1.4"
-      },
-      "serialize-javascript": "^7.1.5"
+      "minimatch": "^11.0.12"
     },
     "jest": {
       "minimatch": "^11.0.12"
     },
-    "moment": "^2.31.0",
     "node-gyp": {
       "tar": "^8.1.5"
     }
