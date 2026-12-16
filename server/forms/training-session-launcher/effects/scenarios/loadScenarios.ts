@@ -134,11 +134,9 @@ function formatDateOfBirth(isoDate: string | undefined): string {
  * Check if a need has data (any of its fields are populated)
  */
 function needHasData(values: ScenarioValues, config: NeedConfig): boolean {
-  return (
-    values[config.harmKey] !== undefined ||
+  return values[config.harmKey] !== undefined ||
     values[config.reoffendingKey] !== undefined ||
     values[config.strengthsKey] !== undefined
-  )
 }
 
 /**

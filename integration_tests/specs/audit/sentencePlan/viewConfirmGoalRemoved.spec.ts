@@ -7,7 +7,9 @@ import { currentGoalsWithCompletedSteps } from '../../../builders/sentencePlanFa
 test.describe('View Remove a Goal confirmation', () => {
   test('visiting confirm remove page', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn, plan } = await openSentencePlan({
-      plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(2)).withAgreementStatus('AGREED'),
+      plan: builder =>
+        builder.withGoals(currentGoalsWithCompletedSteps(2))
+          .withAgreementStatus('AGREED'),
     })
     const goalUuid = plan.goals[0].uuid
 

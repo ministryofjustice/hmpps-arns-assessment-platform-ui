@@ -50,7 +50,9 @@ test.describe('Delete goal journey', () => {
   test.describe('access control', () => {
     test('redirects to plan overview when plan is agreed', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 

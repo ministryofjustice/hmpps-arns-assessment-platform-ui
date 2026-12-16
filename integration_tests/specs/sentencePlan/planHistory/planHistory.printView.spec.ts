@@ -50,8 +50,7 @@ test.describe(`Plan History - Print view`, () => {
     // Arrange: a plan with a COULD_NOT_ANSWER agreement so the update-agreement link renders
     await openSentencePlan({
       plan: builder =>
-        builder
-          .withGoal({ title: 'Find stable accommodation', areaOfNeed: 'accommodation', status: 'ACTIVE' })
+        builder.withGoal({ title: 'Find stable accommodation', areaOfNeed: 'accommodation', status: 'ACTIVE' })
           .withPlanAgreements([
             {
               status: 'COULD_NOT_ANSWER',
@@ -73,4 +72,5 @@ test.describe(`Plan History - Print view`, () => {
       'none',
     )
   })
+
 })

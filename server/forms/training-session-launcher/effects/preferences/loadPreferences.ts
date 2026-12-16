@@ -114,11 +114,9 @@ const NEEDS_CONFIG: NeedConfig[] = [
  * Check if a need has data
  */
 function needHasData(values: ScenarioValues, needConfig: NeedConfig): boolean {
-  return (
-    values[needConfig.harmKey] !== undefined ||
+  return values[needConfig.harmKey] !== undefined ||
     values[needConfig.reoffendingKey] !== undefined ||
     values[needConfig.strengthsKey] !== undefined
-  )
 }
 
 /**

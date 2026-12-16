@@ -140,11 +140,9 @@ export const derivePlanHistoryEntries = () => (context: SentencePlanContext) => 
     const goalUuid = getTimelineGoalUuid(item)
     const isDeletedGoal = goalUuid ? deletedGoalUuids.has(goalUuid) : false
 
-    return (
-      !(item.customType === 'GOAL_UPDATED' && item.customData?.isInitialStepAdd) &&
+    return !(item.customType === 'GOAL_UPDATED' && item.customData?.isInitialStepAdd) &&
       item.customType !== 'GOAL_DELETED' &&
       !((item.customType === 'GOAL_CREATED' || item.customType === 'GOAL_UPDATED') && isDeletedGoal)
-    )
   })
 
   const entries: PlanHistoryEntry[] = []

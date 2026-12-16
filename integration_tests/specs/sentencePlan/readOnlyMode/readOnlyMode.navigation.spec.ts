@@ -106,7 +106,9 @@ test.describe('READ_ONLY Access Mode', () => {
     test('redirects to plan overview when visiting edit routes directly', async ({ page, openSentencePlan }) => {
       const { plan: sentencePlan } = await openSentencePlan({
         session: { planAccessMode: 'READ_ONLY' },
-        plan: builder => builder.withGoals(currentGoals(2)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(2))
+            .withAgreementStatus('AGREED'),
       })
 
       const restrictedUrls = [

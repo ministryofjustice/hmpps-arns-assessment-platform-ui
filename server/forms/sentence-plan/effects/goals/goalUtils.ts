@@ -122,13 +122,11 @@ export const hasGoalChanged = (goal: DerivedGoal, edit: GoalEdit): boolean => {
       ? !isSameDay(new Date(goal.targetDate), new Date(edit.targetDate))
       : Boolean(goal.targetDate) !== Boolean(edit.targetDate)
 
-  return (
-    goal.title !== edit.title ||
+  return goal.title !== edit.title ||
     goal.areaOfNeed !== edit.areaOfNeed ||
     goal.status !== edit.status ||
     savedRelatedAreas !== editedRelatedAreas ||
     targetDateChanged
-  )
 }
 
 // ============================================================================

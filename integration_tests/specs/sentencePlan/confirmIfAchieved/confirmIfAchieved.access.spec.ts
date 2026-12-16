@@ -78,7 +78,9 @@ test.describe('Confirm if achieved page - access control', () => {
 
     test('allows access when plan status is AGREED', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoalsWithCompletedSteps(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -94,7 +96,9 @@ test.describe('Confirm if achieved page - access control', () => {
 
     test('allows access when plan status is COULD_NOT_ANSWER', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('COULD_NOT_ANSWER'),
+        plan: builder =>
+          builder.withGoals(currentGoalsWithCompletedSteps(1))
+            .withAgreementStatus('COULD_NOT_ANSWER'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -107,7 +111,9 @@ test.describe('Confirm if achieved page - access control', () => {
 
     test('allows access when plan status is DO_NOT_AGREE', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('DO_NOT_AGREE'),
+        plan: builder =>
+          builder.withGoals(currentGoalsWithCompletedSteps(1))
+            .withAgreementStatus('DO_NOT_AGREE'),
       })
       const goalUuid = plan.goals[0].uuid
 

@@ -52,8 +52,7 @@ export const ButtonAsLink = jsxComponent<ButtonAsLink>('buttonAsLink', {
     // Evaluation widens the literal prop types, so pin the type back to the union
     const buttonType = (props.buttonType as ButtonAsLink['buttonType']) ?? 'submit'
 
-    return (
-      <button
+    return <button
         type={buttonType}
         class={classes}
         id={props.id}
@@ -64,6 +63,5 @@ export const ButtonAsLink = jsxComponent<ButtonAsLink>('buttonAsLink', {
       >
         {props.text}
       </button>
-    )
   },
 })

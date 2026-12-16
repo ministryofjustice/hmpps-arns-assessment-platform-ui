@@ -1,7 +1,13 @@
 import { Answer, Condition, not, or } from '@ministryofjustice/hmpps-forge/core/authoring'
 
 import { CaseData } from '../../constants/formVersion'
-import { checkboxField, question, QuestionFormat, radioField } from '../../../../constants/questionContent'
+import {
+  checkboxField,
+  question,
+  QuestionFormat,
+  radioField,
+
+} from '../../../../constants/questionContent'
 import { commonContentFor } from '../../locales'
 import { contentFor } from './locales'
 import { Question } from './constants/question'

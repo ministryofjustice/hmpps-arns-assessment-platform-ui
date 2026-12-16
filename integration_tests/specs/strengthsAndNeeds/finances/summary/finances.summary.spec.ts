@@ -12,8 +12,7 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.finance_income, value: [Option.carers_allowance] },
         { question: Question.finance_bank_account, value: CommonOption.yes },
         { question: Question.finance_money_management, value: Option.good },
@@ -77,8 +76,7 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.finance_income, value: [Option.carers_allowance] },
         { question: Question.finance_bank_account, value: CommonOption.yes },
         { question: Question.finance_money_management, value: Option.good },
@@ -103,8 +101,7 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.finance_income, value: [Option.carers_allowance] },
         { question: Question.finance_bank_account, value: CommonOption.yes },
         { question: Question.finance_money_management, value: Option.good },
@@ -124,7 +121,8 @@ test.describe('Summary', () => {
     await FinancesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, 'finance-summary#practitioner-analysis')
     const financesPage = await FinancesPage.verifyOnPage(page, 'strengths or protective factors')
 
-    await financesPage.questions.finance_practitioner_analysis_risk_of_reoffending.option(CommonOption.no).click()
+    await financesPage.questions.finance_practitioner_analysis_risk_of_reoffending.option(CommonOption.no)
+      .click()
     await financesPage.markComplete.click()
     await expect(financesPage.complete).toBeVisible()
     expect(page.url()).toContain('finance-analysis')

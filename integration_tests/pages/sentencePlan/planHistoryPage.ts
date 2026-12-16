@@ -47,4 +47,5 @@ export default class PlanHistoryPage extends SentencePlanPage {
 
     return (await descriptions.nth(stepIndex).textContent())?.trim() ?? ''
   }
+
 }

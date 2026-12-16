@@ -65,9 +65,11 @@ export const drugsSummaryCards = (drugValue: ChainableExpr) => {
         value: {
           blocks: [
             GovUKBody({
-              text: when(Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue))).then(
-                commonContentFor('option.YES'),
-              ),
+              text: when(
+                Answer(Question.drugs_injected)
+                  .match(Condition.Array.Contains(drugValue)),
+              )
+                .then(commonContentFor('option.YES')),
               visibleWhen: Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue)),
             }),
             GovUKBody({
@@ -75,12 +77,10 @@ export const drugsSummaryCards = (drugValue: ChainableExpr) => {
               visibleWhen: and(
                 Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue)),
                 and(
-                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue))).match(
-                    Condition.IsRequired(),
-                  ),
-                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue))).match(
-                    Condition.Array.Contains(Option.last_six),
-                  ),
+                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue)))
+                    .match(Condition.IsRequired()),
+                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue)))
+                    .match(Condition.Array.Contains(Option.last_six)),
                 ),
               ),
             }),
@@ -89,12 +89,10 @@ export const drugsSummaryCards = (drugValue: ChainableExpr) => {
               visibleWhen: and(
                 Answer(Question.drugs_injected).match(Condition.Array.Contains(drugValue)),
                 and(
-                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue))).match(
-                    Condition.IsRequired(),
-                  ),
-                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue))).match(
-                    Condition.Array.Contains(Option.more_than_six),
-                  ),
+                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue)))
+                    .match(Condition.IsRequired()),
+                  Answer(Format(Question.drugs_injected_value, SANGenerators.getDrugValueLower(drugValue)))
+                    .match(Condition.Array.Contains(Option.more_than_six)),
                 ),
               ),
             }),

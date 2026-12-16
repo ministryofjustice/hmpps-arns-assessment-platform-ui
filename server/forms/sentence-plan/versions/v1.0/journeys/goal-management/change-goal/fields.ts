@@ -76,7 +76,9 @@ const areaOfNeedInset = GovUKInsetText({
 })
 
 const addOrUpdateStepsButton = GovUKButton({
-  text: when(Data('activeGoal.steps').match(Condition.IsRequired())).then('Add or update steps').else('Add steps'),
+  text: when(Data('activeGoal.steps').match(Condition.IsRequired()))
+    .then('Add or update steps')
+    .else('Add steps'),
   classes: 'govuk-button--secondary',
   name: 'action',
   value: 'addSteps',

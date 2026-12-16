@@ -7,7 +7,9 @@ import { SentencePlanAuditEvent, activeGoalWithSteps, expectAuditEvent } from '.
 test.describe('Mark Goal as achieved', () => {
   test('confirming goal achieved', async ({ page, auditQueue, openSentencePlan }) => {
     const { crn, plan } = await openSentencePlan({
-      plan: builder => builder.withGoals(activeGoalWithSteps()).withAgreementStatus('AGREED'),
+      plan: builder =>
+        builder.withGoals(activeGoalWithSteps())
+          .withAgreementStatus('AGREED'),
     })
     const goalUuid = plan.goals[0].uuid
 

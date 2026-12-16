@@ -11,7 +11,9 @@ test.describe('Confirm if achieved page - navigation', () => {
   test.describe('back link', () => {
     test('back link navigates to update-goal-steps page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoalsWithCompletedSteps(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 

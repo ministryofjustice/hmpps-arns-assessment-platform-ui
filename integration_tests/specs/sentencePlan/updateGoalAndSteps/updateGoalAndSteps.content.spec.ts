@@ -108,7 +108,9 @@ test.describe('Update goal and steps page', () => {
   test.describe('page content - FUTURE goal', () => {
     test('displays future goal message instead of target date', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(futureGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(futureGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -436,7 +438,9 @@ test.describe('Update goal and steps page', () => {
   test.describe('progress notes', () => {
     test('displays progress notes section with textarea, label, and hint text', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -460,7 +464,9 @@ test.describe('Update goal and steps page', () => {
 
     test('can enter progress notes', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -482,7 +488,9 @@ test.describe('Update goal and steps page', () => {
       openSentencePlan,
     }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -540,7 +548,9 @@ test.describe('Update goal and steps page', () => {
       openSentencePlan,
     }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 

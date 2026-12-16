@@ -154,26 +154,28 @@ function filterLogsSince(logs: string, since: Date): string {
   const sinceTimestamp = since.getTime()
   const hasTrailingNewline = logs.endsWith('\n')
 
-  const filteredLines = logs.split('\n').filter(line => {
-    if (line.length === 0) {
-      return false
-    }
+  const filteredLines = logs
+    .split('\n')
+    .filter(line => {
+      if (line.length === 0) {
+        return false
+      }
 
-    const firstSpaceIndex = line.indexOf(' ')
+      const firstSpaceIndex = line.indexOf(' ')
 
-    if (firstSpaceIndex === -1) {
-      return true
-    }
+      if (firstSpaceIndex === -1) {
+        return true
+      }
 
-    const dockerTimestamp = line.slice(0, firstSpaceIndex)
-    const parsedTimestamp = parseDockerTimestamp(dockerTimestamp)
+      const dockerTimestamp = line.slice(0, firstSpaceIndex)
+      const parsedTimestamp = parseDockerTimestamp(dockerTimestamp)
 
-    if (parsedTimestamp === undefined) {
-      return true
-    }
+      if (parsedTimestamp === undefined) {
+        return true
+      }
 
-    return parsedTimestamp >= sinceTimestamp
-  })
+      return parsedTimestamp >= sinceTimestamp
+    })
 
   if (filteredLines.length === 0) {
     return ''

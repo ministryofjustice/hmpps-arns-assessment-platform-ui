@@ -308,8 +308,7 @@ test.describe('Summary', () => {
       'strengths or protective factors',
     )
 
-    await thinkingBehavioursAndAttitudesPage.questions.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending
-      .option(CommonOption.no)
+    await thinkingBehavioursAndAttitudesPage.questions.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending.option(CommonOption.no)
       .click()
     await thinkingBehavioursAndAttitudesPage.markComplete.click()
     await expect(thinkingBehavioursAndAttitudesPage.complete).toBeVisible()

@@ -50,11 +50,9 @@ export const saveStepEditSession = (deps: SentencePlanEffectsDeps) => async (con
     const current = getFormValues(index)
     const original = stepsOriginal.find(s => s.id === id)
 
-    return (
-      current.actor !== original?.actor ||
+    return current.actor !== original?.actor ||
       current.description !== original?.description ||
       current.status !== original?.status
-    )
   })
 
   const hasStepChanges = newSteps.length > 0 || modifiedSteps.length > 0 || toDelete.length > 0

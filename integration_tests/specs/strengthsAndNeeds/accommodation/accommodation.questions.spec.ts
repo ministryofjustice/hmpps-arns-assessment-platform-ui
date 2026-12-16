@@ -35,8 +35,7 @@ test.describe('Questions', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.current_accommodation, value: Option.settled },
         { question: Question.type_of_settled_accommodation, value: Option.homeowner },
       ])
@@ -106,8 +105,7 @@ test.describe('Questions', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.current_accommodation, value: Option.temporary },
         { question: Question.type_of_temporary_accommodation, value: Option.approved_premises },
         { question: Question.approved_premises_end_date, value: '2030-01-01' },
@@ -134,12 +132,12 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([{ question: Question.current_accommodation, value: Option.temporary }])
-      .withUserSubmittedSteps([Step.accommodation_status.code])
-      .save()
+      .withUserSubmittedSteps([Step.accommodation_status.code]).save()
 
     await navigateToStrengthsAndNeeds(page, handoverLink)
     const accommodationPage = await AccommodationPage.verifyOnPage(page, 'What type of accommodation')
-    await accommodationPage.questions.type_of_temporary_accommodation.option(Option.approved_premises).click()
+    await accommodationPage.questions.type_of_temporary_accommodation.option(Option.approved_premises)
+      .click()
     await accommodationPage.saveAndContinue.click()
 
     await AccommodationPage.verifyOnPage(page, 'Is the location')
@@ -150,8 +148,7 @@ test.describe('Questions', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.current_accommodation, value: Option.no_accommodation },
         { question: Question.type_of_no_accommodation, value: Option.campsite },
       ])

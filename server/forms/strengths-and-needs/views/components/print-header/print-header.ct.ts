@@ -50,7 +50,9 @@ test.describe('Print Header', () => {
 
     await page.emulateMedia({ media: 'print' })
 
-    const accessibilityScanResults = await makeAxeBuilder().include('[data-qa="pdf-header"]').analyze()
+    const accessibilityScanResults = await makeAxeBuilder()
+      .include('[data-qa="pdf-header"]')
+      .analyze()
     expect(accessibilityScanResults.violations).toEqual([])
   })
 })

@@ -32,9 +32,7 @@ const agreementHeadingHtml = Format(
   Item().path('date').pipe(Transformer.String.FormatDate()),
   Item().path('createdBy').nullish('Unknown'),
   when(
-    Item()
-      .path('status')
-      .match(Condition.Array.IsIn(['AGREED', 'UPDATED_AGREED'])),
+    Item().path('status').match(Condition.Array.IsIn(['AGREED', 'UPDATED_AGREED'])),
   )
     .then(Format(' and %1', CaseData.Forename))
     .else(''),
@@ -176,9 +174,7 @@ const goalSummaryCardForHistory = GoalSummaryCardHistory({
           .case('goal_achieved', 'Achieved on')
           .case('goal_removed', 'Removed on')
           .otherwise(''),
-        Item()
-          .path('date')
-          .pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+        Item().path('date').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
       ),
     )
     .else(''),

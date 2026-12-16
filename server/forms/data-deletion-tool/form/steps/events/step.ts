@@ -109,12 +109,9 @@ export const eventsStep = step({
                 classes: Format(
                   'govuk-summary-card %1',
                   when(
-                    Session('deletionResponse')
-                      .path('exception.eventUuid')
-                      .match(Condition.Equals(Item().path('uuid'))),
+                    Session('deletionResponse').path('exception.eventUuid').match(Condition.Equals(Item().path('uuid'))),
                   )
-                    .then('govuk-summary-card--error')
-                    .else(''),
+                    .then('govuk-summary-card--error').else(''),
                 ),
               },
               rows: [
@@ -129,9 +126,7 @@ export const eventsStep = step({
                       }),
                     ],
                   },
-                  visibleWhen: Session('deletionResponse')
-                    .path('exception.eventUuid')
-                    .match(Condition.Equals(Item().path('uuid'))),
+                  visibleWhen: Session('deletionResponse').path('exception.eventUuid').match(Condition.Equals(Item().path('uuid'))),
                 },
                 {
                   key: { text: 'Position' },

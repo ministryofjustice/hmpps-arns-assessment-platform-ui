@@ -85,5 +85,6 @@ test.describe('Accessibility', () => {
     await page.goto(`${baseURL}${sanFormPath}${v1Path}/edit/${sanAssessmentId}/current${previousVersions}`)
     await PreviousVersionsPage.verifyOnPage(page, 'Previous versions')
     await checkAccessibility(page, { include: '#main-content' })
+
   })
 })

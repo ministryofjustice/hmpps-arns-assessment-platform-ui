@@ -308,6 +308,7 @@ test.describe('Questions', () => {
         - radio "Not applicable"
         - text: Not applicable
       - button "Save and continue"`)
+
   })
 
   test('shows a minimal summary and no usage questions when they have never drunk alcohol', async ({

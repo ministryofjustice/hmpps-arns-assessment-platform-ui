@@ -123,29 +123,27 @@ export const AccessibleAutocomplete = jsxComponent<AccessibleAutocomplete>('acce
     // leaves the dropdown menu (sized off the wrapper) at full width and overhanging.
     const wrapperClasses = ['accessible-autocomplete-wrapper', props.classes].filter(Boolean).join(' ')
 
-    return (
-      <>
-        <script type="application/json" id={dataId} data-qa={dataId}>
-          {raw(JSON.stringify(props.data))}
-        </script>
-        <accessible-autocomplete-wrapper
-          class={wrapperClasses}
-          data-autocomplete-source={dataId}
-          data-autocomplete-default-value={asFlag(defaultValue)}
-          data-autocomplete-source-key-from={props.dataKeyFrom || undefined}
-          data-autocomplete-min-length={asFlag(props.minLength)}
-          data-autocomplete-show-no-options={asFlag(props.showNoOptionsFound)}
-          data-autocomplete-autoselect={asFlag(props.autoselect)}
-          data-autocomplete-confirm-on-blur={asFlag(props.confirmOnBlur)}
-          data-autocomplete-display-menu={asFlag(props.displayMenu)}
-          data-autocomplete-show-all-values={asFlag(props.showAllValues)}
-          data-autocomplete-menu-attributes={
-            props.menuAttributes !== undefined ? JSON.stringify(props.menuAttributes) : undefined
-          }
-        >
-          {raw(props.field.html)}
-        </accessible-autocomplete-wrapper>
-      </>
-    )
+    return <>
+      <script type="application/json" id={dataId} data-qa={dataId}>
+        {raw(JSON.stringify(props.data))}
+      </script>
+      <accessible-autocomplete-wrapper
+        class={wrapperClasses}
+        data-autocomplete-source={dataId}
+        data-autocomplete-default-value={asFlag(defaultValue)}
+        data-autocomplete-source-key-from={props.dataKeyFrom || undefined}
+        data-autocomplete-min-length={asFlag(props.minLength)}
+        data-autocomplete-show-no-options={asFlag(props.showNoOptionsFound)}
+        data-autocomplete-autoselect={asFlag(props.autoselect)}
+        data-autocomplete-confirm-on-blur={asFlag(props.confirmOnBlur)}
+        data-autocomplete-display-menu={asFlag(props.displayMenu)}
+        data-autocomplete-show-all-values={asFlag(props.showAllValues)}
+        data-autocomplete-menu-attributes={
+          props.menuAttributes !== undefined ? JSON.stringify(props.menuAttributes) : undefined
+        }
+      >
+        {raw(props.field.html)}
+      </accessible-autocomplete-wrapper>
+    </>
   },
 })

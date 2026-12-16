@@ -103,9 +103,7 @@ export const sentenceTable = GovUKTable({
         ),
       },
       {
-        text: Item()
-          .path('endDate')
-          .pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
+        text: Item().path('endDate').pipe(Transformer.String.FormatDate({ dateStyle: 'long' })),
       },
       {
         text: when(Item().path('unpaidWorkHoursOrdered').match(Condition.Number.GreaterThan(0)))

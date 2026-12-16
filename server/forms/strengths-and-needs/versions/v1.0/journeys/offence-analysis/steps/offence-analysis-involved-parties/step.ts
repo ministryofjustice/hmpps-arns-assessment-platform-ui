@@ -27,7 +27,8 @@ export const offenceAnalysisInvolvedPartiesStep = step({
   view: {
     locals: {
       backlink: when(
-        Answer(Question.offence_analysis_who_was_the_victim).match(Condition.Array.Contains(Option.one_or_more_person)),
+        Answer(Question.offence_analysis_who_was_the_victim)
+          .match(Condition.Array.Contains(Option.one_or_more_person)),
       )
         .then(createRoute([...baseSanRoute, Section.offence_analysis.path, Step.offence_analysis_victim_summary.path]))
         .else(createRoute([...baseSanRoute, Section.offence_analysis.path])),

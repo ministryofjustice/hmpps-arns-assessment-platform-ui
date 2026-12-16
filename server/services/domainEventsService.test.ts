@@ -30,6 +30,7 @@ describe('DomainEventsService', () => {
 
   describe('publish()', () => {
     it('should send a PublishCommand with the topic, message and eventType attribute when a topic is configured', async () => {
+
       snsMock.on(PublishCommand).resolves({})
       const service = new DomainEventsService({ region: 'eu-west-2', topicArn: TOPIC_ARN })
 
@@ -47,6 +48,7 @@ describe('DomainEventsService', () => {
     })
 
     it('should not publish when no topic is configured', async () => {
+
       const service = new DomainEventsService({ region: 'eu-west-2', topicArn: '' })
 
       await service.publish(event)
@@ -55,6 +57,7 @@ describe('DomainEventsService', () => {
     })
 
     it('should not throw when publishing fails', async () => {
+
       snsMock.on(PublishCommand).rejects(new Error('SNS unavailable'))
       const service = new DomainEventsService({ region: 'eu-west-2', topicArn: TOPIC_ARN })
 

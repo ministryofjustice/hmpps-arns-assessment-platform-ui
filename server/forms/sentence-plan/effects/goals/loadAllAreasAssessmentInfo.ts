@@ -60,7 +60,9 @@ export const loadAllAreasAssessmentInfo = (deps: SentencePlanEffectsDeps) => asy
     // - all sections must be marked as complete
     // - all areas with a threshold (excludes Finance and Health & Wellbeing) must have a score
     const allSectionsComplete = allAreas.every(area => area.isAssessmentSectionComplete)
-    const allScoredAreasHaveScores = allAreas.filter(area => area.threshold !== null).every(area => area.score !== null)
+    const allScoredAreasHaveScores = allAreas
+      .filter(area => area.threshold !== null)
+      .every(area => area.score !== null)
     const isAssessmentComplete = allSectionsComplete && allScoredAreasHaveScores
 
     context.setData('allAssessmentAreas', allAreas)

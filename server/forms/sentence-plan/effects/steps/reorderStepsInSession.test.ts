@@ -128,6 +128,7 @@ describe('reorderStepsInSession', () => {
       expect(session.stepChanges['goal-1'].steps).toEqual(stepsOriginal)
       expect(session.stepChanges['goal-1'].collectionUuid).toBe('collection-1')
     })
+
   })
 
   describe('move actions', () => {

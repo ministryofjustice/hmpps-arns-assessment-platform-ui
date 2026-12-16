@@ -48,8 +48,7 @@ test.describe('Validation', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.drug_use, value: CommonOption.yes },
         { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.benzodiazepines] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },

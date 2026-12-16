@@ -8,7 +8,9 @@ import { checkAccessibility } from '../sentencePlanUtils'
 test.describe('Update agree plan - Agreements', () => {
   test.beforeEach(async ({ openSentencePlan }) => {
     await openSentencePlan({
-      plan: builder => builder.withGoals(currentGoalsWithCompletedSteps(1)).withAgreementStatus('COULD_NOT_ANSWER'),
+      plan: builder =>
+        builder.withGoals(currentGoalsWithCompletedSteps(1))
+          .withAgreementStatus('COULD_NOT_ANSWER'),
     })
   })
 

@@ -2,6 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test'
 import StrengthsAndNeedsPage from './strengthsAndNeedsPage'
 
 export default class PreviousVersionsPage extends StrengthsAndNeedsPage {
+
   readonly table: Locator
 
   readonly tableCaption: Locator

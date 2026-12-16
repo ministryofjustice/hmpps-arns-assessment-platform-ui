@@ -2,7 +2,12 @@ import { Answer, Condition, Data, when } from '@ministryofjustice/hmpps-forge/co
 
 import { CaseData } from '../../constants/formVersion'
 import { CommonOption } from '../../constants/commonOption'
-import { question, QuestionFormat, radioField } from '../../../../constants/questionContent'
+import {
+  question,
+  QuestionFormat,
+  radioField,
+
+} from '../../../../constants/questionContent'
 import { commonContentFor } from '../../locales'
 import { contentFor } from './locales'
 import { Question } from './constants/question'

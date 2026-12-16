@@ -68,7 +68,9 @@ export const changeGoalStep = step({
         effects: [
           SentencePlanEffects.updateActiveGoal(),
           SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_GOAL, {
-            planStatus: when(hasPostAgreementStatus).then('POST_AGREE').else('PRE_AGREE'),
+            planStatus: when(hasPostAgreementStatus)
+              .then('POST_AGREE')
+              .else('PRE_AGREE'),
           }),
           SentencePlanEffects.addNotification({
             type: 'success',
@@ -121,7 +123,9 @@ export const changeGoalStep = step({
         effects: [
           SentencePlanEffects.updateActiveGoal(),
           SentencePlanEffects.sendAuditEvent(SentencePlanAuditEvent.EDIT_GOAL, {
-            planStatus: when(hasPostAgreementStatus).then('POST_AGREE').else('PRE_AGREE'),
+            planStatus: when(hasPostAgreementStatus)
+              .then('POST_AGREE')
+              .else('PRE_AGREE'),
           }),
           SentencePlanEffects.addNotification({
             type: 'success',

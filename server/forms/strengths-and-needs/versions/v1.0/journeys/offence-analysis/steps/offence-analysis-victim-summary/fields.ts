@@ -58,17 +58,19 @@ const victimCardRows = [
         GovUKBody({
           text: SANGenerators.getTextFromListDefinition(
             victimQuestions.victimType.content.options,
-            Item().path('answers').path(Question.offence_analysis_victim_relationship).path('value'),
+            Item().path('answers')
+              .path(Question.offence_analysis_victim_relationship)
+              .path('value'),
           ),
         }),
         GovUKBody({
-          text: Item().path('answers').path(Question.offence_analysis_victim_relationship_other_details).path('value'),
+          text: Item().path('answers')
+            .path(Question.offence_analysis_victim_relationship_other_details)
+            .path('value'),
           size: 's',
-          visibleWhen: Item()
-            .path('answers')
+          visibleWhen: Item().path('answers')
             .path(Question.offence_analysis_victim_relationship)
-            .path('value')
-            .match(Condition.Equals(CommonOption.other)),
+            .path('value').match(Condition.Equals(CommonOption.other)),
         }),
       ],
     },

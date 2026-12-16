@@ -204,6 +204,7 @@ describe('initializeStepEditSession', () => {
       expect(steps[0].status).toBe('COMPLETED')
       expect(steps[1].status).toBe('NOT_STARTED')
     })
+
   })
 
   describe('answer restoration', () => {

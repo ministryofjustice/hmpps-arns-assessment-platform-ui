@@ -12,8 +12,7 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
         { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.no },
         { question: Question.health_wellbeing_head_injury_or_illness, value: CommonOption.no },
@@ -120,8 +119,7 @@ test.describe('Summary', () => {
       subject: { gender: '1' },
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
         { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.no },
         { question: Question.health_wellbeing_head_injury_or_illness, value: CommonOption.no },
@@ -158,8 +156,7 @@ test.describe('Summary', () => {
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
     await strengthsAndNeedsBuilder
-      .extend(sanAssessmentId)
-      .withAnswers([
+      .extend(sanAssessmentId).withAnswers([
         { question: Question.health_wellbeing_physical_health_condition, value: CommonOption.no },
         { question: Question.health_wellbeing_mental_health_condition, value: CommonOption.no },
         { question: Question.health_wellbeing_head_injury_or_illness, value: CommonOption.no },
@@ -199,8 +196,7 @@ test.describe('Summary', () => {
     )
     const healthAndWellbeingPage = await HealthAndWellbeingPage.verifyOnPage(page, 'strengths or protective factors')
 
-    await healthAndWellbeingPage.questions.health_wellbeing_practitioner_analysis_risk_of_reoffending
-      .option(CommonOption.no)
+    await healthAndWellbeingPage.questions.health_wellbeing_practitioner_analysis_risk_of_reoffending.option(CommonOption.no)
       .click()
     await healthAndWellbeingPage.markComplete.click()
     await expect(healthAndWellbeingPage.complete).toBeVisible()

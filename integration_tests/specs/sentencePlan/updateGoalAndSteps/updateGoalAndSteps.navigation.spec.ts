@@ -237,7 +237,9 @@ test.describe('Update goal and steps page - navigation', () => {
   test.describe('link navigation', () => {
     test('change goal details link navigates to change-goal page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -303,7 +305,9 @@ test.describe('Update goal and steps page - navigation', () => {
 
     test('remove goal from plan navigates to confirm-remove-goal page', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoals(2)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(2))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -320,7 +324,9 @@ test.describe('Update goal and steps page - navigation', () => {
   test.describe('back link', () => {
     test('back link navigates to current tab for ACTIVE goal', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(currentGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
@@ -336,7 +342,9 @@ test.describe('Update goal and steps page - navigation', () => {
 
     test('back link navigates to future tab for FUTURE goal', async ({ page, openSentencePlan }) => {
       const { plan } = await openSentencePlan({
-        plan: builder => builder.withGoals(futureGoals(1)).withAgreementStatus('AGREED'),
+        plan: builder =>
+          builder.withGoals(futureGoals(1))
+            .withAgreementStatus('AGREED'),
       })
       const goalUuid = plan.goals[0].uuid
 
