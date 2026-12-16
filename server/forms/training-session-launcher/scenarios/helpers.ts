@@ -1,23 +1,44 @@
+import crypto from 'node:crypto'
 import { fakerEN_GB as faker } from '@faker-js/faker'
 import { AccessMode, Location, YesNoNull } from '../../../interfaces/handover-api/shared'
 import { handoverGenderCodes, HandoverGenderCode } from '../../shared/constants/gender'
+import { stubbedCrns } from './stubbedCrns'
+
+const MAX_SEED = 2_147_483_647
+
+/** Safety cap on re-rolls when a generated CRN lands on a shared Wiremock CRN */
+const MAX_CRN_REROLLS = 50
+
+const stubbedCrnSet = new Set(stubbedCrns.map(({ crn }) => crn.toUpperCase()))
 
 /**
  * Generate a seed for reproducible randomization.
- * Uses current timestamp which provides sufficient uniqueness.
+ * Uses a cryptographically random integer so two users loading the launcher in the
+ * same millisecond do not get the same seed, and so the same generated CRN and PK.
  */
 export function generateSeed(): number {
-  return Date.now()
+  return crypto.randomInt(1, MAX_SEED)
 }
 
 /**
- * Generates a random CRN in the format X123456 (letter + 6 digits)
+ * Generates a random CRN in the format X123456 (letter + 6 digits).
+ *
+ * Never returns one of the shared Wiremock stubbed CRNs, so a randomised learner is
+ * never mixed up with the shared stub data. The re-roll draws from faker, so the
+ * result stays deterministic for a given faker seed.
  */
 export function randomCrn(): string {
-  const letter = String.fromCharCode(65 + faker.number.int({ min: 0, max: 25 }))
-  const digits = faker.number.int({ min: 100000, max: 999999 })
+  for (let attempt = 0; attempt < MAX_CRN_REROLLS; attempt += 1) {
+    const letter = String.fromCharCode(65 + faker.number.int({ min: 0, max: 25 }))
+    const digits = faker.number.int({ min: 100000, max: 999999 })
+    const crn = `${letter}${digits}`
 
-  return `${letter}${digits}`
+    if (!stubbedCrnSet.has(crn.toUpperCase())) {
+      return crn
+    }
+  }
+
+  throw new Error(`Could not generate a CRN outside the stubbed CRNs after ${MAX_CRN_REROLLS} attempts`)
 }
 
 /**
