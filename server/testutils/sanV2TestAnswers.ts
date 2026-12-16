@@ -314,7 +314,7 @@ const alcoholAnswers: Answer[] = [
   { question: AlcoholV2Question.alcohol_stopped_or_reduced_yes_details, value: details('has cut down before') },
   { question: AlcoholV2Question.alcohol_use_changes, value: CommonOption.does_not_want_to_make_changes },
   {
-    question: AlcoholV2Question.alcohol_use_changes_does_not_want_to_make_changes_details,
+    question: AlcoholV2Question.alcohol_changes_does_not_want_to_make_changes_details,
     value: details('does not want to change'),
   },
   {
@@ -1030,6 +1030,28 @@ export const v1AnswersShort: Answer[] = [
 
   // Alcohol
   { question: AlcoholV1Question.alcohol_evidence_of_excess_drinking, value: AlcoholV1Option.yes_with_evidence },
+  { question: AlcoholV1Question.alcohol_use_changes_made_changes_details, value: details('Made changes details') },
+  { question: AlcoholV1Question.alcohol_use_changes_making_changes_details, value: details('Making changes details') },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_want_to_make_changes_details,
+    value: details('Want to make changes details'),
+  },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_needs_help_to_make_changes_details,
+    value: details('Needs help to make changes details'),
+  },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_thinking_about_making_changes_details,
+    value: details('Thinking about making changes details'),
+  },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_does_not_want_to_make_changes_details,
+    value: details('Does not want to make changes details'),
+  },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_does_not_want_to_answer_details,
+    value: details('Does not want to answer details'),
+  },
 
   // Personal Relationships & Community
   {

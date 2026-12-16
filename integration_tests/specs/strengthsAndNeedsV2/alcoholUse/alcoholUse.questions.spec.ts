@@ -128,7 +128,7 @@ test.describe('Questions', () => {
     `)
   })
 
-  test('shows the stop or reduct alcohol question', async ({
+  test('shows the stop or reduced alcohol question', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -176,7 +176,7 @@ test.describe('Questions', () => {
     `)
   })
 
-  test('shows the stop or reduct alcohol in past question', async ({
+  test('shows the stop or reduced alcohol in past question', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -277,6 +277,50 @@ test.describe('Questions', () => {
     `)
   })
 
+  test('shows summary when person has no current or past issues with alcohol use', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+      subject: { gender: '1' },
+    })
+    await strengthsAndNeedsBuilder
+      .extend(sanAssessmentId)
+      .withAnswers([
+        { question: Question.alcohol_current_issues, value: Option.no_current_problems },
+        { question: Question.alcohol_past_issues, value: CommonOption.no },
+      ])
+      .withUserSubmittedSteps([
+        Step.alcohol_use_current_issues.code,
+        Step.alcohol_use_excessive_drinking_past_issues.code,
+        Step.alcohol_use_summary.code,
+      ])
+      .save()
+
+    await AlcoholUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, 'alcohol-use-summary')
+    const alcoholUsePage = await AlcoholUsePage.verifyOnPage(page, 'Summary')
+
+    await expect(alcoholUsePage.summary).toMatchAriaSnapshot(`
+      - tabpanel "Summary":
+        - term: Is there evidence that Test has had any issues with alcohol in the last 6 months?
+        - definition:
+          - paragraph: No issues
+        - definition:
+          - link "Change Is there evidence that Test has had any issues with alcohol in the last 6 months?":
+            - /url: alcohol-use-current-issues#alcohol_current_issues-question
+        - term: Does Test have any past issues with alcohol?
+        - definition:
+          - paragraph: "No"
+        - definition:
+          - link "Change Does Test have any past issues with alcohol?":
+            - /url: alcohol-use-excessive-drinking-past-issues#alcohol_past_issues-question
+        - button "Go to practitioner analysis"
+    `)
+  })
+
   test('go to practitioner analysis button works on the analysis page after the section is marked complete', async ({
     page,
     createSession,
@@ -298,7 +342,7 @@ test.describe('Questions', () => {
         { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
         { question: Question.alcohol_stopped_or_reduced_yes_details, value: 'Some details' },
         { question: Question.alcohol_use_changes, value: CommonOption.does_not_want_to_make_changes },
-        { question: Question.alcohol_use_changes_does_not_want_to_make_changes_details, value: 'Some details' },
+        { question: Question.alcohol_changes_does_not_want_to_make_changes_details, value: 'Some details' },
         {
           question: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors,
           value: CommonOption.no,

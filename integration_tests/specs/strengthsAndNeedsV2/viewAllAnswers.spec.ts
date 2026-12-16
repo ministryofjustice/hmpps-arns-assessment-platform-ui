@@ -168,7 +168,7 @@ test.describe('View all answers', () => {
         { question: AlcoholQuestion.alcohol_stopped_or_reduced_yes_details, value: details('has cut down before') },
         { question: AlcoholQuestion.alcohol_use_changes, value: 'DOES_NOT_WANT_TO_MAKE_CHANGES' },
         {
-          question: AlcoholQuestion.alcohol_use_changes_does_not_want_to_make_changes_details,
+          question: AlcoholQuestion.alcohol_changes_does_not_want_to_make_changes_details,
           value: details('does not want to change'),
         },
         { question: AlcoholQuestion.alcohol_use_practitioner_analysis_strengths_or_protective_factors, value: 'NO' },
