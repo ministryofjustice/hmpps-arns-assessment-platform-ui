@@ -30,7 +30,7 @@ export const loadAssessmentQuery = async (deps: StrengthsAndNeedsEffectsDeps, qu
  */
 const validateAssessmentMatchesHandoverContext = (
   assessment: AssessmentVersionQueryResult,
-  handoverContext: HandoverContext,
+  handoverContext: HandoverContext | undefined,
 ) => {
   if (!handoverContext?.assessmentContext?.assessmentId) {
     return
@@ -45,8 +45,8 @@ const validateAssessmentMatchesHandoverContext = (
 }
 
 export const loadAssessment = (deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext) => {
-  const user = context.getState('user')
-  const session = context.getSession()
+  const user = context.getState('user')!
+  const session = context.getSession()!
   const san = sanSession(session)
   const { sessionDetails } = san
   const caseDetails = session.caseDetails

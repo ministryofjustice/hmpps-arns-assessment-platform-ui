@@ -7,7 +7,7 @@ import { Section, SectionComplete } from '../../versions/v1.0/constants/section'
 const SAN_ASSESSMENT_TYPE = 'SAN_SP'
 
 export const initializeSessionFromAccess = () => (context: StrengthsAndNeedsContext) => {
-  const session: StrengthsAndNeedsSession = context.getSession()
+  const session: StrengthsAndNeedsSession = context.getSession()!
 
   if (!session.accessDetails) {
     throw new InternalServerError('Access details not found - ensure access ran first')

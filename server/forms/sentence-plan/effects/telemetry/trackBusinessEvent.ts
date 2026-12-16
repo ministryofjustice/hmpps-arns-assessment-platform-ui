@@ -22,7 +22,7 @@ export const trackBusinessEvent = (
   telemetry.trackEvent(name, {
     ...(authenticatedUserId ? { authenticatedUserId } : {}),
     ...(requestId ? { requestId } : {}),
-    authSource: context.getState('user').authSource,
+    authSource: context.getState('user')!.authSource,
     userContext: getUserContext(context),
     ...properties,
   })

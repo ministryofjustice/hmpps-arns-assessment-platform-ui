@@ -7,7 +7,7 @@ import { AccessContext } from '../types'
  * and use hmpps-auth authentication.
  */
 export const setAccessDetailsForCrn = () => (context: AccessContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
 
   session.accessDetails = {
     accessType: 'HMPPS_AUTH',

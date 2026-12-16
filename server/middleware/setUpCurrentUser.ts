@@ -31,9 +31,9 @@ export default function setUpCurrentUser() {
 
       res.locals.user = {
         ...res.locals.user,
-        userId,
+        userId: userId ?? res.locals.user.userId,
         userUuid,
-        name,
+        name: name ?? res.locals.user.name,
         displayName: convertToTitleCase(name),
         userRoles,
       }

@@ -107,7 +107,10 @@ describe('SAN effects lists', () => {
   type Branch = { effects?: EffectNode[] }
 
   const effectNames = (branch?: Branch) =>
-    (branch?.effects ?? []).filter(effect => effect?.type === 'FunctionType.Effect').map(effect => effect.name)
+    (branch?.effects ?? [])
+      .filter(effect => effect?.type === 'FunctionType.Effect')
+      .map(effect => effect.name)
+      .filter((name): name is string => name !== undefined)
 
   /** Commands still queued at the end of the list, given what was already queued going in */
   const check = (names: string[], where: string, queuedOnEntry = false): boolean => {

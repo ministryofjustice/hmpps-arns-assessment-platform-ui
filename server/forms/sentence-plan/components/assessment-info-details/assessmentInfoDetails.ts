@@ -87,7 +87,7 @@ export function buildParams(props: ResolvedPropsOf<AssessmentInfoDetails>) {
 
   const roshLinked = data?.linkedToHarm
   const roshText = getLinkedText(roshLinked, 'is', 'is not')
-  const roshDetails = roshLinked ? data?.riskOfSeriousHarmDetails : null
+  const roshDetails = roshLinked ? data!.riskOfSeriousHarmDetails : null
 
   const reoffendingLinked = data?.linkedToReoffending
   const reoffendingText = getLinkedText(reoffendingLinked, 'is', 'is not')

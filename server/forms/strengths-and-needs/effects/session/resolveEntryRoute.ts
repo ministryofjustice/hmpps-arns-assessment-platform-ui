@@ -18,9 +18,9 @@ export interface EntryRoute {
  * the session READ_ONLY when the handover carries one.
  */
 export const resolveEntryRoute = (deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
   const san = sanSession(session)
-  const { accessMode, assessmentVersion } = san.sessionDetails
+  const { accessMode, assessmentVersion } = san.sessionDetails!
 
   if (!assessmentVersion) {
     context.setData('entryRoute', {

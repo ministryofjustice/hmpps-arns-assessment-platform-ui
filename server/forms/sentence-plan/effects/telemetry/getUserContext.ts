@@ -8,8 +8,8 @@ import { SentencePlanContext } from '../types'
  * which is a substitute for practitioner type rather than an exact match.
  */
 export const getUserContext = (context: SentencePlanContext): string => {
-  const user = context.getState('user')
-  const session = context.getSession()
+  const user = context.getState('user')!
+  const session = context.getSession()!
 
   if (user.authSource === 'HMPPS_AUTH') {
     return user.userRoles?.[0] ?? 'UNKNOWN'

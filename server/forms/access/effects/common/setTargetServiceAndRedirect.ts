@@ -21,7 +21,7 @@ export const setTargetServiceAndRedirect = () => (context: AccessContext) => {
     throw new BadRequest(`Unknown target service: ${service}`)
   }
 
-  const session = context.getSession()
+  const session = context.getSession()!
 
   session.targetService = service
   context.setData('redirectPath', targetService.entryPath)

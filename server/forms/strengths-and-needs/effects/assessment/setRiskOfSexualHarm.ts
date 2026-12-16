@@ -2,19 +2,22 @@ import { StrengthsAndNeedsContext, StrengthsAndNeedsEffectsDeps } from '../types
 import { wrapAll } from '../../../../data/aap-api/wrappers'
 import { Section, SectionComplete } from '../../versions/v1.0/constants/section'
 import { Question } from '../../versions/v1.0/journeys/thinking-behaviours-and-attitudes/constants/question'
-import { Commands } from '../../../../interfaces/aap-api/command'
+import {
+  UpdateAssessmentAnswersCommand,
+  UpdateAssessmentPropertiesCommand,
+} from '../../../../interfaces/aap-api/command'
 import { CommonOption } from '../../versions/v1.0/constants/commonOption'
 
 export const setRiskOfSexualHarm =
   (deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
-    const oasysAnswer = context.getSession().caseDetails.sexuallyMotivatedOffenceHistory
+    const oasysAnswer = context.getSession()!.caseDetails!.sexuallyMotivatedOffenceHistory
     const sanAnswer = context.getAnswer(Question.thinking_behaviours_attitudes_risk_sexual_harm)
 
     if (oasysAnswer === CommonOption.yes && oasysAnswer !== sanAnswer) {
-      const updateAnswers: Commands = {
+      const updateAnswers: UpdateAssessmentAnswersCommand = {
         type: 'UpdateAssessmentAnswersCommand',
         assessmentUuid,
         user,
@@ -22,7 +25,7 @@ export const setRiskOfSexualHarm =
         removed: [],
       }
 
-      const updateProperties: Commands = {
+      const updateProperties: UpdateAssessmentPropertiesCommand = {
         type: 'UpdateAssessmentPropertiesCommand',
         assessmentUuid,
         user,
@@ -32,7 +35,7 @@ export const setRiskOfSexualHarm =
 
       await deps.api.executeCommands(updateAnswers, updateProperties)
 
-      const { answers, properties, ...rest } = context.getData('assessment')
+      const { answers, properties, ...rest } = context.getData('assessment')!
       context.setData('assessment', {
         ...rest,
         answers: { ...answers, ...updateAnswers.added },

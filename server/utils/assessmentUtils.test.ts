@@ -1,4 +1,8 @@
-import { SanAssessmentData, CriminogenicNeedsData } from '../interfaces/coordinator-api/entityAssessment'
+import {
+  SanAssessmentData,
+  CriminogenicNeedsData,
+  AssessmentArea,
+} from '../interfaces/coordinator-api/entityAssessment'
 import { transformAssessmentData } from './assessmentUtils'
 import { areasOfNeed } from '../forms/sentence-plan/versions/v1.0/constants'
 
@@ -91,7 +95,7 @@ describe('assessmentUtils', () => {
       const crimNeeds = createCriminogenicNeedsData()
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(result).toHaveLength(8)
       expect(accommodationArea.title).toBe('Accommodation')
@@ -108,7 +112,7 @@ describe('assessmentUtils', () => {
       const sanAssessmentData = createSanAssessmentData()
 
       const result = transformAssessmentData(sanAssessmentData)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea: AssessmentArea = result.find(a => a.goalRoute === 'accommodation')!
 
       // Without criminogenic needs, linked indicators should be null
       expect(accommodationArea.linkedToHarm).toBeNull()
@@ -130,7 +134,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       // ARNS provides harm/reoffending but not strengths, so strengths falls back to the coordinator's SAN answer
       expect(accommodationArea.linkedToHarm).toBe('YES')
@@ -154,7 +158,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const financeArea = result.find(a => a.goalRoute === 'finances')
+      const financeArea = result.find(a => a.goalRoute === 'finances')!
 
       expect(financeArea.linkedToHarm).toBe('YES')
       expect(financeArea.linkedToReoffending).toBe('NO')
@@ -173,7 +177,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.linkedToHarm).toBe('NO')
       expect(accommodationArea.linkedToReoffending).toBe('NO')
@@ -196,7 +200,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.linkedToHarm).toBeNull()
       expect(accommodationArea.linkedToReoffending).toBeNull()
@@ -208,7 +212,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.isAssessmentSectionComplete).toBe(false)
     })
@@ -217,7 +221,7 @@ describe('assessmentUtils', () => {
       const sanAssessmentData: SanAssessmentData = {}
 
       const result = transformAssessmentData(sanAssessmentData)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.isAssessmentSectionComplete).toBe(false)
     })
@@ -238,7 +242,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       // Linked indicator comes from handover, details come from SAN based on that indicator
       expect(accommodationArea.linkedToHarm).toBe('NO')
@@ -251,7 +255,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.motivationToMakeChanges).toBe('WANT_TO_MAKE_CHANGES')
     })
@@ -262,7 +266,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.motivationToMakeChanges).toBeNull()
     })
@@ -272,7 +276,7 @@ describe('assessmentUtils', () => {
       const crimNeeds = createCriminogenicNeedsData()
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.score).toBe(4)
       expect(accommodationArea.upperBound).toBe(areasOfNeedThresholdsAndUpperBounds.accommodation.upperBound)
@@ -315,7 +319,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.score).toBe(1)
       expect(accommodationArea.threshold).toBe(areasOfNeedThresholdsAndUpperBounds.accommodation.threshold)
@@ -335,7 +339,7 @@ describe('assessmentUtils', () => {
       })
 
       const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+      const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
       expect(accommodationArea.score).toBe(1)
       expect(accommodationArea.threshold).toBe(areasOfNeedThresholdsAndUpperBounds.accommodation.threshold)
@@ -425,7 +429,7 @@ describe('assessmentUtils', () => {
         })
 
         const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-        const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+        const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
         expect(accommodationArea?.score).toBe(4)
         expect(accommodationArea?.threshold).toBe(1)
@@ -588,7 +592,7 @@ describe('assessmentUtils', () => {
         })
 
         const result = transformAssessmentData(sanAssessmentData, crimNeeds)
-        const accommodationArea = result.find(a => a.goalRoute === 'accommodation')
+        const accommodationArea = result.find(a => a.goalRoute === 'accommodation')!
 
         expect(accommodationArea?.score).toBeNull()
         expect(accommodationArea?.effectiveScoreToThresholdDistance).toBeNull()
@@ -600,7 +604,7 @@ describe('assessmentUtils', () => {
         })
 
         const result = transformAssessmentData(sanAssessmentData)
-        const financeArea = result.find(a => a.title === 'Finances')
+        const financeArea = result.find(a => a.title === 'Finances')!
 
         expect(financeArea?.threshold).toBeNull()
         expect(financeArea?.effectiveScoreToThresholdDistance).toBeNull()

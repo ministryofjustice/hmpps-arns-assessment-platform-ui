@@ -6,8 +6,8 @@ import { IsUserSubmitted, isUserSubmittedCode } from '../../versions/v1.0/consta
 export const setUserSubmitted =
   (_deps: StrengthsAndNeedsEffectsDeps) =>
   async (context: StrengthsAndNeedsContext, stepCode: string, isUserSubmitted = IsUserSubmitted.true) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
     context.setData(isUserSubmittedCode(stepCode), isUserSubmitted)
 

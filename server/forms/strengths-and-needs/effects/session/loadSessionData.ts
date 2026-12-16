@@ -11,7 +11,7 @@ import { sanSession, StrengthsAndNeedsContext } from '../types'
  * - accessDetails: Raw access details, available before initializeSessionFromAccess runs
  */
 export const loadSessionData = () => (context: StrengthsAndNeedsContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
 
   context.setData('privacyAccepted', session.privacyAccepted ?? false)
 

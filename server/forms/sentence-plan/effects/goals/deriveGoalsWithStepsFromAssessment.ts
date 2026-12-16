@@ -77,7 +77,7 @@ interface DerivedGoals {
 export const deriveGoalsWithStepsFromAssessment = () => async (context: SentencePlanContext) => {
   const derivedGoals = deriveGoalsWithSteps({
     assessment: context.getData('assessment') as AssessmentData | undefined,
-    caseData: context.getData('caseData'),
+    caseData: context.getData('caseData') as { name?: { forename?: string } } | undefined,
     actorLabels: context.getData('actorLabels'),
     areasOfNeed: context.getData('areasOfNeed'),
   })

@@ -14,7 +14,7 @@ const isValidEnvironment = (value: string): value is Environment => {
 }
 
 export const createApiClient = (context: DataDeletionToolContext) => {
-  const answers = context.getSession().answers
+  const answers = context.getSession()!.answers
 
   if (!answers.environment || !isValidEnvironment(answers.environment)) {
     throw new InternalServerError(`A valid environment is required`)
@@ -33,5 +33,5 @@ export const createApiClient = (context: DataDeletionToolContext) => {
     new InMemoryTokenStore(),
   )
 
-  return new AssessmentPlatformApiClient(hmppsAuthClient, null, { url: environment.apiUrl })
+  return new AssessmentPlatformApiClient(hmppsAuthClient, undefined, { url: environment.apiUrl })
 }

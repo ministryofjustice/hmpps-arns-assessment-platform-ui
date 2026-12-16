@@ -8,8 +8,8 @@ import { AccessContext, AccessEffectsDeps } from '../types'
  * Throws if the API call fails.
  */
 export const loadHandoverContext = (deps: AccessEffectsDeps) => async (context: AccessContext) => {
-  const user = context.getState('user')
-  const session = context.getSession()
+  const user = context.getState('user')!
+  const session = context.getSession()!
 
   if (session.handoverContext) {
     return

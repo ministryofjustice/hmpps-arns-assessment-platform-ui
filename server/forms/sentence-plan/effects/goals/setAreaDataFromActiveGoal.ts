@@ -19,5 +19,5 @@ export const setAreaDataFromActiveGoal = () => async (context: SentencePlanConte
   }
 
   const currentAreaOfNeed = areasOfNeed.find(area => area.slug === activeGoal.areaOfNeed)
-  context.setData('currentAreaOfNeed', currentAreaOfNeed)
+  context.setData('currentAreaOfNeed', currentAreaOfNeed!)
 }

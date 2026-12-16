@@ -93,7 +93,7 @@ passport.use(
     },
     (token, _refreshToken, _params, _profile, done) => {
       const { user_name: username } = jwtDecode(token) as { user_name?: string }
-      return done(null, { token, username, authSource: 'OASYS' })
+      return done(null, { token, username: username!, authSource: 'OASYS' })
     },
   ),
 )

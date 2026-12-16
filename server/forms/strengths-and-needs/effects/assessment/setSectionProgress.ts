@@ -10,8 +10,8 @@ export const setSectionProgress =
     section: (typeof Section)[keyof typeof Section],
     status: SectionComplete,
   ) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
     context.setData(section.statusKey, status)
 

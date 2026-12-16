@@ -55,7 +55,7 @@ describe('print goal summary card', () => {
           statusInformation: 'Updated on 18 December 2026.',
           areaOfNeed: 'Accommodation',
           steps: [],
-        } as EvaluatedBlock<PrintGoalSummaryCard>,
+        } as unknown as EvaluatedBlock<PrintGoalSummaryCard>,
         nunjucksEnv,
       )
 

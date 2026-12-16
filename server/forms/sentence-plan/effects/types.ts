@@ -363,7 +363,7 @@ export interface SentencePlanData extends Record<string, unknown> {
 
   // Goals
   goals: DerivedGoal[]
-  goalsCollectionUuid: string
+  goalsCollectionUuid: string | undefined
   activeGoal: DerivedGoal
   activeGoalUuid: string
   activeGoalStepsOriginal: StepSession[]
@@ -373,7 +373,7 @@ export interface SentencePlanData extends Record<string, unknown> {
 
   // Plan Agreements
   planAgreements: DerivedPlanAgreement[]
-  planAgreementsCollectionUuid: string
+  planAgreementsCollectionUuid: string | undefined
   latestAgreementStatus: AgreementStatus
   latestAgreementDate: string | undefined
 

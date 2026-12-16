@@ -9,8 +9,8 @@ import { restoreSuppressedAnswers } from './restoreSuppressedAnswers'
 export const saveCurrentStepAnswers =
   (_deps: StrengthsAndNeedsEffectsDeps) =>
   async (context: StrengthsAndNeedsContext, clearFields = true, isAutosaved = false) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
     if (!user) {
       throw new InternalServerError('User is required to save strengths and needs answers')

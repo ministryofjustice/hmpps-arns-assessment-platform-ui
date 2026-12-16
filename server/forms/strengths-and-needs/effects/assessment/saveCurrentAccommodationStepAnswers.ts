@@ -30,8 +30,8 @@ export const sanitizeDateValue = (value: string | undefined): string | undefined
 export const saveCurrentAccommodationStepAnswers =
   (_deps: StrengthsAndNeedsEffectsDeps) =>
   async (context: StrengthsAndNeedsContext, clearFields = true, isAutosaved = false) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
     const clearRemovals = clearFields && !isAutosaved
 

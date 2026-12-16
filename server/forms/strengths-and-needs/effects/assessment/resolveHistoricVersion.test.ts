@@ -75,7 +75,7 @@ describe('resolveHistoricVersion', () => {
     await resolveHistoricVersion(deps)(context)
 
     expect(executeQuery).toHaveBeenCalledWith(expect.objectContaining({ assessmentIdentifier }))
-    expect(context.getSession().san.assessmentUuid).toBe(assessmentUuid)
+    expect(context.getSession()!.san!.assessmentUuid).toBe(assessmentUuid)
     expect(context.getData('historicVersion')).toBe(sanVersion)
   })
 
