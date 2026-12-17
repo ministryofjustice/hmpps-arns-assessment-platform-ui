@@ -96,8 +96,7 @@ export const updatePlanAgreementStatus = (deps: SentencePlanEffectsDeps) => asyn
 
   // Add notes if present (the "yes" conditional notes replace the standalone field when plan agreement updates are on)
   const notes = (context.getAnswer('plan_agreement_notes_yes') || context.getAnswer('plan_agreement_notes')) as
-    | string
-    | undefined
+    string | undefined
   if (notes) {
     answers.notes = notes
   }

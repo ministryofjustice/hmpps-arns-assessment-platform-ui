@@ -19,6 +19,11 @@ export const BooleanFeatureFlags = {
     nunjucksKey: 'smartSurveyInNationalRolloutEnabled',
     fallbackState: false,
   },
+  ENABLE_SAN_V1_SMART_SURVEY_IN_BETA: {
+    fliptKey: 'san-v1-enable-smart-survey-in-private-beta',
+    nunjucksKey: 'sanV1SmartSurveyInPrivateBetaEnabled',
+    fallbackState: false,
+  },
   ENABLE_PRINT_AND_SHARE: {
     fliptKey: 'sp-enable-print-and-share',
     nunjucksKey: 'printAndShareEnabled',

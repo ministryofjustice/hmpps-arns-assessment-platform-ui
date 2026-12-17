@@ -4,6 +4,7 @@
 {%- from "moj/components/side-navigation/macro.njk" import mojSideNavigation -%}
 {%- from "moj/components/domain-specific/probation/footer/macro.njk" import pdsFooter -%}
 {%- from "moj/components/alert/macro.njk" import mojAlert -%}
+{%- from "partials/macros/smart-survey-popup/macro.njk" import smartSurveyPopup -%}
 
 {% set fullPageTitle = (dynamicTitle or step.title) + ' - Strengths and needs' %}
 {% set pageTitleWithError = 'Error: ' + fullPageTitle %}
@@ -128,4 +129,7 @@
   {% block pageScripts %}
     <script src="{{ '/assets/js/forms/strengths-and-needs/assets/form.js' | assetMap }}"></script>
   {% endblock %}
+  {% if featureFlags.sanV1SmartSurveyInPrivateBetaEnabled and isReadyForSmartSurvey and sanSmartSurveyPopupCode and not hideNavigation %}
+    {{ smartSurveyPopup({ popupCode: sanSmartSurveyPopupCode, siteId: 1, cspNonce: cspNonce }) }}
+  {% endif %}
 {% endblock %}
