@@ -59,6 +59,7 @@ import {
 import { isEditMode } from '../../guards'
 import { StrengthsAndNeedsTransformers } from '../../../../transformers'
 import { StrengthsAndNeedsConditions } from '../../../../conditions'
+import {conditionalContent} from "../../../../i18n";
 
 const anyDrugUsedInLastSix = Data('drugsUsedInLastSix').match(Condition.IsRequired())
 const anyDrugUsedMoreThanSix = Data('drugsUsedMoreThanSix').match(Condition.IsRequired())
@@ -470,9 +471,13 @@ const receivingTreatment = question({
   content: {
     code: Question.drugs_is_receiving_treatment,
     format: QuestionFormat.RADIO,
-    text: when(anyDrugUsedInLastSix)
-      .then(contentFor('question.drugs_is_receiving_treatment.text.usedLastSixMonths', CaseData.Forename))
-      .else(contentFor('question.drugs_is_receiving_treatment.text.notUsedInLastSixMonths', CaseData.Forename)),
+
+    text: conditionalContent({
+      condition: anyDrugUsedInLastSix,
+      conditionName: 'anyDrugUsedInLastSix',
+      whenTrue: contentFor('question.drugs_is_receiving_treatment.text.usedLastSixMonths', CaseData.Forename),
+      whenFalse: contentFor('question.drugs_is_receiving_treatment.text.notUsedInLastSixMonths', CaseData.Forename),
+    }),
     options: yesNo({
       yes: requiredDetails({
         code: Question.drugs_is_receiving_treatment_yes_details,
@@ -497,9 +502,12 @@ const reasonsForUse = question({
   content: {
     code: Question.drugs_reasons_for_use,
     format: QuestionFormat.CHECKBOX,
-    text: when(anyDrugUsedInLastSixMonths)
-      .then(contentFor('question.drugs_reasons_for_use.text.usedLastSixMonths', CaseData.Forename))
-      .else(contentFor('question.drugs_reasons_for_use.text.notUsedInLastSixMonths', CaseData.Forename)),
+    text: conditionalContent({
+      condition: anyDrugUsedInLastSixMonths,
+      conditionName: 'anyDrugUsedInLastSixMonths',
+      whenTrue: contentFor('question.drugs_reasons_for_use.text.usedLastSixMonths', CaseData.Forename),
+      whenFalse: contentFor('question.drugs_reasons_for_use.text.notUsedInLastSixMonths', CaseData.Forename),
+    }),
     hint: contentFor('question.drugs_reasons_for_use.hint'),
     options: [
       {
@@ -547,9 +555,12 @@ const reasonsForUseDetails = question({
   content: {
     code: Question.drugs_reasons_for_use_details,
     format: QuestionFormat.TEXT,
-    text: when(anyDrugUsedInLastSixMonths)
-      .then(contentFor('question.drugs_reasons_for_use_details.text.usedLastSixMonths', CaseData.Forename))
-      .else(contentFor('question.drugs_reasons_for_use_details.text.notUsedInLastSixMonths', CaseData.Forename)),
+    text: conditionalContent({
+      condition: anyDrugUsedInLastSixMonths,
+      conditionName: 'anyDrugUsedInLastSixMonths',
+      whenTrue: contentFor('question.drugs_reasons_for_use_details.text.usedLastSixMonths', CaseData.Forename),
+      whenFalse: contentFor('question.drugs_reasons_for_use_details.text.notUsedInLastSixMonths', CaseData.Forename),
+    }),
   },
   displayModes: {
     field: characterCountField({

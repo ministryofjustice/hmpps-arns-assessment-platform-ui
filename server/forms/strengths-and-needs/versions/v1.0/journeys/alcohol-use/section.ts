@@ -22,6 +22,7 @@ import { Section } from '../../constants/section'
 import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
 import { CharacterLimit } from '../../../../constants/characterLimit'
 import { CaseData } from '../../../../constants/common'
+import {conditionalContent} from "../../../../i18n";
 
 // Base usage applies whenever they have drunk alcohol; the recency questions
 // (frequency, units, binge drinking) only when they drank in the last 3 months.
@@ -158,9 +159,12 @@ const bingeDrinking = question({
   content: {
     code: Question.alcohol_binge_drinking,
     format: QuestionFormat.RADIO,
-    text: when(genderIsMale)
-      .then(contentFor('question.alcohol_binge_drinking.text_male', CaseData.Forename))
-      .else(contentFor('question.alcohol_binge_drinking.text_other', CaseData.Forename)),
+    text: conditionalContent({
+      condition: genderIsMale,
+      conditionName: 'genderIsMale',
+      whenTrue: contentFor('question.alcohol_binge_drinking.text_male', CaseData.Forename),
+      whenFalse: contentFor('question.alcohol_binge_drinking.text_other', CaseData.Forename),
+    }),
     options: [
       { value: CommonOption.yes, text: commonContentFor('option.YES'), reveals: bingeDrinkingFrequencyRevealed },
       { value: CommonOption.no, text: commonContentFor('option.NO') },

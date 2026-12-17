@@ -8,13 +8,16 @@ import {
   stableQuestionsOf,
 } from './questionContent'
 import { SectionComplete } from '../versions/v1.0/constants/section'
+import {contentTextOf, QuestionText} from "../i18n";
 
 interface FormConfigOption {
   value?: string
+  text?: string
 }
 
 interface FormConfigField {
   code: string
+  text?: QuestionText
   options?: FormConfigOption[]
   type?: QuestionFormat
   section?: string
@@ -24,10 +27,24 @@ interface FormConfigField {
   collection?: string
 }
 
+const fieldTextOf = (content: QuestionContent): Pick<FormConfigField, 'text'> => {
+  const text = contentTextOf(content.text)
+  return text ? { text } : {}
+}
+
 export interface FormConfig {
   version: string
   fields: Record<string, FormConfigField>
   goLiveDate?: string
+}
+
+export interface Questions {
+  [name: string]: Question[]
+}
+
+export interface Question {
+  text: string
+  code: string
 }
 
 const fieldOptionsOf = (content: QuestionContent): Pick<FormConfigField, 'options'> =>
@@ -50,6 +67,7 @@ export const buildFormConfig = (
     stableQuestionsOf(section).forEach(content => {
       fields[content.code] = {
         code: content.code,
+        ...fieldTextOf(content),
         type: content.format,
         section: section.code,
         ...fieldOptionsOf(content),
@@ -60,6 +78,7 @@ export const buildFormConfig = (
       collectionDef.questions.forEach(content => {
         fields[content.code] = {
           code: content.code,
+          ...fieldTextOf(content),
           type: content.format,
           section: section.code,
           collection: collectionDef.name,

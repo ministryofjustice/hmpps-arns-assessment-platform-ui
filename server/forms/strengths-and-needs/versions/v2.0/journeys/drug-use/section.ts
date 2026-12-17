@@ -46,6 +46,7 @@ import { CharacterLimit } from '../../../../constants/characterLimit'
 import { changeLinkActions, optionalDetails, requiredDetails, summaryRow, yesNo } from '../../constants/questionContent'
 import { StrengthsAndNeedsTransformers } from '../../../../transformers'
 import { StrengthsAndNeedsConditions } from '../../../../conditions'
+import {conditionalContent} from "../../../../i18n";
 
 export const noDrugUse = Answer(Question.drug_use).match(Condition.Equals(CommonOption.no))
 
@@ -483,11 +484,12 @@ const anythingHelpedStopOrReduce = question({
   content: {
     code: Question.drugs_anything_helped_stop_or_reduce_use,
     format: QuestionFormat.RADIO,
-    text: when(anyDrugUsedInLastSixMonths)
-      .then(contentFor('question.drugs_anything_helped_stop_or_reduce_use.usedInLastSixMonths.text', CaseData.Forename))
-      .else(
-        contentFor('question.drugs_anything_helped_stop_or_reduce_use.notUsedInLastSixMonths.text', CaseData.Forename),
-      ),
+    text: conditionalContent({
+      condition: anyDrugUsedInLastSixMonths,
+      conditionName: 'anyDrugUsedInLastSixMonths',
+      whenTrue: contentFor('question.drugs_anything_helped_stop_or_reduce_use.usedInLastSixMonths.text', CaseData.Forename),
+      whenFalse: contentFor('question.drugs_anything_helped_stop_or_reduce_use.notUsedInLastSixMonths.text', CaseData.Forename),
+    }),
     hint: when(anyDrugUsedInLastSixMonths)
       .then(contentFor('question.drugs_anything_helped_stop_or_reduce_use.usedInLastSixMonths.hint'))
       .else(contentFor('question.drugs_anything_helped_stop_or_reduce_use.notUsedInLastSixMonths.hint')),
