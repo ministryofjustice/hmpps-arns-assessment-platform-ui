@@ -1,12 +1,12 @@
 import express from 'express'
-import { telemetryMiddleware } from '@ministryofjustice/hmpps-azure-telemetry'
+import {telemetryMiddleware} from '@ministryofjustice/hmpps-azure-telemetry'
 
 import createError from 'http-errors'
 
-import { Forge } from '@ministryofjustice/hmpps-forge/core'
-import { createExpressRouter } from '@ministryofjustice/hmpps-forge/express-nunjucks'
-import { govukComponents } from '@ministryofjustice/hmpps-forge/govuk-components'
-import { mojComponents } from '@ministryofjustice/hmpps-forge/moj-components'
+import {Forge} from '@ministryofjustice/hmpps-forge/core'
+import {createExpressRouter} from '@ministryofjustice/hmpps-forge/express-nunjucks'
+import {govukComponents} from '@ministryofjustice/hmpps-forge/govuk-components'
+import {mojComponents} from '@ministryofjustice/hmpps-forge/moj-components'
 import nunjucksSetup from './utils/nunjucksSetup'
 import errorHandler from './routes/error/errorHandler'
 import authorisationMiddleware from './middleware/authorisationMiddleware'
@@ -26,9 +26,9 @@ import setUpFeatureFlags from './middleware/setUpFeatureFlags'
 import setUpRequestContext from './middleware/setUpRequestContext'
 
 import routes from './routes'
-import type { Services } from './services'
+import type {Services} from './services'
 import logger from '../logger'
-import { forgeDevToolsInstrumentationSink } from './forgeDevTools'
+import {forgeDevToolsInstrumentationSink} from './forgeDevTools'
 
 // Form packages
 import accessFormPackage from './forms/access'

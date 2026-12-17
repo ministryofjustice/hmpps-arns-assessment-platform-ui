@@ -14,12 +14,3 @@ VALUES ('hmpps-arns-assessment-platform-ui-e2e', 1200, '{}', 'ROLE_AAP__FRONTEND
 UPDATE oauth_client_details
 SET authorities = 'ROLE_STRENGTHS_AND_NEEDS_OASYS,ROLE_AAP__COORDINATOR_RW'
 WHERE client_id = 'hmpps-assess-risks-and-needs-oastub-ui';
-
--- Add reporting role and assign to AUTH_USER for local dev
-INSERT INTO roles (role_id, role_code, role_name, create_datetime)
-VALUES (gen_random_uuid(), 'REPORTING_READ', 'Reporting', now());
-
-INSERT INTO user_role (role_id, user_id)
-SELECT r.role_id, u.user_id
-FROM roles r, users u
-WHERE r.role_code = 'REPORTING_READ' AND u.username = 'AUTH_USER';
