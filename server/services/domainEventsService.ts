@@ -22,7 +22,7 @@ export default class DomainEventsService {
     this.client = new SNSClient({ region: config.region })
   }
 
-  async publish(event: DomainEvent): Promise<void> {
+  async publish(event: DomainEvent, logFields: Record<string, unknown> = {}): Promise<void> {
     if (!this.config.topicArn) {
       return
     }
@@ -41,9 +41,9 @@ export default class DomainEventsService {
         }),
       )
 
-      logger.info({ eventType: event.eventType }, 'Domain event published')
+      logger.info({ ...logFields, eventType: event.eventType }, 'Domain event published')
     } catch (error) {
-      logger.error({ err: error, eventType: event.eventType }, 'Failed to publish domain event')
+      logger.error({ err: error, ...logFields, eventType: event.eventType }, 'Failed to publish domain event')
     }
   }
 }
