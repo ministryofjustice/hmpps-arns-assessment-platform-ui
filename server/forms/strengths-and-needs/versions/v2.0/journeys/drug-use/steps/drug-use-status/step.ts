@@ -27,7 +27,7 @@ export const drugUseStatusStep = step({
   reachability: { entryWhen: true },
   view: {
     locals: {
-      sectionTitleClassV2,
+      sectionTitleClass: sectionTitleClassV2,
     },
   },
   blocks: [drugUseSection.questions.drugUse.displayModes.field, saveButton],

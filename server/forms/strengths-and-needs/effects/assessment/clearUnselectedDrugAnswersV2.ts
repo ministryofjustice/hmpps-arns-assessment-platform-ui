@@ -8,8 +8,10 @@ import { queueCommands } from './pendingCommands'
 // The answers asked about each drug, on the drug details and history pages.
 const perDrugQuestions = [
   Question.drug_last_used_value,
-  Question.how_often_used_value,
-  Question.how_often_used_details,
+  Question.how_often_used_last_six_months_value,
+  Question.how_often_used_last_six_months_details,
+  Question.how_often_not_used_last_six_months_value,
+  Question.not_used_in_the_last_six_months_details,
   Question.drugs_injected_value,
 ]
 

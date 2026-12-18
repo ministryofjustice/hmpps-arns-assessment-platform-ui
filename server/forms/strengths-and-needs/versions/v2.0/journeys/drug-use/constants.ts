@@ -15,6 +15,8 @@ export const drugsList: Drug[] = [
   { value: Option.ecstasy, injectable: false },
   { value: Option.hallucinogenics, injectable: false },
   { value: Option.heroin, injectable: true },
+  { value: Option.ketamine, injectable: true },
+  { value: Option.mephedrone, injectable: true },
   { value: Option.methadone_not_prescribed, injectable: true },
   { value: Option.misused_prescribed_drugs, injectable: true },
   { value: Option.other_opiates, injectable: true },

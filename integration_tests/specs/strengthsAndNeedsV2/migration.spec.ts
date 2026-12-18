@@ -129,7 +129,7 @@ test.describe('Migration', () => {
       - heading "Drug use" [level=2]
       - strong: Incomplete
       - heading "Summary" [level=3]
-      - term: Has Test ever misused drugs?
+      - term: Has Test ever used illegal drugs or misused medication?
       - definition:
         - paragraph: "Yes"
       - heading "Alcohol use" [level=2]
