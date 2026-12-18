@@ -9,8 +9,22 @@ import { trainingLaunchpadEffectRegistry } from '../effects'
 import { LaunchpadNotification } from '../effects/shared'
 import { trainingLaunchpadJourney } from '.'
 
-// faker is ESM only, which Jest cannot load. Nothing here creates a session
+// faker is ESM only, which Jest cannot load, so randomised values come from the mock below
 jest.mock('@faker-js/faker', () => ({ fakerEN_GB: {}, faker: {} }))
+jest.mock('../../training-session-launcher/scenarios', () => ({
+  ...jest.requireActual('../../training-session-launcher/scenarios'),
+  applyRandomization: jest.fn((fixed: Record<string, string>) => ({
+    givenName: 'Sam',
+    familyName: 'Smith',
+    location: 'COMMUNITY',
+    crn: 'X100000',
+    oasysAssessmentPk: '1000000',
+    ...fixed,
+  })),
+}))
+jest.mock('../../training-session-launcher/effects/sessions/reserveUniqueIdentifiers', () => ({
+  reserveUniqueIdentifiers: jest.fn(async () => ({ crn: 'X123456', oasysAssessmentPk: '7654321' })),
+}))
 jest.mock('@ministryofjustice/hmpps-azure-telemetry', () => ({ telemetry: { trackEvent: jest.fn() } }))
 jest.mock('../../training-session-launcher/effects/sessions/trainingStubs')
 jest.mock('../../../../logger')
@@ -66,7 +80,9 @@ function setup(initial: Partial<TrainingLauncherPreferences> = {}) {
       updateContext: jest.fn(async () => ({})),
     },
     wiremockAdminClient: {},
-    coordinatorApiClient: {},
+    coordinatorApiClient: {
+      createOasysAssociation: jest.fn(async () => ({ sentencePlanId: 'plan-1', sentencePlanVersion: 0 })),
+    },
   } as unknown as TrainingSessionLauncherEffectsDeps
 
   const client = new ForgeTestHarness()
@@ -291,6 +307,31 @@ describe('training launchpad journey', () => {
       expectPrefixedSelectors(html)
     })
 
+    it('generates a session and opens it on Your sessions with a banner', async () => {
+      const launchpad = setup()
+      const result = await launchpad.post('/training-launchpad/trainer/select-a-scenario', {
+        body: { action: 'generate', scenarioId: 'san-v2-community' },
+      })
+      const [created] = launchpad.trainingLauncher().sessions
+
+      expect(created).toMatchObject({
+        values: { crn: 'X123456', oasysAssessmentPk: '7654321' },
+        sentencePlanId: 'plan-1',
+      })
+      expect(created.scenarioId).toBeUndefined()
+      expect(result).toMatchObject({
+        type: 'redirect',
+        url: `/training-launchpad/trainer/your-sessions?session=${created.id}`,
+      })
+
+      const html = render(
+        await launchpad.get('/training-launchpad/trainer/your-sessions', { query: { session: created.id } }),
+      )
+      expect(html).toContain('govuk-notification-banner--success')
+      expect(text(html)).toContain('Session created')
+      expect(html).toMatch(new RegExp(`id="session-${created.id}" open`))
+    })
+
     it('renders the customise page from the chosen scenario', async () => {
       const html = render(
         await setup().get('/training-launchpad/trainer/customise-scenario', {
@@ -311,6 +352,23 @@ describe('training launchpad journey', () => {
       expect(page).toContain('Save as a new scenario')
       expect(page).toContain('Generate session')
       expectPrefixedSelectors(html)
+    })
+
+    it('randomises every setting but keeps the name and shows the form again', async () => {
+      const html = render(
+        await setup().post('/training-launchpad/trainer/customise-scenario', {
+          body: {
+            action: 'randomise',
+            basedOn: 'san-v2-community',
+            scenarioName: 'Night shift case',
+            givenName: 'Ann',
+          },
+        }),
+      )
+
+      expect(html).toContain('value="Night shift case"')
+      expect(html).toContain('name="givenName" type="text" spellcheck="false" value="Sam"')
+      expect(html).not.toContain('govuk-error-summary')
     })
 
     it('shows the error summary when a new scenario has no name', async () => {
