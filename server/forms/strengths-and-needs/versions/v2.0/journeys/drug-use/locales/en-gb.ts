@@ -26,13 +26,13 @@ export const english = {
       validation: 'Drug name must be %1 characters or less',
     },
     [Question.select_misused_drugs]: {
-      text: 'Which drugs has %1 misused?',
+      text: 'Which drugs has %1 used?',
       hint: 'Select all that apply.',
       option: {
         [Option.last_six]: 'Used in the last 6 months',
         [Option.more_than_six]: 'Used more than 6 months ago',
       },
-      validation: 'Select which drugs they’ve misused',
+      validation: 'Select which drugs they’ve used',
     },
     [Question.how_often_used_last_six_months]: {
       text: 'How often was %1 using this drug?',

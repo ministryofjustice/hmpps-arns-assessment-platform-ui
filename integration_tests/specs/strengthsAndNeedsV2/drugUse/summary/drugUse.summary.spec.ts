@@ -131,7 +131,7 @@ test.describe('Summary', () => {
         - heading [level=2]
         - heading "Used in the last 6 months" [level=2]
         - heading "Amphetamines (including speed, methamphetamine)" [level=2]
-        - link "Change Which drugs has Test misused? (Amphetamines (including speed, methamphetamine))":
+        - link "Change Which drugs has Test used? (Amphetamines (including speed, methamphetamine))":
           - /url: drug-use-types#select_misused_drugs-question
         - term: Last used
         - definition: Used in the last 6 months
@@ -163,7 +163,7 @@ test.describe('Summary', () => {
         - heading [level=2]
         - heading "Not used in the last 6 months" [level=2]
         - heading "Cannabis" [level=2]
-        - link "Change Which drugs has Test misused? (Cannabis)":
+        - link "Change Which drugs has Test used? (Cannabis)":
           - /url: drug-use-types#select_misused_drugs-question
         - term: Last used
         - definition: More than 6 months ago
