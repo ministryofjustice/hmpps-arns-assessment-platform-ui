@@ -4,9 +4,12 @@ import {
   ChainableExpr,
   Condition,
   or,
+  PredicateExpr,
   Request,
   ResolvableExpression,
+  when,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
+import { ResolvableString } from '@ministryofjustice/hmpps-forge/core/components'
 import { GovUKBody } from '@ministryofjustice/hmpps-forge/govuk-components'
 import { StrengthsAndNeedsTransformers } from '../transformers'
 import { StrengthsAndNeedsConditions } from '../conditions'
@@ -40,9 +43,14 @@ export const contentFrom =
       }),
     )
 
-    return Request.Headers('accept-language').pipe(
+    const content = Request.Headers('accept-language').pipe(
       StrengthsAndNeedsTransformers.ContentValue(translations, ...replacements),
     )
+    const englishText = translations['en-gb']
+    if (englishText) {
+      contentTemplates.set(content, { text: englishText, replacements })
+    }
+    return content
   }
 
 export const getDisplayTextForItems = (fieldCode: string, items: any[], options: { size?: 's' | 'l' } = {}) =>
@@ -77,3 +85,46 @@ export const getDisplayTextForItem = (
     ),
     ...(options.size && { size: options.size }),
   })
+
+export interface ContentTemplate {
+  text: string
+  replacements: unknown[]
+}
+
+const contentTemplates = new WeakMap<object, ContentTemplate>()
+
+export const contentTemplateOf = (content: ResolvableString): ContentTemplate | undefined =>
+  typeof content === 'string' ? { text: content, replacements: [] } : contentTemplates.get(content)
+
+export interface ContentVariant {
+  when: string
+  text: string
+}
+
+export type QuestionText = string | ContentVariant[]
+
+const contentVariants = new WeakMap<object, ContentVariant[]>()
+
+const variantOf = (whenName: string, content: ChainableExpr): ContentVariant[] => {
+  const template = contentTemplates.get(content)
+  return template ? [{ when: whenName, text: template.text }] : []
+}
+
+// Use in place of when(...).then(contentFor(...)).else(contentFor(...)) for
+// question text, so the config export can list every wording.
+export const conditionalContent = (options: {
+  condition: PredicateExpr
+  conditionName: string
+  whenTrue: ChainableExpr
+  whenFalse: ChainableExpr
+}) => {
+  const content = when(options.condition).then(options.whenTrue).else(options.whenFalse)
+  contentVariants.set(content, [
+    ...variantOf(options.conditionName, options.whenTrue),
+    ...variantOf(`not ${options.conditionName}`, options.whenFalse),
+  ])
+  return content
+}
+
+export const contentTextOf = (content: ResolvableString): QuestionText | undefined =>
+  typeof content === 'string' ? content : (contentTemplates.get(content)?.text ?? contentVariants.get(content))
