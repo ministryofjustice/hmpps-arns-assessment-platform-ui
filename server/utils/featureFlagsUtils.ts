@@ -44,6 +44,11 @@ export const BooleanFeatureFlags = {
     nunjucksKey: 'newEarlyEngagementIdentificationEnabled',
     fallbackState: false,
   },
+  ENABLE_REMOVE_WOMEN_CASES_EXTRA_APPT: {
+    fliptKey: 'sp-enable-remove-women-cases-extra-appt',
+    nunjucksKey: 'removeWomenCasesExtraApptEnabled',
+    fallbackState: false,
+  },
 }
 
 export interface FeatureFlagConfig {

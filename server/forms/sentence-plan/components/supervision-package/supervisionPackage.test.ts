@@ -41,6 +41,7 @@ function createBlock(overrides: Partial<SupervisionPackage> = {}) {
     oasysReviewHref: OASYS_REVIEW_HREF,
     openInNewTab: false,
     newEarlyEngagementIdentificationEnabled: false,
+    removeWomenCasesExtraApptEnabled: false,
     ...overrides,
   } as unknown as ResolvedPropsOf<SupervisionPackage>
 }
@@ -65,7 +66,7 @@ describe('buildParams()', () => {
       context: supervisionPackageDetails.context,
       oasysReviewHref: OASYS_REVIEW_HREF,
       openInNewTab: false,
-      flags: { newEarlyEngagementIdentification: false },
+      flags: { newEarlyEngagementIdentification: false, removeWomenCasesExtraAppt: false },
     })
   })
 
@@ -111,7 +112,7 @@ describe('buildParams()', () => {
       crn: 'X123456',
       oasysReviewHref: OASYS_REVIEW_HREF,
       openInNewTab: false,
-      flags: { newEarlyEngagementIdentification: false },
+      flags: { newEarlyEngagementIdentification: false, removeWomenCasesExtraAppt: false },
     })
   })
 
@@ -120,7 +121,7 @@ describe('buildParams()', () => {
 
     const params = buildParams(block)
 
-    expect(params.flags).toEqual({ newEarlyEngagementIdentification: true })
+    expect(params.flags).toEqual({ newEarlyEngagementIdentification: true, removeWomenCasesExtraAppt: false })
   })
 
   it('should pass the new early engagement identification flag as false when disabled', () => {
@@ -128,6 +129,14 @@ describe('buildParams()', () => {
 
     const params = buildParams(block)
 
-    expect(params.flags).toEqual({ newEarlyEngagementIdentification: false })
+    expect(params.flags).toEqual({ newEarlyEngagementIdentification: false, removeWomenCasesExtraAppt: false })
+  })
+
+  it('should pass the remove women cases extra appointments flag to the component when enabled', () => {
+    const block = createBlock({ removeWomenCasesExtraApptEnabled: true })
+
+    const params = buildParams(block)
+
+    expect(params.flags).toEqual({ newEarlyEngagementIdentification: false, removeWomenCasesExtraAppt: true })
   })
 })
