@@ -25,7 +25,7 @@ import { test } from '../../fixtures'
  *                            → "How good is [Name] at managing their money?"
  *   5. finance-debt          → "Is [Name] affected by debt?" (radio, not checkbox)
  *   6. finance-debt (type page, conditional: when yes_their_debt or yes_someone_elses_debt)
- *                            → "What type of debt does [Name] have?"
+ *                            → own and someone else's debt types when both apply
  *   7. finance-changes       → "Does [Name] want to make changes to their finances?"
  *
  * Removed (v1 → v2):
@@ -50,10 +50,16 @@ const fullyAnswered: Scenario = {
     { question: Question.finance_concerns, value: CommonOption.yes },
     { question: Question.finance_money_management, value: Option.fairly_bad },
     { question: Question.finance_money_management_fairly_bad_details, value: 'Some details' },
-    { question: Question.finance_debt, value: Option.yes_their_debt },
-    { question: Question.yes_type_of_debt, value: [Option.debt_to_others, Option.formal_debt] },
-    { question: Question.yes_type_of_debt_debt_to_others_details, value: 'Some details' },
-    { question: Question.yes_type_of_debt_formal_debt_details, value: 'Some details' },
+    { question: Question.finance_debt, value: [Option.yes_their_debt, Option.yes_someone_elses_debt] },
+    { question: Question.finance_yes_their_type_of_debt, value: [Option.debt_to_others, Option.formal_debt] },
+    { question: Question.finance_yes_their_type_of_debt_to_others_details, value: 'Some details' },
+    { question: Question.finance_yes_their_type_of_debt_formal_details, value: 'Some details' },
+    {
+      question: Question.finance_yes_someone_else_type_of_debt,
+      value: [Option.debt_to_others, Option.formal_debt],
+    },
+    { question: Question.finance_yes_someone_else_type_of_debt_to_others_details, value: 'Some details' },
+    { question: Question.finance_yes_someone_else_type_of_debt_formal_details, value: 'Some details' },
     { question: Question.finance_changes, value: CommonOption.thinking_about_making_changes },
     { question: Question.finance_changes_thinking_about_making_changes_details, value: 'Some details' },
     { question: Question.finance_practitioner_analysis_strengths_or_protective_factors, value: CommonOption.yes },
@@ -72,7 +78,8 @@ const fullyAnswered: Scenario = {
     changeLink(Step.finance_concerns.path, Question.finance_concerns),
     changeLink(Step.finance_money_management.path, Question.finance_money_management),
     changeLink(Step.finance_money_management.path, Question.finance_debt),
-    changeLink(Step.finance_debt.path, Question.yes_type_of_debt),
+    changeLink(Step.finance_debt.path, Question.finance_yes_their_type_of_debt),
+    changeLink(Step.finance_debt.path, Question.finance_yes_someone_else_type_of_debt),
     changeLink(Step.finance_changes.path, Question.finance_changes),
   ],
   userSubmittedSteps: [

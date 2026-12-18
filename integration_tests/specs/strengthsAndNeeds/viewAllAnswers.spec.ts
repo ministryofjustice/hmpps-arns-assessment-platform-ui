@@ -81,7 +81,7 @@ const finance: Answer[] = [
   // Two levels of reveal: radio -> checkbox -> details.
   { question: 'finance_debt', value: 'YES_THEIR_DEBT' },
   { question: 'yes_type_of_debt', value: ['DEBT_TO_OTHERS', 'FORMAL_DEBT'] },
-  { question: 'yes_type_of_debt_debt_to_others_details', value: details('debt to others') },
+  { question: 'yes_type_of_debt_debt_to_others', value: details('debt to others') },
   { question: 'yes_type_of_debt_formal_debt_details', value: details('formal debt') },
   { question: 'finance_changes', value: 'THINKING_ABOUT_MAKING_CHANGES' },
   { question: 'finance_changes_thinking_about_making_changes_details', value: details('thinking about it') },

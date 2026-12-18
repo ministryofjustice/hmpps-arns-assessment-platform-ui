@@ -188,7 +188,7 @@ test.describe('Questions', () => {
     `)
 
     await financesPage.questions.finance_debt.option(Option.yes_their_debt).check()
-    await expect(financesPage.questions[Question.yes_type_of_debt].input).not.toBeVisible()
+    await expect(financesPage.questions.finance_yes_their_type_of_debt.input).not.toBeVisible()
     await financesPage.questions.finance_debt.option(CommonOption.unknown).check()
     await expect(financesPage.questions.finance_debt_unknown_details.input).toBeVisible()
   })
@@ -271,16 +271,18 @@ test.describe('Questions', () => {
   for (const debtCase of [
     {
       answer: Option.yes_their_debt,
-      visibleQuestion: Question.yes_type_of_debt,
-      detailsQuestion: Question.yes_type_of_debt_debt_to_others_details,
+      visibleQuestion: 'finance_yes_their_type_of_debt',
+      hiddenQuestion: 'finance_yes_someone_else_type_of_debt',
+      heading: 'What type of debt does Test have?',
     },
     {
       answer: Option.yes_someone_elses_debt,
-      visibleQuestion: Question.yes_type_of_debt,
-      detailsQuestion: Question.yes_type_of_debt_debt_to_others_details,
+      visibleQuestion: 'finance_yes_someone_else_type_of_debt',
+      hiddenQuestion: 'finance_yes_their_type_of_debt',
+      heading: 'What type of debt does the other person have?',
     },
   ] as const) {
-    test(`shows the shared debt type question for ${debtCase.answer}`, async ({
+    test(`shows the correct debt type question for ${debtCase.answer}`, async ({
       page,
       createSession,
       strengthsAndNeedsBuilder,
@@ -303,12 +305,15 @@ test.describe('Questions', () => {
 
       await expect(page).toHaveURL(/finance-debt/)
       await expect(financesPage.questions[debtCase.visibleQuestion].option(Option.debt_to_others)).toBeVisible()
+      await expect(financesPage.questions[debtCase.hiddenQuestion].input).not.toBeVisible()
+      await expect(financesPage.mainForm.getByRole('textbox')).toHaveCount(0)
       await financesPage.questions[debtCase.visibleQuestion].option(Option.debt_to_others).check()
-      await expect(financesPage.questions[debtCase.detailsQuestion].input).toBeVisible()
+      await expect(financesPage.mainForm.getByRole('textbox')).toBeVisible()
+      await expect(financesPage.mainForm.getByRole('group', { name: debtCase.heading })).toHaveCount(1)
     })
   }
 
-  test('shows one debt type question when both debt options are selected', async ({
+  test('shows both debt type questions when both debt options are selected', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -331,7 +336,16 @@ test.describe('Questions', () => {
     await financesPage.saveAndContinue.click()
 
     await expect(page).toHaveURL(/finance-debt/)
-    await expect(financesPage.questions[Question.yes_type_of_debt].option(Option.debt_to_others)).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Finance', exact: true })).toBeVisible()
     await expect(financesPage.mainForm.getByRole('group', { name: 'What type of debt does Test have?' })).toHaveCount(1)
+    await expect(
+      financesPage.mainForm.getByRole('group', { name: 'What type of debt does the other person have?' }),
+    ).toHaveCount(1)
+    await expect(financesPage.questions.finance_yes_their_type_of_debt.option(Option.debt_to_others)).toBeVisible()
+    await expect(financesPage.questions.finance_yes_someone_else_type_of_debt.option(Option.formal_debt)).toBeVisible()
+    await expect(financesPage.mainForm.getByRole('textbox')).toHaveCount(0)
+    await financesPage.questions.finance_yes_their_type_of_debt.option(Option.debt_to_others).check()
+    await financesPage.questions.finance_yes_someone_else_type_of_debt.option(Option.formal_debt).check()
+    await expect(financesPage.mainForm.getByRole('textbox')).toHaveCount(2)
   })
 })

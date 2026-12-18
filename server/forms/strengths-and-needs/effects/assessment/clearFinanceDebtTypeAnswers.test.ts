@@ -5,14 +5,19 @@ import { Option } from '../../versions/v2.0/journeys/finance/constants/option'
 import { Question } from '../../versions/v2.0/journeys/finance/constants/question'
 import { clearFinanceDebtTypeAnswers } from './clearFinanceDebtTypeAnswers'
 
-const debtTypeAnswers = [
-  Question.yes_type_of_debt,
-  Question.yes_type_of_debt_debt_to_others_details,
-  Question.yes_type_of_debt_formal_debt_details,
-  Question.yes_someone_elses_type_of_debt,
-  Question.yes_someone_elses_type_of_debt_debt_to_others_details,
-  Question.yes_someone_elses_type_of_debt_formal_debt_details,
+const theirDebtAnswers = [
+  Question.finance_yes_their_type_of_debt,
+  Question.finance_yes_their_type_of_debt_to_others_details,
+  Question.finance_yes_their_type_of_debt_formal_details,
 ]
+
+const someoneElseDebtAnswers = [
+  Question.finance_yes_someone_else_type_of_debt,
+  Question.finance_yes_someone_else_type_of_debt_to_others_details,
+  Question.finance_yes_someone_else_type_of_debt_formal_details,
+]
+
+const debtTypeAnswers = [...theirDebtAnswers, ...someoneElseDebtAnswers]
 
 const deps = {} as StrengthsAndNeedsEffectsDeps
 
@@ -52,15 +57,36 @@ describe('clearFinanceDebtTypeAnswers', () => {
     },
   )
 
-  it.each([Option.yes_their_debt, Option.yes_someone_elses_debt])(
-    'should not clear debt-type answers when debt is %s',
-    async answer => {
-      const context = contextFor(answer)
-      const setAnswer = jest.spyOn(context, 'setAnswer')
+  it('clears only someone else’s debt answers when their own debt is selected', async () => {
+    const context = contextFor(Option.yes_their_debt)
+    const setAnswer = jest.spyOn(context, 'setAnswer')
 
-      await clearFinanceDebtTypeAnswers(deps)(context)
+    await clearFinanceDebtTypeAnswers(deps)(context)
 
-      expect(setAnswer).not.toHaveBeenCalled()
-    },
-  )
+    expect(setAnswer).toHaveBeenCalledTimes(someoneElseDebtAnswers.length)
+    someoneElseDebtAnswers.forEach(code => {
+      expect(setAnswer).toHaveBeenCalledWith(code, null)
+    })
+  })
+
+  it('clears only their own debt answers when someone else’s debt is selected', async () => {
+    const context = contextFor(Option.yes_someone_elses_debt)
+    const setAnswer = jest.spyOn(context, 'setAnswer')
+
+    await clearFinanceDebtTypeAnswers(deps)(context)
+
+    expect(setAnswer).toHaveBeenCalledTimes(theirDebtAnswers.length)
+    theirDebtAnswers.forEach(code => {
+      expect(setAnswer).toHaveBeenCalledWith(code, null)
+    })
+  })
+
+  it('does not clear either debt type when both debt types are selected', async () => {
+    const context = contextFor([Option.yes_their_debt, Option.yes_someone_elses_debt])
+    const setAnswer = jest.spyOn(context, 'setAnswer')
+
+    await clearFinanceDebtTypeAnswers(deps)(context)
+
+    expect(setAnswer).not.toHaveBeenCalled()
+  })
 })
