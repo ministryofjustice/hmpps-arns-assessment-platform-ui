@@ -28,6 +28,7 @@ export const summary = GovUKSummaryList({
     financeSection.questions.moneyManagement.displayModes.summaryRow,
     financeSection.questions.debt.displayModes.summaryRow,
     financeSection.questions.debtTypeTheir.displayModes.summaryRow,
+    financeSection.questions.debtTypeSomeoneElse.displayModes.summaryRow,
     financeSection.questions.changes.displayModes.summaryRow,
   ],
 })

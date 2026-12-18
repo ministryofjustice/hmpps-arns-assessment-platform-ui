@@ -227,7 +227,7 @@ test.describe('Validation', () => {
           - /children: equal
           - listitem:
             - link "Select type of debt":
-              - /url: "#yes_type_of_debt"
+              - /url: "#finance_yes_their_type_of_debt"
     `)
   })
 

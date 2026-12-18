@@ -4,7 +4,7 @@ import { financeSection, hasDebt } from '../../section'
 import { Step } from '../../constants/step'
 import { Section, SectionComplete } from '../../../../constants/section'
 import { saveButton } from '../../../../constants/buttons'
-import { sectionPageTitle } from '../../../../locales'
+import { contentFor } from '../../locales'
 import { auditPageAction, auditPageView, SanAuditEvent } from '../../../../audit'
 import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
@@ -14,16 +14,21 @@ import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const financeDebtStep = step({
   path: `/${Step.finance_debt.path}`,
-  title: sectionPageTitle(Section.finance),
+  title: contentFor('question.finance_debt_page_title'),
   reachability: { entryWhen: hasDebt },
   view: {
     locals: {
       backlink: createRoute([...baseSanRoute, Section.finance.path, Step.finance_money_management.path]),
+      sectionTitle: contentFor('question.finance_debt_page_title'),
       sectionTitleClass: sectionTitleClassV2,
     },
     template: 'strengths-and-needs/views/san-step',
   },
-  blocks: [financeSection.questions.debtTypeTheir.displayModes.field, saveButton],
+  blocks: [
+    financeSection.questions.debtTypeTheir.displayModes.field,
+    financeSection.questions.debtTypeSomeoneElse.displayModes.field,
+    saveButton,
+  ],
   onAccess: [auditPageView(SanAuditEvent.VIEW_QUESTION_PAGE, Section.finance, Step.finance_debt)],
   validWhen: [
     validation({
