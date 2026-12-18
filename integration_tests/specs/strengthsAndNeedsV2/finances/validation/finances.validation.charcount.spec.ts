@@ -35,10 +35,13 @@ const answers = [
   { question: Question.finance_concerns, value: CommonOption.yes },
   { question: Question.finance_money_management, value: Option.fairly_bad },
   { question: Question.finance_money_management_fairly_bad_details, value: 'Some details' },
-  { question: Question.finance_debt, value: Option.yes_their_debt },
+  { question: Question.finance_debt, value: [Option.yes_their_debt, Option.yes_someone_elses_debt] },
   { question: Question.finance_yes_their_type_of_debt, value: [Option.debt_to_others, Option.formal_debt] },
-  { question: Question.finance_yes_their_type_of_debt_to_others, value: 'Some details' },
+  { question: Question.finance_yes_their_type_of_debt_to_others_details, value: 'Some details' },
   { question: Question.finance_yes_their_type_of_debt_formal_details, value: 'Some details' },
+  { question: Question.finance_yes_someone_else_type_of_debt, value: [Option.debt_to_others, Option.formal_debt] },
+  { question: Question.finance_yes_someone_else_type_of_debt_to_others_details, value: 'Some details' },
+  { question: Question.finance_yes_someone_else_type_of_debt_formal_details, value: 'Some details' },
   { question: Question.finance_changes, value: CommonOption.thinking_about_making_changes },
   { question: Question.finance_changes_thinking_about_making_changes_details, value: 'Some details' },
   { question: Question.finance_practitioner_analysis_strengths_or_protective_factors, value: CommonOption.yes },
@@ -127,7 +130,10 @@ test.describe('Finances character counts', () => {
   })
 
   test('finance-debt: type of debt — their own (debt_to_others and formal_debt)', async ({ page, openSection }) => {
-    const section = await openSection(finances, answers, userSubmittedSteps)
+    const theirDebtAnswers = answers.map(answer =>
+      answer.question === Question.finance_debt ? { ...answer, value: Option.yes_their_debt } : answer,
+    )
+    const section = await openSection(finances, theirDebtAnswers, userSubmittedSteps)
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_debt.path}`)

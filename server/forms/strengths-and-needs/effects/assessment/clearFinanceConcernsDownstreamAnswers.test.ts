@@ -12,7 +12,7 @@ const downstreamAnswers = [
   Question.finance_debt,
   Question.finance_debt_unknown_details,
   Question.finance_yes_their_type_of_debt,
-  Question.finance_yes_their_type_of_debt_to_others,
+  Question.finance_yes_their_type_of_debt_to_others_details,
   Question.finance_yes_their_type_of_debt_formal_details,
   Question.finance_yes_someone_else_type_of_debt,
   Question.finance_yes_someone_else_type_of_debt_to_others_details,

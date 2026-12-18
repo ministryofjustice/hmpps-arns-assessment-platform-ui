@@ -12,7 +12,7 @@ export const Question = {
   finance_concerns_no_details: 'finance_concerns_no_details',
   finance_debt: 'finance_debt',
   finance_yes_their_type_of_debt: 'finance_yes_their_type_of_debt',
-  finance_yes_their_type_of_debt_to_others: 'finance_yes_their_type_of_debt_to_others',
+  finance_yes_their_type_of_debt_to_others_details: 'finance_yes_their_type_of_debt_to_others_details',
   finance_yes_their_type_of_debt_formal_details: 'finance_yes_their_type_of_formal_debt_details',
   finance_yes_someone_else_type_of_debt: 'finance_yes_someone_else_type_of_debt',
   finance_yes_someone_else_type_of_debt_to_others_details: 'finance_yes_someone_else_type_of_debt_to_others_details',

@@ -13,7 +13,7 @@ export const clearFinanceDebtTypeAnswers =
       ...(!includesAnswer(debtAnswer, Option.yes_their_debt)
         ? [
             Question.finance_yes_their_type_of_debt,
-            Question.finance_yes_their_type_of_debt_to_others,
+            Question.finance_yes_their_type_of_debt_to_others_details,
             Question.finance_yes_their_type_of_debt_formal_details,
           ]
         : []),

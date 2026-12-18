@@ -52,7 +52,7 @@ const fullyAnswered: Scenario = {
     { question: Question.finance_money_management_fairly_bad_details, value: 'Some details' },
     { question: Question.finance_debt, value: [Option.yes_their_debt, Option.yes_someone_elses_debt] },
     { question: Question.finance_yes_their_type_of_debt, value: [Option.debt_to_others, Option.formal_debt] },
-    { question: Question.finance_yes_their_type_of_debt_to_others, value: 'Some details' },
+    { question: Question.finance_yes_their_type_of_debt_to_others_details, value: 'Some details' },
     { question: Question.finance_yes_their_type_of_debt_formal_details, value: 'Some details' },
     {
       question: Question.finance_yes_someone_else_type_of_debt,

@@ -278,7 +278,7 @@ const debtTypeTheir = typeOfDebt({
   visibleWhen: hasTheirDebt,
   dependentWhen: hasTheirDebt,
   reveals: {
-    debtToOthersDetailsCode: Question.finance_yes_their_type_of_debt_to_others,
+    debtToOthersDetailsCode: Question.finance_yes_their_type_of_debt_to_others_details,
     formalDebtDetailsCode: Question.finance_yes_their_type_of_debt_formal_details,
   },
 })

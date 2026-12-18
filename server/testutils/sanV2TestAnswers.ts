@@ -203,7 +203,7 @@ const financeAnswers: Answer[] = [
     question: FinanceV2Question.finance_yes_their_type_of_debt,
     value: [FinanceV2Option.debt_to_others, FinanceV2Option.formal_debt],
   },
-  { question: FinanceV2Question.finance_yes_their_type_of_debt_to_others, value: details('debt to others') },
+  { question: FinanceV2Question.finance_yes_their_type_of_debt_to_others_details, value: details('debt to others') },
   { question: FinanceV2Question.finance_yes_their_type_of_debt_formal_details, value: details('formal debt') },
   { question: FinanceV2Question.finance_changes, value: CommonOption.thinking_about_making_changes },
   {
