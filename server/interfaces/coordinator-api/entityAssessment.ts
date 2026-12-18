@@ -48,7 +48,7 @@ export interface EntityAssessmentResponse {
 /**
  * Linked indicator values from OASys practitioner analysis
  */
-export type LinkedIndicator = 'YES' | 'NO' | null
+export type LinkedIndicator = 'YES' | 'NO' | null | undefined
 
 /**
  * Motivation levels for making changes (from OASys practitioner analysis)

@@ -116,7 +116,7 @@ export const createSessionFromCustomize =
     })
 
     // Add success notification
-    const userSession = context.getSession()
+    const userSession = context.getSession()!
     userSession.notifications = userSession.notifications || []
 
     const notification: TrainingLauncherNotification = {

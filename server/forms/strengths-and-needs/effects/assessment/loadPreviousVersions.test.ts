@@ -90,7 +90,7 @@ describe('findAssessmentVersion', () => {
 
     await expect(findAssessmentVersion(deps, session, byUuid('created'))).resolves.toBe(created)
     expect(getVersionsByEntityId).toHaveBeenCalledWith(assessmentUuid)
-    expect(session.san.unaggregatedVersions).toEqual([cached, created])
+    expect(session.san!.unaggregatedVersions).toEqual([cached, created])
   })
 
   it('returns undefined when the assessment has no such version', async () => {

@@ -16,7 +16,7 @@ export const addNotification = () => async (context: SentencePlanContext, notifi
     return
   }
 
-  const session = context.getSession()
+  const session = context.getSession()!
 
   session.notifications = notification.clearOtherNotifications ? [] : session.notifications || []
 

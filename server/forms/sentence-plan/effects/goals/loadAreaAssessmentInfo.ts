@@ -13,7 +13,7 @@ export const loadAreaAssessmentInfo = (deps: SentencePlanEffectsDeps) => async (
 
   const assessmentUuid = context.getData('assessmentUuid')
   const currentAreaOfNeed = context.getData('currentAreaOfNeed')
-  const session = context.getSession()
+  const session = context.getSession()!
   const crn = session.caseDetails?.crn
   const isMpop = session.sessionDetails?.accessType === 'HMPPS_AUTH'
 
@@ -60,7 +60,7 @@ export const loadAreaAssessmentInfo = (deps: SentencePlanEffectsDeps) => async (
     // goalRoute now matches slug directly in the unified areasOfNeed config
     const currentAreaAssessment = areas.find(area => area.goalRoute === currentAreaOfNeed.slug)
 
-    context.setData('currentAreaAssessment', currentAreaAssessment)
+    context.setData('currentAreaAssessment', currentAreaAssessment ?? null)
     context.setData('currentAreaAssessmentStatus', 'success')
   } catch (error) {
     logger.error(

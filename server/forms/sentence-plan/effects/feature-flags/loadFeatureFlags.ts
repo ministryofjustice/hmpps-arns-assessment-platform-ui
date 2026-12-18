@@ -4,7 +4,7 @@ import { BooleanFeatureFlags } from '../../../../utils/featureFlagsUtils'
 
 export const loadFeatureFlags = (deps: SentencePlanEffectsDeps) => async (context: SentencePlanContext) => {
   try {
-    const user = context.getState('user')
+    const user = context.getState('user')!
     const result = await deps.featureFlagService.evaluateBooleanFlags(BooleanFeatureFlags, user?.id)
     context.setData('featureFlags', result.booleanFeatureFlags)
   } catch (error) {

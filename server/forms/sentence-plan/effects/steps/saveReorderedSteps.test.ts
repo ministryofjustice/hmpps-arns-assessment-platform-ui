@@ -119,7 +119,7 @@ describe('saveReorderedSteps', () => {
       await saveReorderedSteps(deps)(context)
 
       expect(deps.api.executeCommands).not.toHaveBeenCalled()
-      expect(session.stepChanges[activeGoal.uuid].reorderedStepsDraft).toBeUndefined()
+      expect(session.stepChanges![activeGoal.uuid].reorderedStepsDraft).toBeUndefined()
     })
   })
 
@@ -253,7 +253,7 @@ describe('saveReorderedSteps', () => {
 
       await saveReorderedSteps(deps)(context)
 
-      const { steps } = session.stepChanges[activeGoal.uuid]
+      const { steps } = session.stepChanges![activeGoal.uuid]
       expect(steps.map(step => step.id)).toEqual(['b', 'a'])
     })
 
@@ -271,7 +271,7 @@ describe('saveReorderedSteps', () => {
 
       await saveReorderedSteps(deps)(context)
 
-      expect(session.stepChanges[activeGoal.uuid].reorderedStepsDraft).toBeUndefined()
+      expect(session.stepChanges![activeGoal.uuid].reorderedStepsDraft).toBeUndefined()
     })
   })
 })

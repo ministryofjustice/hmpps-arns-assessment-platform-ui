@@ -7,6 +7,6 @@ import { SentencePlanContext } from '../types'
  * and ticks the checkbox on the privacy screen.
  */
 export const setPrivacyAccepted = () => (context: SentencePlanContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
   session.privacyAccepted = true
 }

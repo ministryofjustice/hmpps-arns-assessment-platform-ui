@@ -8,7 +8,7 @@ import { SentencePlanContext, PlanNotification } from '../types'
  *
  */
 export const loadNotifications = () => async (context: SentencePlanContext, target: string) => {
-  const session = context.getSession()
+  const session = context.getSession()!
   const all = (session.notifications || []) as PlanNotification[]
 
   // Get matching notifications for this target

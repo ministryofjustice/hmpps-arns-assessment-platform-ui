@@ -8,13 +8,13 @@ import { AccessContext } from '../types'
  * and stores it in session.
  */
 export const setPractitionerDetailsFromAuth = () => (context: AccessContext) => {
-  const user = context.getState('user')
+  const user = context.getState('user')!
 
   if (!user) {
     throw new InternalServerError('User is required - ensure user is authenticated')
   }
 
-  const session = context.getSession()
+  const session = context.getSession()!
 
   session.practitionerDetails = {
     identifier: user.id,

@@ -25,8 +25,8 @@ const drugValues = new Set(drugsList.map(drug => drug.value))
  */
 export const clearUnselectedDrugAnswers =
   (_deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
     const selectedDrugs = (context.getAnswer(Question.select_misused_drugs) as string[] | undefined) ?? []
     const unselectedDrugs = drugsList.map(drug => drug.value).filter(drug => !selectedDrugs.includes(drug))
@@ -40,8 +40,8 @@ export const clearUnselectedDrugAnswers =
     // Answers that aren't drugs, such as "None", stay.
     const stillInjected = injected?.filter(value => !drugValues.has(value) || selectedDrugs.includes(value))
 
-    if (injected && stillInjected.length !== injected.length) {
-      if (stillInjected.length) {
+    if (injected && stillInjected!.length !== injected.length) {
+      if (stillInjected!.length) {
         added[Question.drugs_injected] = stillInjected
       } else {
         removed.push(Question.drugs_injected)

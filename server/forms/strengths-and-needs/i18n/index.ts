@@ -64,7 +64,7 @@ export const getDisplayTextForItem = (
   options: { size?: 's' | 'l' } = {},
 ) =>
   GovUKBody({
-    text: item.text ?? item.html?.replace(/<[^>]*>/g, ''),
+    text: item.text ?? item.html?.replace(/<[^>]*>/g, '') ?? '',
     visibleWhen: or(
       and(
         Answer(fieldCode).match(StrengthsAndNeedsConditions.IsArray()),

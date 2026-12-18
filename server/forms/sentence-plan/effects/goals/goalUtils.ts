@@ -7,7 +7,7 @@ import { AreaOfNeed, DerivedGoal, GoalAnswers, GoalProperties, GoalStatus, Sente
  * (e.g. the literal string "null") so downstream code and transformers
  * receive either a valid ISO date or undefined — never a garbage string.
  */
-export const sanitizeDateValue = (value: string | undefined): string | undefined => {
+export const sanitizeDateValue = (value: string | null | undefined): string | undefined => {
   if (!value || value === 'null' || value === 'undefined') {
     return undefined
   }
@@ -147,7 +147,7 @@ export interface EffectContext {
  * @throws InternalServerError if user or assessmentUuid is missing
  */
 export const getRequiredEffectContext = (context: SentencePlanContext, effectName: string): EffectContext => {
-  const user = context.getState('user')
+  const user = context.getState('user')!
   const assessmentUuid = context.getData('assessmentUuid')
 
   if (!user) {
@@ -165,7 +165,7 @@ export const getRequiredEffectContext = (context: SentencePlanContext, effectNam
  * Get practitioner display name from session, falling back to user.name.
  */
 export const getPractitionerName = (context: SentencePlanContext, user: User): string => {
-  const session = context.getSession()
+  const session = context.getSession()!
   return session.practitionerDetails?.displayName || user.name
 }
 

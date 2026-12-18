@@ -1,7 +1,7 @@
 const properCase = (word: string): string =>
   word.length >= 1 ? word[0].toUpperCase() + word.toLowerCase().slice(1) : word
 
-const isBlank = (str: string): boolean => !str || /^\s*$/.test(str)
+const isBlank = (str: string | undefined): boolean => !str || /^\s*$/.test(str)
 
 /**
  * Converts a name (first name, last name, middle name, etc.) to proper case equivalent, handling double-barreled names
@@ -11,8 +11,8 @@ const isBlank = (str: string): boolean => !str || /^\s*$/.test(str)
  */
 const properCaseName = (name: string): string => (isBlank(name) ? '' : name.split('-').map(properCase).join('-'))
 
-export const convertToTitleCase = (sentence: string): string =>
-  isBlank(sentence) ? '' : sentence.split(' ').map(properCaseName).join(' ')
+export const convertToTitleCase = (sentence: string | undefined): string =>
+  !sentence || isBlank(sentence) ? '' : sentence.split(' ').map(properCaseName).join(' ')
 
 export const initialiseName = (fullName?: string): string | null => {
   // this check is for the authError page
@@ -22,7 +22,7 @@ export const initialiseName = (fullName?: string): string | null => {
   return `${array[0][0]}. ${array.reverse()[0]}`
 }
 
-export const possessive = (name: string): string => {
+export const possessive = (name: string | null): string | null => {
   if (!name) {
     return name
   }
@@ -30,7 +30,7 @@ export const possessive = (name: string): string => {
   return name.toLowerCase().endsWith('s') ? `${name}'` : `${name}'s`
 }
 
-export const formatDate = (date: string, format: 'iso' | 'simple') => {
+export const formatDate = (date: string | null, format: 'iso' | 'simple') => {
   if (!date) {
     return ''
   }

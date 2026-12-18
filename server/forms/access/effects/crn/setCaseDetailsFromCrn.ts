@@ -14,6 +14,6 @@ export const setCaseDetailsFromCrn = (deps: AccessEffectsDeps) => async (context
     throw new BadRequest('CRN is required')
   }
 
-  const session = context.getSession()
+  const session = context.getSession()!
   session.caseDetails = await deps.deliusApi.getCaseDetails(crn)
 }

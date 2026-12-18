@@ -22,8 +22,8 @@ const ensurePlanHasLiveOasysAssociation = async (deps: SentencePlanEffectsDeps, 
  * Must be called after session details have been set with a planIdentifier.
  */
 export const loadPlan = (deps: SentencePlanEffectsDeps) => async (context: SentencePlanContext) => {
-  const user = context.getState('user')
-  const session = context.getSession()
+  const user = context.getState('user')!
+  const session = context.getSession()!
   const sessionDetails = session.sessionDetails
 
   if (!user) {

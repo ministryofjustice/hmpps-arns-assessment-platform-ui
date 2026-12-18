@@ -23,7 +23,7 @@ export const loadAllAreasAssessmentInfo = (deps: SentencePlanEffectsDeps) => asy
   }
 
   const assessmentUuid = context.getData('assessmentUuid')
-  const session = context.getSession()
+  const session = context.getSession()!
   const isMpop = session.sessionDetails?.accessType === 'HMPPS_AUTH'
   const crn = session.caseDetails?.crn
 

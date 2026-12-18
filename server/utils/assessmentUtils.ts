@@ -49,8 +49,11 @@ function parseMotivation(value: string): MotivationLevel {
 
 // clamps a score to the area's upperBound:
 // guards against bad data where score exceeds the valid range.
-const clampScore = (score: number | null | undefined, upperBound: number): number | null => {
+// Areas without scoring (e.g. Finance, Health) have a null upperBound, so there's nothing to clamp against.
+const clampScore = (score: number | null | undefined, upperBound: number | null): number | null => {
   if (score === null || score === undefined) return null
+  if (upperBound === null) return score
+
   return score > upperBound ? upperBound : score
 }
 
@@ -158,7 +161,12 @@ function processAssessmentArea(
 
   // attach sub-area data to parent area of need:
   const childSubAreaMatch = subAreasOfNeed.find(childArea => childArea.parentAreaOfNeedCrimKey === crimNeedsKey)
-  if (childSubAreaMatch && criminogenicNeedsData?.[childSubAreaMatch.crimNeedsKey]) {
+  if (
+    childSubAreaMatch &&
+    criminogenicNeedsData?.[childSubAreaMatch.crimNeedsKey] &&
+    childSubAreaMatch.upperBound !== null &&
+    childSubAreaMatch.threshold !== null
+  ) {
     const subAreaCrimNeeds = criminogenicNeedsData?.[childSubAreaMatch.crimNeedsKey]
     const subAreaScore = clampScore(subAreaCrimNeeds?.score, childSubAreaMatch.upperBound)
     if (subAreaScore !== null) {

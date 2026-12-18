@@ -20,8 +20,8 @@ const livingWithQuestions = [
  */
 export const clearInapplicableLivingWithAnswers =
   (_deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
     const current = context.getAnswer(Question.current_accommodation)
     const temporaryType = context.getAnswer(Question.type_of_temporary_accommodation)

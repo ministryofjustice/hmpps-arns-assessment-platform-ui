@@ -13,7 +13,7 @@ export const resolveCriminogenicNeedsData = async (
   context: SentencePlanContext,
   crn: string | undefined,
 ): Promise<CriminogenicNeedsData | null> => {
-  const isMpop = context.getSession().sessionDetails?.accessType === 'HMPPS_AUTH'
+  const isMpop = context.getSession()?.sessionDetails?.accessType === 'HMPPS_AUTH'
 
   if (isMpop) {
     const token = context.getState('user')?.token
@@ -30,7 +30,7 @@ export const resolveCriminogenicNeedsData = async (
 
   // Only ever the handover-scoped CRN, never a route param, so a practitioner can only pull the
   // case OASys authorised.
-  const handoverCrn = context.getSession().handoverContext?.subject?.crn
+  const handoverCrn = context.getSession()?.handoverContext?.subject?.crn
   if (!handoverCrn) {
     // Null rather than throw: a CRN-less OASys handover is expected, and callers treat null as "no data".
     return null

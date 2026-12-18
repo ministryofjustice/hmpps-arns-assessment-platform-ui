@@ -2,12 +2,14 @@ import express, { Express } from 'express'
 import { NotFound } from 'http-errors'
 
 import { randomUUID } from 'crypto'
-import type { AuditService } from '@ministryofjustice/hmpps-audit-client'
+import { AuditService } from '@ministryofjustice/hmpps-audit-client'
+import type { AuditClient } from '@ministryofjustice/hmpps-audit-client'
 import routes from '../index'
 import nunjucksSetup from '../../utils/nunjucksSetup'
 import errorHandler from '../error/errorHandler'
 import type { Services } from '../../services'
 import AssessmentService from '../../services/assessmentService'
+import type AssessmentPlatformApiClient from '../../data/assessmentPlatformApiClient'
 import { HmppsUser } from '../../interfaces/hmppsUser'
 import setUpWebSession from '../../middleware/setUpWebSession'
 
@@ -68,8 +70,10 @@ function appSetup(services: Services, production: boolean, userSupplier: () => H
 export function appWithAllRoutes({
   production = false,
   services = {
-    auditService: { logAuditEvent: jest.fn(), logPageView: jest.fn() } as unknown as jest.Mocked<AuditService>,
-    assessmentService: new AssessmentService(null) as jest.Mocked<AssessmentService>,
+    auditService: new AuditService(null as unknown as AuditClient) as jest.Mocked<AuditService>,
+    assessmentService: new AssessmentService(
+      null as unknown as AssessmentPlatformApiClient,
+    ) as jest.Mocked<AssessmentService>,
   },
   userSupplier = () => user,
 }: {

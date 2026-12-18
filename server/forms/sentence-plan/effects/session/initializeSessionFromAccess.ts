@@ -16,7 +16,7 @@ import { IdentifierType } from '../../../../interfaces/aap-api/identifier'
  * For CRN access: uses CRN as external identifier
  */
 export const initializeSessionFromAccess = () => (context: SentencePlanContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
 
   // Check we have the required access data from the access form
   if (!session.accessDetails) {

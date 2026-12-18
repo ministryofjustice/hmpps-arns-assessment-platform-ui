@@ -29,15 +29,15 @@ const getConfig = (): FeatureFlagConfig => {
 export default class FeatureFlagService {
   private readonly clientConfig: ClientOptions | undefined
 
-  private client: FliptClient
+  private client: FliptClient | undefined
 
-  private clientPromise: Promise<FliptClient> | undefined
+  private clientPromise: Promise<FliptClient | undefined> | undefined
 
   constructor() {
     this.clientConfig = getConfig()
   }
 
-  private async initClient(): Promise<FliptClient> | undefined {
+  private async initClient(): Promise<FliptClient | undefined> {
     if (!this.clientConfig) {
       logger.error('Unable to initiate FliptClient: config is missing')
       return undefined

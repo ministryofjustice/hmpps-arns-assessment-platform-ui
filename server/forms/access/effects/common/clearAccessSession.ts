@@ -11,7 +11,7 @@ import { AccessContext, AccessSession } from '../types'
  * too, so every access starts SAN afresh.
  */
 export const clearAccessSession = () => (context: AccessContext) => {
-  const session: AccessSession & { san?: unknown } = context.getSession()
+  const session: AccessSession & { san?: unknown } = context.getSession()!
 
   delete session.handoverContext
   delete session.caseDetails

@@ -4,7 +4,7 @@ import { POST_AGREEMENT_PROCESS_STATUSES, SentencePlanContext, SentencePlanEffec
 import { hasNoOtherOpenGoals } from './openGoals'
 import { goalsAddedEvent, goalsCompletedEvent } from './goalsDomainEvents'
 
-type GoalsEventFactory = (params: { planUuid: string; crn: string }) => DomainEvent
+type GoalsEventFactory = (params: { planUuid: string | undefined; crn: string }) => DomainEvent
 
 /**
  * Publishes a goals domain event when a goal status change crosses the open/closed boundary.
@@ -28,14 +28,14 @@ const publishOnOpenGoalBoundary = async (
     return
   }
 
-  const assessmentUuid = context.getData('assessmentUuid')
-  const crn = context.getSession().caseDetails?.crn
+  const assessmentUuid = context.getData('assessmentUuid')!
+  const crn = context.getSession()?.caseDetails?.crn
   if (!crn) {
     logger.error({ assessmentUuid, changedGoalUuid }, 'Cannot publish goals domain event: missing crn')
     return
   }
 
-  const planIdentifier = context.getSession().sessionDetails?.planIdentifier
+  const planIdentifier = context.getSession()?.sessionDetails?.planIdentifier
   const planUuid = planIdentifier?.type === 'UUID' ? planIdentifier.uuid : undefined
 
   await deps.domainEventsService.publish(buildEvent({ planUuid, crn }), { assessmentUuid })
