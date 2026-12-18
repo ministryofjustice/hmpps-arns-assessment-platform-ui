@@ -47,8 +47,8 @@ test.describe('Questions', () => {
     const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Which drugs has')
 
     await expect(drugUsePage.mainForm).toMatchAriaSnapshot(`
-      - group "Which drugs has Test misused?":
-        - text: Which drugs has Test misused? Select all that apply.
+      - group "Which drugs has Test used?":
+        - text: Which drugs has Test used? Select all that apply.
         - checkbox "Amphetamines (including speed, methamphetamine)"
         - text: Amphetamines (including speed, methamphetamine)
         - checkbox "Benzodiazepines (including diazepam, temazepam)"
