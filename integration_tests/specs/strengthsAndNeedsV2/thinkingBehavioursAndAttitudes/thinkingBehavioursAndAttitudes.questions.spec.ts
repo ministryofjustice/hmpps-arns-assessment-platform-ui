@@ -7,23 +7,36 @@ import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/t
 import { test, TargetService } from '../../../support/fixtures'
 import { buildPageTitle, sanPageTitles } from '../sanUtils'
 
-test.describe('Questions', () => {
-  test('shows thinking behaviours', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
-    const { handoverLink, sanAssessmentId } = await createSession({
-      targetService: TargetService.STRENGTHS_AND_NEEDS,
-    })
-    await strengthsAndNeedsBuilder.fresh().save()
+const fullyAnsweredCommunity = [
+  { question: Question.thinking_behaviours_attitudes_supervision, value: Option.yes_supervision },
+  { question: Question.thinking_behaviours_attitudes_consequences, value: CommonOption.yes },
+  { question: Question.thinking_behaviours_attitudes_peer_pressure, value: CommonOption.yes },
+  { question: Question.thinking_behaviours_attitudes_peoples_views, value: CommonOption.yes },
+  { question: Question.thinking_behaviours_attitudes_problem_solving, value: CommonOption.yes },
+  { question: Question.thinking_behaviours_attitudes_stable_behaviour, value: CommonOption.yes },
+  { question: Question.thinking_behaviours_attitudes_temper_management, value: CommonOption.yes },
+  { question: Question.thinking_behaviours_attitudes_criminal_behaviour, value: CommonOption.no },
+  { question: Question.thinking_behaviours_attitudes_hostile_orientation, value: CommonOption.no },
+  { question: Question.thinking_behaviours_attitudes_impulsive_behaviour, value: CommonOption.no },
+  {
+    question: Question.thinking_behaviours_attitudes_offending_activities,
+    value: Option.no_offending_activities,
+  },
+  { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
+  { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
+  { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
+]
 
-    await ThinkingBehavioursAndAttitudesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
+const changesAnswer = { question: Question.thinking_behaviours_attitudes_changes, value: CommonOption.not_present }
 
-    const thinkingBehavioursAndAttitudesPage = await ThinkingBehavioursAndAttitudesPage.verifyOnPage(
-      page,
-      'consequences of their actions?',
-    )
+const riskOfSexualHarmSteps = [
+  Step.thinking_behaviours_attitudes.code,
+  Step.thinking_behaviours_attitudes_changes.code,
+  Step.thinking_behaviours_attitudes_risk_of_sexual_harm.code,
+]
 
-    await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.thinking))
-
-    await expect(thinkingBehavioursAndAttitudesPage.mainForm).toMatchAriaSnapshot(`
+const questionsSnapshot = ({ custody = false } = {}) => `
+      - /children: deep-equal
       - group "Is Test aware of the consequences of their actions?":
         - text: Is Test aware of the consequences of their actions? This includes towards themselves and to others.
         - radio "Yes, is aware of the consequences of their actions"
@@ -55,7 +68,14 @@ test.describe('Questions', () => {
         - radio "Yes, sometimes"
         - text: Yes, sometimes Has been influenced by others in relation to offending but recognises the influence and is trying to reduce it.
         - radio "Yes, regularly"
-        - text: Yes, regularly Is regularly influenced by others in relation to offending and remains vulnerable to peer pressure, manipulation or criminal associates.
+        - text: Yes, regularly Is regularly influenced by others in relation to offending and remains vulnerable to peer pressure, manipulation or criminal associates.${
+          custody
+            ? `
+      - text: Who are Test's important contacts in custody? (optional) Includes positive and negative relationships. Give names and describe relationships, risks or protective factors
+      - textbox "Who are Test's important contacts in custody? (optional)"
+      - text: You can enter up to 2000 characters You have 2,000 characters remaining`
+            : ''
+        }
       - group "Is Test able to solve problems in a positive way?":
         - text: Is Test able to solve problems in a positive way?
         - radio "Yes, is able to solve problems and identify appropriate solutions"
@@ -129,7 +149,52 @@ test.describe('Questions', () => {
         - radio "Supports or excuses criminal behaviour or their pattern of behaviour and other evidence indicates this is an issue"
         - text: Supports or excuses criminal behaviour or their pattern of behaviour and other evidence indicates this is an issue
       - button "Save and continue"
-    `)
+`
+
+test.describe('Questions', () => {
+  test('shows thinking behaviours - community', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+    await strengthsAndNeedsBuilder.fresh().save()
+
+    await ThinkingBehavioursAndAttitudesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
+
+    const thinkingBehavioursAndAttitudesPage = await ThinkingBehavioursAndAttitudesPage.verifyOnPage(
+      page,
+      'consequences of their actions?',
+    )
+
+    await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.thinking))
+    await expect(thinkingBehavioursAndAttitudesPage.mainForm).toMatchAriaSnapshot(questionsSnapshot())
+  })
+
+  test('shows thinking behaviours - custody', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    assessmentBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+    await strengthsAndNeedsBuilder.extend(sanAssessmentId).save()
+
+    await assessmentBuilder
+      .extend(sanAssessmentId)
+      .withProperty('SAN_ASSESSMENT_TYPE', 'CUSTODY')
+      .save()
+
+    await ThinkingBehavioursAndAttitudesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
+
+    const thinkingBehavioursAndAttitudesPage = await ThinkingBehavioursAndAttitudesPage.verifyOnPage(
+      page,
+      'consequences of their actions?',
+    )
+
+    await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.thinking))
+    await expect(thinkingBehavioursAndAttitudesPage.mainForm).toMatchAriaSnapshot(questionsSnapshot({ custody: true }))
   })
 
   test('shows changes question', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
@@ -138,25 +203,7 @@ test.describe('Questions', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers([
-        { question: Question.thinking_behaviours_attitudes_supervision, value: Option.yes_supervision },
-        { question: Question.thinking_behaviours_attitudes_consequences, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_peoples_views, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_problem_solving, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_stable_behaviour, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_temper_management, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_criminal_behaviour, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_hostile_orientation, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_impulsive_behaviour, value: CommonOption.no },
-        {
-          question: Question.thinking_behaviours_attitudes_offending_activities,
-          value: Option.no_offending_activities,
-        },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
-        { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
-        { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
-      ])
+      .withAnswers(fullyAnsweredCommunity)
       .withUserSubmittedSteps([
         Step.thinking_behaviours_attitudes.code,
         Step.thinking_behaviours_attitudes_risk_of_sexual_harm.code,
@@ -208,31 +255,8 @@ test.describe('Questions', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers([
-        { question: Question.thinking_behaviours_attitudes_changes, value: CommonOption.not_present },
-        { question: Question.thinking_behaviours_attitudes_supervision, value: Option.yes_supervision },
-        { question: Question.thinking_behaviours_attitudes_consequences, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_peoples_views, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_problem_solving, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_stable_behaviour, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_temper_management, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_criminal_behaviour, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_hostile_orientation, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_impulsive_behaviour, value: CommonOption.no },
-        {
-          question: Question.thinking_behaviours_attitudes_offending_activities,
-          value: Option.no_offending_activities,
-        },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
-        { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
-        { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
-      ])
-      .withUserSubmittedSteps([
-        Step.thinking_behaviours_attitudes.code,
-        Step.thinking_behaviours_attitudes_changes.code,
-        Step.thinking_behaviours_attitudes_risk_of_sexual_harm.code,
-      ])
+      .withAnswers([changesAnswer, ...fullyAnsweredCommunity])
+      .withUserSubmittedSteps(riskOfSexualHarmSteps)
       .save()
 
     await ThinkingBehavioursAndAttitudesPage.navigateTo(
@@ -272,31 +296,8 @@ test.describe('Questions', () => {
 
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers([
-        { question: Question.thinking_behaviours_attitudes_changes, value: CommonOption.not_present },
-        { question: Question.thinking_behaviours_attitudes_supervision, value: Option.yes_supervision },
-        { question: Question.thinking_behaviours_attitudes_consequences, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_peoples_views, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_problem_solving, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_stable_behaviour, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_temper_management, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_criminal_behaviour, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_hostile_orientation, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_impulsive_behaviour, value: CommonOption.no },
-        {
-          question: Question.thinking_behaviours_attitudes_offending_activities,
-          value: Option.no_offending_activities,
-        },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
-        { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
-        { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
-      ])
-      .withUserSubmittedSteps([
-        Step.thinking_behaviours_attitudes.code,
-        Step.thinking_behaviours_attitudes_changes.code,
-        Step.thinking_behaviours_attitudes_risk_of_sexual_harm.code,
-      ])
+      .withAnswers([changesAnswer, ...fullyAnsweredCommunity])
+      .withUserSubmittedSteps(riskOfSexualHarmSteps)
       .save()
 
     await ThinkingBehavioursAndAttitudesPage.navigateTo(
@@ -338,31 +339,14 @@ test.describe('Questions', () => {
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
       .withAnswers([
-        { question: Question.thinking_behaviours_attitudes_changes, value: CommonOption.not_present },
-        { question: Question.thinking_behaviours_attitudes_supervision, value: Option.yes_supervision },
-        { question: Question.thinking_behaviours_attitudes_consequences, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_peoples_views, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_problem_solving, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_stable_behaviour, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_temper_management, value: CommonOption.yes },
-        { question: Question.thinking_behaviours_attitudes_criminal_behaviour, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_hostile_orientation, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_impulsive_behaviour, value: CommonOption.no },
+        changesAnswer,
+        ...fullyAnsweredCommunity,
         {
-          question: Question.thinking_behaviours_attitudes_offending_activities,
-          value: Option.no_offending_activities,
+          question: Question.thinking_behaviours_attitudes_risk_sexual_harm,
+          value: CommonOption.yes,
         },
-        { question: Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details, value: '' },
-        { question: Question.thinking_behaviours_attitudes_violence_controlling_behaviour, value: Option.no_violence },
-        { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: CommonOption.no },
-        { question: Question.thinking_behaviours_attitudes_risk_sexual_harm, value: CommonOption.yes },
       ])
-      .withUserSubmittedSteps([
-        Step.thinking_behaviours_attitudes.code,
-        Step.thinking_behaviours_attitudes_changes.code,
-        Step.thinking_behaviours_attitudes_risk_of_sexual_harm.code,
-      ])
+      .withUserSubmittedSteps(riskOfSexualHarmSteps)
       .save()
 
     await ThinkingBehavioursAndAttitudesPage.navigateTo(

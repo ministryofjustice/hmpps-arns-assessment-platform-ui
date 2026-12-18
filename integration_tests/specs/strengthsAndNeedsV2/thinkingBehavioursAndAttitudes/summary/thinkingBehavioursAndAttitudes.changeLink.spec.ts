@@ -10,6 +10,7 @@ import {
   practitionerAnalysisTab,
   Scenario,
   summaryTab,
+  withScenarioAdditions,
 } from '../../changeLinkUtils'
 import { test } from '../../fixtures'
 
@@ -26,7 +27,7 @@ import { test } from '../../fixtures'
 const summaryPage = 'thinking-behaviours-attitudes-summary'
 const analysisPage = 'thinking-behaviours-attitudes-analysis'
 
-const fullyAnswered: Scenario = {
+const fullyAnsweredCommunity: Scenario = {
   answers: [
     { question: Question.thinking_behaviours_attitudes_consequences, value: Option.sometimes },
     { question: Question.thinking_behaviours_attitudes_stable_behaviour, value: CommonOption.no },
@@ -123,6 +124,22 @@ const fullyAnswered: Scenario = {
   ],
 }
 
+const fullyAnsweredCustody = withScenarioAdditions(fullyAnsweredCommunity, [
+  {
+    answer: {
+      question: Question.custody_thinking_behaviours_attitudes_known_associates,
+      value: 'Known associates details',
+    },
+    changeLink: {
+      afterQuestion: Question.thinking_behaviours_attitudes_peer_pressure,
+      link: changeLink(
+        Step.thinking_behaviours_attitudes.path,
+        Question.custody_thinking_behaviours_attitudes_known_associates,
+      ),
+    },
+  },
+])
+
 const practitionerAnalysisChangeLinks = [
   changeLink(
     Step.thinking_behaviours_attitudes_summary.path,
@@ -140,14 +157,36 @@ const practitionerAnalysisChangeLinks = [
 
 test.describe('Thinking, behaviours and attitudes change links', () => {
   test.describe('Questions', () => {
-    test.describe('fully answered', () => {
+    test.describe('fully answered - community', () => {
       test('each change link lands on its question', async ({ page, openSection }) => {
-        const section = await openSection(thinking, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
+        const section = await openSection(
+          thinking,
+          fullyAnsweredCommunity.answers,
+          fullyAnsweredCommunity.userSubmittedSteps,
+        )
 
         await expectEachChangeLinkToLandOnItsQuestion(
           page,
           `${section}/${summaryPage}`,
-          fullyAnswered.summaryChangeLinks,
+          fullyAnsweredCommunity.summaryChangeLinks,
+          summaryTab,
+        )
+      })
+    })
+    test.describe('fully answered - custody', () => {
+      test('each change link lands on its question', async ({ page, openSection }) => {
+        const section = await openSection(
+          thinking,
+          fullyAnsweredCustody.answers,
+          fullyAnsweredCustody.userSubmittedSteps,
+          null,
+          'CUSTODY',
+        )
+
+        await expectEachChangeLinkToLandOnItsQuestion(
+          page,
+          `${section}/${summaryPage}`,
+          fullyAnsweredCustody.summaryChangeLinks,
           summaryTab,
         )
       })
@@ -156,7 +195,11 @@ test.describe('Thinking, behaviours and attitudes change links', () => {
 
   test.describe('Practitioner analysis', () => {
     test('each change link lands on its question', async ({ page, openSection }) => {
-      const section = await openSection(thinking, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
+      const section = await openSection(
+        thinking,
+        fullyAnsweredCommunity.answers,
+        fullyAnsweredCommunity.userSubmittedSteps,
+      )
 
       await expectEachChangeLinkToLandOnItsQuestion(
         page,
@@ -169,11 +212,53 @@ test.describe('Thinking, behaviours and attitudes change links', () => {
 
   test.describe('Summary', () => {
     test.describe('fully answered', () => {
-      test('the summary and analysis pages list every change link', async ({ page, openSection }) => {
-        const section = await openSection(thinking, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
+      test('the summary and analysis pages list every change link - community', async ({ page, openSection }) => {
+        const section = await openSection(
+          thinking,
+          fullyAnsweredCommunity.answers,
+          fullyAnsweredCommunity.userSubmittedSteps,
+        )
 
-        await expectChangeLinksListed(page, `${section}/${summaryPage}`, fullyAnswered.summaryChangeLinks, summaryTab)
-        await expectChangeLinksListed(page, `${section}/${analysisPage}`, fullyAnswered.summaryChangeLinks, summaryTab)
+        await expectChangeLinksListed(
+          page,
+          `${section}/${summaryPage}`,
+          fullyAnsweredCommunity.summaryChangeLinks,
+          summaryTab,
+        )
+        await expectChangeLinksListed(
+          page,
+          `${section}/${analysisPage}`,
+          fullyAnsweredCommunity.summaryChangeLinks,
+          summaryTab,
+        )
+        await expectChangeLinksListed(
+          page,
+          `${section}/${analysisPage}`,
+          practitionerAnalysisChangeLinks,
+          practitionerAnalysisTab,
+        )
+      })
+      test('the summary and analysis pages list every change link - custody', async ({ page, openSection }) => {
+        const section = await openSection(
+          thinking,
+          fullyAnsweredCustody.answers,
+          fullyAnsweredCustody.userSubmittedSteps,
+          null,
+          'CUSTODY',
+        )
+
+        await expectChangeLinksListed(
+          page,
+          `${section}/${summaryPage}`,
+          fullyAnsweredCustody.summaryChangeLinks,
+          summaryTab,
+        )
+        await expectChangeLinksListed(
+          page,
+          `${section}/${analysisPage}`,
+          fullyAnsweredCustody.summaryChangeLinks,
+          summaryTab,
+        )
         await expectChangeLinksListed(
           page,
           `${section}/${analysisPage}`,

@@ -19,6 +19,7 @@ const answers = [
   { question: Question.thinking_behaviours_attitudes_offending_activities, value: Option.yes_offending_activities },
   { question: Question.thinking_behaviours_attitudes_peer_pressure, value: Option.some },
   { question: Question.thinking_behaviours_attitudes_peer_pressure_some_details, value: 'Some details' },
+  { question: Question.custody_thinking_behaviours_attitudes_known_associates, value: 'Known associates details' },
   { question: Question.thinking_behaviours_attitudes_problem_solving, value: Option.limited_problem_solving },
   { question: Question.thinking_behaviours_attitudes_peoples_views, value: Option.sometimes },
   { question: Question.thinking_behaviours_attitudes_manipulative_predatory_behaviour, value: Option.some },

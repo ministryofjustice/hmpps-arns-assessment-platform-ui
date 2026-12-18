@@ -77,6 +77,8 @@ export const isEditMode = and(
   not(isHistoricVersion),
 )
 
+export const isSanAssessmentCustody = Data('sanAssessmentType').match(Condition.Equals('CUSTODY'))
+
 /**
  * Redirects read-only users away from editable steps to the analysis step.
  *
