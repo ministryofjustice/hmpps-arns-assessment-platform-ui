@@ -70,9 +70,11 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
     EmploymentV2Question.employment_changes_made_changes_details,
 
   // Drug Use
-  [DrugUseV1Question.how_often_used_value]: DrugUseV2Question.how_often_used_value,
-  [DrugUseV1Question.how_often_used_details]: DrugUseV2Question.how_often_used_details,
-
+  [DrugUseV1Question.drugs_is_receiving_treatment]: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use,
+  [DrugUseV1Question.drugs_is_receiving_treatment_yes_details]:
+    DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+  [DrugUseV1Question.how_often_used_value]: DrugUseV2Question.how_often_used_last_six_months_value,
+  [DrugUseV1Question.how_often_used_details]: DrugUseV2Question.how_often_used_last_six_months_details,
   // Finance
   [FinanceV1Question.finance_income]: FinanceV2Question.community_finance_income,
   [FinanceV1Question.finance_income_no_money_details]: FinanceV2Question.community_finance_income_no_money_details,
@@ -187,8 +189,6 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [DrugUseV1Question.how_often_used_last_six_months]: undefined,
   [DrugUseV1Question.how_often_used_other]: undefined,
   [DrugUseV1Question.not_used_in_last_six_months_details]: undefined,
-  [DrugUseV1Question.drugs_is_receiving_treatment]: undefined,
-  [DrugUseV1Question.drugs_is_receiving_treatment_yes_details]: undefined,
   [DrugUseV1Question.drugs_is_receiving_treatment_no_details]: undefined,
   [DrugUseV1Question.drugs_reasons_for_use]: undefined,
   [DrugUseV1Question.drugs_reasons_for_use_details]: undefined,
@@ -196,6 +196,7 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [DrugUseV1Question.drugs_affected_their_life_details]: undefined,
   [DrugUseV1Question.drugs_what_could_help_not_use_drugs_in_future]: undefined,
   [DrugUseV1Question.drugs_practitioner_analysis_motivated_to_stop]: undefined,
+  [DrugUseV1Question.drugs_anything_helped_stop_or_reduce_use]: undefined,
 
   // Finance
   [FinanceV1Question.family_or_friends_details]: undefined,
