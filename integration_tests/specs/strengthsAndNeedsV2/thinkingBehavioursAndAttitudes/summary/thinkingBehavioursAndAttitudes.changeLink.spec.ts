@@ -9,7 +9,8 @@ import {
   expectEachChangeLinkToLandOnItsQuestion,
   practitionerAnalysisTab,
   Scenario,
-  summaryTab, withScenarioAdditions,
+  summaryTab,
+  withScenarioAdditions,
 } from '../../changeLinkUtils'
 import { test } from '../../fixtures'
 
