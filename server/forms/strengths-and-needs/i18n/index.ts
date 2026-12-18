@@ -3,9 +3,11 @@ import {
   Answer,
   ChainableExpr,
   Condition,
-  or, PredicateExpr,
+  or,
+  PredicateExpr,
   Request,
-  ResolvableExpression, when,
+  ResolvableExpression,
+  when,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { ResolvableString } from '@ministryofjustice/hmpps-forge/core/components'
 import { GovUKBody } from '@ministryofjustice/hmpps-forge/govuk-components'
@@ -83,7 +85,6 @@ export const getDisplayTextForItem = (
     ),
     ...(options.size && { size: options.size }),
   })
-
 
 export interface ContentTemplate {
   text: string

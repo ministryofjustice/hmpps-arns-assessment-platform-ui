@@ -8,7 +8,7 @@ import {
   stableQuestionsOf,
 } from './questionContent'
 import { SectionComplete } from '../versions/v1.0/constants/section'
-import {contentTextOf, QuestionText} from "../i18n";
+import { contentTextOf, QuestionText } from '../i18n'
 
 interface FormConfigOption {
   value?: string

@@ -22,7 +22,7 @@ import { Section } from '../../constants/section'
 import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
 import { CharacterLimit } from '../../../../constants/characterLimit'
 import { CaseData } from '../../../../constants/common'
-import {conditionalContent} from "../../../../i18n";
+import { conditionalContent } from '../../../../i18n'
 
 // Base usage applies whenever they have drunk alcohol; the recency questions
 // (frequency, units, binge drinking) only when they drank in the last 3 months.

@@ -1,9 +1,9 @@
 import { RequestHandler, Router } from 'express'
 import { NotFound } from 'http-errors'
-import { createRemoteJWKSet, JWTVerifyGetKey, jwtVerify } from 'jose'
+import { createRemoteJWKSet, jwtVerify, JWTVerifyGetKey } from 'jose'
 import config from '../config'
 import { formConfigsByVersion } from '../forms/strengths-and-needs/constants/formConfigRegistry'
-import { Questions, Question as QuestionField } from '../forms/strengths-and-needs/constants/formConfig'
+import { Question as QuestionField, Questions } from '../forms/strengths-and-needs/constants/formConfig'
 
 const hmppsAuthSigningKeys = createRemoteJWKSet(new URL(`${config.apis.hmppsAuth.url}/.well-known/jwks.json`))
 // HMPPS Auth sets `iss` from its public URL, so this matches tokens from the same auth server the users sign in to.
@@ -37,7 +37,6 @@ export default function questionsRoutes(signingKeys: JWTVerifyGetKey = hmppsAuth
     if (!formConfig) {
       return next(new NotFound(`Unknown form version ${req.params.version}`))
     }
-    formConfig.version
 
     const sections: Questions = Object.values(formConfig.fields).reduce((acc, field) => {
       if (field.section) {

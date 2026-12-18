@@ -59,7 +59,7 @@ import {
 import { isEditMode } from '../../guards'
 import { StrengthsAndNeedsTransformers } from '../../../../transformers'
 import { StrengthsAndNeedsConditions } from '../../../../conditions'
-import {conditionalContent} from "../../../../i18n";
+import { conditionalContent } from '../../../../i18n'
 
 const anyDrugUsedInLastSix = Data('drugsUsedInLastSix').match(Condition.IsRequired())
 const anyDrugUsedMoreThanSix = Data('drugsUsedMoreThanSix').match(Condition.IsRequired())
