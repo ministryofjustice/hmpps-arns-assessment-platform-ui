@@ -1,0 +1,408 @@
+/**
+ * Training launchpad styles. Ported from the ARNS research prototype (training-launchpad/dev).
+ * Everything is scoped to the launchpad body class so nothing leaks into other forms.
+ */
+
+@import 'govuk-frontend/dist/govuk/base';
+
+$launchpad-border: #d9dadb;
+$launchpad-blue: #1d70b8;
+$launchpad-dark-blue: #144e81;
+$launchpad-secondary-text: #505a5f;
+
+.training-launchpad-journey {
+  // Training sub-navigation under the header
+  .launchpad-navigation {
+    background: #f2f6fa;
+    border-bottom: 1px solid #8eb8dc;
+
+    &__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 30px;
+      @include govuk-font($size: 19);
+    }
+
+    strong {
+      padding: 17px 0 13px;
+      border-bottom: 4px solid transparent;
+    }
+
+    a {
+      padding: 17px 0 13px;
+      border-bottom: 4px solid transparent;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &[aria-current] {
+        border-bottom-color: $launchpad-blue;
+        font-weight: $govuk-font-weight-bold;
+      }
+
+      &:focus {
+        border-bottom-color: govuk-functional-colour(focus-text);
+      }
+    }
+  }
+
+  .launchpad-secondary-text {
+    color: $launchpad-secondary-text;
+  }
+
+  .launchpad-confirmation-dismiss {
+    float: right;
+    margin-left: govuk-spacing(3);
+  }
+
+  .launchpad-link--warning {
+    color: govuk-functional-colour(error);
+
+    &:hover {
+      color: #942514;
+    }
+
+    &:focus {
+      color: govuk-functional-colour(focus-text);
+    }
+  }
+
+  // Home role cards
+  .card-group {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: govuk-spacing(6);
+    padding: 0;
+    list-style: none;
+
+    &__item {
+      display: flex;
+      margin-bottom: govuk-spacing(5);
+      list-style: none;
+
+      @include govuk-media-query($until: desktop) {
+        width: 100%;
+      }
+    }
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    padding: 25px;
+    border: 1px solid $launchpad-border;
+    background: govuk-colour('white');
+
+    &__heading {
+      margin-bottom: govuk-spacing(2);
+    }
+
+    &__description {
+      margin-bottom: 0;
+    }
+
+    &--clickable {
+      border-bottom-width: 5px;
+
+      &:hover {
+        border-color: #b1b4b6;
+
+        .card__link {
+          color: #003078;
+        }
+      }
+
+      .card__link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+
+      &:has(.card__link:focus) {
+        outline: $govuk-focus-width solid govuk-functional-colour(focus);
+      }
+    }
+  }
+
+  // Learner scenarios table
+  .learner-scenario-table {
+    &__heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: govuk-spacing(2) govuk-spacing(3);
+    }
+
+    &__action {
+      width: 27em;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    &__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+
+      form {
+        margin: 0;
+      }
+    }
+
+    &__reset {
+      display: inline-block;
+      margin-bottom: govuk-spacing(3);
+      @include govuk-font($size: 19);
+    }
+
+    .govuk-table__body + .govuk-table__body {
+      border-top: 2px solid $launchpad-border;
+    }
+  }
+
+  // Trainer workspace: scenario list beside the selected scenario
+  .launchpad-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 24%) minmax(0, 1fr);
+    margin-bottom: govuk-spacing(6);
+    border: 1px solid $launchpad-border;
+
+    &__sidebar {
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    &__body {
+      min-width: 0;
+      padding: 30px;
+    }
+  }
+
+  .launchpad-options {
+    margin-bottom: 0;
+
+    li {
+      margin-bottom: govuk-spacing(2);
+    }
+  }
+
+  .launchpad-option {
+    display: block;
+    padding: govuk-spacing(2) govuk-spacing(3);
+    border: 2px solid govuk-colour('white');
+    background: govuk-colour('white');
+    color: govuk-functional-colour(text);
+    text-decoration: none;
+    @include govuk-font($size: 19);
+
+    strong {
+      display: block;
+    }
+
+    span {
+      display: block;
+      margin-top: govuk-spacing(1);
+      color: $launchpad-secondary-text;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    &:hover {
+      border-color: #b1b4b6;
+    }
+
+    &--selected,
+    &[aria-current] {
+      border-color: govuk-colour('black');
+    }
+
+    &:focus {
+      outline: $govuk-focus-width solid transparent;
+      border-color: govuk-colour('black');
+      background: govuk-functional-colour(focus);
+      box-shadow: 0 -2px govuk-functional-colour(focus), 0 4px govuk-functional-colour(focus-text);
+    }
+  }
+
+  .launchpad-actions {
+    margin-top: govuk-spacing(4);
+  }
+
+  .launchpad-button--blue {
+    background-color: $launchpad-blue;
+    box-shadow: 0 2px 0 $launchpad-dark-blue;
+
+    &:hover {
+      background-color: $launchpad-dark-blue;
+    }
+
+    &:focus:not(:active):not(:hover) {
+      background-color: govuk-functional-colour(focus);
+    }
+  }
+
+  .launchpad-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: govuk-spacing(1);
+  }
+
+  // Criminogenic need score badges
+  .launchpad-score {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0 4px;
+    border: 2px solid currentcolor;
+    font-weight: $govuk-font-weight-bold;
+    font-size: 19px;
+    box-sizing: border-box;
+
+    &--high {
+      background: #f9dedb;
+      color: #b10e1e;
+    }
+
+    &--low {
+      background: #e1efdf;
+      color: #166a38;
+    }
+
+    &--unknown {
+      background: #f3f3f3;
+      border-color: $launchpad-border;
+      color: #b1b4b6;
+    }
+  }
+
+  .launchpad-need-panel .govuk-details__text {
+    padding-top: govuk-spacing(1);
+    padding-bottom: govuk-spacing(1);
+  }
+
+  // Trainer sessions
+  .launchpad-session {
+    margin-bottom: 18px;
+    border: 1px solid $launchpad-border;
+
+    &__header {
+      display: grid;
+      gap: govuk-spacing(1);
+      padding: 16px 20px;
+      cursor: pointer;
+      list-style: none;
+      @include govuk-font($size: 19);
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      strong {
+        color: $launchpad-blue;
+        font-size: 19px;
+        text-decoration: underline;
+      }
+
+      &:focus {
+        outline: $govuk-focus-width solid govuk-functional-colour(focus);
+      }
+    }
+
+    &[open] > .launchpad-session__header strong {
+      text-decoration: none;
+    }
+
+    &__body {
+      padding: 20px;
+      border-top: 1px solid $launchpad-border;
+    }
+
+    &__controls {
+      .govuk-select {
+        width: 260px;
+        max-width: 100%;
+      }
+    }
+  }
+
+  .launchpad-confirm-actions {
+    margin-bottom: 200px;
+  }
+
+  .launchpad-customise-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: govuk-spacing(3);
+  }
+
+  .launchpad-settings {
+    margin-top: govuk-spacing(4);
+  }
+
+  .launchpad-settings__section + .launchpad-settings__section {
+    margin-top: govuk-spacing(6);
+  }
+
+  .launchpad-need-settings {
+    margin-bottom: govuk-spacing(4);
+    padding-bottom: govuk-spacing(2);
+    border-bottom: 1px solid $launchpad-border;
+  }
+
+  // With :has, the settings sidebar works as tabs: only the targeted section shows, the Person section by default
+  @supports selector(:has(*)) {
+    .launchpad-settings__section + .launchpad-settings__section {
+      margin-top: 0;
+    }
+
+    .launchpad-settings:not(:has(.launchpad-settings__section:target)) .launchpad-settings__section:not(:first-child),
+    .launchpad-settings:has(.launchpad-settings__section:target) .launchpad-settings__section:not(:target) {
+      display: none;
+    }
+
+    // Sections holding an error stay visible so the error summary links still work
+    .launchpad-settings .launchpad-settings__section:has(.govuk-form-group--error) {
+      display: block;
+    }
+
+    .launchpad-settings:not(:has(.launchpad-settings__section:target)) .launchpad-option[href='#launchpad-settings-subject'],
+    .launchpad-settings:has(#launchpad-settings-subject:target) .launchpad-option[href='#launchpad-settings-subject'],
+    .launchpad-settings:has(#launchpad-settings-needs:target) .launchpad-option[href='#launchpad-settings-needs'],
+    .launchpad-settings:has(#launchpad-settings-flags:target) .launchpad-option[href='#launchpad-settings-flags'],
+    .launchpad-settings:has(#launchpad-settings-practitioner:target)
+      .launchpad-option[href='#launchpad-settings-practitioner'] {
+      border-color: govuk-colour('black');
+    }
+  }
+
+  @media (max-width: 760px) {
+    .launchpad-workspace {
+      grid-template-columns: 1fr;
+    }
+
+    .launchpad-workspace__body {
+      padding: 20px;
+    }
+
+    .learner-scenario-table__action {
+      width: auto;
+      text-align: left;
+    }
+
+    .learner-scenario-table__buttons {
+      justify-content: flex-start;
+    }
+
+    .learner-scenario-table .govuk-table__row:first-child {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}

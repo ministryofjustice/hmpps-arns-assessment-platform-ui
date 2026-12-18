@@ -1,0 +1,50 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+
+{% block launchpadContent %}
+  {% set target = data.confirmTarget %}
+  {% if confirmKind == "all-sessions" %}
+    {% set heading = "Are you sure you want to reset all sessions?" %}
+    {% set body = "This will delete all " ~ target.count ~ " sessions and any saved progress in them. Your saved scenarios will not change." if target.count != 1 else "This will delete your session and any saved progress in it. Your saved scenarios will not change." %}
+    {% set buttonText = "Yes, reset all sessions" %}
+    {% set cancelHref = "/training-launchpad/trainer/your-sessions" %}
+  {% elif confirmKind == "session" %}
+    {% set heading = "Are you sure you want to delete the '" ~ target.name ~ "' session?" %}
+    {% set body = "This will delete the session and any saved progress in it." %}
+    {% set buttonText = "Yes, delete this session" %}
+    {% set cancelHref = "/training-launchpad/trainer/your-sessions?session=" ~ target.id %}
+  {% else %}
+    {% set heading = "Are you sure you want to delete the '" ~ target.name ~ "' scenario?" %}
+    {% set body = "This will delete the saved scenario. Sessions you already generated from it will not change." %}
+    {% set buttonText = "Yes, delete this scenario" %}
+    {% set cancelHref = "/training-launchpad/trainer/select-a-scenario?scenario=" ~ target.id %}
+  {% endif %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">Trainers</span>
+      <h1 class="govuk-heading-l">{{ heading }}</h1>
+      <p class="govuk-body">{{ body }}</p>
+
+      <form method="post" novalidate class="launchpad-confirm-actions">
+        <input type="hidden" name="_csrf" value="{{ data.csrfToken }}">
+        {% if confirmKind == "session" %}
+          <input type="hidden" name="trainingSessionId" value="{{ target.id }}">
+        {% elif confirmKind == "scenario" %}
+          <input type="hidden" name="scenarioId" value="{{ target.id }}">
+        {% endif %}
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: buttonText,
+            name: "action",
+            value: "confirm",
+            classes: "govuk-button--warning",
+            preventDoubleClick: true,
+            attributes: { "data-ai-id": "training-launchpad-trainer-confirm-" ~ confirmKind }
+          }) }}
+          <a class="govuk-link govuk-link--no-visited-state" href="{{ cancelHref }}" data-ai-id="training-launchpad-trainer-confirm-cancel">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

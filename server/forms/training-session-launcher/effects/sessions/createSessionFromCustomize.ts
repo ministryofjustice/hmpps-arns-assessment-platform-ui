@@ -5,6 +5,7 @@ import { scenarioFieldKeys, scenarioFieldSchema, ScenarioValues } from '../../sc
 import { TrainingSessionLauncherContext, TrainingLauncherPreferences, Session } from '../../types'
 import { TrainingSessionLauncherEffectsDeps, TrainingLauncherNotification } from '../types'
 import { createInCoordinatorAndUpdatePreferences } from './coordinatorHelpers'
+import { reserveUniqueIdentifiers } from './reserveUniqueIdentifiers'
 import { readMockedNeedsAnswer } from '../customise/readMockedNeedsAnswer'
 
 /**
@@ -20,22 +21,24 @@ const DEFAULT_PREFERENCES: TrainingLauncherPreferences = {
  *
  * For fields marked as randomized, generates a fresh random value using the
  * schema's randomizer. For other fields, uses the submitted form value.
+ * Also reports whether the CRN and PK ended up randomised, so only those get reserved.
  */
 function collectSessionData(context: TrainingSessionLauncherContext): {
   scenarioName: string
   values: ScenarioValues
   flags: TrainingScenarioFlag[]
+  randomisedCrn: boolean
+  randomisedOasysAssessmentPk: boolean
 } {
   // The Customise step requires a scenario name before this effect runs
   const scenarioName = context.getAnswer('scenarioName')
   const flags = context.getAnswer('flags') ?? []
 
   const values: Partial<ScenarioValues> = {}
+  const isRandomised = (fieldKey: string) => context.getPostData(`${fieldKey}_randomize`) === 'true'
 
   for (const fieldKey of scenarioFieldKeys) {
-    const shouldRandomize = context.getPostData(`${fieldKey}_randomize`) === 'true'
-
-    if (shouldRandomize) {
+    if (isRandomised(fieldKey)) {
       ;(values as Record<string, unknown>)[fieldKey] = scenarioFieldSchema[fieldKey].randomize()
     } else {
       const value = context.getAnswer(fieldKey)
@@ -47,8 +50,9 @@ function collectSessionData(context: TrainingSessionLauncherContext): {
   }
 
   const stubbedCrn = context.getAnswer('stubbedCrn')
+  const usesStubbedCrn = typeof stubbedCrn === 'string' && stubbedCrn !== ''
 
-  if (typeof stubbedCrn === 'string' && stubbedCrn !== '') {
+  if (usesStubbedCrn) {
     values.crn = stubbedCrn
   }
 
@@ -58,6 +62,9 @@ function collectSessionData(context: TrainingSessionLauncherContext): {
     scenarioName,
     values: values as ScenarioValues,
     flags,
+    // A chosen stubbed CRN replaces any typed or randomised CRN, and is shared so never reserved
+    randomisedCrn: isRandomised('crn') && !usesStubbedCrn,
+    randomisedOasysAssessmentPk: isRandomised('oasysAssessmentPk'),
   }
 }
 
@@ -67,9 +74,11 @@ function collectSessionData(context: TrainingSessionLauncherContext): {
  * This effect:
  * 1. Collects field values - using form values for fixed fields, generating
  *    fresh random values for fields marked as randomized
- * 2. Saves the Session to preferences
- * 3. Calls coordinator API to create the OASys association
- * 4. Updates the session with response IDs
+ * 2. Reserves the randomised CRN and OASys Assessment PK, regenerating either on a collision.
+ *    Typed values and stubbed CRNs are used as given
+ * 3. Saves the Session to preferences
+ * 4. Calls coordinator API to create the OASys association
+ * 5. Updates the session with response IDs
  */
 export const createSessionFromCustomize =
   (deps: TrainingSessionLauncherEffectsDeps) => async (context: TrainingSessionLauncherContext) => {
@@ -79,7 +88,14 @@ export const createSessionFromCustomize =
       throw new Error('Cannot create session: preferencesId is missing from state')
     }
 
-    const { scenarioName, values, flags } = collectSessionData(context)
+    const { scenarioName, values, flags, randomisedCrn, randomisedOasysAssessmentPk } = collectSessionData(context)
+
+    const reserved = await reserveUniqueIdentifiers(deps.preferencesStore, {
+      crn: values.crn,
+      oasysAssessmentPk: values.oasysAssessmentPk,
+      randomisedCrn,
+      randomisedOasysAssessmentPk,
+    })
 
     const session: Session = {
       id: crypto.randomUUID(),
@@ -87,7 +103,11 @@ export const createSessionFromCustomize =
       createdAt: Date.now(),
       targetApplication: 'sentence-plan',
       flags,
-      values,
+      values: {
+        ...values,
+        crn: reserved.crn ?? values.crn,
+        oasysAssessmentPk: reserved.oasysAssessmentPk ?? values.oasysAssessmentPk,
+      },
     }
 
     // Save session to preferences

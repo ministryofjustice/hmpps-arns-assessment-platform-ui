@@ -128,6 +128,9 @@ export interface Session {
   flags: TrainingScenarioFlag[]
   values: ScenarioValues
 
+  /** The scenario a Training launchpad learner started this session from */
+  scenarioId?: string
+
   // Populated by coordinator API after session creation
   sanAssessmentId?: string
   sanAssessmentVersion?: number
@@ -171,6 +174,9 @@ export type DisplaySession = Omit<Session, 'sentencePlanVersion' | 'sanAssessmen
 export interface TrainingLauncherPreferences {
   savedScenarios: SavedScenario[]
   sessions: Session[]
+
+  /** Training launchpad learner session IDs per scenario ID, oldest first. The sessions live in `sessions` */
+  learnerScenarioSessionIds?: Record<string, string[]>
 }
 
 /**

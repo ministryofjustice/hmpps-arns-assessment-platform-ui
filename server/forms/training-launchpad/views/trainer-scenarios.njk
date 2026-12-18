@@ -1,0 +1,88 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+{%- from "training-launchpad/views/partials/scenario-details.njk" import scenarioDetails -%}
+
+{% block launchpadBackLink %}
+  {{ govukBackLink({ text: "Back home", href: "/training-launchpad/home", attributes: { "data-ai-id": "training-launchpad-back-home" } }) }}
+{% endblock %}
+
+{% macro scenarioOption(item) %}
+  <li>
+    <a class="launchpad-option{{ ' launchpad-option--selected' if item.selected }}" href="?scenario={{ item.id }}"
+      {%- if item.selected %} aria-current="true"{% endif %} data-ai-id="training-launchpad-trainer-scenario-option">
+      <strong>{{ item.name }}</strong>
+      {% if item.shortDescription %}<span>{{ item.shortDescription }}</span>{% endif %}
+    </a>
+  </li>
+{% endmacro %}
+
+{% block launchpadContent %}
+  {% set scenarios = data.trainerScenarios %}
+  {% set selected = scenarios.selected %}
+
+  <span class="govuk-caption-l">Trainers</span>
+  <h1 class="govuk-heading-l">Select or customise a scenario</h1>
+  <p class="govuk-body">Select a scenario to see its details. Generate a session to open it, or customise it to save a new scenario.</p>
+
+  <div class="launchpad-workspace" data-ai-id="training-launchpad-trainer-scenarios">
+    <nav class="launchpad-workspace__sidebar" aria-label="Scenarios">
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Scenarios</h2>
+      <ul class="govuk-list launchpad-options">
+        {% for item in scenarios.presets %}{{ scenarioOption(item) }}{% endfor %}
+      </ul>
+      {% if scenarios.saved.length %}
+        <h2 class="govuk-heading-s govuk-!-margin-top-4 govuk-!-margin-bottom-2">Your scenarios</h2>
+        <ul class="govuk-list launchpad-options" data-ai-id="training-launchpad-trainer-saved-scenarios">
+          {% for item in scenarios.saved %}{{ scenarioOption(item) }}{% endfor %}
+        </ul>
+      {% endif %}
+    </nav>
+
+    <section class="launchpad-workspace__body" aria-labelledby="launchpad-selected-scenario" data-ai-id="training-launchpad-trainer-selected-scenario">
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-2" id="launchpad-selected-scenario">{{ selected.name }}</h2>
+      {% if selected.custom %}
+        <strong class="govuk-tag govuk-tag--grey govuk-!-margin-bottom-2">Custom scenario</strong>
+      {% endif %}
+      <p class="govuk-body">{{ selected.description }}</p>
+      {% if selected.basedOnName %}
+        <p class="govuk-body-s launchpad-secondary-text">Based on {{ selected.basedOnName }}</p>
+      {% endif %}
+
+      <form method="post" novalidate>
+        <input type="hidden" name="_csrf" value="{{ data.csrfToken }}">
+        <input type="hidden" name="scenarioId" value="{{ selected.id }}">
+        <div class="govuk-button-group launchpad-actions">
+          {{ govukButton({
+            text: "Generate session",
+            name: "action",
+            value: "generate",
+            preventDoubleClick: true,
+            attributes: { "data-ai-id": "training-launchpad-trainer-generate" }
+          }) }}
+          {{ govukButton({
+            text: "Customise scenario",
+            href: "/training-launchpad/trainer/customise-scenario?scenario=" ~ selected.id,
+            classes: "govuk-button--secondary",
+            attributes: { "data-ai-id": "training-launchpad-trainer-customise" }
+          }) }}
+          {% if selected.custom %}
+            {{ govukButton({
+              text: "Delete scenario",
+              href: "/training-launchpad/trainer/delete-scenario?scenario=" ~ selected.id,
+              classes: "govuk-button--warning",
+              attributes: { "data-ai-id": "training-launchpad-trainer-delete-scenario" }
+            }) }}
+          {% endif %}
+        </div>
+      </form>
+
+      <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Scenario details</h3>
+      {{ scenarioDetails({
+        details: selected.details,
+        section: selected.section,
+        href: "?scenario=" ~ selected.id ~ "&",
+        id: "trainer-scenario"
+      }) }}
+    </section>
+  </div>
+{% endblock %}
