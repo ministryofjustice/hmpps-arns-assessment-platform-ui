@@ -66,6 +66,9 @@ export const english = {
       },
       validation: 'Select if they are influenced by others in relation to their offending',
     },
+    [Question.custody_thinking_behaviours_attitudes_known_associates]: {
+      text: 'Who are %1 important contacts in custody? (optional)',
+    },
     [Question.thinking_behaviours_attitudes_problem_solving]: {
       text: 'Is %1 able to solve problems in a positive way?',
       option: {

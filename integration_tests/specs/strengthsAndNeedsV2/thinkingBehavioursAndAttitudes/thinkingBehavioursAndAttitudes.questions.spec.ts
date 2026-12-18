@@ -8,7 +8,12 @@ import { test, TargetService } from '../../../support/fixtures'
 import { buildPageTitle, sanPageTitles } from '../sanUtils'
 
 test.describe('Questions', () => {
-  test('shows thinking behaviours', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
+  test('shows thinking behaviours for community', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    baseURL,
+  }) => {
     const { handoverLink, sanAssessmentId } = await createSession({
       targetService: TargetService.STRENGTHS_AND_NEEDS,
     })
@@ -56,6 +61,145 @@ test.describe('Questions', () => {
         - text: Yes, sometimes Has been influenced by others in relation to offending but recognises the influence and is trying to reduce it.
         - radio "Yes, regularly"
         - text: Yes, regularly Is regularly influenced by others in relation to offending and remains vulnerable to peer pressure, manipulation or criminal associates.
+      - group "Is Test able to solve problems in a positive way?":
+        - text: Is Test able to solve problems in a positive way?
+        - radio "Yes, is able to solve problems and identify appropriate solutions"
+        - text: Yes, is able to solve problems and identify appropriate solutions
+        - radio "Has limited problem solving skills"
+        - text: Has limited problem solving skills
+        - radio "No, has poor problem solving skills and is unable to identify what steps to take to solve a problem"
+        - text: No, has poor problem solving skills and is unable to identify what steps to take to solve a problem
+      - group "Does Test understand other people’s views?":
+        - text: Does Test understand other people’s views?
+        - radio "Yes, understands other people’s views and is able to distinguish between their own feelings and those of others"
+        - text: Yes, understands other people’s views and is able to distinguish between their own feelings and those of others
+        - radio "Assumes all views are the same as theirs at first but does consider other people’s views to an extent"
+        - text: Assumes all views are the same as theirs at first but does consider other people’s views to an extent
+        - radio "No, unable to understand other people’s views and distinguish between their own feelings and those of others"
+        - text: No, unable to understand other people’s views and distinguish between their own feelings and those of others
+      - group "Are there any indications that Test manipulates or exploits other people for personal gain?":
+        - text: Are there any indications that Test manipulates or exploits other people for personal gain? Consider any current or past history of using deception, abusing trust or taking advantage of other people for personal gain.
+        - radio "No indications"
+        - text: No indications No history of manipulating, exploiting or taking advantage of others for personal gain.
+        - radio "Some indications"
+        - text: Some indications History of manipulative or exploitative behaviour in certain situations or relationships.
+        - radio "Significant indications"
+        - text: Significant indications Clear and recurring pattern of manipulating, exploiting or taking advantage of others for personal gain.
+      - group "Is Test able to manage their temper?":
+        - text: Is Test able to manage their temper?
+        - radio "Yes, manages it well"
+        - text: Yes, manages it well Recognises situations that make them angry or frustrated and deals with them effectively. Remains calm and does not lose control.
+        - radio "Yes, sometimes able to manage it"
+        - text: Yes, sometimes able to manage it Occasionally loses control when angry or frustrated, or has difficulty dealing with conflict in some situations.
+        - radio "No, is not able to manage it"
+        - text: No, is not able to manage it Regularly loses control when angry or frustrated and finds it difficult to remain calm or deal with conflict effectively.
+      - group "Does Test use violence, aggressive or controlling behaviour to get their own way?":
+        - text: Does Test use violence, aggressive or controlling behaviour to get their own way?
+        - radio "Does not use violence, aggressive or controlling behaviour to get their own way"
+        - text: Does not use violence, aggressive or controlling behaviour to get their own way
+        - radio "Some evidence of using violence, aggressive or controlling behaviour to get their own way"
+        - text: Some evidence of using violence, aggressive or controlling behaviour to get their own way
+        - radio "Patterns of using violence, aggressive or controlling behaviour to get their own way"
+        - text: Patterns of using violence, aggressive or controlling behaviour to get their own way
+      - group "Does Test act on impulse?":
+        - text: Does Test act on impulse?
+        - radio "Considers all aspects of a situation before acting on or making a decision"
+        - text: Considers all aspects of a situation before acting on or making a decision
+        - radio "Sometimes acts on impulse which causes problems"
+        - text: Sometimes acts on impulse which causes problems
+        - radio "Acts on impulse which causes significant problems"
+        - text: Acts on impulse which causes significant problems
+      - group "Does Test show hostility towards other people, rules or authority?":
+        - text: Does Test show hostility towards other people, rules or authority?
+        - radio "No, does not show hostility"
+        - text: No, does not show hostility Can consider other people’s views, discuss disagreements constructively and move past previous conflicts.
+        - radio "Yes, sometimes"
+        - text: Yes, sometimes Sometimes shows suspicious, angry or vengeful thinking, or struggles to accept other people’s views.
+        - radio "Yes, regularly"
+        - text: Yes, regularly Regularly shows suspicious, angry or vengeful thinking and behaviour, holds grudges, shows little regard for other people’s views or wellbeing, or views other people, rules or authority with hostility.
+      - group "Are there indications Test is willing to engage positively with their sentence?":
+        - text: Are there indications Test is willing to engage positively with their sentence?
+        - radio "Significant indications"
+        - text: Significant indications Willing to engage positively and cooperate.
+        - radio "Some indications"
+        - text: Some indications Has mixed views about their sentence or engages only to meet minimum requirements.
+        - radio "No indications"
+        - text: No indications Is unlikely to engage positively with their sentence.
+      - group "Does Test support or excuse criminal behaviour?":
+        - text: Does Test support or excuse criminal behaviour?
+        - radio "Does not support or excuse criminal behaviour"
+        - text: Does not support or excuse criminal behaviour
+        - radio "Sometimes supports or excuses criminal behaviour"
+        - text: Sometimes supports or excuses criminal behaviour
+        - radio "Supports or excuses criminal behaviour or their pattern of behaviour and other evidence indicates this is an issue"
+        - text: Supports or excuses criminal behaviour or their pattern of behaviour and other evidence indicates this is an issue
+      - button "Save and continue"
+    `)
+  })
+
+  test('shows thinking behaviours for custody', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    assessmentBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+    await strengthsAndNeedsBuilder.extend(sanAssessmentId).save()
+
+    await assessmentBuilder
+      .extend(sanAssessmentId)
+      .withProperty('SAN_ASSESSMENT_TYPE', 'CUSTODY')
+      .save()
+
+    await ThinkingBehavioursAndAttitudesPage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
+
+    const thinkingBehavioursAndAttitudesPage = await ThinkingBehavioursAndAttitudesPage.verifyOnPage(
+      page,
+      'consequences of their actions?',
+    )
+
+    await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.thinking))
+
+    await expect(thinkingBehavioursAndAttitudesPage.mainForm).toMatchAriaSnapshot(`
+      - /children: deep-equal
+      - group "Is Test aware of the consequences of their actions?":
+        - text: Is Test aware of the consequences of their actions? This includes towards themselves and to others.
+        - radio "Yes, is aware of the consequences of their actions"
+        - text: Yes, is aware of the consequences of their actions
+        - radio "Sometimes is aware of the consequences of their actions"
+        - text: Sometimes is aware of the consequences of their actions
+        - radio "No, is not aware of the consequences of their actions"
+        - text: No, is not aware of the consequences of their actions
+      - group "Does Test show stable behaviour?":
+        - text: Does Test show stable behaviour? Consider their ability to manage boredom and routine tasks, and their level of thrill-seeking or risky behaviour.
+        - radio "Yes, shows stable behaviour"
+        - text: Yes, shows stable behaviour
+        - radio "Sometimes shows stable behaviour but can show reckless or risk taking behaviours"
+        - text: Sometimes shows stable behaviour but can show reckless or risk taking behaviours
+        - radio "No, shows reckless or risk taking behaviours"
+        - text: No, shows reckless or risk taking behaviours
+      - group "Does Test engage in activities that could link to offending?":
+        - text: Does Test engage in activities that could link to offending?
+        - radio "No, does not engage in these activities"
+        - text: No, does not engage in these activities Engages in positive activities and relationships and avoids situations that may create opportunities to offend.
+        - radio "Yes, sometimes"
+        - text: Yes, sometimes Sometimes spends time in activities, situations or relationships linked to offending but recognises the risks.
+        - radio "Yes, regularly"
+        - text: Yes, regularly Regularly spending time in activities, situations or relationships that encourage offending and does not recognise, or choose not to act on, the risks.
+      - group "Is Test influenced by others in relation to their offending?":
+        - text: Is Test influenced by others in relation to their offending?
+        - radio "No, not influenced by others"
+        - text: No, not influenced by others Has not been influenced by other in relation to offending, or taken clear steps to avoid negative influences.
+        - radio "Yes, sometimes"
+        - text: Yes, sometimes Has been influenced by others in relation to offending but recognises the influence and is trying to reduce it.
+        - radio "Yes, regularly"
+        - text: Yes, regularly Is regularly influenced by others in relation to offending and remains vulnerable to peer pressure, manipulation or criminal associates.
+      - text: Who are Test's important contacts in custody? (optional)
+      - textbox "Who are Test's important contacts in custody? (optional)"
+      - text: You can enter up to 2000 characters You have 2,000 characters remaining
       - group "Is Test able to solve problems in a positive way?":
         - text: Is Test able to solve problems in a positive way?
         - radio "Yes, is able to solve problems and identify appropriate solutions"
