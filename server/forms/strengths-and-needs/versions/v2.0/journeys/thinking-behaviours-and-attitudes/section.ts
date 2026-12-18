@@ -168,6 +168,7 @@ const knownAssociates = question({
       'question.custody_thinking_behaviours_attitudes_known_associates.text',
       CaseData.ForenamePossessive,
     ),
+    hint: contentFor('question.custody_thinking_behaviours_attitudes_known_associates.hint'),
   },
   displayModes: {
     field: characterCountField({ visibleWhen: isSanAssessmentCustody, maxLength: CharacterLimit.c2000 }),

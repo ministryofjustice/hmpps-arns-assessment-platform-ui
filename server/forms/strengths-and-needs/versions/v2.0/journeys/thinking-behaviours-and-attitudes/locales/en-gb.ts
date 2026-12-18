@@ -68,6 +68,7 @@ export const english = {
     },
     [Question.custody_thinking_behaviours_attitudes_known_associates]: {
       text: 'Who are %1 important contacts in custody? (optional)',
+      hint: 'Includes positive and negative relationships. Give names and describe relationships, risks or protective factors',
     },
     [Question.thinking_behaviours_attitudes_problem_solving]: {
       text: 'Is %1 able to solve problems in a positive way?',
