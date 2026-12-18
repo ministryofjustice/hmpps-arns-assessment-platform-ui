@@ -180,7 +180,7 @@ test.describe('Thinking, behaviours and attitudes change links', () => {
           fullyAnsweredCustody.answers,
           fullyAnsweredCustody.userSubmittedSteps,
           null,
-          true,
+          'CUSTODY',
         )
 
         await expectEachChangeLinkToLandOnItsQuestion(
@@ -244,7 +244,7 @@ test.describe('Thinking, behaviours and attitudes change links', () => {
           fullyAnsweredCustody.answers,
           fullyAnsweredCustody.userSubmittedSteps,
           null,
-          true,
+          'CUSTODY',
         )
 
         await expectChangeLinksListed(

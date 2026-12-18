@@ -17,11 +17,11 @@ export const test = base.extend<{
     answers: Answer[],
     userSubmittedSteps?: string[],
     collections?: AnswerConfig[],
-    isCustody?: boolean,
+    sanAssessmentType?: 'COMMUNITY' | 'CUSTODY',
   ) => Promise<string>
 }>({
   openSection: async ({ page, createSession, strengthsAndNeedsBuilder, assessmentBuilder, baseURL }, use) => {
-    await use(async (sectionPath, answers, userSubmittedSteps, collections, isCustody) => {
+    await use(async (sectionPath, answers, userSubmittedSteps, collections, sanAssessmentType) => {
       const { handoverLink, sanAssessmentId } = await createSession({
         targetService: TargetService.STRENGTHS_AND_NEEDS,
       })
@@ -30,12 +30,10 @@ export const test = base.extend<{
         .withAnswers(answers)
         .withUserSubmittedSteps(userSubmittedSteps)
 
-      if (isCustody) {
-        await assessmentBuilder
-          .extend(sanAssessmentId)
-          .withProperty('SAN_ASSESSMENT_TYPE', 'CUSTODY')
-          .save()
-      }
+      await assessmentBuilder
+        .extend(sanAssessmentId)
+        .withProperty('SAN_ASSESSMENT_TYPE', sanAssessmentType || 'COMMUNITY')
+        .save()
 
       if (collections) {
         builder.withCollectionItems('OFFENCE_ANALYSIS_VICTIM', collections)

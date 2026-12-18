@@ -71,7 +71,7 @@ const questionsSnapshot = ({ custody = false } = {}) => `
         - text: Yes, regularly Is regularly influenced by others in relation to offending and remains vulnerable to peer pressure, manipulation or criminal associates.${
           custody
             ? `
-      - text: Who are Test's important contacts in custody? (optional)
+      - text: Who are Test's important contacts in custody? (optional) Includes positive and negative relationships. Give names and describe relationships, risks or protective factors
       - textbox "Who are Test's important contacts in custody? (optional)"
       - text: You can enter up to 2000 characters You have 2,000 characters remaining`
             : ''

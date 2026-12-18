@@ -113,7 +113,7 @@ type ScenarioAddition = {
   }
 }
 
-// Function to add questions and summaru change links to specific positions to keep the expected order
+// Function to add questions and summary change links to specific positions to keep the expected order
 export const withScenarioAdditions = (base: Scenario, additions: ScenarioAddition[]): Scenario => {
   const answers = [...base.answers]
   const summaryChangeLinks = [...base.summaryChangeLinks]
