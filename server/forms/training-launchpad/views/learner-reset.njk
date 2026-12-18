@@ -1,0 +1,29 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+
+{% block launchpadContent %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">Learners</span>
+      <h1 class="govuk-heading-l">Are you sure you want to reset the '{{ data.resetScenario.name }}' scenario?</h1>
+      <p class="govuk-body">This will remove all saved progress and reset the scenario to the beginning.</p>
+      <p class="govuk-body">Other scenarios will not change.</p>
+
+      <form method="post" novalidate class="launchpad-confirm-actions">
+        <input type="hidden" name="_csrf" value="{{ data.csrfToken }}">
+        <input type="hidden" name="scenarioId" value="{{ data.resetScenario.id }}">
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Yes, reset this scenario",
+            name: "action",
+            value: "reset",
+            classes: "govuk-button--warning",
+            preventDoubleClick: true,
+            attributes: { "data-ai-id": "training-launchpad-learner-reset-confirm" }
+          }) }}
+          <a class="govuk-link govuk-link--no-visited-state" href="/training-launchpad/learner/select-a-scenario" data-ai-id="training-launchpad-learner-reset-cancel">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

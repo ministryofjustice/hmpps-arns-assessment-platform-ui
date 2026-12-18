@@ -1,0 +1,71 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+{%- from "training-launchpad/views/partials/scenario-details.njk" import scenarioDetails -%}
+
+{% block launchpadBackLink %}
+  {{ govukBackLink({ text: "Back home", href: "/training-launchpad/home", attributes: { "data-ai-id": "training-launchpad-back-home" } }) }}
+{% endblock %}
+
+{% block launchpadContent %}
+  <span class="govuk-caption-l">Learners</span>
+  <h1 class="govuk-heading-l">Start or continue a scenario</h1>
+
+  <table class="govuk-table learner-scenario-table" data-ai-id="training-launchpad-learner-scenarios">
+    <caption class="govuk-table__caption govuk-visually-hidden">Scenarios</caption>
+    {% for row in data.learnerScenarios %}
+      <tbody class="govuk-table__body" id="scenario-{{ row.id }}" data-ai-id="training-launchpad-learner-scenario-{{ row.id }}">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <div class="learner-scenario-table__heading govuk-!-margin-bottom-1">
+              <h2 class="govuk-heading-m govuk-!-margin-bottom-0">{{ row.name }}</h2>
+              {% if row.inProgress %}
+                <strong class="govuk-tag govuk-tag--light-blue" data-ai-id="training-launchpad-learner-in-progress">In progress</strong>
+              {% endif %}
+            </div>
+            <p class="govuk-body govuk-!-margin-bottom-2">{{ row.description }}</p>
+          </td>
+          <td class="govuk-table__cell learner-scenario-table__action">
+            <div class="learner-scenario-table__buttons">
+              {% for action in row.actions %}
+                <form method="post" novalidate>
+                  <input type="hidden" name="_csrf" value="{{ data.csrfToken }}">
+                  <input type="hidden" name="scenarioId" value="{{ row.id }}">
+                  <input type="hidden" name="service" value="{{ action.service }}">
+                  {{ govukButton({
+                    text: action.text,
+                    name: "action",
+                    value: "launch",
+                    preventDoubleClick: true,
+                    classes: "govuk-!-margin-bottom-0" if loop.first else "govuk-button--secondary govuk-!-margin-bottom-0",
+                    attributes: { "data-ai-id": "training-launchpad-learner-launch-" ~ action.service }
+                  }) }}
+                </form>
+              {% endfor %}
+            </div>
+          </td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell" colspan="2">
+            {% if row.inProgress %}
+              <a class="govuk-link govuk-link--no-visited-state learner-scenario-table__reset" href="/training-launchpad/learner/reset-scenario?scenario={{ row.id }}" data-ai-id="training-launchpad-learner-reset-link">Reset scenario<span class="govuk-visually-hidden"> {{ row.name }}</span></a>
+            {% endif %}
+            <details class="govuk-details govuk-!-margin-bottom-0" {{ "open" if row.open }} data-ai-id="training-launchpad-learner-details">
+              <summary class="govuk-details__summary">
+                <span class="govuk-details__summary-text">View scenario details</span>
+              </summary>
+              <div class="govuk-details__text">
+                <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Scenario details</h3>
+                {{ scenarioDetails({
+                  details: row.details,
+                  section: row.section,
+                  href: "?scenario=" ~ row.id ~ "&",
+                  id: "scenario-" ~ row.id
+                }) }}
+              </div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    {% endfor %}
+  </table>
+{% endblock %}

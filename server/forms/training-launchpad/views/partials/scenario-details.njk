@@ -1,0 +1,94 @@
+{%- from "moj/components/sub-navigation/macro.njk" import mojSubNavigation -%}
+
+{#
+  Person and Criminogenic needs tabs for a scenario or session.
+  params.details: from buildScenarioDetails
+  params.section: "person" or "needs"
+  params.href: page URL with the query that keeps this scenario or session open, ending in "&" or "?"
+  params.id: unique ID prefix
+#}
+{% macro scenarioDetails(params) %}
+  {% set details = params.details %}
+  {% set section = params.section or "person" %}
+  {% set flagLabels = { SAN_BETA: "SAN Private Beta", NEW_PERIOD_OF_SUPERVISION: "New period of supervision", MERGED: "Merged", TIERING_ASSESSMENT: "Tiering Assessment Private Beta" } %}
+  <div class="launchpad-scenario-details" id="{{ params.id }}-details" data-ai-id="training-launchpad-scenario-details">
+    {{ mojSubNavigation({
+      label: "Scenario details",
+      items: [
+        { text: "Person", href: params.href ~ "section=person#" ~ params.id ~ "-details", active: section == "person", attributes: { "data-ai-id": "training-launchpad-details-tab-person" } },
+        { text: "Criminogenic needs", href: params.href ~ "section=needs#" ~ params.id ~ "-details", active: section == "needs", attributes: { "data-ai-id": "training-launchpad-details-tab-needs" } }
+      ]
+    }) }}
+
+    {% if section == "needs" %}
+      <div class="launchpad-needs">
+        <table class="govuk-table" data-ai-id="training-launchpad-details-needs">
+          <caption class="govuk-table__caption govuk-visually-hidden">Criminogenic needs</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Criminogenic need</th>
+              <th scope="col" class="govuk-table__header govuk-table__header--numeric">Score</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for need in details.needs %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">
+                  <details class="govuk-details govuk-!-margin-bottom-0 launchpad-need-panel">
+                    <summary class="govuk-details__summary">
+                      <span class="govuk-details__summary-text">{{ need.label }}</span>
+                    </summary>
+                    <div class="govuk-details__text">
+                      <table class="govuk-table govuk-!-margin-bottom-0">
+                        <caption class="govuk-table__caption govuk-visually-hidden">{{ need.label }}</caption>
+                        <tbody class="govuk-table__body">
+                          {% for fact in need.facts %}
+                            <tr class="govuk-table__row">
+                              <th scope="row" class="govuk-table__header">{{ fact.label }}</th>
+                              <td class="govuk-table__cell">{{ fact.value }}</td>
+                            </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                </td>
+                <td class="govuk-table__cell govuk-table__cell--numeric">
+                  <span class="launchpad-score launchpad-score--{{ need.scoreClass }}">{{ need.score or "-" }}<span class="govuk-visually-hidden">{{ ", above threshold" if need.scoreClass == "high" else (", below threshold" if need.scoreClass == "low" else " no score") }}</span></span>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="launchpad-person">
+        <table class="govuk-table" data-ai-id="training-launchpad-details-person">
+          <caption class="govuk-table__caption govuk-visually-hidden">Person</caption>
+          <tbody class="govuk-table__body">
+            {% for row in details.person %}
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">{{ row.label }}</th>
+                <td class="govuk-table__cell">{{ row.value }}</td>
+              </tr>
+            {% endfor %}
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">Scenario flags</th>
+              <td class="govuk-table__cell">
+                {% if details.flags.length %}
+                  <span class="launchpad-flags">
+                    {% for flag in details.flags %}
+                      <strong class="govuk-tag govuk-tag--grey">{{ flagLabels[flag] or flag }}</strong>
+                    {% endfor %}
+                  </span>
+                {% else %}
+                  None
+                {% endif %}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}

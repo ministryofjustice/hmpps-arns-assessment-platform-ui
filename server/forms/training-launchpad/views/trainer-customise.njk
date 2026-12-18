@@ -1,0 +1,221 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+{%- from "govuk/components/input/macro.njk" import govukInput -%}
+{%- from "govuk/components/textarea/macro.njk" import govukTextarea -%}
+{%- from "govuk/components/date-input/macro.njk" import govukDateInput -%}
+{%- from "govuk/components/radios/macro.njk" import govukRadios -%}
+{%- from "govuk/components/select/macro.njk" import govukSelect -%}
+{%- from "govuk/components/checkboxes/macro.njk" import govukCheckboxes -%}
+{%- from "govuk/components/inset-text/macro.njk" import govukInsetText -%}
+
+{% set form = data.customiseForm or data.customise.form %}
+{% set options = data.customise.options %}
+{% set fieldErrors = data.customiseFieldErrors or {} %}
+
+
+{# Radios with a Random option first. A blank value means the value is picked for each session #}
+{% macro choice(key, label, items, inline = true) %}
+  {{ govukRadios({
+    name: key,
+    idPrefix: key,
+    classes: "govuk-radios--small" ~ (" govuk-radios--inline" if inline else ""),
+    value: form[key],
+    fieldset: { legend: { text: label, classes: "govuk-fieldset__legend--s" } },
+    errorMessage: { text: fieldErrors[key] } if fieldErrors[key] else undefined,
+    items: [{ value: "", text: "Random" }].concat(items)
+  }) }}
+{% endmacro %}
+
+{% macro textField(key, label, hint = undefined, width = "govuk-input--width-20") %}
+  {{ govukInput({
+    id: key,
+    name: key,
+    label: { text: label, classes: "govuk-label--s" },
+    hint: { text: hint } if hint else undefined,
+    classes: width,
+    value: form[key],
+    spellcheck: false,
+    errorMessage: { text: fieldErrors[key] } if fieldErrors[key] else undefined
+  }) }}
+{% endmacro %}
+
+{% set yesNo = [{ value: "YES", text: "Yes" }, { value: "NO", text: "No" }] %}
+{% set accessModes = [{ value: "READ_WRITE", text: "Read and write" }, { value: "READ_ONLY", text: "Read only" }] %}
+
+{% block launchpadBackLink %}
+  {{ govukBackLink({ text: "Back to scenarios", href: "/training-launchpad/trainer/select-a-scenario?scenario=" ~ data.customise.base.id, attributes: { "data-ai-id": "training-launchpad-back-scenarios" } }) }}
+{% endblock %}
+
+{% block launchpadContent %}
+  <div class="launchpad-customise-header">
+    <div>
+      <span class="govuk-caption-l">Trainers</span>
+      <h1 class="govuk-heading-l">Customise scenario</h1>
+    </div>
+  </div>
+  <p class="govuk-body">Customise the settings of this new scenario to add it to your list. Settings left as Random get a new value for each session.</p>
+
+  {{ govukInsetText({
+    text: "This scenario is based on " ~ data.customise.base.name,
+    attributes: { "data-ai-id": "training-launchpad-customise-based-on" }
+  }) }}
+
+  <form method="post" novalidate data-ai-id="training-launchpad-customise-form">
+    <input type="hidden" name="_csrf" value="{{ data.csrfToken }}">
+    <input type="hidden" name="basedOn" value="{{ form.basedOn }}">
+
+    {{ govukInput({
+      id: "scenarioName",
+      name: "scenarioName",
+      label: { text: "Scenario name", classes: "govuk-label--m" },
+      classes: "govuk-!-width-two-thirds",
+      value: form.scenarioName,
+      errorMessage: { text: fieldErrors.scenarioName } if fieldErrors.scenarioName else undefined,
+      attributes: { "data-ai-id": "training-launchpad-customise-name" }
+    }) }}
+
+    {{ govukTextarea({
+      id: "scenarioDescription",
+      name: "scenarioDescription",
+      label: { text: "Scenario description", classes: "govuk-label--m" },
+      hint: { text: "Optional. Shown under the scenario name in your scenarios list." },
+      classes: "govuk-!-width-two-thirds",
+      rows: 3,
+      value: form.scenarioDescription,
+      attributes: { "data-ai-id": "training-launchpad-customise-description" }
+    }) }}
+
+    {{ govukButton({
+      text: "Randomise all settings",
+      name: "action",
+      value: "randomise",
+      classes: "launchpad-button--blue",
+      attributes: { "data-ai-id": "training-launchpad-customise-randomise" }
+    }) }}
+
+    <div class="launchpad-workspace launchpad-settings">
+      <nav class="launchpad-workspace__sidebar" aria-label="Scenario settings">
+        <ul class="govuk-list launchpad-options">
+          <li><a class="launchpad-option" href="#launchpad-settings-subject" data-ai-id="training-launchpad-customise-tab-subject"><strong>Person</strong></a></li>
+          <li><a class="launchpad-option" href="#launchpad-settings-needs" data-ai-id="training-launchpad-customise-tab-needs"><strong>Criminogenic needs</strong></a></li>
+          <li><a class="launchpad-option" href="#launchpad-settings-flags" data-ai-id="training-launchpad-customise-tab-flags"><strong>Scenario flags</strong></a></li>
+          <li><a class="launchpad-option" href="#launchpad-settings-practitioner" data-ai-id="training-launchpad-customise-tab-practitioner"><strong>Practitioner</strong></a></li>
+        </ul>
+      </nav>
+
+      <div class="launchpad-workspace__body">
+        <section class="launchpad-settings__section" id="launchpad-settings-subject" aria-labelledby="launchpad-settings-subject-heading">
+          <h2 class="govuk-heading-m" id="launchpad-settings-subject-heading">Person</h2>
+          {{ textField("givenName", "Given name") }}
+          {{ textField("familyName", "Family name") }}
+
+          {{ govukDateInput({
+            id: "dateOfBirth",
+            namePrefix: "dateOfBirth",
+            fieldset: { legend: { text: "Date of birth", classes: "govuk-fieldset__legend--s" } },
+            hint: { text: "For example, 27 3 1985. Leave blank for a random date." },
+            errorMessage: { text: fieldErrors.dateOfBirth } if fieldErrors.dateOfBirth else undefined,
+            items: [
+              { name: "day", classes: "govuk-input--width-2" ~ (" govuk-input--error" if fieldErrors.dateOfBirth else ""), value: form["dateOfBirth-day"] },
+              { name: "month", classes: "govuk-input--width-2" ~ (" govuk-input--error" if fieldErrors.dateOfBirth else ""), value: form["dateOfBirth-month"] },
+              { name: "year", classes: "govuk-input--width-4" ~ (" govuk-input--error" if fieldErrors.dateOfBirth else ""), value: form["dateOfBirth-year"] }
+            ]
+          }) }}
+
+          {{ choice("gender", "Gender", options.genders, false) }}
+          {{ choice("location", "Location", [{ value: "COMMUNITY", text: "Community" }, { value: "PRISON", text: "Prison" }]) }}
+
+          {% set stubbedItems = [{ value: "", text: "None, use the CRN below" }] %}
+          {% for stubbed in options.stubbedCrns %}
+            {% set stubbedItems = (stubbedItems.push({ value: stubbed.crn, text: stubbed.crn ~ ": " ~ stubbed.description }), stubbedItems) %}
+          {% endfor %}
+          {{ govukSelect({
+            id: "stubbedCrn",
+            name: "stubbedCrn",
+            label: { text: "Shared stubbed CRN", classes: "govuk-label--s" },
+            hint: { text: "Optional. Uses a CRN with ready-made tier and supervision data." },
+            value: form.stubbedCrn,
+            items: stubbedItems
+          }) }}
+
+          {{ textField("crn", "CRN", "For example, X123456. Leave blank for a random CRN.", "govuk-input--width-10") }}
+          {{ textField("pnc", "PNC", "Leave blank for a random PNC.", "govuk-input--width-20") }}
+          {{ textField("oasysAssessmentPk", "OASys assessment PK", "7 numbers. Leave blank for a random PK.", "govuk-input--width-10") }}
+          {{ choice("sexuallyMotivatedOffenceHistory", "History of sexually motivated offences", yesNo) }}
+        </section>
+
+        <section class="launchpad-settings__section" id="launchpad-settings-needs" aria-labelledby="launchpad-settings-needs-heading">
+          <h2 class="govuk-heading-m" id="launchpad-settings-needs-heading">Criminogenic needs</h2>
+          {{ govukCheckboxes({
+            name: "useMockedCriminogenicNeeds",
+            classes: "govuk-checkboxes--small",
+            values: [form.useMockedCriminogenicNeeds],
+            items: [{ value: "YES", text: "Use these criminogenic needs instead of the ARNS API" }]
+          }) }}
+
+          {% for area in options.needAreas %}
+            <fieldset class="govuk-fieldset launchpad-need-settings" data-ai-id="training-launchpad-customise-need-{{ area.key }}">
+              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                <h3 class="govuk-fieldset__heading">{{ area.label }}</h3>
+              </legend>
+              {% if area.maxScore %}
+                {{ textField(area.key ~ "OtherWeightedScore", "Score (0 to " ~ area.maxScore ~ ")", undefined, "govuk-input--width-3") }}
+                {{ choice(area.key ~ "Threshold", "Above threshold", yesNo) }}
+              {% endif %}
+              {{ choice(area.key ~ "LinkedToHarm", "Linked to harm", yesNo) }}
+              {{ choice(area.key ~ "LinkedToReoffending", "Linked to reoffending", yesNo) }}
+              {{ choice(area.key ~ "Strengths", "Strengths identified", yesNo) }}
+            </fieldset>
+          {% endfor %}
+        </section>
+
+        <section class="launchpad-settings__section" id="launchpad-settings-flags" aria-labelledby="launchpad-settings-flags-heading">
+          <h2 class="govuk-heading-m" id="launchpad-settings-flags-heading">Scenario flags</h2>
+          {% set flagItems = [] %}
+          {% for flag in options.flags %}
+            {% set flagItems = (flagItems.push({ value: flag.value, text: flag.text, hint: { text: flag.hint } }), flagItems) %}
+          {% endfor %}
+          {{ govukCheckboxes({
+            idPrefix: "flags",
+            name: "flags",
+            classes: "govuk-checkboxes--small",
+            values: form.flags,
+            fieldset: { legend: { text: "Flags", classes: "govuk-fieldset__legend--s" } },
+            errorMessage: { text: fieldErrors.flags } if fieldErrors.flags else undefined,
+            items: flagItems
+          }) }}
+          {{ textField("mergeOldPk", "Previous OASys assessment PK", "Needed for Merged. 7 numbers.", "govuk-input--width-10") }}
+          {{ textField("sentencePlanVersion", "Sentence plan version", "Leave blank for the current version.", "govuk-input--width-5") }}
+          {{ textField("sanAssessmentVersion", "SAN assessment version", "Leave blank for the current version.", "govuk-input--width-5") }}
+        </section>
+
+        <section class="launchpad-settings__section" id="launchpad-settings-practitioner" aria-labelledby="launchpad-settings-practitioner-heading">
+          <h2 class="govuk-heading-m" id="launchpad-settings-practitioner-heading">Practitioner</h2>
+          {{ textField("practitionerIdentifier", "Practitioner identifier") }}
+          {{ textField("practitionerDisplayName", "Practitioner name") }}
+          {{ choice("accessMode", "Assessment access", accessModes) }}
+          {{ choice("planAccessMode", "Plan access", accessModes) }}
+        </section>
+      </div>
+    </div>
+
+    <div class="govuk-button-group govuk-!-margin-top-6">
+      {{ govukButton({
+        text: "Save as a new scenario",
+        name: "action",
+        value: "save",
+        preventDoubleClick: true,
+        attributes: { "data-ai-id": "training-launchpad-customise-save" }
+      }) }}
+      {{ govukButton({
+        text: "Generate session",
+        name: "action",
+        value: "generate",
+        classes: "govuk-button--secondary",
+        preventDoubleClick: true,
+        attributes: { "data-ai-id": "training-launchpad-customise-generate" }
+      }) }}
+      <a class="govuk-link govuk-link--no-visited-state" href="/training-launchpad/trainer/select-a-scenario?scenario={{ data.customise.base.id }}" data-ai-id="training-launchpad-customise-cancel">Cancel</a>
+    </div>
+  </form>
+{% endblock %}
