@@ -1,3 +1,6 @@
+grafanaDashboard:
+  enabled: true
+
 generic-service:
   resources:
     requests: { cpu: 500m, memory: 2Gi }
