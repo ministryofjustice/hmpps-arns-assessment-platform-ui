@@ -1,6 +1,4 @@
-import config from '../config'
-
-export const FEATURE_FLAG_NAMESPACE = config.featureFlagNamespace
+export const FEATURE_FLAG_NAMESPACE = 'hmpps-arns-assessment-platform'
 export const UPDATE_INTERVAL_SECONDS = 120
 
 export const DOWNTIME_BANNER_CONTENT_FLAG = 'sp-downtime-notification-banner-content'

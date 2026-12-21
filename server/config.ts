@@ -190,9 +190,6 @@ export default {
       enabled: get('FORM_TRAINING_SESSION_LAUNCHER_ENABLED', 'false') === 'true',
       sanV2ComingSoon: get('TRAINING_LAUNCHER_SAN_V2_COMING_SOON', 'false') === 'true',
     },
-    trainingLaunchpad: {
-      enabled: get('FORM_TRAINING_LAUNCHPAD_ENABLED', 'false') === 'true',
-    },
     dataDeletionTool: {
       enabled: get('FORM_DATA_DELETION_TOOL_ENABLED', 'false') === 'true',
       environments: {
@@ -235,7 +232,6 @@ export default {
   smartSurveyPopupCode: get('SMART_SURVEY_POPUP_CODE', ''),
   sanV1SmartSurveyPopupCode: get('SAN_V1_SMART_SURVEY_POPUP_CODE', ''),
   featureFlagUrl: get('FEATURE_FLAG_URL', ''),
-  featureFlagNamespace: get('FEATURE_FLAG_NAMESPACE', 'hmpps-arns-assessment-platform'),
   appInsightsConnectionString: get('APPLICATIONINSIGHTS_CONNECTION_STRING', ''),
 
   // Target service OAuth client IDs for handover
