@@ -58,6 +58,7 @@ const unavailableTierCalculation = {
 function createMockContext(crn: string | null = 'X123456') {
   return {
     getSession: jest.fn(() => ({ caseDetails: crn ? { crn } : undefined })),
+    getData: jest.fn((key: string) => (key === 'assessmentUuid' ? 'assessment-uuid-1' : undefined)),
     setData: jest.fn(),
   } as unknown as SentencePlanContext
 }
@@ -100,7 +101,10 @@ describe('loadSupervisionPackage', () => {
     expect(context.setData).not.toHaveBeenCalledWith('supervisionPackageDetails', expect.anything())
     expect(context.setData).not.toHaveBeenCalledWith('supervisionPackageError', expect.anything())
     expect(context.setData).toHaveBeenCalledWith('tierCalculation', tierCalculation)
-    expect(mockLogger.info).toHaveBeenCalledWith({ crn: 'X123456' }, 'No supervision package for this person yet')
+    expect(mockLogger.info).toHaveBeenCalledWith(
+      { crn: 'X123456', assessmentUuid: 'assessment-uuid-1' },
+      'No supervision package for this person yet',
+    )
   })
 
   it('should store the context when it comes back with no phase yet (in-flight, OASys review outstanding)', async () => {
@@ -126,7 +130,7 @@ describe('loadSupervisionPackage', () => {
 
     expect(context.setData).toHaveBeenCalledWith('tierCalculation', unavailableTierCalculation)
     expect(mockLogger.error).toHaveBeenCalledWith(
-      { crn: 'X123456', httpStatus: 500 },
+      { crn: 'X123456', assessmentUuid: 'assessment-uuid-1', httpStatus: 500 },
       'Failed to fetch tier details from MPoP Components API',
     )
   })

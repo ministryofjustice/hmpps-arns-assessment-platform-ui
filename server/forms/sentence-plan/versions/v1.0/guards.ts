@@ -41,6 +41,10 @@ export const isNewEarlyEngagementIdentificationEnabled = Data(
   'featureFlags.newEarlyEngagementIdentificationEnabled',
 ).match(Condition.Equals(true))
 
+export const isRemoveWomenCasesExtraApptEnabled = Data('featureFlags.removeWomenCasesExtraApptEnabled').match(
+  Condition.Equals(true),
+)
+
 /**
  * MPoP renders the supervision package component for the phases in its template's
  * showPhaseColumn: INIT (Early Engagement), STD (Standard Supervision), FTHRD (Final

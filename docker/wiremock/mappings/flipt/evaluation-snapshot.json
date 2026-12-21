@@ -49,6 +49,17 @@
           "rollouts": []
         },
         {
+          "key": "san-v1-enable-smart-survey-in-private-beta",
+          "name": "san-v1-enable-smart-survey-in-private-beta",
+          "description": "Matches the application fallback",
+          "enabled": false,
+          "type": "BOOLEAN_FLAG_TYPE",
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "rules": [],
+          "rollouts": []
+        },
+        {
           "key": "sp-enable-supervision-package",
           "name": "sp-enable-supervision-package",
           "description": "Enabled so supervision package journey is always testable",
@@ -85,6 +96,17 @@
           "key": "sp-enable-new-early-engagement-identification",
           "name": "sp-enable-new-early-engagement-identification",
           "description": "Temporary feature flag for new early engagement identification",
+          "enabled": false,
+          "type": "BOOLEAN_FLAG_TYPE",
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "rules": [],
+          "rollouts": []
+        },
+        {
+          "key": "sp-enable-remove-women-cases-extra-appt",
+          "name": "sp-enable-remove-women-cases-extra-appt",
+          "description": "Temporary feature flag: when enabled, removes the extra discretionary appointments content for women in tiers C to G",
           "enabled": false,
           "type": "BOOLEAN_FLAG_TYPE",
           "createdAt": "2026-01-01T00:00:00Z",

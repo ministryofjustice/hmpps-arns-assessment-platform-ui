@@ -1,6 +1,7 @@
 {%- extends "partials/layout.njk" -%}
 {%- from "govuk/components/error-summary/macro.njk" import govukErrorSummary -%}
 {%- from "govuk/components/details/macro.njk" import govukDetails -%}
+{%- from "partials/macros/smart-survey-popup/macro.njk" import smartSurveyPopup -%}
 
 {% set isPrivateBetaUser = data.assessment.flags and 'SAN_BETA' in data.assessment.flags %}
 {% set showSmartSurveyForPrivateBeta = data.featureFlags.smartSurveyInPrivateBetaEnabled and isPrivateBetaUser %}
@@ -45,36 +46,7 @@
   {% endblock %}
   {% if showSmartSurveyForPrivateBeta or showSmartSurveyForNationalRollout %}
     {% if smartSurveyPopupCode and currentTab is defined %}
-      <script nonce="{{ cspNonce }}">
-        (function(d){
-          // add crossorigin to SmartSurvey images for COEP require-corp compliance
-          new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-              mutation.addedNodes.forEach(function(node) {
-                if (node.nodeType === 1) {
-                  if (node.nodeName === 'IMG' && node.src && node.src.includes('smartsurvey.io')) {
-                    node.crossOrigin = 'anonymous';
-                  }
-                  if (node.querySelectorAll) {
-                    node.querySelectorAll('img[src*="smartsurvey.io"]').forEach(function(img) {
-                      if (!img.crossOrigin) img.crossOrigin = 'anonymous';
-                    });
-                  }
-                }
-              });
-            });
-          }).observe(d.body, { childList: true, subtree: true });
-
-          var s,ss;
-          ss=d.createElement("script");
-          ss.type="text/javascript";
-          ss.async=true;
-          ss.type="module";
-          ss.src="https://embed.smartsurvey.io/index.js?popupCode={{ smartSurveyPopupCode }}";
-          s=d.getElementsByTagName("script")[0];
-          s.parentNode.insertBefore(ss, s);
-        })(document);
-      </script>
+      {{ smartSurveyPopup({ popupCode: smartSurveyPopupCode, cspNonce: cspNonce }) }}
     {% endif %}
   {% endif %}
 {% endblock %}

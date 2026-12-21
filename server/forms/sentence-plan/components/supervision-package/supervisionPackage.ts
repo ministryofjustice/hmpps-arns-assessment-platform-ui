@@ -30,6 +30,9 @@ export interface SupervisionPackage extends BlockDefinition {
 
   /** True when the new early engagement identification feature is enabled */
   newEarlyEngagementIdentificationEnabled: ResolvableBoolean
+
+  /** True when the women's tier C–G extra discretionary appointments content should be hidden */
+  removeWomenCasesExtraApptEnabled: ResolvableBoolean
 }
 
 /**
@@ -53,7 +56,10 @@ export function buildParams(props: ResolvedPropsOf<SupervisionPackage>) {
     ...(supervisionPackageDetails ?? {}),
     oasysReviewHref: props.oasysReviewHref,
     openInNewTab: props.openInNewTab,
-    flags: { newEarlyEngagementIdentification: props.newEarlyEngagementIdentificationEnabled },
+    flags: {
+      newEarlyEngagementIdentification: props.newEarlyEngagementIdentificationEnabled,
+      removeWomenCasesExtraAppt: props.removeWomenCasesExtraApptEnabled,
+    },
   }
 }
 
