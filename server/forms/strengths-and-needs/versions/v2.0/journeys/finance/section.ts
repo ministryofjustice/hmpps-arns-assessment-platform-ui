@@ -279,7 +279,7 @@ const debtTypeTheir = typeOfDebt({
   dependentWhen: hasTheirDebt,
   reveals: {
     debtToOthersDetailsCode: Question.finance_yes_their_type_of_debt_to_others_details,
-    formalDebtDetailsCode: Question.finance_yes_their_type_of_debt_formal_details,
+    formalDebtDetailsCode: Question.finance_yes_their_type_of_formal_debt_details,
   },
 })
 
@@ -290,7 +290,7 @@ const debtTypeSomeoneElse = typeOfDebt({
   dependentWhen: hasSomeoneElsesDebt,
   reveals: {
     debtToOthersDetailsCode: Question.finance_yes_someone_else_type_of_debt_to_others_details,
-    formalDebtDetailsCode: Question.finance_yes_someone_else_type_of_debt_formal_details,
+    formalDebtDetailsCode: Question.finance_yes_someone_elses_type_of_formal_debt_details,
   },
 })
 

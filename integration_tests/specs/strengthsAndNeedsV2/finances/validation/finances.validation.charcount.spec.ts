@@ -35,13 +35,13 @@ const answers = [
   { question: Question.finance_concerns, value: CommonOption.yes },
   { question: Question.finance_money_management, value: Option.fairly_bad },
   { question: Question.finance_money_management_fairly_bad_details, value: 'Some details' },
-  { question: Question.finance_debt, value: [Option.yes_their_debt, Option.yes_someone_elses_debt] },
+  { question: Question.finance_debt, value: Option.yes_their_debt },
   { question: Question.finance_yes_their_type_of_debt, value: [Option.debt_to_others, Option.formal_debt] },
   { question: Question.finance_yes_their_type_of_debt_to_others_details, value: 'Some details' },
-  { question: Question.finance_yes_their_type_of_debt_formal_details, value: 'Some details' },
+  { question: Question.finance_yes_their_type_of_formal_debt_details, value: 'Some details' },
   { question: Question.finance_yes_someone_else_type_of_debt, value: [Option.debt_to_others, Option.formal_debt] },
   { question: Question.finance_yes_someone_else_type_of_debt_to_others_details, value: 'Some details' },
-  { question: Question.finance_yes_someone_else_type_of_debt_formal_details, value: 'Some details' },
+  { question: Question.finance_yes_someone_elses_type_of_formal_debt_details, value: 'Some details' },
   { question: Question.finance_changes, value: CommonOption.thinking_about_making_changes },
   { question: Question.finance_changes_thinking_about_making_changes_details, value: 'Some details' },
   { question: Question.finance_practitioner_analysis_strengths_or_protective_factors, value: CommonOption.yes },
@@ -71,6 +71,7 @@ test.describe('Finances character counts', () => {
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_income.path}`)
+    await expect(financesPage.mainForm).toBeVisible()
 
     await questions.community_finance_income.option(CommonOption.other).check()
 
@@ -82,6 +83,7 @@ test.describe('Finances character counts', () => {
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
     await page.goto(`${section}/${Step.community_finance_income_friends_family.path}`)
+    await expect(financesPage.mainForm).toBeVisible()
 
     await questions.community_finance_income_friends_family.option(CommonOption.yes).check()
 
@@ -96,6 +98,7 @@ test.describe('Finances character counts', () => {
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_concerns.path}`)
+    await expect(financesPage.mainForm).toBeVisible()
 
     await questions.finance_concerns.option(CommonOption.no).check()
 
@@ -111,6 +114,7 @@ test.describe('Finances character counts', () => {
       const financesPage = new FinancesPage(page)
       const { questions } = financesPage
       await page.goto(`${section}/${Step.finance_money_management.path}`)
+      await expect(financesPage.mainForm).toBeVisible()
 
       await questions.finance_money_management.option(option).check()
 
@@ -123,6 +127,7 @@ test.describe('Finances character counts', () => {
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_money_management.path}`)
+    await expect(financesPage.mainForm).toBeVisible()
 
     await questions.finance_debt.option(CommonOption.unknown).check()
 
@@ -137,6 +142,7 @@ test.describe('Finances character counts', () => {
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_debt.path}`)
+    await expect(financesPage.mainForm).toBeVisible()
 
     await questions.finance_yes_their_type_of_debt.option(Option.debt_to_others).check()
     await questions.finance_yes_their_type_of_debt.option(Option.formal_debt).check()
@@ -153,6 +159,7 @@ test.describe('Finances character counts', () => {
     const financesPage = new FinancesPage(page)
     const { questions } = financesPage
     await page.goto(`${section}/${Step.finance_debt.path}`)
+    await expect(financesPage.mainForm).toBeVisible()
 
     await questions.finance_yes_someone_else_type_of_debt.option(Option.debt_to_others).check()
     await questions.finance_yes_someone_else_type_of_debt.option(Option.formal_debt).check()
@@ -167,6 +174,8 @@ test.describe('Finances character counts', () => {
       const financesPage = new FinancesPage(page)
       const { questions } = financesPage
       await page.goto(`${section}/${Step.finance_changes.path}`)
+      await expect(page).toHaveURL(new RegExp(Step.finance_changes.path))
+      await expect(financesPage.mainForm).toBeVisible()
 
       await questions.finance_changes.option(option).check()
 
@@ -180,6 +189,7 @@ test.describe('Finances character counts', () => {
       const financesPage = new FinancesPage(page)
       const { questions } = financesPage
       await page.goto(`${section}/${Step.finance_summary.path}#practitioner-analysis`)
+      await expect(financesPage.mainForm).toBeVisible()
 
       await questions.finance_practitioner_analysis_strengths_or_protective_factors.option(answer).check()
       await questions.finance_practitioner_analysis_risk_of_serious_harm.option(answer).check()

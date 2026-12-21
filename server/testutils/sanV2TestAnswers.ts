@@ -204,7 +204,22 @@ const financeAnswers: Answer[] = [
     value: [FinanceV2Option.debt_to_others, FinanceV2Option.formal_debt],
   },
   { question: FinanceV2Question.finance_yes_their_type_of_debt_to_others_details, value: details('debt to others') },
-  { question: FinanceV2Question.finance_yes_their_type_of_debt_formal_details, value: details('formal debt') },
+  {
+    question: FinanceV2Question.finance_yes_their_type_of_formal_debt_details,
+    value: details('formal debt'),
+  },
+  {
+    question: FinanceV2Question.finance_yes_someone_else_type_of_debt,
+    value: [FinanceV2Option.debt_to_others, FinanceV2Option.formal_debt],
+  },
+  {
+    question: FinanceV2Question.finance_yes_someone_else_type_of_debt_to_others_details,
+    value: details('someone else debt to others'),
+  },
+  {
+    question: FinanceV2Question.finance_yes_someone_elses_type_of_formal_debt_details,
+    value: details('someone else formal debt'),
+  },
   { question: FinanceV2Question.finance_changes, value: CommonOption.thinking_about_making_changes },
   {
     question: FinanceV2Question.finance_changes_thinking_about_making_changes_details,
@@ -252,11 +267,11 @@ const drugUseAnswers: Answer[] = [
     value: DrugUseV2Option.occasionally,
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_details, DrugUseV2Option.heroin),
+    question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.heroin),
     value: DrugUseV2Option.monthly,
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.heroin),
+    question: forDrug(DrugUseV2Question.how_often_used_details, DrugUseV2Option.heroin),
     value: details('heroin frequency'),
   },
   {
