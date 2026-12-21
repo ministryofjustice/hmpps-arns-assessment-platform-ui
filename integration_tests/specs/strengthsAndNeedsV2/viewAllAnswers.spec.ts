@@ -72,9 +72,9 @@ test.describe('View all answers', () => {
     // Each selected option is followed by what it revealed
 
     // TODO Uncomment it during ACT-752 Finance framework
-    expect(page.getByText('Debt to others', {exact: true})).toBeVisible()
-    expect(page.getByText('debt to others — free text')).toBeVisible()
-    expect(page.getByText('Formal debt', {exact: true})).toBeVisible()
+    await expect(page.getByText('Debt to others', {exact: true})).toBeVisible()
+    await expect(page.getByText('debt to others — free text')).toBeVisible()
+    await expect(page.getByText('Formal debt', {exact: true})).toBeVisible()
 
     /*
      * Each drug carries how often it is used and any details given about that,
