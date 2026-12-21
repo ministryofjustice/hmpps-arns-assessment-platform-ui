@@ -93,7 +93,13 @@ export default function createApp(services: Services): express.Application {
   app.use(setUpStaticResources())
   app.use(
     setUpAuthentication({
-      bypassPaths: ['/training-session-launcher', '/data-deletion-tool', '/platform'],
+      // The questions endpoint authenticates with a bearer token instead of the session
+      bypassPaths: [
+        '/training-session-launcher',
+        '/data-deletion-tool',
+        '/platform',
+        /^\/strengths-and-needs\/[^/]+\/questions$/,
+      ],
     }),
   )
   app.use(authorisationMiddleware([], services.deliusApiClient))

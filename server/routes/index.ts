@@ -2,6 +2,7 @@ import { Router } from 'express'
 
 import sessionRoutes from './session'
 import pdfRoutes from './pdf'
+import questionRoutes from './questions'
 import type { Services } from '../services'
 
 export default function routes(services: Pick<Services, 'gotenbergClient'>): Router {
@@ -19,6 +20,7 @@ export default function routes(services: Pick<Services, 'gotenbergClient'>): Rou
   })
 
   router.use('/session', sessionRoutes())
+  router.use('/strengths-and-needs', questionRoutes())
   router.use(pdfRoutes(services.gotenbergClient))
 
   return router
