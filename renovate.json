@@ -7,6 +7,28 @@
   "dependencyDashboard": {
     "enabled": true
   },
+  "enabledManagers": [
+    "npm",
+    "nvm",
+    "dockerfile",
+    "docker-compose",
+    "helmv3",
+    "helm-values",
+    "github-actions",
+    "pre-commit",
+    "custom.regex"
+  ],
+  "customManagers": [
+    {
+      "description": "Track the Playwright Docker image tag against the @playwright/test npm release, so both share one version source and the npm minimumReleaseAge",
+      "customType": "regex",
+      "managerFilePatterns": ["/^docker/docker-compose\\.test\\.yml$/"],
+      "matchStrings": ["image: mcr\\.microsoft\\.com/playwright:v(?<currentValue>\\d+\\.\\d+\\.\\d+)-noble"],
+      "depNameTemplate": "@playwright/test",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "npm"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": ["npm"],
@@ -58,6 +80,21 @@
       "separateMajorMinor": false,
       "automerge": true,
       "platformAutomerge": false
+    },
+    {
+      "description": "Playwright Docker image is tracked via the custom regex manager instead",
+      "matchManagers": ["docker-compose", "dockerfile"],
+      "matchPackageNames": ["mcr.microsoft.com/playwright"],
+      "enabled": false
+    },
+    {
+      "description": "Playwright npm package and Docker image must match exactly: always update them together in their own PR",
+      "matchPackageNames": ["@playwright/test", "playwright", "playwright-core"],
+      "groupName": "playwright",
+      "groupSlug": "playwright",
+      "rangeStrategy": "bump",
+      "separateMajorMinor": false,
+      "separateMinorPatch": false
     }
   ]
 }
