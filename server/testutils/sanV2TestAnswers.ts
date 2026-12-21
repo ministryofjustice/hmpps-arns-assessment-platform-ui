@@ -23,7 +23,10 @@ import { Question as EmploymentV1Question } from '../forms/strengths-and-needs/v
 import { Option as EmploymentV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/employment-and-education/constants/option'
 import { Question as HealthV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/health-wellbeing/constants/question'
 import { Option as HealthV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/health-wellbeing/constants/option'
-import { Question as PersonalRelationshipsV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/question'
+import {
+  Question as PersonalV1Question,
+  Question as PersonalRelationshipsV1Question,
+} from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/question'
 import { Option as PersonalRelationshipsV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/option'
 import { Question as AlcoholV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/alcohol-use/constants/question'
 import { Option as AlcoholV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/alcohol-use/constants/option'
@@ -251,46 +254,52 @@ const drugUseAnswers: Answer[] = [
     question: forDrug(DrugUseV2Question.drug_last_used_value, DrugUseV2Option.heroin),
     value: DrugUseV2Option.more_than_six,
   },
-  { question: DrugUseV2Question.other_drug_name, value: 'Ketamine' },
+  { question: DrugUseV2Question.other_drug_name, value: 'Calpol' },
   {
     question: forDrug(DrugUseV2Question.drug_last_used_value, DrugUseV2Option.other_drug),
     value: DrugUseV2Option.last_six,
   },
   // Asked once per drug on a later step, so they read under the drug itself.
-  { question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.cannabis), value: DrugUseV2Option.daily },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_details, DrugUseV2Option.cannabis),
+    question: forDrug(DrugUseV2Question.how_often_used_last_six_months_value, DrugUseV2Option.cannabis),
+    value: DrugUseV2Option.daily,
+  },
+  {
+    question: forDrug(DrugUseV2Question.how_often_used_last_six_months_details, DrugUseV2Option.cannabis),
     value: details('cannabis frequency'),
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.cocaine),
+    question: forDrug(DrugUseV2Question.how_often_used_last_six_months_value, DrugUseV2Option.cocaine),
     value: DrugUseV2Option.occasionally,
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.heroin),
+    question: forDrug(DrugUseV2Question.how_often_not_used_last_six_months_value, DrugUseV2Option.heroin),
     value: DrugUseV2Option.monthly,
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_details, DrugUseV2Option.heroin),
+    question: forDrug(DrugUseV2Question.not_used_in_the_last_six_months_details, DrugUseV2Option.heroin),
     value: details('heroin frequency'),
   },
   {
-    question: forDrug(DrugUseV2Question.how_often_used_value, DrugUseV2Option.other_drug),
+    question: forDrug(DrugUseV2Question.how_often_used_last_six_months_value, DrugUseV2Option.other_drug),
     value: DrugUseV2Option.weekly,
   },
   // aCocaine is injectable but not injected; heroin was, before the last 6 months.
   { question: DrugUseV2Question.drugs_injected, value: [DrugUseV2Option.heroin, DrugUseV2Option.other_drug] },
   {
     question: forDrug(DrugUseV2Question.drugs_injected_value, DrugUseV2Option.heroin),
-    value: [DrugUseV2Option.more_than_six],
+    value: DrugUseV2Option.more_than_six,
   },
   {
     question: forDrug(DrugUseV2Question.drugs_injected_value, DrugUseV2Option.other_drug),
-    value: [DrugUseV2Option.last_six, DrugUseV2Option.more_than_six],
+    value: DrugUseV2Option.last_six,
   },
   { question: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-  { question: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use_details, value: details('in treatment') },
-  { question: DrugUseV2Question.drugs_motivated_to_stop_or_reduce_use, value: DrugUseV2Option.partial_motivation },
+  { question: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use_yes_details, value: details('in treatment') },
+  {
+    question: DrugUseV2Question.drugs_practitioner_analysis_motivated_to_stop,
+    value: DrugUseV2Option.partial_motivation,
+  },
   { question: DrugUseV2Question.drug_use_changes, value: CommonOption.making_changes },
   { question: DrugUseV2Question.drug_use_changes_making_changes_details, value: details('making changes') },
   {
@@ -326,7 +335,7 @@ const alcoholAnswers: Answer[] = [
   { question: AlcoholV2Question.alcohol_stopped_or_reduced_yes_details, value: details('has cut down before') },
   { question: AlcoholV2Question.alcohol_use_changes, value: CommonOption.does_not_want_to_make_changes },
   {
-    question: AlcoholV2Question.alcohol_use_changes_does_not_want_to_make_changes_details,
+    question: AlcoholV2Question.alcohol_changes_does_not_want_to_make_changes_details,
     value: details('does not want to change'),
   },
   {
@@ -420,7 +429,7 @@ const personalAnswers: Answer[] = [
     value: PersonalRelationshipsV2Option.negative_childhood,
   },
   {
-    question: PersonalRelationshipsV2Question.personal_relationships_community_childhood_negative_childhood_details,
+    question: PersonalRelationshipsV2Question.personal_relationships_community_childhood_negative_details,
     value: details('childhood'),
   },
   {
@@ -454,7 +463,7 @@ const personalAnswers: Answer[] = [
   },
   {
     question:
-      PersonalRelationshipsV2Question.personal_relationships_community_intimate_relationship_unstable_relationships_details,
+      PersonalRelationshipsV2Question.personal_relationships_community_intimate_relationship_unstable_history_details,
     value: details('unstable relationships'),
   },
   {
@@ -1042,6 +1051,28 @@ export const v1AnswersShort: Answer[] = [
 
   // Alcohol
   { question: AlcoholV1Question.alcohol_evidence_of_excess_drinking, value: AlcoholV1Option.yes_with_evidence },
+  { question: AlcoholV1Question.alcohol_use_changes_made_changes_details, value: details('Made changes details') },
+  { question: AlcoholV1Question.alcohol_use_changes_making_changes_details, value: details('Making changes details') },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_want_to_make_changes_details,
+    value: details('Want to make changes details'),
+  },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_needs_help_to_make_changes_details,
+    value: details('Needs help to make changes details'),
+  },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_thinking_about_making_changes_details,
+    value: details('Thinking about making changes details'),
+  },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_does_not_want_to_make_changes_details,
+    value: details('Does not want to make changes details'),
+  },
+  {
+    question: AlcoholV1Question.alcohol_use_changes_does_not_want_to_answer_details,
+    value: details('Does not want to answer details'),
+  },
 
   // Personal Relationships & Community
   {
@@ -1074,6 +1105,31 @@ export const v1AnswersShort: Answer[] = [
   {
     question: OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type,
     value: OffenceV1Option.family_member,
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_childhood_positive_childhood_details,
+    value: details('Positive childhood details'),
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_childhood_mixed_childhood_details,
+    value: details('Mixed childhood details'),
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_childhood_negative_childhood_details,
+    value: details('Negative childhood details'),
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+    value: details('Stable intimate relationships details'),
+  },
+  {
+    question:
+      PersonalV1Question.personal_relationships_community_intimate_relationship_positive_and_negative_relationships_details,
+    value: details('Positive and negative intimate relationships details'),
+  },
+  {
+    question: PersonalV1Question.personal_relationships_community_intimate_relationship_unstable_relationships_details,
+    value: details('Unstable intimate relationship details'),
   },
 
   // Thinking behaviours and attitudes

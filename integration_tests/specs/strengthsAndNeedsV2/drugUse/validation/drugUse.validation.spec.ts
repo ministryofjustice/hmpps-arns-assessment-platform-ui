@@ -13,7 +13,7 @@ test.describe('Validation', () => {
     await strengthsAndNeedsBuilder.extend(sanAssessmentId, 'v2.0').save()
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'ever misused drugs')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Has Test ever used illegal drugs or misused medication?')
     const { questions } = drugUsePage
 
     await drugUsePage.saveAndContinue.click()
@@ -22,7 +22,7 @@ test.describe('Validation', () => {
         - heading "There is a problem" [level=2]
         - list:
           - listitem:
-            - link "Select if they’ve ever misused drugs":
+            - link "Select if they’ve ever used illegal drugs or misused medication":
               - /url: "#drug_use"
       `)
     await questions.drug_use.errorLink.click()
@@ -50,7 +50,7 @@ test.describe('Validation', () => {
         - heading "There is a problem" [level=2]
         - list:
           - listitem:
-            - link "Select which drugs they’ve misused":
+            - link "Select which drugs they’ve used":
               - /url: "#select_misused_drugs"
       `)
     await questions.select_misused_drugs.errorLink.click()
@@ -104,7 +104,7 @@ test.describe('Validation', () => {
       .save()
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, Step.drug_use_details.path)
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Used in the last 6 months')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'How often was Test using this drug?')
     const { questions } = drugUsePage
 
     await drugUsePage.saveAndContinue.click()
@@ -117,12 +117,14 @@ test.describe('Validation', () => {
             - /url: "#drugs_injected"
         - listitem:
           - link "Select how often they’re using this drug":
-            - /url: "#how_often_used_amphetamines"
+            - /url: "#how_often_used_last_six_months_amphetamines"
     `)
 
     await questions.drugs_injected.errorLink.click()
     await expect(questions.drugs_injected.input).toBeFocused()
-    const howOftenUsed = drugUsePage.question(forDrug(Question.how_often_used_value, Option.amphetamines))
+    const howOftenUsed = drugUsePage.question(
+      forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines),
+    )
     await howOftenUsed.errorLink.click()
     await expect(howOftenUsed.input).toBeFocused()
   })
@@ -138,9 +140,9 @@ test.describe('Validation', () => {
         { question: Question.drug_use, value: CommonOption.yes },
         { question: Question.select_misused_drugs, value: [Option.amphetamines] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
@@ -186,9 +188,12 @@ test.describe('Validation', () => {
         { question: Question.drug_use, value: CommonOption.yes },
         { question: Question.select_misused_drugs, value: [Option.amphetamines] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.more_than_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_not_used_last_six_months_value, Option.amphetamines),
+          value: Option.daily,
+        },
+        {
+          question: forDrug(Question.not_used_in_the_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
@@ -236,15 +241,18 @@ test.describe('Validation', () => {
         { question: Question.drug_use, value: CommonOption.yes },
         { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.heroin] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.more_than_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_not_used_last_six_months_value, Option.amphetamines),
+          value: Option.daily,
+        },
+        {
+          question: forDrug(Question.not_used_in_the_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
         { question: forDrug(Question.drug_last_used_value, Option.heroin), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.heroin), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.heroin), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.heroin),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.heroin),
           value: 'heroin usage details',
         },
         { question: Question.drugs_injected, value: [Option.amphetamines, Option.heroin] },
@@ -282,9 +290,9 @@ test.describe('Validation', () => {
         { question: Question.drug_use, value: CommonOption.yes },
         { question: Question.select_misused_drugs, value: [Option.amphetamines] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
@@ -313,13 +321,13 @@ test.describe('Validation', () => {
             - /url: "#drugs_anything_helped_stop_or_reduce_use"
         - listitem:
           - link "Select if they seem motivated to stop or reduce their drug use":
-            - /url: "#drugs_motivated_to_stop_or_reduce_use"
+            - /url: "#drugs_practitioner_analysis_motivated_to_stop"
     `)
 
     await questions.drugs_anything_helped_stop_or_reduce_use.errorLink.click()
     await expect(questions.drugs_anything_helped_stop_or_reduce_use.input).toBeFocused()
-    await questions.drugs_motivated_to_stop_or_reduce_use.errorLink.click()
-    await expect(questions.drugs_motivated_to_stop_or_reduce_use.input).toBeFocused()
+    await questions.drugs_practitioner_analysis_motivated_to_stop.errorLink.click()
+    await expect(questions.drugs_practitioner_analysis_motivated_to_stop.input).toBeFocused()
 
     await questions.drugs_anything_helped_stop_or_reduce_use.option(CommonOption.yes).check()
     await drugUsePage.saveAndContinue.click()
@@ -329,13 +337,13 @@ test.describe('Validation', () => {
       - list:
         - listitem:
           - link "Enter details on what has helped stop or reduce their drug use":
-            - /url: "#drugs_anything_helped_stop_or_reduce_use_details"
+            - /url: "#drugs_anything_helped_stop_or_reduce_use_yes_details"
         - listitem:
           - link "Select if they seem motivated to stop or reduce their drug use":
-            - /url: "#drugs_motivated_to_stop_or_reduce_use"
+            - /url: "#drugs_practitioner_analysis_motivated_to_stop"
     `)
-    await questions.drugs_anything_helped_stop_or_reduce_use_details.errorLink.click()
-    await expect(questions.drugs_anything_helped_stop_or_reduce_use_details.input).toBeFocused()
+    await questions.drugs_anything_helped_stop_or_reduce_use_yes_details.errorLink.click()
+    await expect(questions.drugs_anything_helped_stop_or_reduce_use_yes_details.input).toBeFocused()
   })
 
   test('validation drug-use-change-use', async ({ page, createSession, strengthsAndNeedsBuilder, baseURL }) => {
@@ -349,16 +357,19 @@ test.describe('Validation', () => {
         { question: Question.drug_use, value: CommonOption.yes },
         { question: Question.select_misused_drugs, value: [Option.amphetamines] },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
         { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-        { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
-        { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
+        {
+          question: Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+          value: 'stop or reduce usage details',
+        },
+        { question: Question.drugs_practitioner_analysis_motivated_to_stop, value: Option.no_motivation },
       ])
       .withUserSubmittedSteps([
         Step.drug_use_status.code,

@@ -93,7 +93,7 @@ test.describe('View all answers', () => {
     expect(page.getByText('Used more than 6 months ago').first()).toBeVisible()
     expect(page.getByText('How often').nth(2)).toBeVisible()
     expect(page.getByText('Monthly').first()).toBeVisible()
-    expect(page.getByText('Ketamine').first()).toBeVisible()
+    expect(page.getByText('calpol').first()).toBeVisible()
     expect(page.getByText('Last used').nth(3)).toBeVisible()
     expect(page.getByText('Used in the last 6 months').nth(2)).toBeVisible()
     expect(page.getByText('How often').nth(3)).toBeVisible()
@@ -102,10 +102,9 @@ test.describe('View all answers', () => {
     expect(page.getByText('Heroin').nth(1)).toBeVisible()
     expect(page.getByText('Last injected').first()).toBeVisible()
     expect(page.getByText('More than 6 months ago').first()).toBeVisible()
-    expect(page.getByText('Ketamine').nth(1)).toBeVisible()
+    expect(page.getByText('calpol').nth(1)).toBeVisible()
     expect(page.getByText('Last injected').nth(1)).toBeVisible()
-    expect(page.getByText('In the last 6 months').first()).toBeVisible()
-    expect(page.getByText('More than 6 months ago').nth(1)).toBeVisible()
+    await expect(page.getByText('In the last 6 months', { exact: true })).toBeVisible()
 
     // A section stopped before its practitioner analysis shows none.
     const textHealthAndWellbeing = page.locator('div:has-text("Health and wellbeing") ~ dl').first()
@@ -168,7 +167,7 @@ test.describe('View all answers', () => {
         { question: AlcoholQuestion.alcohol_stopped_or_reduced_yes_details, value: details('has cut down before') },
         { question: AlcoholQuestion.alcohol_use_changes, value: 'DOES_NOT_WANT_TO_MAKE_CHANGES' },
         {
-          question: AlcoholQuestion.alcohol_use_changes_does_not_want_to_make_changes_details,
+          question: AlcoholQuestion.alcohol_changes_does_not_want_to_make_changes_details,
           value: details('does not want to change'),
         },
         { question: AlcoholQuestion.alcohol_use_practitioner_analysis_strengths_or_protective_factors, value: 'NO' },

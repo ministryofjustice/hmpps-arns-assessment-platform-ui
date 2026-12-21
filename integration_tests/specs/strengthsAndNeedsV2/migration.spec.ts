@@ -129,7 +129,7 @@ test.describe('Migration', () => {
       - heading "Drug use" [level=2]
       - strong: Incomplete
       - heading "Summary" [level=3]
-      - term: Has Test ever misused drugs?
+      - term: Has Test ever used illegal drugs or misused medication?
       - definition:
         - paragraph: "Yes"
       - heading "Alcohol use" [level=2]
@@ -141,6 +141,15 @@ test.describe('Migration', () => {
       - term: Does Test have any past issues with alcohol?
       - definition:
         - paragraph: "Yes"
+      - term: Does Test want to make changes to their alcohol use?
+      - definition:
+        - paragraph: Made changes details — free text answer.
+        - paragraph: Making changes details — free text answer.
+        - paragraph: Want to make changes details — free text answer.
+        - paragraph: Needs help to make changes details — free text answer.
+        - paragraph: Thinking about making changes details — free text answer.
+        - paragraph: Does not want to make changes details — free text answer.
+        - paragraph: Does not want to answer details — free text answer.
       - heading "Health and wellbeing" [level=2]
       - strong: Incomplete
       - heading "Personal relationships and community" [level=2]
@@ -156,6 +165,16 @@ test.describe('Migration', () => {
         - paragraph: Sometimes manages parenting responsibilities well
         - paragraph: sometimes parental — free text answer.
         - paragraph: Personal parental responsibilities no — free text answer.
+      - term: What was Test's experience of their childhood?
+      - definition:
+        - paragraph: Positive childhood details — free text answer.
+        - paragraph: Mixed childhood details — free text answer.
+        - paragraph: Negative childhood details — free text answer.
+      - term: How would you describe Test's history of intimate relationships?
+      - definition:
+        - paragraph: Stable intimate relationships details — free text answer.
+        - paragraph: Positive and negative intimate relationships details — free text answer.
+        - paragraph: Unstable intimate relationship details — free text answer.
       - term: Who committed the abuse against Test?
       - definition:
         - paragraph: Family member

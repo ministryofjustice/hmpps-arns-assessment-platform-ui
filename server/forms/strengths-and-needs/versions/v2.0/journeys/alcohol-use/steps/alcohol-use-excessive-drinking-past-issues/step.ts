@@ -1,5 +1,5 @@
 import {
-  Answer,
+  and,
   Condition,
   Post,
   redirect,
@@ -9,7 +9,7 @@ import {
   when,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { StrengthsAndNeedsEffects } from '../../../../../../effects'
-import { alcoholUseSection, someOrSignificantIssues } from '../../section'
+import { alcoholUseSection, noCurrentIssues, noPastIssues, someOrSignificantIssues } from '../../section'
 import { saveButton } from '../../../../constants/buttons'
 import { Step } from '../../constants/step'
 import { Section, SectionComplete } from '../../../../constants/section'
@@ -19,7 +19,6 @@ import { createRoute } from '../../../../../../generators'
 import { auditPageAction, auditPageView, SanAuditEvent } from '../../../../audit'
 import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
-import { CommonOption } from '../../../../constants/commonOption'
 import { sectionTitleBaseClass, sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const alcoholUseExcessiveDrinkingPastIssuesStep = step({
@@ -73,7 +72,7 @@ export const alcoholUseExcessiveDrinkingPastIssuesStep = step({
         ],
         next: [
           redirect({
-            when: Answer('alcohol_past_issues').match(Condition.Equals(CommonOption.no)),
+            when: and(noCurrentIssues, noPastIssues),
             goto: Step.alcohol_use_summary.path,
           }),
           redirect({ goto: Step.alcohol_use_stopped_or_reduced.path }),

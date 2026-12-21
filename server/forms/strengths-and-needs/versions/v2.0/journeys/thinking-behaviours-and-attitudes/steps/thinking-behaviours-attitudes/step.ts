@@ -18,6 +18,7 @@ export const thinkingBehavioursAttitudesStep = step({
     thinkingBehavioursAttitudesSection.questions.stableBehaviour.displayModes.field,
     thinkingBehavioursAttitudesSection.questions.offendingActivities.displayModes.field,
     thinkingBehavioursAttitudesSection.questions.peerPressure.displayModes.field,
+    thinkingBehavioursAttitudesSection.questions.knownAssociates.displayModes.field,
     thinkingBehavioursAttitudesSection.questions.problemSolving.displayModes.field,
     thinkingBehavioursAttitudesSection.questions.peoplesViews.displayModes.field,
     thinkingBehavioursAttitudesSection.questions.manipulativePredatoryBehaviour.displayModes.field,

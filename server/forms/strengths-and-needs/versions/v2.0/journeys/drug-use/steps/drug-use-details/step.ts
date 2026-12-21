@@ -8,8 +8,8 @@ import {
   validation,
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { StrengthsAndNeedsEffects } from '../../../../../../effects'
-import { sectionDivider, usedInLastSixMonthsSection, usedMoreThanSixMonthsSection } from './fields'
-import { anyDrugInjected, drugUseSection } from '../../section'
+import { drugUseDetailsSection } from './fields'
+import { anyDrugInjected, drugUseBackgroundHeader, drugUseSection } from '../../section'
 import { Step } from '../../constants/step'
 import { Section, SectionComplete } from '../../../../constants/section'
 import { baseSanRoute } from '../../../../constants/path'
@@ -19,18 +19,20 @@ import { saveButton } from '../../../../constants/buttons'
 import { createRoute } from '../../../../../../generators'
 import { autosaveSubmit } from '../../../../autosave'
 import { isUserSubmittedCondition, IsUserSubmitted } from '../../../../constants/userSubmitted'
+import { sectionTitleClassV2 } from '../../../../constants/formVersion'
 
 export const drugUseDetailsStep = step({
   path: `/${Step.drug_use_details.path}`,
   title: sectionPageTitle(Section.drug_use),
   view: {
     locals: {
+      sectionTitleClass: sectionTitleClassV2,
       backlink: createRoute([...baseSanRoute, Section.drug_use.path, Step.drug_use_last_used.path]),
     },
   },
   onAccess: [
     access({
-      effects: [StrengthsAndNeedsEffects.deriveDrugCategories()],
+      effects: [StrengthsAndNeedsEffects.deriveDrugCategoriesV2()],
     }),
     auditPageView(SanAuditEvent.VIEW_QUESTION_PAGE, Section.drug_use, Step.drug_use_details),
   ],
@@ -41,9 +43,8 @@ export const drugUseDetailsStep = step({
     }),
   ],
   blocks: [
-    usedInLastSixMonthsSection,
-    sectionDivider,
-    usedMoreThanSixMonthsSection,
+    drugUseBackgroundHeader,
+    drugUseDetailsSection,
     drugUseSection.questions.drugsInjected.displayModes.field,
     saveButton,
   ],

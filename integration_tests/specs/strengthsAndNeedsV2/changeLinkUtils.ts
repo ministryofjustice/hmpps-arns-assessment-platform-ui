@@ -103,5 +103,38 @@ export const expectSuccessAfterEditChanges = async (
       await expect(page.locator(`[id="${link.question}"][value="${expectedAnswer.value}"]`)).toBeChecked()
     }
   }
+}
 
+type ScenarioAddition = {
+  answer: Answer
+  changeLink?: {
+    afterQuestion: string
+    link: ChangeLink
+  }
+}
+
+// Function to add questions and summary change links to specific positions to keep the expected order
+export const withScenarioAdditions = (base: Scenario, additions: ScenarioAddition[]): Scenario => {
+  const answers = [...base.answers]
+  const summaryChangeLinks = [...base.summaryChangeLinks]
+
+  for (const { answer, changeLink: linkToInsert } of additions) {
+    answers.push(answer)
+
+    if (linkToInsert) {
+      const index = summaryChangeLinks.findIndex(existing => existing.question === linkToInsert.afterQuestion)
+
+      if (index === -1) {
+        summaryChangeLinks.push(linkToInsert.link)
+      } else {
+        summaryChangeLinks.splice(index + 1, 0, linkToInsert.link)
+      }
+    }
+  }
+
+  return {
+    ...base,
+    answers,
+    summaryChangeLinks,
+  }
 }

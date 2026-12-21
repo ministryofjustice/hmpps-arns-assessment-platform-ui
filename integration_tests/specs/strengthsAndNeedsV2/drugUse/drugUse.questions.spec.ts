@@ -17,13 +17,13 @@ test.describe('Questions', () => {
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId)
 
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'ever misused drugs')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Has Test ever used illegal drugs or misused medication?')
 
     await expect(page).toHaveTitle(buildPageTitle(sanPageTitles.drugUse))
 
     await expect(drugUsePage.mainForm).toMatchAriaSnapshot(`
-      - group "Has Test ever misused drugs?":
-        - text: Has Test ever misused drugs? This includes illegal and prescription drugs.
+      - group "Has Test ever used illegal drugs or misused medication?":
+        - text: Has Test ever used illegal drugs or misused medication?
         - radio "Yes"
         - text: "Yes"
         - radio "No"
@@ -47,8 +47,8 @@ test.describe('Questions', () => {
     const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Which drugs has')
 
     await expect(drugUsePage.mainForm).toMatchAriaSnapshot(`
-      - group "Which drugs has Test misused?":
-        - text: Which drugs has Test misused? Select all that apply.
+      - group "Which drugs has Test used?":
+        - text: Which drugs has Test used? Select all that apply.
         - checkbox "Amphetamines (including speed, methamphetamine)"
         - text: Amphetamines (including speed, methamphetamine)
         - checkbox "Benzodiazepines (including diazepam, temazepam)"
@@ -65,12 +65,16 @@ test.describe('Questions', () => {
         - text: Hallucinogens
         - checkbox "Heroin"
         - text: Heroin
+        - checkbox "Ketamine"
+        - text: Ketamine
+        - checkbox "Mephedrone (M, M-CAT, meow meow)"
+        - text: Mephedrone (M, M-CAT, meow meow)
         - checkbox "Methadone (not prescribed)"
         - text: Methadone (not prescribed)
-        - checkbox "Prescribed drugs"
-        - text: Prescribed drugs
         - checkbox "Other opiates"
         - text: Other opiates
+        - checkbox "Prescribed or over the counter drugs, such as paracetamol"
+        - text: Prescribed or over the counter drugs, such as paracetamol Do not select if it was taken as prescribed or according to the instructions on the packaging
         - checkbox "Solvents (including gases and glues)"
         - text: Solvents (including gases and glues)
         - checkbox "Steroids"
@@ -128,17 +132,17 @@ test.describe('Questions', () => {
         { question: Question.select_misused_drugs, value: [Option.amphetamines, Option.other_drug] },
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
-        { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
+        { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.more_than_six },
       ])
       .withUserSubmittedSteps([Step.drug_use_status.code, Step.drug_use_types.code, Step.drug_use_last_used.code])
       .save()
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, Step.drug_use_details.path)
 
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'Used in the last 6 months')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'How often was Test using this drug?')
 
     await expect(drugUsePage.mainForm).toMatchAriaSnapshot(`
-      - heading "Used in the last 6 months" [level=2]
+      - heading "Drug use background" [level=1]
       - group: How to record frequency
       - heading "Amphetamines (including speed, methamphetamine)" [level=2]
       - group "How often was Test using this drug?":
@@ -151,8 +155,8 @@ test.describe('Questions', () => {
         - text: Monthly
         - radio "Occasionally"
         - text: Occasionally
-      - text: Give details (optional)
-      - textbox "Give details (optional)"
+      - text: Give details about their use of amphetamines (optional)
+      - textbox "Give details about their use of amphetamines (optional)"
       - text: You can enter up to 2000 characters You have 2,000 characters remaining
       - heading "calpol" [level=2]
       - group "How often was Test using this drug?":
@@ -165,17 +169,17 @@ test.describe('Questions', () => {
         - text: Monthly
         - radio "Occasionally"
         - text: Occasionally
-      - text: Give details (optional)
-      - textbox "Give details (optional)"
+      - text: Give details about their use of calpol (optional)
+      - textbox "Give details about their use of calpol (optional)"
       - text: You can enter up to 2000 characters You have 2,000 characters remaining
       - group "Which drugs has Test injected?":
         - text: Which drugs has Test injected? Select all that apply.
-        - checkbox "None"
-        - text: None or
         - checkbox "Amphetamines (including speed, methamphetamine)"
         - text: Amphetamines (including speed, methamphetamine)
         - checkbox "calpol"
-        - text: calpol
+        - text: calpol or
+        - checkbox "None"
+        - text: None
       - button "Save and continue"
       `)
   })
@@ -191,13 +195,16 @@ test.describe('Questions', () => {
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.other_drug), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.other_drug),
+          value: 'other drug usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
       ])
       .withUserSubmittedSteps([
@@ -216,10 +223,9 @@ test.describe('Questions', () => {
       - heading "When has Test injected drugs?" [level=2]
       - heading "Amphetamines (including speed, methamphetamine)" [level=2]
       - group:
-        - text: Select one or both.
-        - checkbox "In the last 6 months"
+        - radio "In the last 6 months"
         - text: In the last 6 months
-        - checkbox "More than 6 months ago"
+        - radio "More than 6 months ago"
         - text: More than 6 months ago
       - button "Save and continue"
       `)
@@ -241,13 +247,16 @@ test.describe('Questions', () => {
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.other_drug), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.other_drug),
+          value: 'other drug usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
       ])
@@ -301,13 +310,22 @@ test.describe('Questions', () => {
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.more_than_six },
         { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.more_than_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_not_used_last_six_months_value, Option.amphetamines),
+          value: Option.daily,
+        },
+        {
+          question: forDrug(Question.not_used_in_the_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+        {
+          question: forDrug(Question.how_often_not_used_last_six_months_value, Option.other_drug),
+          value: Option.daily,
+        },
+        {
+          question: forDrug(Question.not_used_in_the_last_six_months_details, Option.other_drug),
+          value: 'other drug usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.more_than_six] },
       ])
@@ -325,8 +343,8 @@ test.describe('Questions', () => {
     const drugUsePage = await DrugUsePage.verifyOnPage(page, 'stop or reduce their drug use')
 
     await expect(drugUsePage.mainForm).toMatchAriaSnapshot(`
-      - group "Did anything help Test to stop or reduce their drug use?":
-        - text: Did anything help Test to stop or reduce their drug use? Note any treatment or lifestyle changes that have helped them.
+      - group "Has anything helped Test to stop or reduce their drug use?":
+        - text: Has anything helped Test to stop or reduce their drug use? Note any treatment or lifestyle changes that have helped them.
         - radio "Yes"
         - text: "Yes"
         - radio "No"
@@ -346,18 +364,24 @@ test.describe('Questions', () => {
         { question: Question.other_drug_name, value: 'calpol' },
         { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
         { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
-        { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
         {
-          question: forDrug(Question.how_often_used_details, Option.amphetamines),
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
           value: 'amphetamines usage details',
         },
-        { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-        { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+        { question: forDrug(Question.how_often_used_last_six_months_value, Option.other_drug), value: Option.daily },
+        {
+          question: forDrug(Question.how_often_used_last_six_months_details, Option.other_drug),
+          value: 'other drug usage details',
+        },
         { question: Question.drugs_injected, value: [Option.amphetamines] },
         { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
         { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-        { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
-        { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
+        {
+          question: Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+          value: 'stop or reduce usage details',
+        },
+        { question: Question.drugs_practitioner_analysis_motivated_to_stop, value: Option.no_motivation },
       ])
       .withUserSubmittedSteps([
         Step.drug_use_status.code,

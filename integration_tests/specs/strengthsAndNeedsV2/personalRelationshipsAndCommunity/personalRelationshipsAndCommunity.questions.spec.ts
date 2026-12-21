@@ -247,7 +247,7 @@ test.describe('Questions', () => {
           value: Option.positive_childhood,
         },
         {
-          question: Question.personal_relationships_community_childhood_positive_childhood_details,
+          question: Question.personal_relationships_community_childhood_positive_details,
           value: 'test',
         },
         {
@@ -283,7 +283,7 @@ test.describe('Questions', () => {
           value: Option.stable_relationships,
         },
         {
-          question: Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+          question: Question.personal_relationships_community_intimate_relationship_stable_history_details,
           value: 'test',
         },
       ])
@@ -362,7 +362,7 @@ test.describe('Questions', () => {
           value: Option.positive_childhood,
         },
         {
-          question: Question.personal_relationships_community_childhood_positive_childhood_details,
+          question: Question.personal_relationships_community_childhood_positive_details,
           value: 'test',
         },
         {
@@ -398,7 +398,7 @@ test.describe('Questions', () => {
           value: Option.stable_relationships,
         },
         {
-          question: Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+          question: Question.personal_relationships_community_intimate_relationship_stable_history_details,
           value: 'test',
         },
         {
@@ -488,7 +488,7 @@ test.describe('Questions', () => {
           value: Option.positive_childhood,
         },
         {
-          question: Question.personal_relationships_community_childhood_positive_childhood_details,
+          question: Question.personal_relationships_community_childhood_positive_details,
           value: 'test',
         },
         {
@@ -524,7 +524,7 @@ test.describe('Questions', () => {
           value: Option.stable_relationships,
         },
         {
-          question: Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+          question: Question.personal_relationships_community_intimate_relationship_stable_history_details,
           value: 'test',
         },
         {
@@ -625,7 +625,7 @@ test.describe('Questions', () => {
           value: Option.positive_childhood,
         },
         {
-          question: Question.personal_relationships_community_childhood_positive_childhood_details,
+          question: Question.personal_relationships_community_childhood_positive_details,
           value: 'test',
         },
         {
@@ -661,7 +661,7 @@ test.describe('Questions', () => {
           value: Option.stable_relationships,
         },
         {
-          question: Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+          question: Question.personal_relationships_community_intimate_relationship_stable_history_details,
           value: 'test',
         },
         {
@@ -771,7 +771,7 @@ test.describe('Questions', () => {
           value: Option.positive_childhood,
         },
         {
-          question: Question.personal_relationships_community_childhood_positive_childhood_details,
+          question: Question.personal_relationships_community_childhood_positive_details,
           value: 'test',
         },
         {
@@ -807,7 +807,7 @@ test.describe('Questions', () => {
           value: Option.stable_relationships,
         },
         {
-          question: Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+          question: Question.personal_relationships_community_intimate_relationship_stable_history_details,
           value: 'test',
         },
         {
@@ -922,7 +922,7 @@ test.describe('Questions', () => {
           value: Option.positive_childhood,
         },
         {
-          question: Question.personal_relationships_community_childhood_positive_childhood_details,
+          question: Question.personal_relationships_community_childhood_positive_details,
           value: 'test',
         },
         {
@@ -958,7 +958,7 @@ test.describe('Questions', () => {
           value: Option.stable_relationships,
         },
         {
-          question: Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+          question: Question.personal_relationships_community_intimate_relationship_stable_history_details,
           value: 'test',
         },
         {

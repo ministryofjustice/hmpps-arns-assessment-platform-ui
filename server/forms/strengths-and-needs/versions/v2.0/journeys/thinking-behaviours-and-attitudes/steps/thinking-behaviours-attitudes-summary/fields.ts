@@ -21,6 +21,7 @@ export const summary = GovUKSummaryList({
     thinkingBehavioursAttitudesSection.questions.stableBehaviour.displayModes.summaryRow,
     thinkingBehavioursAttitudesSection.questions.offendingActivities.displayModes.summaryRow,
     thinkingBehavioursAttitudesSection.questions.peerPressure.displayModes.summaryRow,
+    thinkingBehavioursAttitudesSection.questions.knownAssociates.displayModes.summaryRow,
     thinkingBehavioursAttitudesSection.questions.problemSolving.displayModes.summaryRow,
     thinkingBehavioursAttitudesSection.questions.peoplesViews.displayModes.summaryRow,
     thinkingBehavioursAttitudesSection.questions.manipulativePredatoryBehaviour.displayModes.summaryRow,

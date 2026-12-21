@@ -14,18 +14,21 @@ test.describe('Redirection', () => {
     { question: Question.other_drug_name, value: 'Calpol' },
     { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
     { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
-    { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+    { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
     {
-      question: forDrug(Question.how_often_used_details, Option.amphetamines),
+      question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
       value: 'amphetamines usage details',
     },
-    { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-    { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+    { question: forDrug(Question.how_often_used_last_six_months_value, Option.other_drug), value: Option.daily },
+    {
+      question: forDrug(Question.how_often_used_last_six_months_details, Option.other_drug),
+      value: 'other drug usage details',
+    },
     { question: Question.drugs_injected, value: [Option.amphetamines] },
-    { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: [Option.last_six] },
+    { question: forDrug(Question.drugs_injected_value, Option.amphetamines), value: Option.last_six },
     { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-    { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
-    { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
+    { question: Question.drugs_anything_helped_stop_or_reduce_use_yes_details, value: 'stop or reduce usage details' },
+    { question: Question.drugs_practitioner_analysis_motivated_to_stop, value: Option.no_motivation },
     { question: Question.drug_use_changes, value: CommonOption.made_changes },
     { question: Question.drug_use_changes_made_changes_details, value: 'made changes details' },
   ]
@@ -45,17 +48,20 @@ test.describe('Redirection', () => {
     { question: Question.other_drug_name, value: 'Calpol' },
     { question: forDrug(Question.drug_last_used_value, Option.amphetamines), value: Option.last_six },
     { question: forDrug(Question.drug_last_used_value, Option.other_drug), value: Option.last_six },
-    { question: forDrug(Question.how_often_used_value, Option.amphetamines), value: Option.daily },
+    { question: forDrug(Question.how_often_used_last_six_months_value, Option.amphetamines), value: Option.daily },
     {
-      question: forDrug(Question.how_often_used_details, Option.amphetamines),
+      question: forDrug(Question.how_often_used_last_six_months_details, Option.amphetamines),
       value: 'amphetamines usage details',
     },
-    { question: forDrug(Question.how_often_used_value, Option.other_drug), value: Option.daily },
-    { question: forDrug(Question.how_often_used_details, Option.other_drug), value: 'other drug usage details' },
+    { question: forDrug(Question.how_often_used_last_six_months_value, Option.other_drug), value: Option.daily },
+    {
+      question: forDrug(Question.how_often_used_last_six_months_details, Option.other_drug),
+      value: 'other drug usage details',
+    },
     { question: Question.drugs_injected, value: [CommonOption.none] },
     { question: Question.drugs_anything_helped_stop_or_reduce_use, value: CommonOption.yes },
-    { question: Question.drugs_anything_helped_stop_or_reduce_use_details, value: 'stop or reduce usage details' },
-    { question: Question.drugs_motivated_to_stop_or_reduce_use, value: Option.no_motivation },
+    { question: Question.drugs_anything_helped_stop_or_reduce_use_yes_details, value: 'stop or reduce usage details' },
+    { question: Question.drugs_practitioner_analysis_motivated_to_stop, value: Option.no_motivation },
     { question: Question.drug_use_changes, value: CommonOption.made_changes },
     { question: Question.drug_use_changes_made_changes_details, value: 'made changes details' },
   ]
@@ -108,7 +114,7 @@ test.describe('Redirection', () => {
     }) => {
       const drugUsePage = await goToStep(page, createSession, strengthsAndNeedsBuilder, baseURL, {
         stepPath: Step.drug_use_status.path,
-        expectedHeading: 'ever misused drugs',
+        expectedHeading: 'Has Test ever used illegal drugs or misused medication?',
       })
       await drugUsePage.saveAndContinue.click()
       await DrugUsePage.verifyOnPage(page, 'Which drugs has')
@@ -122,7 +128,7 @@ test.describe('Redirection', () => {
     }) => {
       const drugUsePage = await goToStep(page, createSession, strengthsAndNeedsBuilder, baseURL, {
         stepPath: Step.drug_use_status.path,
-        expectedHeading: 'ever misused drugs',
+        expectedHeading: 'Has Test ever used illegal drugs or misused medication?',
         answers: [{ question: Question.drug_use, value: CommonOption.no }],
         submittedSteps: [],
       })
@@ -157,7 +163,7 @@ test.describe('Redirection', () => {
         expectedHeading: 'Which drugs has',
       })
       await drugUsePage.backLink.click()
-      await DrugUsePage.verifyOnPage(page, 'ever misused drugs')
+      await DrugUsePage.verifyOnPage(page, 'Has Test ever used illegal drugs or misused medication?')
     })
   })
 
@@ -173,7 +179,7 @@ test.describe('Redirection', () => {
         expectedHeading: 'last use these drugs',
       })
       await drugUsePage.saveAndContinue.click()
-      await DrugUsePage.verifyOnPage(page, 'Used in the last 6 months')
+      await DrugUsePage.verifyOnPage(page, 'Drug use background')
     })
 
     test('back link - goto drug-use-types page-2', async ({
@@ -200,7 +206,7 @@ test.describe('Redirection', () => {
     }) => {
       const drugUsePage = await goToStep(page, createSession, strengthsAndNeedsBuilder, baseURL, {
         stepPath: Step.drug_use_details.path,
-        expectedHeading: 'Used in the last 6 months',
+        expectedHeading: 'Drug use background',
       })
       await drugUsePage.saveAndContinue.click()
       await DrugUsePage.verifyOnPage(page, 'injected drugs')
@@ -214,7 +220,7 @@ test.describe('Redirection', () => {
     }) => {
       const drugUsePage = await goToStep(page, createSession, strengthsAndNeedsBuilder, baseURL, {
         stepPath: Step.drug_use_details.path,
-        expectedHeading: 'Used in the last 6 months',
+        expectedHeading: 'Drug use background',
         answers: allAnswersHasNotInjectedDrug,
         submittedSteps: allSubmittedStepsHasNotInjectedDrug,
       })
@@ -230,7 +236,7 @@ test.describe('Redirection', () => {
     }) => {
       const drugUsePage = await goToStep(page, createSession, strengthsAndNeedsBuilder, baseURL, {
         stepPath: Step.drug_use_details.path,
-        expectedHeading: 'Used in the last 6 months',
+        expectedHeading: 'Drug use background',
       })
       await drugUsePage.backLink.click()
       await DrugUsePage.verifyOnPage(page, 'last use these drugs')
@@ -263,7 +269,7 @@ test.describe('Redirection', () => {
         expectedHeading: 'injected drugs',
       })
       await drugUsePage.backLink.click()
-      await DrugUsePage.verifyOnPage(page, 'Used in the last 6 months')
+      await DrugUsePage.verifyOnPage(page, 'Drug use background')
     })
   })
 
@@ -309,7 +315,7 @@ test.describe('Redirection', () => {
         submittedSteps: allSubmittedStepsHasNotInjectedDrug,
       })
       await drugUsePage.backLink.click()
-      await DrugUsePage.verifyOnPage(page, 'Used in the last 6 months')
+      await DrugUsePage.verifyOnPage(page, 'Drug use background')
     })
   })
 

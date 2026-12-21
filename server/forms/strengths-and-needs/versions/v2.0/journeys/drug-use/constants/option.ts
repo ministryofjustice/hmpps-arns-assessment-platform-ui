@@ -11,6 +11,8 @@ export const Option = {
   ecstasy: 'ECSTASY',
   hallucinogenics: 'HALLUCINOGENICS',
   heroin: 'HEROIN',
+  ketamine: 'KETAMINE',
+  mephedrone: 'MEPHEDRONE',
   methadone_not_prescribed: 'METHADONE_NOT_PRESCRIBED',
   misused_prescribed_drugs: 'MISUSED_PRESCRIBED_DRUGS',
   other_opiates: 'OTHER_OPIATES',

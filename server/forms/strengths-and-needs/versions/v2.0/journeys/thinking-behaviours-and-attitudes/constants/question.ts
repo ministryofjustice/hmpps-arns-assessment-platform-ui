@@ -9,6 +9,7 @@ export const Question = {
   thinking_behaviours_attitudes_peer_pressure_some_details: 'thinking_behaviours_attitudes_peer_pressure_some_details',
   thinking_behaviours_attitudes_peer_pressure_no_significant_influence_details:
     'thinking_behaviours_attitudes_peer_pressure_no_details',
+  custody_thinking_behaviours_attitudes_known_associates: 'custody_thinking_behaviours_attitudes_known_associates',
   thinking_behaviours_attitudes_problem_solving: 'thinking_behaviours_attitudes_problem_solving',
   thinking_behaviours_attitudes_peoples_views: 'thinking_behaviours_attitudes_peoples_views',
   thinking_behaviours_attitudes_manipulative_predatory_behaviour:

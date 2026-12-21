@@ -70,9 +70,11 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
     EmploymentV2Question.employment_changes_made_changes_details,
 
   // Drug Use
-  [DrugUseV1Question.how_often_used_value]: DrugUseV2Question.how_often_used_value,
-  [DrugUseV1Question.how_often_used_details]: DrugUseV2Question.how_often_used_details,
-
+  [DrugUseV1Question.drugs_is_receiving_treatment]: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use,
+  [DrugUseV1Question.drugs_is_receiving_treatment_yes_details]:
+    DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
+  [DrugUseV1Question.how_often_used_value]: DrugUseV2Question.how_often_used_last_six_months_value,
+  [DrugUseV1Question.how_often_used_details]: DrugUseV2Question.how_often_used_last_six_months_details,
   // Finance
   [FinanceV1Question.finance_income]: FinanceV2Question.community_finance_income,
   [FinanceV1Question.finance_income_no_money_details]: FinanceV2Question.community_finance_income_no_money_details,
@@ -81,6 +83,19 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   // Alcohol
   [AlcoholV1Question.alcohol_evidence_of_excess_drinking]:
     AlcoholV2Question.community_alcohol_evidence_of_excess_drinking,
+  [AlcoholV1Question.alcohol_use_changes_made_changes_details]: AlcoholV2Question.alcohol_changes_made_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_making_changes_details]:
+    AlcoholV2Question.alcohol_changes_making_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_want_to_make_changes_details]:
+    AlcoholV2Question.alcohol_changes_want_to_make_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_needs_help_to_make_changes_details]:
+    AlcoholV2Question.alcohol_changes_needs_help_to_make_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_thinking_about_making_changes_details]:
+    AlcoholV2Question.alcohol_changes_thinking_about_making_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_does_not_want_to_make_changes_details]:
+    AlcoholV2Question.alcohol_changes_does_not_want_to_make_changes_details,
+  [AlcoholV1Question.alcohol_use_changes_does_not_want_to_answer_details]:
+    AlcoholV2Question.alcohol_changes_does_not_want_to_answer_details,
 
   // Personal Relationships & Community
   [PersonalV1Question.personal_relationships_community_parental_responsibilities]:
@@ -99,6 +114,18 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
     PersonalV2Question.community_personal_relationships_community_children_details_yes_children_not_living_with_details,
   [OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type]:
     PersonalV2Question.offence_analysis_victim_of_domestic_abuse_who_committed_abuse,
+  [PersonalV1Question.personal_relationships_community_childhood_positive_childhood_details]:
+    PersonalV2Question.personal_relationships_community_childhood_positive_details,
+  [PersonalV1Question.personal_relationships_community_childhood_mixed_childhood_details]:
+    PersonalV2Question.personal_relationships_community_childhood_mixed_details,
+  [PersonalV1Question.personal_relationships_community_childhood_negative_childhood_details]:
+    PersonalV2Question.personal_relationships_community_childhood_negative_details,
+  [PersonalV1Question.personal_relationships_community_intimate_relationship_stable_relationships_details]:
+    PersonalV2Question.personal_relationships_community_intimate_relationship_stable_history_details,
+  [PersonalV1Question.personal_relationships_community_intimate_relationship_positive_and_negative_relationships_details]:
+    PersonalV2Question.personal_relationships_community_intimate_relationship_mixed_history_details,
+  [PersonalV1Question.personal_relationships_community_intimate_relationship_unstable_relationships_details]:
+    PersonalV2Question.personal_relationships_community_intimate_relationship_unstable_history_details,
 
   // Thinking behaviours and attitudes
   [ThinkingV1Question.thinking_behaviours_attitudes_peer_pressure_yes_details]:
@@ -162,8 +189,6 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [DrugUseV1Question.how_often_used_last_six_months]: undefined,
   [DrugUseV1Question.how_often_used_other]: undefined,
   [DrugUseV1Question.not_used_in_last_six_months_details]: undefined,
-  [DrugUseV1Question.drugs_is_receiving_treatment]: undefined,
-  [DrugUseV1Question.drugs_is_receiving_treatment_yes_details]: undefined,
   [DrugUseV1Question.drugs_is_receiving_treatment_no_details]: undefined,
   [DrugUseV1Question.drugs_reasons_for_use]: undefined,
   [DrugUseV1Question.drugs_reasons_for_use_details]: undefined,
@@ -171,6 +196,7 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [DrugUseV1Question.drugs_affected_their_life_details]: undefined,
   [DrugUseV1Question.drugs_what_could_help_not_use_drugs_in_future]: undefined,
   [DrugUseV1Question.drugs_practitioner_analysis_motivated_to_stop]: undefined,
+  [DrugUseV1Question.drugs_anything_helped_stop_or_reduce_use]: undefined,
 
   // Finance
   [FinanceV1Question.family_or_friends_details]: undefined,
