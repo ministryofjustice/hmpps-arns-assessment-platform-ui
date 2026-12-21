@@ -50,7 +50,7 @@ test.describe('Validation', () => {
         - heading "There is a problem" [level=2]
         - list:
           - listitem:
-            - link "Select which drugs they’ve misused":
+            - link "Select which drugs they’ve used":
               - /url: "#select_misused_drugs"
       `)
     await questions.select_misused_drugs.errorLink.click()
