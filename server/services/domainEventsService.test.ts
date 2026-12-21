@@ -64,5 +64,17 @@ describe('DomainEventsService', () => {
       await expect(service.publish(event)).resolves.not.toThrow()
       expect(mockLogger.error).toHaveBeenCalled()
     })
+
+    it('should include the given log fields when the event is published', async () => {
+      snsMock.on(PublishCommand).resolves({})
+      const service = new DomainEventsService({ region: 'eu-west-2', topicArn: TOPIC_ARN })
+
+      await service.publish(event, { assessmentUuid: 'assessment-uuid-1' })
+
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        { assessmentUuid: 'assessment-uuid-1', eventType: 'arns.sentence.plan.goals.completed' },
+        'Domain event published',
+      )
+    })
   })
 })

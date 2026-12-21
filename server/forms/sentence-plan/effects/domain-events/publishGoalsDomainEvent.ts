@@ -28,16 +28,17 @@ const publishOnOpenGoalBoundary = async (
     return
   }
 
+  const assessmentUuid = context.getData('assessmentUuid')
   const crn = context.getSession().caseDetails?.crn
   if (!crn) {
-    logger.error('Cannot publish goals domain event: missing crn')
+    logger.error({ assessmentUuid, changedGoalUuid }, 'Cannot publish goals domain event: missing crn')
     return
   }
 
   const planIdentifier = context.getSession().sessionDetails?.planIdentifier
   const planUuid = planIdentifier?.type === 'UUID' ? planIdentifier.uuid : undefined
 
-  await deps.domainEventsService.publish(buildEvent({ planUuid, crn }))
+  await deps.domainEventsService.publish(buildEvent({ planUuid, crn }), { assessmentUuid })
 }
 
 export const publishGoalsCompletedEvent = (
