@@ -114,6 +114,7 @@ export const loadAssessment = (deps: StrengthsAndNeedsEffectsDeps) => async (con
   const answers = unwrapAll<Record<string, unknown>>(assessment.answers)
   const properties = unwrapAll<Record<string, unknown>>(assessment.properties)
 
+  context.setData('sanAssessmentType', (properties?.SAN_ASSESSMENT_TYPE as string | undefined) ?? 'COMMUNITY')
   Object.entries(answers).forEach(([code, value]) => {
     context.setAnswer(code, value)
   })

@@ -16,6 +16,8 @@ import { Option } from './constants/option'
 import { Section } from '../../constants/section'
 import { CharacterLimit } from '../../../../constants/characterLimit'
 import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
+import { characterCountField, textSummaryRow } from '../../../v1.0/constants/questionContent'
+import { isSanAssessmentCustody } from '../../guards'
 
 // The three sexual harm questions are only asked (and summarised) once a risk
 // of sexual harm to others has been confirmed.
@@ -155,6 +157,25 @@ const peerPressure = question({
   displayModes: {
     field: radioField(),
     summaryRow: itemisedSummaryRow({ changeHref: Step.thinking_behaviours_attitudes.path }),
+  },
+})
+
+const knownAssociates = question({
+  content: {
+    code: Question.custody_thinking_behaviours_attitudes_known_associates,
+    format: QuestionFormat.TEXT,
+    text: contentFor(
+      'question.custody_thinking_behaviours_attitudes_known_associates.text',
+      CaseData.ForenamePossessive,
+    ),
+    hint: contentFor('question.custody_thinking_behaviours_attitudes_known_associates.hint'),
+  },
+  displayModes: {
+    field: characterCountField({ visibleWhen: isSanAssessmentCustody, maxLength: CharacterLimit.c2000 }),
+    summaryRow: textSummaryRow({
+      visibleWhen: isSanAssessmentCustody,
+      changeHref: Step.thinking_behaviours_attitudes.path,
+    }),
   },
 })
 
@@ -736,6 +757,7 @@ export const thinkingBehavioursAttitudesSection = {
     stableBehaviour,
     offendingActivities,
     peerPressure,
+    knownAssociates,
     problemSolving,
     peoplesViews,
     manipulativePredatoryBehaviour,
