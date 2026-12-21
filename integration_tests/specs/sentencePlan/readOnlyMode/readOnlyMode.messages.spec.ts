@@ -3,6 +3,7 @@ import { test } from '../../../support/fixtures'
 import PlanOverviewPage from '../../../pages/sentencePlan/planOverviewPage'
 import { currentGoals } from '../../../builders/sentencePlanFactories'
 import {} from '../sentencePlanUtils'
+import { expectPlanAgreementUpdates } from '../../../support/featureFlags'
 
 test.describe('READ_ONLY Access Mode', () => {
   test.describe('Plan Created Message', () => {
@@ -12,12 +13,17 @@ test.describe('READ_ONLY Access Mode', () => {
         plan: builder => builder.withGoals(currentGoals(1)).withAgreementStatus('AGREED'),
       })
 
-      const agreedMessage = page.getByText(/agreed to their plan on/i)
-      await expect(agreedMessage).toBeVisible()
+      if (expectPlanAgreementUpdates) {
+        const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
+        await expect(planOverviewPage.planLastConfirmedMessage).toBeVisible()
+      } else {
+        const agreedMessage = page.getByText(/agreed to their plan on/i)
+        await expect(agreedMessage).toBeVisible()
 
-      // The "View plan history" link should be present in the agreed message
-      const viewHistoryLink = page.getByRole('link', { name: /View plan history/i })
-      await expect(viewHistoryLink).toBeVisible()
+        // The "View plan history" link should be present in the agreed message
+        const viewHistoryLink = page.getByRole('link', { name: /View plan history/i })
+        await expect(viewHistoryLink).toBeVisible()
+      }
     })
 
     test('hides update agreement link', async ({ page, openSentencePlan }) => {

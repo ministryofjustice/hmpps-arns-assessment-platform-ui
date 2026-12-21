@@ -4,6 +4,7 @@ import UpdateAgreePlanPage from '../../../pages/sentencePlan/updateAgreePlanPage
 import PlanOverviewPage from '../../../pages/sentencePlan/planOverviewPage'
 import { currentGoalsWithCompletedSteps } from '../../../builders/sentencePlanFactories'
 import { checkAccessibility } from '../sentencePlanUtils'
+import { expectPlanAgreementUpdates } from '../../../support/featureFlags'
 
 test.describe('Update agree plan - Agreements', () => {
   test.beforeEach(async ({ openSentencePlan }) => {
@@ -17,7 +18,12 @@ test.describe('Update agree plan - Agreements', () => {
   test('can update agreement with Yes and notes and redirects to plan overview', async ({ page }) => {
     // Navigate to update agree plan
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     await checkAccessibility(page, {
@@ -33,19 +39,33 @@ test.describe('Update agree plan - Agreements', () => {
     // Should redirect to plan overview
     await PlanOverviewPage.verifyOnPage(page)
 
-    // Should show "{name} agreed to their plan on" message (UPDATED_AGREED)
-    const message = page.locator('.govuk-body', { hasText: 'agreed to their plan on' })
-    await expect(message).toMatchAriaSnapshot(`
+    if (expectPlanAgreementUpdates) {
+      const message = page.locator('.govuk-body', { hasText: 'Last confirmed on' })
+      await expect(message).toMatchAriaSnapshot(`
+      - paragraph:
+        - text: /Last confirmed on/
+    `)
+    } else {
+      // Should show "{name} agreed to their plan on" message (UPDATED_AGREED)
+      const message = page.locator('.govuk-body', { hasText: 'agreed to their plan on' })
+      await expect(message).toMatchAriaSnapshot(`
       - paragraph:
         - text: /agreed to their plan on/
         - link "View plan history"
     `)
+    }
   })
 
   test('can update agreement with No, details and notes then redirects to plan overview', async ({ page }) => {
     // Navigate to update agree plan
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
+
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     // Select No, enter details and notes then save
@@ -57,19 +77,34 @@ test.describe('Update agree plan - Agreements', () => {
     // Should redirect to plan overview
     await PlanOverviewPage.verifyOnPage(page)
 
-    // Should show "Plan created on" message (UPDATED_DO_NOT_AGREE)
-    const message = page.locator('.govuk-body', { hasText: 'Plan created on' })
-    await expect(message).toMatchAriaSnapshot(`
+    if (expectPlanAgreementUpdates) {
+      // Should show "Last confirmed on" message (UPDATED_DO_NOT_AGREE)
+      const message = page.locator('.govuk-body', { hasText: 'Last confirmed on' })
+      await expect(message).toMatchAriaSnapshot(`
+      - paragraph:
+        - text: /Last confirmed on/
+    `)
+    } else {
+      // Should show "Plan created on" message (UPDATED_DO_NOT_AGREE)
+      const message = page.locator('.govuk-body', { hasText: 'Plan created on' })
+      await expect(message).toMatchAriaSnapshot(`
       - paragraph:
         - text: /Plan created on/
         - link "View plan history"
     `)
+    }
   })
 
   test('can update agreement with Yes and no notes and redirects to plan overview', async ({ page }) => {
     // Navigate to update agree plan
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
-    await planOverviewPage.updateAgreementLink.click()
+
+    if (expectPlanAgreementUpdates) {
+      await planOverviewPage.reconfirmPlanButton.click()
+    } else {
+      await planOverviewPage.updateAgreementLink.click()
+    }
+
     const updateAgreePlanPage = await UpdateAgreePlanPage.verifyOnPage(page)
 
     // Select Yes, do not enter any notes and save
@@ -79,12 +114,21 @@ test.describe('Update agree plan - Agreements', () => {
     // Should redirect to plan overview
     await PlanOverviewPage.verifyOnPage(page)
 
-    // Should show "{name} agreed to their plan on" message (UPDATED_AGREED)
-    const message = page.locator('.govuk-body', { hasText: 'agreed to their plan on' })
-    await expect(message).toMatchAriaSnapshot(`
+    if (expectPlanAgreementUpdates) {
+      // Should show "Last confirmed on" message (UPDATED_AGREED)
+      const message = page.locator('.govuk-body', { hasText: 'Last confirmed on' })
+      await expect(message).toMatchAriaSnapshot(`
+      - paragraph:
+        - text: /Last confirmed on/
+    `)
+    } else {
+      // Should show "{name} agreed to their plan on" message (UPDATED_AGREED)
+      const message = page.locator('.govuk-body', { hasText: 'agreed to their plan on' })
+      await expect(message).toMatchAriaSnapshot(`
       - paragraph:
         - text: /agreed to their plan on/
         - link "View plan history"
     `)
+    }
   })
 })

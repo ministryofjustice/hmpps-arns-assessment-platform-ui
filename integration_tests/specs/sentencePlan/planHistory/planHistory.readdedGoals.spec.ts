@@ -3,6 +3,7 @@ import { test, TargetService } from '../../../support/fixtures'
 import PlanHistoryPage from '../../../pages/sentencePlan/planHistoryPage'
 import { handlePrivacyScreenIfPresent, oneDayAgoMs } from '../sentencePlanUtils'
 import UpdateGoalAndStepsPage from '../../../pages/sentencePlan/updateGoalAndStepsPage'
+import PlanOverviewPage from '../../../pages/sentencePlan/planOverviewPage'
 
 test.describe('Plan History - Re-added Goals', () => {
   test('displays re-added goal entry with action, date, assessor, goal title, reason and view goal link', async ({
@@ -37,7 +38,8 @@ test.describe('Plan History - Re-added Goals', () => {
 
     await page.goto(handoverLink)
     await handlePrivacyScreenIfPresent(page)
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
 
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
     await expect(planHistoryPage.mainContent).toMatchAriaSnapshot(`
@@ -83,7 +85,8 @@ test.describe('Plan History - Re-added Goals', () => {
 
     await page.goto(handoverLink)
     await handlePrivacyScreenIfPresent(page)
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
 
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
     await expect(planHistoryPage.mainContent).toMatchAriaSnapshot(`
@@ -129,7 +132,8 @@ test.describe('Plan History - Re-added Goals', () => {
 
     await page.goto(handoverLink)
     await handlePrivacyScreenIfPresent(page)
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
 
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
     await expect(planHistoryPage.mainContent).toMatchAriaSnapshot(`
@@ -176,7 +180,8 @@ test.describe('Plan History - Re-added Goals', () => {
 
     await page.goto(handoverLink)
     await handlePrivacyScreenIfPresent(page)
-    await page.getByRole('link', { name: /View plan history/i }).click()
+    const planOverview = await PlanOverviewPage.verifyOnPage(page)
+    await planOverview.clickPrimaryNavPlanHistory()
 
     const planHistoryPage = await PlanHistoryPage.verifyOnPage(page)
     await expect(planHistoryPage.mainContent).toMatchAriaSnapshot(`

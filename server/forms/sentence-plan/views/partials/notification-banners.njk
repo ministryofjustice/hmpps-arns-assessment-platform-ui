@@ -1,0 +1,26 @@
+{%- from "moj/components/alert/macro.njk" import mojAlert -%}
+
+{% set showReconfirmPlanAlert = data.latestAgreementStatus == 'COULD_NOT_ANSWER' and data.sessionDetails.planAccessMode != 'READ_ONLY' %}
+
+{% if data.notifications | length or showReconfirmPlanAlert %}
+  <div class="govuk-width-container sp-notification-banners govuk-!-display-none-print" data-qa="notification-banners">
+    {% for notification in data.notifications %}
+      {{ mojAlert({
+        variant: notification.type,
+        title: notification.title,
+        text: notification.message,
+        showTitleAsHeading: true,
+        classes: 'govuk-!-margin-bottom-0'
+      }) }}
+    {% endfor %}
+
+    {% if showReconfirmPlanAlert %}
+      {{ mojAlert({
+        variant: 'information',
+        title: 'Reconfirm the plan',
+        html: '<a class="govuk-link govuk-link--no-visited-state" href="' + basePath + '/plan/update-agree-plan" data-ai-id="plan-overview-reconfirm-plan-alert-link">Reconfirm the plan</a> when you’ve discussed it with ' + (data.caseData.name.forename | escape) + '.',
+        classes: 'govuk-!-margin-bottom-0' + (' govuk-!-margin-top-2' if data.notifications | length else '')
+      }) }}
+    {% endif %}
+  </div>
+{% endif %}

@@ -27,7 +27,11 @@ test.describe('Plan Overview - Agreement Status Messages', () => {
 
     await expect(planOverviewPage.planLastUpdatedMessage).toBeVisible()
     await expect(planOverviewPage.planLastUpdatedMessage).toContainText('Moses Hill')
-    await expect(planOverviewPage.planLastUpdatedMessage).toContainText('View plan history')
+    if (expectPlanAgreementUpdates) {
+      await expect(planOverviewPage.planLastUpdatedMessage).not.toContainText('View plan history')
+    } else {
+      await expect(planOverviewPage.planLastUpdatedMessage).toContainText('View plan history')
+    }
     await expect(planOverviewPage.planAgreedMessage).not.toBeVisible()
   })
 
@@ -86,8 +90,13 @@ test.describe('Plan Overview - Agreement Status Messages', () => {
 
     const planOverviewPage = await PlanOverviewPage.verifyOnPage(page)
 
-    await expect(planOverviewPage.updateAgreementLink).toBeVisible()
-    await expect(planOverviewPage.planLastUpdatedMessage).not.toBeVisible()
+    if (expectPlanAgreementUpdates) {
+      await expect(planOverviewPage.updateAgreementLink).not.toBeVisible()
+      await expect(planOverviewPage.planLastUpdatedMessage).toBeVisible()
+    } else {
+      await expect(planOverviewPage.updateAgreementLink).toBeVisible()
+      await expect(planOverviewPage.planLastUpdatedMessage).not.toBeVisible()
+    }
   })
 
   test('shows no agreement message for draft plans', async ({ page, openSentencePlan }) => {

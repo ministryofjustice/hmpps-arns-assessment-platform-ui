@@ -23,12 +23,13 @@ import {
   futureGoalsContent,
   goalsSection,
   planLastUpdatedMessage,
-  draftPlanLastUpdatedMessage,
+  lastUpdatedMessage,
   planAgreedMessage,
   planCreatedMessage,
   updateAgreementMessage,
   subNavigation,
   notificationBanners,
+  planConfirmedMessage,
 } from './fields'
 import { SentencePlanAuditEvent, SentencePlanEffects } from '../../../../../../effects'
 import { CaseData } from '../../../../constants'
@@ -59,6 +60,8 @@ const hasGoalsInDisplayedTabs = Data('goals').each(
  */
 const showPrintAllGoalsButton = and(isPrintAndShareEnabled, or(hasPostAgreementStatus, hasGoalsInDisplayedTabs))
 
+const canReconfirmPlan = and(isPlanAgreementUpdatesEnabled, hasPostAgreementStatus)
+
 export const planStep = step({
   path: '/overview',
   title: 'Plan',
@@ -70,8 +73,9 @@ export const planStep = step({
       buttons: {
         showPrintAllGoalsButton,
         showCreateGoalButton: not(isReadOnlyAccess),
-        // Only show the confirmation action while still in draft and when the user has edit access.
-        showAgreePlanButton: and(not(hasPostAgreementStatus), not(isReadOnlyAccess)),
+        // Draft plans can be confirmed; once agreed, the action becomes "Reconfirm plan" (behind the feature flag).
+        showAgreePlanButton: and(or(not(hasPostAgreementStatus), canReconfirmPlan), not(isReadOnlyAccess)),
+        isReconfirmPlan: canReconfirmPlan,
       },
       showReturnToOasys: isOasysAccess,
     },
@@ -99,7 +103,8 @@ export const planStep = step({
   reachability: { entryWhen: true },
   blocks: [
     planLastUpdatedMessage,
-    draftPlanLastUpdatedMessage,
+    lastUpdatedMessage,
+    planConfirmedMessage,
     planAgreedMessage,
     planCreatedMessage,
     updateAgreementMessage,
@@ -151,7 +156,7 @@ export const planStep = step({
       when: Post('action').match(Condition.Equals('agree-plan')),
       validate: true,
       onValid: {
-        next: [redirect({ goto: 'agree-plan' })],
+        next: [redirect({ when: canReconfirmPlan, goto: 'update-agree-plan' }), redirect({ goto: 'agree-plan' })],
       },
     }),
   ],
