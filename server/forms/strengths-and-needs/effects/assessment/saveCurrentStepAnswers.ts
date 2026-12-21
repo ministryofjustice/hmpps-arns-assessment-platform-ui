@@ -8,7 +8,7 @@ import { restoreSuppressedAnswers } from './restoreSuppressedAnswers'
 
 export const saveCurrentStepAnswers =
   (_deps: StrengthsAndNeedsEffectsDeps) =>
-  async (context: StrengthsAndNeedsContext, clearFields = true, isAutosaved = false) => {
+  async (context: StrengthsAndNeedsContext, clearFields = true, isAutosaved = false, preserveFields: string[] = []) => {
     const user = context.getState('user')
     const assessmentUuid = context.getData('assessmentUuid')
 
@@ -25,7 +25,7 @@ export const saveCurrentStepAnswers =
     // emptied along the way so the page still shows it.
     const clearRemovals = clearFields && !isAutosaved
 
-    const fieldsToClear = context.getFieldsToClear()
+    const fieldsToClear = context.getFieldsToClear().filter(field => !preserveFields.includes(field))
 
     if (clearRemovals) {
       for (const field of fieldsToClear) {
