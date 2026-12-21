@@ -52,12 +52,7 @@ generic-service:
     FORGE_DEVTOOLS_ENABLED: 'false'
     AUDIT_ENABLED: 'true'
     FORM_TRAINING_SESSION_LAUNCHER_ENABLED: 'true'
-    TRAINING_LAUNCHER_SAN_V2_COMING_SOON: 'true'
-    # Flip to 'true' when ATE-99 (training launchpad) deploys
-    FORM_TRAINING_LAUNCHPAD_ENABLED: 'false'
-    # Uncomment once the hmpps-arns-assessment-platform-training namespace exists in ministryofjustice/hmpps-feature-flags.
-    # Until then Flipt has no flags under that name, so every flag would silently fall back to its default.
-    # FEATURE_FLAG_NAMESPACE: 'hmpps-arns-assessment-platform-training'
+    FEATURE_FLAG_NAMESPACE: 'hmpps-arns-assessment-platform-training'
     CAN_STUB_ARNS_API: 'true'
     WIREMOCK_ADMIN_URL: 'http://hmpps-arns-assessment-platform-ui-wiremock/__admin'
     SMART_SURVEY_POPUP_CODE: 'XF5PNV'
