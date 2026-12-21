@@ -102,6 +102,17 @@
           "updatedAt": "2026-01-01T00:00:00Z",
           "rules": [],
           "rollouts": []
+        },
+        {
+          "key": "sp-enable-remove-women-cases-extra-appt",
+          "name": "sp-enable-remove-women-cases-extra-appt",
+          "description": "Temporary feature flag: when enabled, removes the extra discretionary appointments content for women in tiers C to G",
+          "enabled": false,
+          "type": "BOOLEAN_FLAG_TYPE",
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "rules": [],
+          "rollouts": []
         }
       ]
     }
