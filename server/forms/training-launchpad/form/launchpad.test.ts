@@ -24,6 +24,7 @@ jest.mock('../../training-session-launcher/scenarios', () => ({
 }))
 jest.mock('../../training-session-launcher/effects/sessions/reserveUniqueIdentifiers', () => ({
   reserveUniqueIdentifiers: jest.fn(async () => ({ crn: 'X123456', oasysAssessmentPk: '7654321' })),
+  reserveUniqueOasysAssessmentPk: jest.fn(async () => '2222222'),
 }))
 jest.mock('@ministryofjustice/hmpps-azure-telemetry', () => ({ telemetry: { trackEvent: jest.fn() } }))
 jest.mock('../../training-session-launcher/effects/sessions/trainingStubs')
@@ -44,7 +45,7 @@ const learnerSession = {
 const trainerSession = {
   ...learnerSession,
   id: 'trainer-1',
-  name: 'POM module 8',
+  name: 'POM Module 8',
   scenarioId: undefined,
   values: { ...learnerSession.values, crn: 'X654321', location: 'COMMUNITY' },
 } as unknown as Session
@@ -120,6 +121,7 @@ const text = (html: string) =>
   html
     .replace(/<[^>]+>/g, ' ')
     .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
 
 /** Renders the page the way the Nunjucks renderer does: request state, then the step's view locals */
@@ -145,6 +147,7 @@ function render(result: ForgeResult): string {
 
   // Catches template variables that do not exist
   expect(text(html)).not.toMatch(/undefined|\[object Object\]|NaN/)
+  expect(html).not.toMatch(/="undefined|undefined\//)
 
   return html
 }
@@ -171,6 +174,22 @@ function expectPrefixedSelectors(html: string) {
   expect(ids.filter(id => !id.startsWith('training-launchpad-'))).toEqual([])
 }
 
+type Role = 'learner' | 'trainer'
+
+const roles: { role: Role; caption: string }[] = [
+  { role: 'learner', caption: 'Learners' },
+  { role: 'trainer', caption: 'Trainers' },
+]
+
+/** Stored preferences with one learner session and one trainer session */
+const withBothRoles = (): Partial<TrainingLauncherPreferences> => ({
+  sessions: [learnerSession, trainerSession],
+  learnerScenarioSessionIds: { 'san-v2-prison': ['learner-1'] },
+})
+
+const sessionIdFromRedirect = (result: ForgeResult) =>
+  new URL(`http://app${(result as { url: string }).url}`).searchParams.get('created')
+
 describe('training launchpad journey', () => {
   beforeEach(() => {
     jest.clearAllMocks()
@@ -182,7 +201,7 @@ describe('training launchpad journey', () => {
     expect(result).toMatchObject({ type: 'redirect', url: '/training-launchpad/home' })
   })
 
-  it('renders the home page with both role cards and a header link that stays on the launchpad', async () => {
+  it('renders the home page with both role cards and only the Home link in the navigation', async () => {
     const html = render(await setup().get('/training-launchpad/home'))
 
     expect(text(html)).toContain('ARNS Assess and plan Training environment')
@@ -194,277 +213,599 @@ describe('training launchpad journey', () => {
     expect(html).toContain('href="/training-launchpad/trainer/select-a-scenario"')
     expect(html).toContain('data-ai-id="hmpps-arns-header-link" href="/training-launchpad/home"')
     expect(html).toContain('/assets/css/forms/training-launchpad/assets/form.css')
-    expect(html).toContain('Preferences ID')
+    expect(html).toContain('/assets/js/forms/training-launchpad/assets/form.js')
     expect(html).toContain('preferences-1')
-    expect(navLinks(html)).toEqual([])
+    expect(navLinks(html)).toEqual(['Home'])
+    expect(html).toMatch(/data-ai-id="training-launchpad-nav-home"\s+aria-current="page"/)
     expectPrefixedSelectors(html)
   })
 
-  describe('learners', () => {
-    it('lists the SAN v2 scenarios with a Training, Home and Scenarios nav', async () => {
-      const launchpad = setup({
-        sessions: [learnerSession],
-        learnerScenarioSessionIds: { 'san-v2-prison': ['learner-1'] },
-      })
-      const html = render(
-        await launchpad.get('/training-launchpad/learner/select-a-scenario', {
-          query: { scenario: 'san-v2-prison', section: 'needs' },
-        }),
-      )
-      const page = text(html)
+  describe.each(roles)('$caption', ({ role, caption }) => {
+    const base = `/training-launchpad/${role}`
 
-      expect(navLinks(html)).toEqual(['Home', 'Scenarios'])
-      expect(html).toContain('<strong>Training</strong>')
-      expect(html).toContain('aria-current="page">Scenarios</a>')
-      expect(page).toContain('Back home')
-      expect(page).toContain('Learners Start or continue a scenario')
-      expect(page).toContain('Strengths and Needs v2 · Community')
-      expect(page).toContain('Start Strengths and Needs')
-      expect(page).toContain('Start Sentence Plan')
-      expect(page).toContain('Continue Strengths and Needs')
-      expect(page).toContain('Continue Sentence Plan')
-      expect(html.match(/govuk-tag--light-blue[^>]*>In progress/g)).toHaveLength(1)
-      expect(html.match(/>Reset scenario</g)).toHaveLength(1)
-      expect(html).toContain('href="/training-launchpad/learner/reset-scenario?scenario=san-v2-prison"')
-      expect(html.match(/View scenario details/g)).toHaveLength(2)
-      expect(page).toContain('Criminogenic need Score')
-      expect(html).toContain('name="_csrf" value="csrf-token"')
-      expectPrefixedSelectors(html)
+    describe('All scenarios', () => {
+      it('lists every scenario in one table with its session count and collapsed details', async () => {
+        const html = render(await setup(withBothRoles()).get(`${base}/select-a-scenario`))
+        const page = text(html)
+
+        expect(page).toContain(`${caption} All scenarios`)
+        expect(page).toContain('Select a training scenario to start or continue a session.')
+        expect(html).toContain('data-ai-id="training-launchpad-back-home"')
+        expect(navLinks(html)).toEqual(['Home', 'Scenarios', 'Sessions'])
+        expect(html).toMatch(/data-ai-id="training-launchpad-nav-scenarios"\s+aria-current="page"/)
+        expect(html).not.toContain('launchpad-workspace')
+        expect(html.match(/data-ai-id="training-launchpad-scenario-row"/g)).toHaveLength(7)
+        expect(page).toContain('Sentence Plan · Random practice case')
+        expect(page).toContain('Strengths and Needs & Sentence Plan · Private Beta')
+        expect(page).toContain('Strengths and Needs v2 · Community')
+        expect(page).toContain('POM Module 8')
+        expect(page).toContain('Strengths and Needs (v2) and Sentence Plan · Prison')
+        expect(html).toContain(`href="${base}/scenario?scenario=san-v2-prison"`)
+        expect(page).toContain('View scenario details')
+        expect(html).not.toMatch(/data-preview open/)
+
+        const counts = [...html.matchAll(/data-ai-id="training-launchpad-scenario-session-count">([^<]+)</g)].map(
+          match => match[1],
+        )
+        // Each role only counts its own sessions
+        expect(counts.filter(count => count === '1 session')).toHaveLength(1)
+        expect(counts.filter(count => count === '0 sessions')).toHaveLength(6)
+        expectPrefixedSelectors(html)
+      })
+
+      it('opens one scenario on the tab in the query', async () => {
+        const html = render(
+          await setup().get(`${base}/select-a-scenario`, { query: { scenario: 'san-v2-prison', section: 'needs' } }),
+        )
+
+        expect(html.match(/data-preview open/g)).toHaveLength(1)
+        expect(html).toContain('data-ai-id="training-launchpad-details-needs"')
+        expect(html).toContain('aria-label="Strengths and Needs v2 · Prison scenario details"')
+        expect(html).toContain(`href="${base}/select-a-scenario?scenario=san-v2-prison&amp;section=person`)
+      })
     })
 
-    it('redirects to the handover link when a learner starts a scenario they already have', async () => {
-      const launchpad = setup({
-        sessions: [learnerSession],
-        learnerScenarioSessionIds: { 'san-v2-prison': ['learner-1'] },
+    describe('Scenario page', () => {
+      it('shows the scenario with Start a new session and no sessions yet', async () => {
+        const html = render(await setup().get(`${base}/scenario`, { query: { scenario: 'san-v2-community' } }))
+        const page = text(html)
+
+        expect(page).toContain('Scenario Strengths and Needs v2 · Community')
+        expect(html).toContain('<title>Strengths and Needs v2 · Community - Training -')
+        expect(html).toContain('data-ai-id="training-launchpad-back-to-scenarios"')
+        expect(page).toContain('Back to all scenarios')
+        expect(page).toContain('Start a new session')
+        expect(page).toContain('There are no sessions for this scenario.')
+        expect(page).not.toContain('Latest session')
+        expect(html).not.toContain('data-ai-id="training-launchpad-delete-all-sessions"')
+        expect(html).toMatch(/data-ai-id="training-launchpad-nav-scenarios"\s+aria-current="location"/)
+
+        if (role === 'trainer') {
+          expect(html).toContain(
+            'href="/training-launchpad/trainer/customise-scenario?scenario=san-v2-community" data-ai-id="training-launchpad-customise-scenario"',
+          )
+        } else {
+          expect(page).not.toContain('Customise scenario')
+        }
+        expectPrefixedSelectors(html)
       })
 
-      const result = await launchpad.post('/training-launchpad/learner/select-a-scenario', {
-        body: { action: 'launch', scenarioId: 'san-v2-prison', service: 'sentence-plan' },
+      it('goes back to All scenarios for a scenario that does not exist', async () => {
+        const result = await setup().get(`${base}/scenario`, { query: { scenario: 'missing' } })
+
+        expect(result).toMatchObject({ type: 'redirect', url: `${base}/select-a-scenario` })
       })
 
-      expect(result).toMatchObject({ type: 'redirect', url: 'http://handover/link?clientId=sentence-plan' })
+      it('creates a Not started session with reserved identifiers and shows it as the latest session', async () => {
+        const harness = setup()
+        const result = await harness.post(`${base}/scenario`, {
+          query: { scenario: 'san-v2-community' },
+          body: { action: 'create', scenarioId: 'san-v2-community' },
+        })
+        const sessionId = sessionIdFromRedirect(result)
+
+        expect(result).toMatchObject({
+          type: 'redirect',
+          url: `${base}/scenario?scenario=san-v2-community&created=${sessionId}`,
+        })
+
+        const [stored] = harness.trainingLauncher().sessions
+        expect(stored).toMatchObject({
+          id: sessionId,
+          scenarioId: 'san-v2-community',
+          launchpadStatus: 'Not started',
+          sentencePlanId: 'plan-1',
+          values: { crn: 'X123456', oasysAssessmentPk: '7654321' },
+        })
+        expect(harness.deps.coordinatorApiClient.createOasysAssociation).toHaveBeenCalledTimes(1)
+        expect(harness.trainingLauncher().learnerScenarioSessionIds).toEqual(
+          role === 'learner' ? { 'san-v2-community': [sessionId] } : {},
+        )
+
+        const html = render(
+          await harness.get(`${base}/scenario`, { query: { scenario: 'san-v2-community', created: sessionId! } }),
+        )
+        const page = text(html)
+
+        expect(page).toContain('Latest session')
+        expect(page).toContain('New session created. It is now the latest session.')
+        expect(html).toContain('id="learner-latest-session" class="learner-history__just-created"')
+        expect(page).toContain('Not started')
+        expect(page).toContain('Charlie Patterson • X123456 • Community')
+        expect(page).toContain('Created just now')
+        expect(html).toContain('data-ai-id="training-launchpad-start-strengths-and-needs"')
+        expect(html).toContain('data-ai-id="training-launchpad-start-sentence-plan"')
+        expect(page).not.toContain('Continue session')
+        expect(page).not.toContain('Reset session')
+        expect(page).toContain('Delete session')
+        expect(page).not.toContain('Session history')
+        expect(html).toContain(`href="${base}/delete-all-sessions?scenario=san-v2-community"`)
+        expectPrefixedSelectors(html)
+      })
+
+      it('moves older sessions into Session history, newest first', async () => {
+        const harness = setup()
+        const create = () =>
+          harness.post(`${base}/scenario`, {
+            query: { scenario: 'san-v2-community' },
+            body: { action: 'create', scenarioId: 'san-v2-community' },
+          })
+        const now = jest.spyOn(Date, 'now')
+
+        now.mockReturnValue(Date.UTC(2026, 0, 10, 9, 0))
+        const first = sessionIdFromRedirect(await create())
+        now.mockReturnValue(Date.UTC(2026, 0, 10, 9, 5))
+        const second = sessionIdFromRedirect(await create())
+
+        const html = render(await harness.get(`${base}/scenario`, { query: { scenario: 'san-v2-community' } }))
+        now.mockRestore()
+
+        const latest = html.slice(html.indexOf('id="learner-latest-session"'), html.indexOf('id="history-heading"'))
+        const history = html.slice(html.indexOf('id="history-heading"'))
+
+        expect(text(html)).toContain('Session history')
+        expect(latest).toContain(`data-session-id="${second}"`)
+        expect(history).toContain(`data-session-id="${first}"`)
+        // The same person in both sessions, so the cards show the start of the session ID
+        expect(text(html)).toContain(`Charlie Patterson • X123456 • Community • Session ${first!.slice(0, 8)}`)
+      })
+
+      it('shows the error and keeps no session when the Coordinator API fails', async () => {
+        const harness = setup()
+        ;(harness.deps.coordinatorApiClient.createOasysAssociation as jest.Mock).mockRejectedValueOnce(
+          new Error('down'),
+        )
+
+        const html = render(
+          await harness.post(`${base}/scenario`, {
+            query: { scenario: 'san-v2-community' },
+            body: { action: 'create', scenarioId: 'san-v2-community' },
+          }),
+        )
+
+        expect(text(html)).toContain('The session could not be created.')
+        expect(harness.trainingLauncher().sessions).toEqual([])
+      })
     })
 
-    it('asks before resetting, then resets and shows the banner on the list', async () => {
-      const launchpad = setup({
-        sessions: [learnerSession, trainerSession],
-        learnerScenarioSessionIds: { 'san-v2-prison': ['learner-1'] },
+    describe('Start and Continue', () => {
+      const notStarted = {
+        ...learnerSession,
+        id: 'session-1',
+        scenarioId: 'san-v2-community',
+        launchpadStatus: 'Not started',
+      } as unknown as Session
+      const initial = (): Partial<TrainingLauncherPreferences> => ({
+        sessions: [notStarted],
+        learnerScenarioSessionIds: role === 'learner' ? { 'san-v2-community': ['session-1'] } : {},
       })
 
-      const confirm = render(
-        await launchpad.get('/training-launchpad/learner/reset-scenario', { query: { scenario: 'san-v2-prison' } }),
-      )
-      expect(text(confirm)).toContain("Are you sure you want to reset the 'Strengths and Needs v2 · Prison' scenario?")
-      expect(text(confirm)).toContain('Yes, reset this scenario')
-      expect(confirm).toContain('govuk-button--warning')
-      expect(confirm).toContain('href="/training-launchpad/learner/select-a-scenario"')
-      expectPrefixedSelectors(confirm)
+      it('opens the session through the Handover service and marks it In progress', async () => {
+        const harness = setup(initial())
+        const returnPath = `${base}/scenario?scenario=san-v2-community&history=session-1`
+        const result = await harness.post(`${base}/scenario`, {
+          query: { scenario: 'san-v2-community' },
+          body: { action: 'launch', sessionId: 'session-1', service: 'strengths-and-needs', returnPath },
+        })
 
-      const reset = await launchpad.post('/training-launchpad/learner/reset-scenario', {
-        body: { action: 'reset', scenarioId: 'san-v2-prison' },
+        expect(result).toMatchObject({ type: 'redirect', url: expect.stringContaining('http://handover/link') })
+        expect(harness.deps.handoverApiClient.createHandoverLink).toHaveBeenCalledWith(
+          expect.objectContaining({
+            user: expect.objectContaining({ returnUrl: expect.stringMatching(/history=session-1$/) }),
+          }),
+        )
+        expect(harness.trainingLauncher().sessions[0]).toMatchObject({
+          launchpadStatus: 'In progress',
+          launchpadService: 'strengths-and-needs',
+        })
+
+        const html = render(await harness.get(`${base}/scenario`, { query: { scenario: 'san-v2-community' } }))
+
+        expect(text(html)).toContain('In progress')
+        expect(html).toMatch(/value="strengths-and-needs" name="service"[^>]*\s+id="continue-session-session-1"/)
+        expect(html).not.toContain('data-ai-id="training-launchpad-start-sentence-plan"')
+        expect(text(html)).toContain('Reset session')
       })
-      expect(reset).toMatchObject({ type: 'redirect', url: '/training-launchpad/learner/select-a-scenario' })
-      expect(launchpad.trainingLauncher().sessions).toEqual([trainerSession])
-      expect(launchpad.trainingLauncher().learnerScenarioSessionIds).toEqual({})
 
-      const list = render(await launchpad.get('/training-launchpad/learner/select-a-scenario'))
-      expect(list).toContain('govuk-notification-banner--success')
-      expect(text(list)).toContain('Scenario reset')
-      expect(text(list)).toContain('Strengths and Needs v2 · Prison has been reset.')
-      expect(text(list)).toContain('Dismiss')
-      expect(list).not.toContain('In progress')
+      it('sends people back to All sessions when the return path is not a launchpad page', async () => {
+        const harness = setup(initial())
 
-      // The banner shows once
-      const again = render(await launchpad.get('/training-launchpad/learner/select-a-scenario'))
-      expect(again).not.toContain('govuk-notification-banner')
+        await harness.post(`${base}/your-sessions`, {
+          body: {
+            action: 'launch',
+            sessionId: 'session-1',
+            service: 'sentence-plan',
+            returnPath: 'https://example.com',
+          },
+        })
+
+        expect(harness.deps.handoverApiClient.createHandoverLink).toHaveBeenCalledWith(
+          expect.objectContaining({
+            user: expect.objectContaining({ returnUrl: expect.stringMatching(`${base}/your-sessions$`) }),
+          }),
+        )
+      })
+
+      it('shows an error when the handover link cannot be created', async () => {
+        const harness = setup(initial())
+        ;(harness.deps.handoverApiClient.createHandoverLink as jest.Mock).mockRejectedValueOnce(new Error('down'))
+
+        const html = render(
+          await harness.post(`${base}/your-sessions`, {
+            body: {
+              action: 'launch',
+              sessionId: 'session-1',
+              service: 'sentence-plan',
+              returnPath: `${base}/your-sessions`,
+            },
+          }),
+        )
+
+        expect(text(html)).toContain('The session could not be opened.')
+        expect(harness.trainingLauncher().sessions[0]).toMatchObject({ launchpadStatus: 'Not started' })
+      })
     })
 
-    it('sends the reset page back to the list when there is nothing to reset', async () => {
-      const result = await setup().get('/training-launchpad/learner/reset-scenario', {
-        query: { scenario: 'san-v2-community' },
+    describe('Reset and delete', () => {
+      const started = {
+        ...learnerSession,
+        id: 'session-1',
+        scenarioId: 'san-v2-community',
+        launchpadStatus: 'In progress',
+        launchpadService: 'sentence-plan',
+        sentencePlanId: 'old-plan',
+        values: { ...learnerSession.values, oasysAssessmentPk: '1111111' },
+      } as unknown as Session
+      const other = { ...started, id: 'session-2', scenarioId: 'san-v2-prison' } as unknown as Session
+      const initial = (): Partial<TrainingLauncherPreferences> => ({
+        sessions: [started, other],
+        learnerScenarioSessionIds:
+          role === 'learner' ? { 'san-v2-community': ['session-1'], 'san-v2-prison': ['session-2'] } : {},
       })
 
-      expect(result).toMatchObject({ type: 'redirect', url: '/training-launchpad/learner/select-a-scenario' })
+      it('confirms and resets a session to Not started with a fresh OASys assessment PK', async () => {
+        const harness = setup(initial())
+        const query = { session: 'session-1', scenario: 'san-v2-community' }
+        const html = render(await harness.get(`${base}/reset-session`, { query }))
+
+        expect(text(html)).toContain('Are you sure you want to reset this session?')
+        expect(text(html)).toContain('Strengths and Needs v2 · Community, Sam Smith, X123456')
+        expect(text(html)).toContain('This will mark this session as Not started.')
+        expect(text(html)).toContain('Yes, reset session')
+        expect(html).toContain(`href="${base}/scenario?scenario=san-v2-community&amp;history=session-1"`)
+        expect(navLinks(html)).toEqual([])
+        expectPrefixedSelectors(html)
+
+        const result = await harness.post(`${base}/reset-session`, { query, body: { action: 'confirm', ...query } })
+
+        expect(result).toMatchObject({
+          type: 'redirect',
+          url: `${base}/scenario?scenario=san-v2-community&history=session-1`,
+        })
+        expect(harness.trainingLauncher().sessions[0]).toMatchObject({
+          id: 'session-1',
+          launchpadStatus: 'Not started',
+          sentencePlanId: 'plan-1',
+          values: { oasysAssessmentPk: '2222222' },
+        })
+        expect(harness.trainingLauncher().sessions[0]).not.toHaveProperty('launchpadService', 'sentence-plan')
+        expect(harness.trainingLauncher().sessions[1]).toMatchObject({ launchpadStatus: 'In progress' })
+
+        const page = render(await harness.get(`${base}/scenario`, { query: { scenario: 'san-v2-community' } }))
+        expect(text(page)).toContain('Session reset')
+        expect(html).not.toContain('class="govuk-notification-banner')
+      })
+
+      it('keeps the session as it was when the reset fails', async () => {
+        const harness = setup(initial())
+        ;(harness.deps.coordinatorApiClient.createOasysAssociation as jest.Mock).mockRejectedValueOnce(
+          new Error('down'),
+        )
+        const body = { action: 'confirm', session: 'session-1', scenario: 'san-v2-community' }
+
+        const html = render(await harness.post(`${base}/reset-session`, { body }))
+
+        expect(text(html)).toContain('The session could not be reset.')
+        expect(harness.trainingLauncher().sessions[0]).toMatchObject({
+          launchpadStatus: 'In progress',
+          sentencePlanId: 'old-plan',
+          values: { oasysAssessmentPk: '1111111' },
+        })
+      })
+
+      it('confirms and deletes one session from All sessions', async () => {
+        const harness = setup(initial())
+        const query = { session: 'session-1', from: 'sessions' }
+        const html = render(await harness.get(`${base}/delete-session`, { query }))
+
+        expect(text(html)).toContain('Are you sure you want to delete this session?')
+        expect(text(html)).toContain('This will permanently delete this session. No other sessions will change.')
+        expect(html).toContain(`href="${base}/your-sessions?session=session-1"`)
+
+        const result = await harness.post(`${base}/delete-session`, { body: { action: 'confirm', ...query } })
+
+        expect(result).toMatchObject({ type: 'redirect', url: `${base}/your-sessions` })
+        expect(harness.trainingLauncher().sessions.map(session => session.id)).toEqual(['session-2'])
+        expect(harness.trainingLauncher().learnerScenarioSessionIds).toEqual(
+          role === 'learner' ? { 'san-v2-prison': ['session-2'] } : {},
+        )
+        expect(text(render(await harness.get(`${base}/your-sessions`)))).toContain('Session deleted')
+      })
+
+      it('deletes all sessions for one scenario only', async () => {
+        const harness = setup(initial())
+        const html = render(
+          await harness.get(`${base}/delete-all-sessions`, { query: { scenario: 'san-v2-community' } }),
+        )
+
+        expect(text(html)).toContain('Are you sure you want to delete all sessions for this scenario?')
+        expect(text(html)).toContain('Yes, delete all sessions')
+
+        const result = await harness.post(`${base}/delete-all-sessions`, {
+          body: { action: 'confirm', scenario: 'san-v2-community' },
+        })
+
+        expect(result).toMatchObject({ type: 'redirect', url: `${base}/scenario?scenario=san-v2-community` })
+        expect(harness.trainingLauncher().sessions.map(session => session.id)).toEqual(['session-2'])
+        expect(
+          text(render(await harness.get(`${base}/scenario`, { query: { scenario: 'san-v2-community' } }))),
+        ).toContain('Sessions deleted')
+      })
+
+      it("resets all of this role's sessions and leaves the other role's sessions", async () => {
+        const harness = setup(withBothRoles())
+        const html = render(await harness.get(`${base}/reset-sessions`))
+
+        expect(text(html)).toContain('Are you sure you want to reset all sessions?')
+
+        const result = await harness.post(`${base}/reset-sessions`, { body: { action: 'confirm' } })
+
+        expect(result).toMatchObject({ type: 'redirect', url: `${base}/your-sessions` })
+        expect(harness.trainingLauncher().sessions.map(session => session.id)).toEqual([
+          role === 'learner' ? 'trainer-1' : 'learner-1',
+        ])
+      })
+
+      it('goes back when there is nothing to confirm', async () => {
+        const harness = setup()
+
+        expect(await harness.get(`${base}/delete-session`, { query: { session: 'missing' } })).toMatchObject({
+          type: 'redirect',
+          url: `${base}/your-sessions`,
+        })
+        expect(await harness.get(`${base}/reset-sessions`)).toMatchObject({
+          type: 'redirect',
+          url: `${base}/your-sessions`,
+        })
+        expect(
+          await harness.get(`${base}/delete-all-sessions`, { query: { scenario: 'san-v2-community' } }),
+        ).toMatchObject({ type: 'redirect', url: `${base}/scenario?scenario=san-v2-community` })
+      })
+    })
+
+    describe('All sessions', () => {
+      const sessions = (): Partial<TrainingLauncherPreferences> => {
+        const make = (id: string, scenarioId: string, status: string, minutes: number) =>
+          ({
+            ...learnerSession,
+            id,
+            scenarioId,
+            launchpadStatus: status,
+            createdAt: Date.UTC(2026, 0, 10, 9, minutes),
+          }) as unknown as Session
+
+        return {
+          sessions: [
+            make('older', 'san-v2-prison', 'In progress', 0),
+            make('newer', 'san-v2-community', 'Not started', 10),
+          ],
+          learnerScenarioSessionIds:
+            role === 'learner' ? { 'san-v2-prison': ['older'], 'san-v2-community': ['newer'] } : {},
+        }
+      }
+
+      it('lists the sessions newest first with the View filter', async () => {
+        const html = render(await setup(sessions()).get(`${base}/your-sessions`))
+        const page = text(html)
+
+        expect(page).toContain(`${caption} All sessions`)
+        expect(page).toContain('View and manage your training sessions from various scenarios.')
+        expect(html).toContain(`href="${base}/select-a-scenario" role="button"`)
+        expect(navLinks(html)).toEqual(['Home', 'Scenarios', 'Sessions'])
+        expect(html).toMatch(/data-ai-id="training-launchpad-nav-sessions"\s+aria-current="page"/)
+        expect(html).toContain('<option value="">All sessions</option>')
+        expect(html).toContain('<option value="san-v2-prison">SAN v2 · Prison</option>')
+        expect(html).toContain('<option value="default">SP · Random practice case</option>')
+        expect(html).toContain('<option value="status:Not started">Not started</option>')
+        expect(html.indexOf('data-session-id="newer"')).toBeLessThan(html.indexOf('data-session-id="older"'))
+        expect(html).not.toContain('Latest session')
+        expect(html).toContain(`href="${base}/reset-sessions"`)
+        expect(html).toContain(`href="${base}/delete-session?session=newer&amp;from=sessions"`)
+        expectPrefixedSelectors(html)
+      })
+
+      it('filters by scenario and by status, and hides Delete all sessions while filtered', async () => {
+        const harness = setup(sessions())
+        const byScenario = render(await harness.get(`${base}/your-sessions`, { query: { view: 'san-v2-prison' } }))
+
+        expect(byScenario).toContain('data-session-id="older"')
+        expect(byScenario).not.toContain('data-session-id="newer"')
+        expect(byScenario).toContain('<option value="san-v2-prison" selected>')
+        expect(byScenario).not.toContain('data-ai-id="training-launchpad-delete-all-sessions"')
+
+        const byStatus = render(await harness.get(`${base}/your-sessions`, { query: { view: 'status:Not started' } }))
+        expect(byStatus).toContain('data-session-id="newer"')
+        expect(byStatus).not.toContain('data-session-id="older"')
+
+        const none = render(await harness.get(`${base}/your-sessions`, { query: { view: 'status:Completed' } }))
+        expect(text(none)).toContain('There are no sessions with this status.')
+
+        const empty = render(await harness.get(`${base}/your-sessions`, { query: { view: 'default' } }))
+        expect(text(empty)).toContain('There are no sessions for this scenario.')
+      })
+
+      it('says there are no sessions yet', async () => {
+        const html = render(await setup().get(`${base}/your-sessions`))
+
+        expect(text(html)).toContain('No sessions yet.')
+        expect(html).not.toContain('data-ai-id="training-launchpad-delete-all-sessions"')
+      })
+
+      it('expands the session in the query', async () => {
+        const html = render(await setup(sessions()).get(`${base}/your-sessions`, { query: { session: 'older' } }))
+
+        expect(html).toContain('aria-expanded="true" aria-controls="learner-session-details-older"')
+        expect(html).toContain('aria-expanded="false" aria-controls="learner-session-details-newer"')
+        expect(html).toMatch(/id="learner-session-details-older" data-ai-id/)
+        expect(html).toMatch(/id="learner-session-details-newer" hidden/)
+      })
     })
   })
 
-  describe('trainers', () => {
-    it('lists every scenario with Generate, Customise and Delete for a saved scenario', async () => {
-      const launchpad = setup({ savedScenarios: [savedScenario] as never })
-      const html = render(
-        await launchpad.get('/training-launchpad/trainer/select-a-scenario', { query: { scenario: 'saved-1' } }),
+  describe('saved scenarios', () => {
+    it('shows saved scenarios to both roles, with Delete scenario for trainers only', async () => {
+      const trainer = render(
+        await setup({ savedScenarios: [savedScenario] } as unknown as Partial<TrainingLauncherPreferences>).get(
+          '/training-launchpad/trainer/select-a-scenario',
+        ),
       )
-      const page = text(html)
+      const learner = render(
+        await setup({ savedScenarios: [savedScenario] } as unknown as Partial<TrainingLauncherPreferences>).get(
+          '/training-launchpad/learner/select-a-scenario',
+        ),
+      )
 
-      expect(navLinks(html)).toEqual(['Home', 'Scenarios', 'Your sessions'])
-      expect(page).toContain('Trainers Select or customise a scenario')
-      expect(page).toContain('Your scenarios')
-      expect(page).toContain('Generate session')
-      expect(page).toContain('Customise scenario')
-      expect(page).toContain('Delete scenario')
-      expect(html).toContain('href="/training-launchpad/trainer/customise-scenario?scenario=saved-1"')
-      expect(html).toContain('href="/training-launchpad/trainer/delete-scenario?scenario=saved-1"')
-      expectPrefixedSelectors(html)
+      expect(text(trainer)).toContain('My custom case')
+      expect(text(trainer)).toContain('Custom scenario based on Strengths and Needs v2.')
+      expect(trainer).toContain('href="/training-launchpad/trainer/delete-scenario?scenario=saved-1"')
+      expect(trainer.match(/data-ai-id="training-launchpad-delete-scenario"/g)).toHaveLength(1)
+      expect(text(learner)).toContain('My custom case')
+      expect(learner).not.toContain('data-ai-id="training-launchpad-delete-scenario"')
     })
 
-    it('generates a session and opens it on Your sessions with a banner', async () => {
-      const launchpad = setup()
-      const result = await launchpad.post('/training-launchpad/trainer/select-a-scenario', {
-        body: { action: 'generate', scenarioId: 'san-v2-community' },
-      })
-      const [created] = launchpad.trainingLauncher().sessions
-
-      expect(created).toMatchObject({
-        values: { crn: 'X123456', oasysAssessmentPk: '7654321' },
-        sentencePlanId: 'plan-1',
-      })
-      expect(created.scenarioId).toBeUndefined()
-      expect(result).toMatchObject({
-        type: 'redirect',
-        url: `/training-launchpad/trainer/your-sessions?session=${created.id}`,
+    it('starts a session from a saved scenario with its fixed values', async () => {
+      const harness = setup({ savedScenarios: [savedScenario] } as unknown as Partial<TrainingLauncherPreferences>)
+      await harness.post('/training-launchpad/trainer/scenario', {
+        query: { scenario: 'saved-1' },
+        body: { action: 'create', scenarioId: 'saved-1' },
       })
 
-      const html = render(
-        await launchpad.get('/training-launchpad/trainer/your-sessions', { query: { session: created.id } }),
-      )
-      expect(html).toContain('govuk-notification-banner--success')
-      expect(text(html)).toContain('Session created')
-      expect(html).toMatch(new RegExp(`id="session-${created.id}" open`))
+      expect(harness.trainingLauncher().sessions[0]).toMatchObject({
+        name: 'My custom case',
+        scenarioId: 'saved-1',
+        values: { givenName: 'Alex', familyName: 'Jones' },
+      })
     })
 
-    it('renders the customise page from the chosen scenario', async () => {
+    it('confirms and deletes a saved scenario', async () => {
+      const harness = setup({ savedScenarios: [savedScenario] } as unknown as Partial<TrainingLauncherPreferences>)
       const html = render(
-        await setup().get('/training-launchpad/trainer/customise-scenario', {
-          query: { scenario: 'san-v2-community' },
-        }),
+        await harness.get('/training-launchpad/trainer/delete-scenario', { query: { scenario: 'saved-1' } }),
       )
+
+      expect(text(html)).toContain("Are you sure you want to delete 'My custom case'?")
+      expect(text(html)).toContain('Yes, delete')
+      expect(html).toContain('href="/training-launchpad/trainer/scenario?scenario=saved-1"')
+
+      const result = await harness.post('/training-launchpad/trainer/delete-scenario', {
+        body: { action: 'confirm', scenario: 'saved-1' },
+      })
+
+      expect(result).toMatchObject({ type: 'redirect', url: '/training-launchpad/trainer/select-a-scenario' })
+      expect(harness.trainingLauncher().savedScenarios).toEqual([])
+      expect(text(render(await harness.get('/training-launchpad/trainer/select-a-scenario')))).toContain(
+        'Scenario deleted',
+      )
+    })
+
+    it('does not offer built-in scenarios for deletion', async () => {
+      const result = await setup().get('/training-launchpad/trainer/delete-scenario', {
+        query: { scenario: 'default' },
+      })
+
+      expect(result).toMatchObject({ type: 'redirect', url: '/training-launchpad/trainer/select-a-scenario' })
+    })
+  })
+
+  describe('Customise scenario', () => {
+    const path = '/training-launchpad/trainer/customise-scenario'
+
+    it('renders the customise form based on the scenario, without the navigation', async () => {
+      const html = render(await setup().get(path, { query: { scenario: 'san-v2-prison' } }))
       const page = text(html)
 
-      expect(navLinks(html)).toEqual(['Home', 'Scenarios', 'Your sessions'])
-      expect(html).toContain('aria-current="location">Scenarios</a>')
-      expect(page).toMatch(/This scenario is based on .+/)
-      expect(page).toContain('Scenario name')
-      expect(page).toContain('Scenario description')
-      expect(page).toContain('Randomise all settings')
-      expect(html).toContain('launchpad-button--blue')
-      expect(html).toContain('name="dateOfBirth-day"')
-      expect(page).toContain('Person Criminogenic needs Scenario flags Practitioner')
+      expect(page).toContain('Trainers Customise scenario')
+      expect(page).toContain('Customise the settings of this new scenario to add it to your list.')
+      expect(page).toContain('This new scenario is based on: Strengths and Needs v2 · Prison')
+      expect(html).toContain('value="Strengths and Needs v2 · Prison (Customised)"')
+      expect(page).toContain('Scenario settings')
+      expect(page).toContain('Randomise all details')
+      for (const label of ['Person details', 'Criminogenic needs', 'Scenario flags', 'Practitioner details']) {
+        expect(page).toContain(label)
+      }
       expect(page).toContain('Save as a new scenario')
-      expect(page).toContain('Generate session')
+      expect(html).toContain('href="/training-launchpad/trainer/scenario?scenario=san-v2-prison"')
+      expect(page).not.toContain('Generate session')
+      expect(navLinks(html)).toEqual([])
       expectPrefixedSelectors(html)
     })
 
-    it('randomises every setting but keeps the name and shows the form again', async () => {
-      const html = render(
-        await setup().post('/training-launchpad/trainer/customise-scenario', {
-          body: {
-            action: 'randomise',
-            basedOn: 'san-v2-community',
-            scenarioName: 'Night shift case',
-            givenName: 'Ann',
-          },
-        }),
-      )
-
-      expect(html).toContain('value="Night shift case"')
-      expect(html).toContain('name="givenName" type="text" spellcheck="false" value="Sam"')
-      expect(html).not.toContain('govuk-error-summary')
-    })
-
-    it('shows the error summary when a new scenario has no name', async () => {
-      const launchpad = setup()
-      const html = render(
-        await launchpad.post('/training-launchpad/trainer/customise-scenario', {
-          body: { action: 'save', basedOn: 'san-v2-community', scenarioName: '' },
-        }),
-      )
-
-      expect(html).toContain('govuk-error-summary')
-      expect(text(html)).toContain('Enter a scenario name')
-      expect(html).toContain('id="scenarioName-error"')
-      expect(launchpad.deps.preferencesStore.update).not.toHaveBeenCalled()
-    })
-
-    it('saves a new scenario and goes back to it on the scenarios page', async () => {
-      const launchpad = setup()
-      const result = await launchpad.post('/training-launchpad/trainer/customise-scenario', {
-        body: { action: 'save', basedOn: 'san-v2-community', scenarioName: 'Night shift case' },
+    it('saves the form as a new scenario and shows it in All scenarios', async () => {
+      const harness = setup()
+      const result = await harness.post(path, {
+        body: { action: 'save', basedOn: 'san-v2-prison', scenarioName: 'Prison case', givenName: 'Kim' },
       })
-      const [saved] = launchpad.trainingLauncher().savedScenarios
+      const [saved] = harness.trainingLauncher().savedScenarios
 
-      expect(saved).toMatchObject({ name: 'Night shift case' })
       expect(result).toMatchObject({
         type: 'redirect',
         url: `/training-launchpad/trainer/select-a-scenario?scenario=${saved.id}`,
       })
-    })
+      expect(saved).toMatchObject({ name: 'Prison case', basedOnPresetId: 'san-v2-prison' })
 
-    it('lists sessions with the service picker, start, delete and reset all', async () => {
-      const launchpad = setup({ sessions: [trainerSession, learnerSession] })
       const html = render(
-        await launchpad.get('/training-launchpad/trainer/your-sessions', { query: { session: 'trainer-1' } }),
+        await harness.get('/training-launchpad/trainer/select-a-scenario', { query: { scenario: saved.id } }),
       )
-      const page = text(html)
-
-      expect(navLinks(html)).toEqual(['Home', 'Scenarios', 'Your sessions'])
-      expect(html).toContain('aria-current="page">Your sessions</a>')
-      expect(page).toContain('Trainers Your sessions')
-      expect(html.match(/<details class="launchpad-session"/g)).toHaveLength(2)
-      expect(html).toMatch(/id="session-trainer-1" open/)
-      expect(page).toContain('Service to open')
-      expect(html).toContain('<option value="strengths-and-needs" selected>Strengths and Needs</option>')
-      expect(html).toContain('<option value="sentence-plan">Sentence Plan</option>')
-      expect(page).toContain('Start session')
-      expect(html).toContain('href="/training-launchpad/trainer/delete-session?session=trainer-1"')
-      expect(page).toContain('Reset all sessions')
-      expectPrefixedSelectors(html)
+      expect(text(html)).toContain('New scenario added')
+      expect(text(html)).toContain('Prison case has been added to your scenarios list.')
+      expect(html).toContain(`id="scenario-${saved.id}"`)
     })
 
-    it('starts a session in the chosen service', async () => {
-      const result = await setup({ sessions: [trainerSession] }).post('/training-launchpad/trainer/your-sessions', {
-        body: { action: 'start', trainingSessionId: 'trainer-1', service: 'sentence-plan' },
-      })
+    it('shows errors and keeps the form when the scenario name is missing', async () => {
+      const html = render(await setup().post(path, { body: { action: 'save', basedOn: 'default', scenarioName: '' } }))
 
-      expect(result).toMatchObject({ type: 'redirect', url: 'http://handover/link?clientId=sentence-plan' })
+      expect(text(html)).toContain('There is a problem')
+      expect(html).toContain('<title>Error: Customise scenario - Training -')
     })
 
-    it('confirms before resetting all sessions, then clears learner sessions too', async () => {
-      const launchpad = setup({
-        sessions: [trainerSession, learnerSession],
-        learnerScenarioSessionIds: { 'san-v2-prison': ['learner-1'] },
-      })
-
-      const confirm = render(await launchpad.get('/training-launchpad/trainer/reset-sessions'))
-      expect(text(confirm)).toContain('Are you sure you want to reset all sessions?')
-      expect(text(confirm)).toContain('Yes, reset all sessions')
-      expectPrefixedSelectors(confirm)
-
-      const result = await launchpad.post('/training-launchpad/trainer/reset-sessions', { body: { action: 'confirm' } })
-      expect(result).toMatchObject({ type: 'redirect', url: '/training-launchpad/trainer/your-sessions' })
-      expect(launchpad.trainingLauncher().sessions).toEqual([])
-      expect(launchpad.trainingLauncher().learnerScenarioSessionIds).toEqual({})
-    })
-
-    it('confirms before deleting one session', async () => {
-      const launchpad = setup({ sessions: [trainerSession] })
-      const confirm = render(
-        await launchpad.get('/training-launchpad/trainer/delete-session', { query: { session: 'trainer-1' } }),
+    it('randomises the form without saving', async () => {
+      const harness = setup()
+      const html = render(
+        await harness.post(path, { body: { action: 'randomise', basedOn: 'default', scenarioName: 'Random case' } }),
       )
 
-      expect(text(confirm)).toContain("Are you sure you want to delete the 'POM module 8' session?")
-      expect(text(confirm)).toContain('Yes, delete this session')
-      expect(confirm).toContain('name="trainingSessionId" value="trainer-1"')
-    })
-
-    it('confirms before deleting a saved scenario', async () => {
-      const launchpad = setup({ savedScenarios: [savedScenario] as never })
-      const confirm = render(
-        await launchpad.get('/training-launchpad/trainer/delete-scenario', { query: { scenario: 'saved-1' } }),
-      )
-
-      expect(text(confirm)).toContain("Are you sure you want to delete the 'My custom case' scenario?")
-      expect(text(confirm)).toContain('Yes, delete this scenario')
-      expect(confirm).toContain('name="scenarioId" value="saved-1"')
+      expect(html).toContain('value="Random case"')
+      expect(harness.trainingLauncher().savedScenarios).toEqual([])
     })
   })
 })

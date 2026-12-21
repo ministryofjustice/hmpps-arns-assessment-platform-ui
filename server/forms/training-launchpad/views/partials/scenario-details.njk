@@ -6,6 +6,7 @@
   params.section: "person" or "needs"
   params.href: page URL with the query that keeps this scenario or session open, ending in "&" or "?"
   params.id: unique ID prefix
+  params.label: accessible name of the tabs, "Scenario details" by default
 #}
 {% macro scenarioDetails(params) %}
   {% set details = params.details %}
@@ -13,7 +14,7 @@
   {% set flagLabels = { SAN_BETA: "SAN Private Beta", NEW_PERIOD_OF_SUPERVISION: "New period of supervision", MERGED: "Merged", TIERING_ASSESSMENT: "Tiering Assessment Private Beta" } %}
   <div class="launchpad-scenario-details" id="{{ params.id }}-details" data-ai-id="training-launchpad-scenario-details">
     {{ mojSubNavigation({
-      label: "Scenario details",
+      label: params.label or "Scenario details",
       items: [
         { text: "Person", href: params.href ~ "section=person#" ~ params.id ~ "-details", active: section == "person", attributes: { "data-ai-id": "training-launchpad-details-tab-person" } },
         { text: "Criminogenic needs", href: params.href ~ "section=needs#" ~ params.id ~ "-details", active: section == "needs", attributes: { "data-ai-id": "training-launchpad-details-tab-needs" } }

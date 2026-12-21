@@ -2,10 +2,9 @@ import { access, journey } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { TrainingLaunchpadEffects } from '../effects'
 import { LAUNCHPAD_PATH, LAUNCHPAD_PATHS } from '../effects/shared'
 import { homeStep } from './steps/home/step'
-import { learnerResetStep, learnerScenariosStep } from './steps/learner/step'
-import { trainerSteps } from './steps/trainer/step'
+import { learnerSteps, trainerSteps } from './steps/role/step'
 
-/** Learners: start or continue the SAN v2 scenarios, nothing to configure */
+/** Learners: start and continue sessions from any scenario */
 const learnerJourney = journey({
   code: 'training-launchpad-learner',
   title: 'Learners',
@@ -13,10 +12,10 @@ const learnerJourney = journey({
   view: {
     locals: { launchpadRole: 'learner', launchpadCaption: 'Learners' },
   },
-  steps: [learnerScenariosStep, learnerResetStep],
+  steps: learnerSteps,
 })
 
-/** Trainers: every scenario, customising, saved scenarios and their sessions */
+/** Trainers: the learner pages, plus customising and deleting saved scenarios */
 const trainerJourney = journey({
   code: 'training-launchpad-trainer',
   title: 'Trainers',

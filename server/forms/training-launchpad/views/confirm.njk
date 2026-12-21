@@ -1,0 +1,41 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+
+{% set confirm = data.confirm %}
+{% set launchpadTitle = confirm.title %}
+
+{% block launchpadContent %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds" data-ai-id="training-launchpad-confirm">
+      <span class="govuk-caption-l">Training</span>
+      <h1 class="govuk-heading-l" data-ai-id="training-launchpad-confirm-title">{{ confirm.title }}</h1>
+      {% if confirm.person %}
+        <p class="govuk-body" data-ai-id="training-launchpad-confirm-person">{{ confirm.person }}</p>
+      {% endif %}
+      <p class="govuk-body">{{ confirm.body }}</p>
+
+      <form method="post" novalidate>
+        <input type="hidden" name="_csrf" value="{{ data.csrfToken }}">
+        {% for name, value in confirm.fields %}
+          <input type="hidden" name="{{ name }}" value="{{ value }}">
+        {% endfor %}
+        <div class="govuk-button-group launchpad-confirm-actions">
+          {{ govukButton({
+            text: confirm.confirmText,
+            name: "action",
+            value: "confirm",
+            classes: "govuk-button--warning",
+            preventDoubleClick: true,
+            attributes: { "data-ai-id": "training-launchpad-confirm-" ~ launchpadPage }
+          }) }}
+          {{ govukButton({
+            text: "Cancel",
+            href: confirm.cancelHref,
+            classes: "govuk-button--secondary",
+            attributes: { "data-ai-id": "training-launchpad-confirm-cancel" }
+          }) }}
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

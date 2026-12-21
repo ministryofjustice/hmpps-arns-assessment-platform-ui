@@ -22,21 +22,39 @@ export interface StoredPreferences extends Record<string, unknown> {
 
 export const LAUNCHPAD_PATH = '/training-launchpad'
 
+export type LaunchpadRole = 'learner' | 'trainer'
+
+/** Pages of one role's space, such as `/training-launchpad/learner` */
+export const rolePaths = (role: LaunchpadRole) => {
+  const base = `${LAUNCHPAD_PATH}/${role}`
+
+  return {
+    base,
+    scenarios: `${base}/select-a-scenario`,
+    scenario: `${base}/scenario`,
+    sessions: `${base}/your-sessions`,
+    customise: `${base}/customise-scenario`,
+  }
+}
+
 export const LAUNCHPAD_PATHS = {
   home: `${LAUNCHPAD_PATH}/home`,
-  learnerScenarios: `${LAUNCHPAD_PATH}/learner/select-a-scenario`,
-  learnerReset: `${LAUNCHPAD_PATH}/learner/reset-scenario`,
-  trainerScenarios: `${LAUNCHPAD_PATH}/trainer/select-a-scenario`,
-  trainerCustomise: `${LAUNCHPAD_PATH}/trainer/customise-scenario`,
-  trainerSessions: `${LAUNCHPAD_PATH}/trainer/your-sessions`,
 } as const
 
-/** Notification targets, kept apart from the Training session launcher's own targets */
-export const NOTIFICATION_TARGETS = {
-  learnerScenarios: 'training-launchpad:learner-scenarios',
-  trainerScenarios: 'training-launchpad:trainer-scenarios',
-  trainerSessions: 'training-launchpad:trainer-sessions',
-} as const
+/** One notification target per role, kept apart from the Training session launcher's own targets */
+export const NOTIFICATION_TARGETS: Record<LaunchpadRole, string> = {
+  learner: 'training-launchpad:learner',
+  trainer: 'training-launchpad:trainer',
+}
+
+/** Builds a launchpad URL with its query, leaving out empty values */
+export function launchpadUrl(path: string, query: Record<string, string | undefined> = {}): string {
+  const params = new URLSearchParams(
+    Object.entries(query).filter((entry): entry is [string, string] => Boolean(entry[1])),
+  ).toString()
+
+  return params ? `${path}?${params}` : path
+}
 
 export interface LaunchpadNotification {
   type: 'success' | 'information'

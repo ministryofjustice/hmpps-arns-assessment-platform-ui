@@ -42,70 +42,86 @@
 {% set yesNo = [{ value: "YES", text: "Yes" }, { value: "NO", text: "No" }] %}
 {% set accessModes = [{ value: "READ_WRITE", text: "Read and write" }, { value: "READ_ONLY", text: "Read only" }] %}
 
-{% block launchpadBackLink %}
-  {{ govukBackLink({ text: "Back to scenarios", href: "/training-launchpad/trainer/select-a-scenario?scenario=" ~ data.customise.base.id, attributes: { "data-ai-id": "training-launchpad-back-scenarios" } }) }}
-{% endblock %}
+{% set cancelHref = "/training-launchpad/trainer/scenario?scenario=" ~ data.customise.base.id %}
 
 {% block launchpadContent %}
-  <div class="launchpad-customise-header">
-    <div>
-      <span class="govuk-caption-l">Trainers</span>
-      <h1 class="govuk-heading-l">Customise scenario</h1>
-    </div>
-  </div>
-  <p class="govuk-body">Customise the settings of this new scenario to add it to your list. Settings left as Random get a new value for each session.</p>
+  <span class="govuk-caption-l">Trainers</span>
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-2">Customise scenario</h1>
+  <p class="govuk-body govuk-!-width-two-thirds govuk-!-margin-bottom-6">Customise the settings of this new scenario to add it to your list.</p>
 
-  {{ govukInsetText({
-    text: "This scenario is based on " ~ data.customise.base.name,
-    attributes: { "data-ai-id": "training-launchpad-customise-based-on" }
-  }) }}
-
-  <form method="post" novalidate data-ai-id="training-launchpad-customise-form">
+  <form method="post" novalidate autocomplete="off" data-ai-id="training-launchpad-customise-form">
     <input type="hidden" name="_csrf" value="{{ data.csrfToken }}">
     <input type="hidden" name="basedOn" value="{{ form.basedOn }}">
 
-    {{ govukInput({
-      id: "scenarioName",
-      name: "scenarioName",
-      label: { text: "Scenario name", classes: "govuk-label--m" },
-      classes: "govuk-!-width-two-thirds",
-      value: form.scenarioName,
-      errorMessage: { text: fieldErrors.scenarioName } if fieldErrors.scenarioName else undefined,
-      attributes: { "data-ai-id": "training-launchpad-customise-name" }
+    {% set basedOnHtml %}This new scenario is based on: <strong>{{ data.customise.base.name }}</strong>{% endset %}
+    {{ govukInsetText({
+      html: basedOnHtml,
+      classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-3",
+      attributes: { "data-ai-id": "training-launchpad-customise-based-on" }
     }) }}
 
-    {{ govukTextarea({
-      id: "scenarioDescription",
-      name: "scenarioDescription",
-      label: { text: "Scenario description", classes: "govuk-label--m" },
-      hint: { text: "Optional. Shown under the scenario name in your scenarios list." },
-      classes: "govuk-!-width-two-thirds",
-      rows: 3,
-      value: form.scenarioDescription,
-      attributes: { "data-ai-id": "training-launchpad-customise-description" }
-    }) }}
-
-    {{ govukButton({
-      text: "Randomise all settings",
-      name: "action",
-      value: "randomise",
-      classes: "launchpad-button--blue",
-      attributes: { "data-ai-id": "training-launchpad-customise-randomise" }
-    }) }}
+    <div class="launchpad-customise-header">
+      <div class="launchpad-scenario-fields">
+        {{ govukInput({
+          id: "scenarioName",
+          name: "scenarioName",
+          label: { text: "Scenario name" },
+          classes: "launchpad-scenario-input",
+          value: form.scenarioName,
+          errorMessage: { text: fieldErrors.scenarioName } if fieldErrors.scenarioName else undefined,
+          attributes: { maxlength: "80", "data-ai-id": "training-launchpad-customise-name" }
+        }) }}
+        {{ govukInput({
+          id: "scenarioDescription",
+          name: "scenarioDescription",
+          label: { text: "Scenario description" },
+          classes: "launchpad-scenario-description",
+          value: form.scenarioDescription,
+          attributes: { "data-ai-id": "training-launchpad-customise-description" }
+        }) }}
+      </div>
+      <div class="govuk-button-group launchpad-actions">
+        {{ govukButton({
+          text: "Save as a new scenario",
+          name: "action",
+          value: "save",
+          preventDoubleClick: true,
+          attributes: { "data-ai-id": "training-launchpad-customise-save" }
+        }) }}
+        {{ govukButton({
+          text: "Cancel",
+          href: cancelHref,
+          classes: "govuk-button--secondary",
+          attributes: { "data-ai-id": "training-launchpad-customise-cancel" }
+        }) }}
+      </div>
+    </div>
 
     <div class="launchpad-workspace launchpad-settings">
-      <nav class="launchpad-workspace__sidebar" aria-label="Scenario settings">
+      <aside class="launchpad-workspace__sidebar" aria-labelledby="launchpad-settings-title">
+        <h2 class="govuk-heading-s" id="launchpad-settings-title">Scenario settings</h2>
+        {{ govukButton({
+          text: "Randomise all details",
+          name: "action",
+          value: "randomise",
+          classes: "launchpad-button--blue govuk-!-width-full govuk-!-margin-bottom-3",
+          attributes: { "data-ai-id": "training-launchpad-customise-randomise" }
+        }) }}
         <ul class="govuk-list launchpad-options">
-          <li><a class="launchpad-option" href="#launchpad-settings-subject" data-ai-id="training-launchpad-customise-tab-subject"><strong>Person</strong></a></li>
-          <li><a class="launchpad-option" href="#launchpad-settings-needs" data-ai-id="training-launchpad-customise-tab-needs"><strong>Criminogenic needs</strong></a></li>
-          <li><a class="launchpad-option" href="#launchpad-settings-flags" data-ai-id="training-launchpad-customise-tab-flags"><strong>Scenario flags</strong></a></li>
-          <li><a class="launchpad-option" href="#launchpad-settings-practitioner" data-ai-id="training-launchpad-customise-tab-practitioner"><strong>Practitioner</strong></a></li>
+          {% for item in [
+            { key: "subject", label: "Person details", hint: "Name, date of birth, identifiers" },
+            { key: "needs", label: "Criminogenic needs", hint: "Need scores and links to harm" },
+            { key: "flags", label: "Scenario flags", hint: "Features and versions" },
+            { key: "practitioner", label: "Practitioner details", hint: "Access and identity" }
+          ] %}
+            <li><a class="launchpad-option" href="#launchpad-settings-{{ item.key }}" data-ai-id="training-launchpad-customise-tab-{{ item.key }}"><strong>{{ item.label }}</strong><span>{{ item.hint }}</span></a></li>
+          {% endfor %}
         </ul>
-      </nav>
+      </aside>
 
       <div class="launchpad-workspace__body">
         <section class="launchpad-settings__section" id="launchpad-settings-subject" aria-labelledby="launchpad-settings-subject-heading">
-          <h2 class="govuk-heading-m" id="launchpad-settings-subject-heading">Person</h2>
+          <h2 class="govuk-heading-m" id="launchpad-settings-subject-heading">Person details</h2>
           {{ textField("givenName", "Given name") }}
           {{ textField("familyName", "Family name") }}
 
@@ -190,7 +206,7 @@
         </section>
 
         <section class="launchpad-settings__section" id="launchpad-settings-practitioner" aria-labelledby="launchpad-settings-practitioner-heading">
-          <h2 class="govuk-heading-m" id="launchpad-settings-practitioner-heading">Practitioner</h2>
+          <h2 class="govuk-heading-m" id="launchpad-settings-practitioner-heading">Practitioner details</h2>
           {{ textField("practitionerIdentifier", "Practitioner identifier") }}
           {{ textField("practitionerDisplayName", "Practitioner name") }}
           {{ choice("accessMode", "Assessment access", accessModes) }}
@@ -199,23 +215,5 @@
       </div>
     </div>
 
-    <div class="govuk-button-group govuk-!-margin-top-6">
-      {{ govukButton({
-        text: "Save as a new scenario",
-        name: "action",
-        value: "save",
-        preventDoubleClick: true,
-        attributes: { "data-ai-id": "training-launchpad-customise-save" }
-      }) }}
-      {{ govukButton({
-        text: "Generate session",
-        name: "action",
-        value: "generate",
-        classes: "govuk-button--secondary",
-        preventDoubleClick: true,
-        attributes: { "data-ai-id": "training-launchpad-customise-generate" }
-      }) }}
-      <a class="govuk-link govuk-link--no-visited-state" href="/training-launchpad/trainer/select-a-scenario?scenario={{ data.customise.base.id }}" data-ai-id="training-launchpad-customise-cancel">Cancel</a>
-    </div>
   </form>
 {% endblock %}

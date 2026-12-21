@@ -2,25 +2,24 @@ import { EffectRegistry } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { TrainingSessionLauncherEffectsDeps } from '../../training-session-launcher/effects/types'
 import { storeCsrf } from '../../training-session-launcher/effects/storeCsrf'
 import {
-  loadLearnerResetTarget,
-  loadLearnerScenarios,
-  resetLearnerScenario,
-  startOrContinueLearnerSession,
-} from './learnerSessions'
-import {
   deleteSavedScenario,
-  deleteTrainerSession,
-  generateCustomSession,
-  generateTrainerSession,
-  loadConfirmTarget,
   loadCustomiseForm,
-  loadTrainerScenarios,
-  loadTrainerSessions,
+  loadDeleteScenarioConfirm,
   randomiseCustomiseForm,
-  resetAllSessions,
   saveCustomScenario,
-  startTrainerSession,
-} from './trainer'
+} from './customiseScenario'
+import {
+  createSession,
+  deleteAllScenarioSessions,
+  deleteSession,
+  launchSession,
+  loadScenarioList,
+  loadScenarioPage,
+  loadSessionConfirm,
+  loadSessionsPage,
+  resetRoleSessions,
+  resetSession,
+} from './sessions'
 import { LaunchpadContext, LaunchpadNotification } from './shared'
 
 export const trainingLaunchpadEffectRegistry = new EffectRegistry<TrainingSessionLauncherEffectsDeps>()
@@ -47,23 +46,22 @@ export const TrainingLaunchpadEffects = {
   loadLaunchpadContext: trainingLaunchpadEffectRegistry.register(loadLaunchpadContext),
   loadLaunchpadNotifications: trainingLaunchpadEffectRegistry.register(loadLaunchpadNotifications),
 
-  // Learners
-  loadLearnerScenarios: trainingLaunchpadEffectRegistry.register(loadLearnerScenarios),
-  startOrContinueLearnerSession: trainingLaunchpadEffectRegistry.register(startOrContinueLearnerSession),
-  loadLearnerResetTarget: trainingLaunchpadEffectRegistry.register(loadLearnerResetTarget),
-  resetLearnerScenario: trainingLaunchpadEffectRegistry.register(resetLearnerScenario),
+  // Scenarios and sessions, for learners and trainers
+  loadScenarioList: trainingLaunchpadEffectRegistry.register(loadScenarioList),
+  loadScenarioPage: trainingLaunchpadEffectRegistry.register(loadScenarioPage),
+  loadSessionsPage: trainingLaunchpadEffectRegistry.register(loadSessionsPage),
+  createSession: trainingLaunchpadEffectRegistry.register(createSession),
+  launchSession: trainingLaunchpadEffectRegistry.register(launchSession),
+  loadSessionConfirm: trainingLaunchpadEffectRegistry.register(loadSessionConfirm),
+  resetSession: trainingLaunchpadEffectRegistry.register(resetSession),
+  deleteSession: trainingLaunchpadEffectRegistry.register(deleteSession),
+  deleteAllScenarioSessions: trainingLaunchpadEffectRegistry.register(deleteAllScenarioSessions),
+  resetRoleSessions: trainingLaunchpadEffectRegistry.register(resetRoleSessions),
 
-  // Trainers
-  loadTrainerScenarios: trainingLaunchpadEffectRegistry.register(loadTrainerScenarios),
-  generateTrainerSession: trainingLaunchpadEffectRegistry.register(generateTrainerSession),
+  // Trainers only
   loadCustomiseForm: trainingLaunchpadEffectRegistry.register(loadCustomiseForm),
   randomiseCustomiseForm: trainingLaunchpadEffectRegistry.register(randomiseCustomiseForm),
   saveCustomScenario: trainingLaunchpadEffectRegistry.register(saveCustomScenario),
-  generateCustomSession: trainingLaunchpadEffectRegistry.register(generateCustomSession),
+  loadDeleteScenarioConfirm: trainingLaunchpadEffectRegistry.register(loadDeleteScenarioConfirm),
   deleteSavedScenario: trainingLaunchpadEffectRegistry.register(deleteSavedScenario),
-  loadTrainerSessions: trainingLaunchpadEffectRegistry.register(loadTrainerSessions),
-  startTrainerSession: trainingLaunchpadEffectRegistry.register(startTrainerSession),
-  deleteTrainerSession: trainingLaunchpadEffectRegistry.register(deleteTrainerSession),
-  resetAllSessions: trainingLaunchpadEffectRegistry.register(resetAllSessions),
-  loadConfirmTarget: trainingLaunchpadEffectRegistry.register(loadConfirmTarget),
 }
