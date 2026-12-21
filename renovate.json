@@ -94,7 +94,9 @@
       "groupSlug": "playwright",
       "rangeStrategy": "bump",
       "separateMajorMinor": false,
-      "separateMinorPatch": false
+      "separateMinorPatch": false,
+      "automerge": true,
+      "platformAutomerge": false
     }
   ]
 }
