@@ -151,6 +151,12 @@ const summarySnapshot = ({ sanAssessmentId, custody }: { sanAssessmentId?: strin
         - paragraph: debt to others — free text answer.
         - paragraph: Formal debt
         - paragraph: formal debt — free text answer.
+      - term: What type of debt does the other person have?
+      - definition:
+        - paragraph: Debt to others
+        - paragraph: someone else debt to others — free text answer.
+        - paragraph: Formal debt
+        - paragraph: someone else formal debt — free text answer.
       - term: Does Test want to make changes to their finances?
       - definition:
         - paragraph: I am thinking about making changes
