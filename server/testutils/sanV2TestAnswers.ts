@@ -37,6 +37,7 @@ import { Option as FinanceV1Option } from '../forms/strengths-and-needs/versions
 import { Question as DrugUseV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/drug-use/constants/question'
 import { Question as OffenceV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/offence-analysis/constants/question'
 import { Option as OffenceV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/offence-analysis/constants/option'
+import { CustodyAddition, insertCustodyQuestion, replaceCustodyQuestion } from './sanV2TestUtils'
 
 export type Answer = { question: string; value: string | string[] }
 export const details = (label: string) => `${label} — free text answer.`
@@ -647,35 +648,33 @@ export const v2CommunityAnswers: Answer[] = [
   ...thinkingAnswers,
 ]
 
-type AnswerAddition = {
-  previousQuestion: string
-  answer: Answer
-}
-
 // All the custody questions that are added in the flows
 // Able to specify exactly the position they need to be added
-const custodyAdditions: AnswerAddition[] = [
+const custodyAdditions: CustodyAddition[] = [
   {
     previousQuestion: ThinkingBehavioursV2Question.thinking_behaviours_attitudes_peer_pressure,
-    answer: {
+    custodyAnswer: {
       question: ThinkingBehavioursV2Question.custody_thinking_behaviours_attitudes_known_associates,
       value: details('Known associates details'),
     },
   },
+  {
+    replaceQuestion: AlcoholV2Question.community_alcohol_evidence_of_excess_drinking,
+    custodyAnswer: {
+      question: AlcoholV2Question.custody_alcohol_evidence_of_excess_drinking,
+      value: AlcoholV2Option.yes_with_evidence,
+    },
+  },
 ]
-
-const insertCustodyQuestion = (answers: Answer[], previousQuestion: string, custodyAnswer: Answer): void => {
-  const index = answers.findIndex(existing => existing.question === previousQuestion)
-  if (index === -1) {
-    throw new Error(`Question not found in v2CommunityAnswers: ${previousQuestion}`)
-  }
-  answers.splice(index + 1, 0, custodyAnswer)
-}
 
 export const v2CustodyAnswers: Answer[] = (() => {
   const answers = [...v2CommunityAnswers]
-  for (const { previousQuestion, answer } of custodyAdditions) {
-    insertCustodyQuestion(answers, previousQuestion, answer)
+  for (const addition of custodyAdditions) {
+    if ('replaceQuestion' in addition) {
+      replaceCustodyQuestion(answers, addition.replaceQuestion, addition.custodyAnswer)
+    } else {
+      insertCustodyQuestion(answers, addition.previousQuestion, addition.custodyAnswer)
+    }
   }
   return answers
 })()

@@ -11,6 +11,7 @@ import {
   practitionerAnalysisTab,
   Scenario,
   summaryTab,
+  withScenarioAdditions,
 } from '../../changeLinkUtils'
 import { test } from '../../fixtures'
 
@@ -29,7 +30,7 @@ import { test } from '../../fixtures'
 const summaryPage = 'alcohol-use-summary'
 const analysisPage = 'alcohol-use-analysis'
 
-const fullyAnswered: Scenario = {
+const fullyAnsweredCommunity: Scenario = {
   answers: [
     { question: Question.alcohol_current_issues, value: Option.significant },
     { question: Question.community_alcohol_evidence_of_excess_drinking, value: Option.yes_with_evidence },
@@ -68,6 +69,20 @@ const fullyAnswered: Scenario = {
   ],
 }
 
+const fullyAnsweredCustody = withScenarioAdditions(fullyAnsweredCommunity, [
+  {
+    replaceQuestion: Question.community_alcohol_evidence_of_excess_drinking,
+    answer: {
+      question: Question.custody_alcohol_evidence_of_excess_drinking,
+      value: Option.yes_with_evidence,
+    },
+    summaryChangeLink: changeLink(
+      Step.alcohol_use_excessive_drinking_past_issues.path,
+      Question.custody_alcohol_evidence_of_excess_drinking,
+    ),
+  },
+])
+
 const practitionerAnalysisChangeLinks = [
   changeLink(summaryPage, Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors),
   changeLink(summaryPage, Question.alcohol_use_practitioner_analysis_risk_of_serious_harm),
@@ -81,13 +96,33 @@ const landedOnQuestion = new RegExp(`/${summaryPage}#${question}-question$`)
 test.describe('Alcohol use change links', () => {
   test.describe('Questions', () => {
     test.describe('fully answered', () => {
-      test('each change link lands on its question', async ({ page, openSection }) => {
-        const section = await openSection(alcohol, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
+      test('each change link lands on its question - community', async ({ page, openSection }) => {
+        const section = await openSection(
+          alcohol,
+          fullyAnsweredCommunity.answers,
+          fullyAnsweredCommunity.userSubmittedSteps,
+        )
 
         await expectEachChangeLinkToLandOnItsQuestion(
           page,
           `${section}/${summaryPage}`,
-          fullyAnswered.summaryChangeLinks,
+          fullyAnsweredCommunity.summaryChangeLinks,
+          summaryTab,
+        )
+      })
+      test('each change link lands on its question - custody', async ({ page, openSection }) => {
+        const section = await openSection(
+          alcohol,
+          fullyAnsweredCustody.answers,
+          fullyAnsweredCustody.userSubmittedSteps,
+          null,
+          'CUSTODY',
+        )
+
+        await expectEachChangeLinkToLandOnItsQuestion(
+          page,
+          `${section}/${summaryPage}`,
+          fullyAnsweredCustody.summaryChangeLinks,
           summaryTab,
         )
       })
@@ -96,7 +131,11 @@ test.describe('Alcohol use change links', () => {
 
   test.describe('Practitioner analysis', () => {
     test('each change link lands on its question', async ({ page, openSection }) => {
-      const section = await openSection(alcohol, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
+      const section = await openSection(
+        alcohol,
+        fullyAnsweredCommunity.answers,
+        fullyAnsweredCommunity.userSubmittedSteps,
+      )
 
       await expectEachChangeLinkToLandOnItsQuestion(
         page,
@@ -110,10 +149,24 @@ test.describe('Alcohol use change links', () => {
   test.describe('Summary', () => {
     test.describe('fully answered', () => {
       test('the summary and analysis pages list every change link', async ({ page, openSection }) => {
-        const section = await openSection(alcohol, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
+        const section = await openSection(
+          alcohol,
+          fullyAnsweredCommunity.answers,
+          fullyAnsweredCommunity.userSubmittedSteps,
+        )
 
-        await expectChangeLinksListed(page, `${section}/${summaryPage}`, fullyAnswered.summaryChangeLinks, summaryTab)
-        await expectChangeLinksListed(page, `${section}/${analysisPage}`, fullyAnswered.summaryChangeLinks, summaryTab)
+        await expectChangeLinksListed(
+          page,
+          `${section}/${summaryPage}`,
+          fullyAnsweredCommunity.summaryChangeLinks,
+          summaryTab,
+        )
+        await expectChangeLinksListed(
+          page,
+          `${section}/${analysisPage}`,
+          fullyAnsweredCommunity.summaryChangeLinks,
+          summaryTab,
+        )
         await expectChangeLinksListed(
           page,
           `${section}/${analysisPage}`,
@@ -126,7 +179,11 @@ test.describe('Alcohol use change links', () => {
 
   test.describe('Practitioner analysis tab', () => {
     test('a link into the tab survives switching tabs and going Back and Forward', async ({ page, openSection }) => {
-      const section = await openSection(alcohol, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
+      const section = await openSection(
+        alcohol,
+        fullyAnsweredCommunity.answers,
+        fullyAnsweredCommunity.userSubmittedSteps,
+      )
       const firstInput = page.locator(`#${question}-question input`).first()
 
       await page.goto(`${section}/${analysisPage}`)
@@ -160,7 +217,11 @@ test.describe('Alcohol use change links', () => {
 
   test.describe('Read only mode', () => {
     test('no change links are shown', async ({ page, openSection }) => {
-      const section = await openSection(alcohol, fullyAnswered.answers, fullyAnswered.userSubmittedSteps)
+      const section = await openSection(
+        alcohol,
+        fullyAnsweredCommunity.answers,
+        fullyAnsweredCommunity.userSubmittedSteps,
+      )
 
       await page.goto(`${section.replace('/edit/', '/view/')}/${analysisPage}`)
 

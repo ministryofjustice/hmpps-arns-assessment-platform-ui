@@ -126,17 +126,15 @@ const fullyAnsweredCommunity: Scenario = {
 
 const fullyAnsweredCustody = withScenarioAdditions(fullyAnsweredCommunity, [
   {
+    afterQuestion: Question.thinking_behaviours_attitudes_peer_pressure,
     answer: {
       question: Question.custody_thinking_behaviours_attitudes_known_associates,
       value: 'Known associates details',
     },
-    changeLink: {
-      afterQuestion: Question.thinking_behaviours_attitudes_peer_pressure,
-      link: changeLink(
-        Step.thinking_behaviours_attitudes.path,
-        Question.custody_thinking_behaviours_attitudes_known_associates,
-      ),
-    },
+    summaryChangeLink: changeLink(
+      Step.thinking_behaviours_attitudes.path,
+      Question.custody_thinking_behaviours_attitudes_known_associates,
+    ),
   },
 ])
 

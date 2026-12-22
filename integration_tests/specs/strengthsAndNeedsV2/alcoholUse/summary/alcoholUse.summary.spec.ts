@@ -5,25 +5,39 @@ import { expect } from '@playwright/test'
 import AlcoholUsePage from 'pages/strengthsAndNeedsV2/alcoholUsePage'
 import { Step } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/alcohol-use/constants/step'
 import { test, TargetService } from '../../../../support/fixtures'
+import { Scenario, withScenarioAdditions } from '../../changeLinkUtils'
 
-const fullyAnsweredCommunity = [
-  { question: Question.alcohol_current_issues, value: Option.significant },
-  { question: Question.community_alcohol_evidence_of_excess_drinking, value: Option.yes_with_some_evidence },
-  { question: Question.alcohol_past_issues, value: CommonOption.yes },
-  { question: Question.alcohol_past_issues_yes_details, value: 'Had issues a few years ago' },
-  { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
-  { question: Question.alcohol_stopped_or_reduced_yes_details, value: 'Cut down last year' },
-  { question: Question.alcohol_use_changes, value: CommonOption.made_changes },
-  { question: Question.alcohol_changes_made_changes_details, value: 'Stopped drinking spirits' },
-]
+const fullyAnsweredCommunity: Scenario = {
+  answers: [
+    { question: Question.alcohol_current_issues, value: Option.significant },
+    { question: Question.community_alcohol_evidence_of_excess_drinking, value: Option.yes_with_some_evidence },
+    { question: Question.alcohol_past_issues, value: CommonOption.yes },
+    { question: Question.alcohol_past_issues_yes_details, value: 'Had issues a few years ago' },
+    { question: Question.alcohol_stopped_or_reduced, value: CommonOption.yes },
+    { question: Question.alcohol_stopped_or_reduced_yes_details, value: 'Cut down last year' },
+    { question: Question.alcohol_use_changes, value: CommonOption.made_changes },
+    { question: Question.alcohol_changes_made_changes_details, value: 'Stopped drinking spirits' },
+  ],
+  userSubmittedSteps: [
+    Step.alcohol_use_current_issues.code,
+    Step.alcohol_use_excessive_drinking_past_issues.code,
+    Step.alcohol_use_stopped_or_reduced.code,
+    Step.alcohol_use_changes.code,
+    Step.alcohol_use_summary.code,
+  ],
+  summaryChangeLinks: [],
+  collections: [],
+}
 
-const userSubmittedSteps = [
-  Step.alcohol_use_current_issues.code,
-  Step.alcohol_use_excessive_drinking_past_issues.code,
-  Step.alcohol_use_stopped_or_reduced.code,
-  Step.alcohol_use_changes.code,
-  Step.alcohol_use_summary.code,
-]
+const fullyAnsweredCustody = withScenarioAdditions(fullyAnsweredCommunity, [
+  {
+    replaceQuestion: Question.community_alcohol_evidence_of_excess_drinking,
+    answer: {
+      question: Question.custody_alcohol_evidence_of_excess_drinking,
+      value: Option.yes_with_some_evidence,
+    },
+  },
+])
 
 const summarySnapshot = ({ custody = false } = {}) => `
       - tabpanel "Summary":
@@ -41,7 +55,7 @@ const summarySnapshot = ({ custody = false } = {}) => `
           - paragraph: Yes, some evidence
         - definition:
           - link "Change Did Test show evidence of binge drinking or excessive alcohol use in the 6 months before custody?":
-            - /url: alcohol-use-excessive-drinking-past-issues#community_alcohol_evidence_of_excess_drinking-question`
+            - /url: alcohol-use-excessive-drinking-past-issues#custody_alcohol_evidence_of_excess_drinking-question`
                 : `
         - term: Has Test shown evidence of binge drinking or excessive alcohol use in the last 6 months?
         - definition:
@@ -87,8 +101,8 @@ test.describe('Summary', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers(fullyAnsweredCommunity)
-      .withUserSubmittedSteps(userSubmittedSteps)
+      .withAnswers(fullyAnsweredCommunity.answers)
+      .withUserSubmittedSteps(fullyAnsweredCommunity.userSubmittedSteps)
       .save()
 
     await AlcoholUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, 'alcohol-use-summary')
@@ -110,8 +124,8 @@ test.describe('Summary', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers(fullyAnsweredCommunity)
-      .withUserSubmittedSteps(userSubmittedSteps)
+      .withAnswers(fullyAnsweredCustody.answers)
+      .withUserSubmittedSteps(fullyAnsweredCustody.userSubmittedSteps)
       .save()
 
     await assessmentBuilder
@@ -132,8 +146,8 @@ test.describe('Summary', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers(fullyAnsweredCommunity)
-      .withUserSubmittedSteps(userSubmittedSteps)
+      .withAnswers(fullyAnsweredCommunity.answers)
+      .withUserSubmittedSteps(fullyAnsweredCommunity.userSubmittedSteps)
       .save()
 
     await AlcoholUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, 'alcohol-use-summary')
@@ -149,8 +163,8 @@ test.describe('Summary', () => {
     })
     await strengthsAndNeedsBuilder
       .extend(sanAssessmentId)
-      .withAnswers(fullyAnsweredCommunity)
-      .withUserSubmittedSteps(userSubmittedSteps)
+      .withAnswers(fullyAnsweredCommunity.answers)
+      .withUserSubmittedSteps(fullyAnsweredCommunity.userSubmittedSteps)
       .save()
 
     await AlcoholUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, 'alcohol-use-summary')

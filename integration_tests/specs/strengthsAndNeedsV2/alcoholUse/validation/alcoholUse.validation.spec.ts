@@ -139,14 +139,14 @@ test.describe('Validation', () => {
         - list:
           - listitem:
             - link "Select if there's evidence of binge drinking or excessive alcohol use in the last 6 months":
-              - /url: "#community_alcohol_evidence_of_excess_drinking"
+              - /url: "#custody_alcohol_evidence_of_excess_drinking"
           - listitem:
             - link "Select if they have any past issues with alcohol":
               - /url: "#alcohol_past_issues"
     `)
 
-    await questions.community_alcohol_evidence_of_excess_drinking.errorLink.click()
-    await expect(questions.community_alcohol_evidence_of_excess_drinking.input).toBeFocused()
+    await questions.custody_alcohol_evidence_of_excess_drinking.errorLink.click()
+    await expect(questions.custody_alcohol_evidence_of_excess_drinking.input).toBeFocused()
     await questions.alcohol_past_issues.errorLink.click()
     await expect(questions.alcohol_past_issues.input).toBeFocused()
   })
