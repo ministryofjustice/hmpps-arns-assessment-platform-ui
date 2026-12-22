@@ -53,10 +53,7 @@ export const personalRelationshipsChildrenInformationStep = step({
       },
       onValid: {
         effects: [
-          // Partner status is independent of the children answers, so keep its OASys prefill.
-          StrengthsAndNeedsEffects.saveCurrentStepAnswers(true, false, [
-            Question.personal_relationships_community_relationship_status,
-          ]),
+          StrengthsAndNeedsEffects.saveCurrentStepAnswers(),
           StrengthsAndNeedsEffects.setSectionProgressV2(
             Section.personal_relationships_and_community,
             SectionComplete.no,

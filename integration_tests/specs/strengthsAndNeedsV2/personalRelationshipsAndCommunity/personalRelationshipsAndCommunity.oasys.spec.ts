@@ -74,7 +74,7 @@ test.describe('OASys prepopulation', () => {
     await expect(personalPage.page.getByRole('group', { name: 'Does Test currently have a' })).toMatchAriaSnapshot(`
       - group "Does Test currently have a partner?":
         - text: Does Test currently have a partner?
-        - radio "Yes, living together"
+        - radio "Yes, living together" [checked]
         - text: Yes, living together
         - radio "Yes, not living together"
         - text: Yes, not living together
