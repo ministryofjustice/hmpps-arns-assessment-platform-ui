@@ -79,6 +79,16 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [FinanceV1Question.finance_income]: FinanceV2Question.community_finance_income,
   [FinanceV1Question.finance_income_no_money_details]: FinanceV2Question.community_finance_income_no_money_details,
   [FinanceV1Question.finance_income_other_details]: FinanceV2Question.community_finance_income_other_details,
+  [FinanceV1Question.yes_type_of_debt]: FinanceV2Question.finance_yes_their_type_of_debt,
+  [FinanceV1Question.yes_type_of_debt_debt_to_others_details]:
+    FinanceV2Question.finance_yes_their_type_of_debt_to_others_details,
+  [FinanceV1Question.yes_type_of_debt_formal_debt_details]:
+    FinanceV2Question.finance_yes_their_type_of_formal_debt_details,
+  [FinanceV1Question.yes_someone_elses_type_of_debt]: FinanceV2Question.finance_yes_someone_else_type_of_debt,
+  [FinanceV1Question.yes_someone_elses_type_of_debt_debt_to_others_details]:
+    FinanceV2Question.finance_yes_someone_else_type_of_debt_to_others_details,
+  [FinanceV1Question.yes_someone_elses_type_of_debt_formal_debt_details]:
+    FinanceV2Question.finance_yes_someone_elses_type_of_debt_formal_debt_details,
 
   // Alcohol
   [AlcoholV1Question.alcohol_evidence_of_excess_drinking]:

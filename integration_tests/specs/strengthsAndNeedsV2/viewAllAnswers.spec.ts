@@ -1,4 +1,4 @@
-import { expect, Page } from '@playwright/test'
+import { expect } from '@playwright/test'
 import { Section, SectionComplete } from '@server/forms/strengths-and-needs/versions/v2.0/constants/section'
 import { Question as AlcoholQuestion } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/alcohol-use/constants/question'
 import { Question as AccommodationQuestion } from '@server/forms/strengths-and-needs/versions/v2.0/journeys/accommodation/constants/question'
@@ -27,8 +27,6 @@ const statuses: Record<string, string> = {
   [Section.thinking_behaviours_and_attitudes.statusKey]: SectionComplete.yes,
   [Section.offence_analysis.statusKey]: SectionComplete.no,
 }
-
-const pageText = (page: Page) => page.locator('#main-content').innerText()
 
 test.describe('View all answers', () => {
   test('shows every section, and within each every answer given', async ({
@@ -61,14 +59,22 @@ test.describe('View all answers', () => {
     await expect(page.getByText(`${sanPageTitles.healthAndWellbeing}\nIncomplete`, { exact: true })).toBeVisible()
     await expect(page.getByText(`${sanPageTitles.personal}\nIncomplete`, { exact: true })).toBeVisible()
     await expect(page.getByText(`${sanPageTitles.thinking}\nComplete`, { exact: true })).toBeVisible()
-    expect(page.getByText('Offence analysis\nIncomplete', { exact: true })).toBeVisible()
+    await expect(page.getByText('Offence analysis\nIncomplete', { exact: true })).toBeVisible()
 
     // Each selected option is followed by what it revealed
+    await expect(page.getByText('What type of debt does Test have?', { exact: true })).toBeVisible()
+    const theirDebt = page
+      .getByRole('definition')
+      .filter({ has: page.getByText('debt to others — free text answer.', { exact: true }) })
+    await expect(theirDebt).toContainText('Debt to others')
+    await expect(theirDebt).toContainText('Formal debt')
 
-    // TODO Uncomment it during ACT-752 Finance framework
-    // expect(page.getByText('Debt to others', { exact: true })).toBeVisible()
-    // expect(page.getByText('debt to others — free text')).toBeVisible()
-    // expect(page.getByText('Formal debt', { exact: true })).toBeVisible()
+    await expect(page.getByText('What type of debt does the other person have?', { exact: true })).toBeVisible()
+    const someoneElsesDebt = page
+      .getByRole('definition')
+      .filter({ has: page.getByText('someone else debt to others — free text answer.', { exact: true }) })
+    await expect(someoneElsesDebt).toContainText('Debt to others')
+    await expect(someoneElsesDebt).toContainText('Formal debt')
 
     /*
      * Each drug carries how often it is used and any details given about that,
@@ -77,33 +83,33 @@ test.describe('View all answers', () => {
      * whitespace collapsed, since how they are laid out is not the point.
      */
 
-    expect(page.getByText('Cannabis', { exact: true })).toBeVisible()
-    expect(page.getByText('Last used').first()).toBeVisible()
-    expect(page.getByText('Used in the last 6 months').first()).toBeVisible()
-    expect(page.getByText('How often').first()).toBeVisible()
-    expect(page.getByText('Daily').first()).toBeVisible()
-    expect(page.getByText('cannabis frequency')).toBeVisible()
-    expect(page.getByText('Cocaine')).toBeVisible()
-    expect(page.getByText('Last used').nth(1)).toBeVisible()
-    expect(page.getByText('Used in the last 6 months').nth(1)).toBeVisible()
-    expect(page.getByText('How often').nth(1)).toBeVisible()
-    expect(page.getByText('Occasionally').first()).toBeVisible()
-    expect(page.getByText('Heroin').first()).toBeVisible()
-    expect(page.getByText('Last used').nth(2)).toBeVisible()
-    expect(page.getByText('Used more than 6 months ago').first()).toBeVisible()
-    expect(page.getByText('How often').nth(2)).toBeVisible()
-    expect(page.getByText('Monthly').first()).toBeVisible()
-    expect(page.getByText('calpol').first()).toBeVisible()
-    expect(page.getByText('Last used').nth(3)).toBeVisible()
-    expect(page.getByText('Used in the last 6 months').nth(2)).toBeVisible()
-    expect(page.getByText('How often').nth(3)).toBeVisible()
-    expect(page.getByText('Weekly').first()).toBeVisible()
+    await expect(page.getByText('Cannabis', { exact: true })).toBeVisible()
+    await expect(page.getByText('Last used').first()).toBeVisible()
+    await expect(page.getByText('Used in the last 6 months').first()).toBeVisible()
+    await expect(page.getByText('How often').first()).toBeVisible()
+    await expect(page.getByText('Daily').first()).toBeVisible()
+    await expect(page.getByText('cannabis frequency')).toBeVisible()
+    await expect(page.getByText('Cocaine')).toBeVisible()
+    await expect(page.getByText('Last used').nth(1)).toBeVisible()
+    await expect(page.getByText('Used in the last 6 months').nth(1)).toBeVisible()
+    await expect(page.getByText('How often').nth(1)).toBeVisible()
+    await expect(page.getByText('Occasionally').first()).toBeVisible()
+    await expect(page.getByText('Heroin').first()).toBeVisible()
+    await expect(page.getByText('Last used').nth(2)).toBeVisible()
+    await expect(page.getByText('Used more than 6 months ago').first()).toBeVisible()
+    await expect(page.getByText('How often').nth(2)).toBeVisible()
+    await expect(page.getByText('Monthly').first()).toBeVisible()
+    await expect(page.getByText('calpol').first()).toBeVisible()
+    await expect(page.getByText('Last used').nth(3)).toBeVisible()
+    await expect(page.getByText('Used in the last 6 months').nth(2)).toBeVisible()
+    await expect(page.getByText('How often').nth(3)).toBeVisible()
+    await expect(page.getByText('Weekly').first()).toBeVisible()
 
-    expect(page.getByText('Heroin').nth(1)).toBeVisible()
-    expect(page.getByText('Last injected').first()).toBeVisible()
-    expect(page.getByText('More than 6 months ago').first()).toBeVisible()
-    expect(page.getByText('calpol').nth(1)).toBeVisible()
-    expect(page.getByText('Last injected').nth(1)).toBeVisible()
+    await expect(page.getByText('Heroin').nth(1)).toBeVisible()
+    await expect(page.getByText('Last injected').first()).toBeVisible()
+    await expect(page.getByText('More than 6 months ago').first()).toBeVisible()
+    await expect(page.getByText('calpol').nth(1)).toBeVisible()
+    await expect(page.getByText('Last injected').nth(1)).toBeVisible()
     await expect(page.getByText('In the last 6 months', { exact: true })).toBeVisible()
 
     // A section stopped before its practitioner analysis shows none.
@@ -118,25 +124,19 @@ test.describe('View all answers', () => {
     await page.goto(buildEditUrl(baseURL, sanAssessmentId, viewAllAnswers))
 
     // Nothing answered: the sections, their statuses, and nothing else.
-    expect(await pageText(page)).toContain(
-      'Back\n' +
-        "Test's strengths and needs\n" +
-        'Accommodation\n' +
-        'Incomplete\n' +
-        'Employment and education\n' +
-        'Incomplete\n' +
-        'Finances\n' +
-        'Incomplete\n' +
-        'Drug use\n' +
-        'Incomplete\n' +
-        'Alcohol use\n' +
-        'Incomplete\n' +
-        'Health and wellbeing\n' +
-        'Incomplete\n' +
-        'Personal relationships and community\n' +
-        'Incomplete\n' +
-        'Thinking, behaviours and attitudes\n' +
-        'Incomplete',
+    await expect(page.getByRole('heading', { name: "Test's strengths and needs", level: 1 })).toBeVisible()
+    await Promise.all(
+      [
+        ['Accommodation', 'Incomplete'],
+        ['Employment and education', 'Incomplete'],
+        ['Finances', 'Incomplete'],
+        ['Drug use', 'Incomplete'],
+        ['Alcohol use', 'Incomplete'],
+        ['Health and wellbeing', 'Incomplete'],
+        ['Personal relationships and community', 'Incomplete'],
+        ['Thinking, behaviours and attitudes', 'Incomplete'],
+        ['Offence analysis', 'Incomplete'],
+      ].map(([section, status]) => expect(page.getByText(`${section}\n${status}`, { exact: true })).toBeVisible()),
     )
 
     await strengthsAndNeedsBuilder
@@ -186,7 +186,6 @@ test.describe('View all answers', () => {
     await expect(page.getByText('Alcohol use\nIncomplete\n')).toBeVisible()
     await expect(page.getByText("Is the location of Test's accommodation suitable?")).not.toBeVisible()
     await expect(page.getByText('Finances\nIncomplete\n')).toBeVisible()
-    await expect(page.getByText('Alcohol use\nIncomplete\n')).toBeVisible()
     await expect(page.getByText('Health and wellbeing\nIncomplete\n')).toBeVisible()
     await expect(page.getByText('Personal relationships and community\nIncomplete\n')).toBeVisible()
     await expect(page.getByText('Thinking, behaviours and attitudes\nIncomplete\n')).toBeVisible()

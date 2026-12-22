@@ -200,14 +200,29 @@ const financeAnswers: Answer[] = [
   { question: FinanceV2Question.community_finance_income_other_details, value: details('other income') },
   { question: FinanceV2Question.finance_money_management, value: FinanceV2Option.fairly_bad },
   { question: FinanceV2Question.finance_money_management_fairly_bad_details, value: details('fairly bad with money') },
-  // Two levels of reveal: radio -> checkbox -> details.
+  // Finance debt answers include the selected debt type and its optional details.
   { question: FinanceV2Question.finance_debt, value: FinanceV2Option.yes_their_debt },
   {
-    question: FinanceV2Question.yes_type_of_debt,
+    question: FinanceV2Question.finance_yes_their_type_of_debt,
     value: [FinanceV2Option.debt_to_others, FinanceV2Option.formal_debt],
   },
-  { question: FinanceV2Question.yes_type_of_debt_debt_to_others_details, value: details('debt to others') },
-  { question: FinanceV2Question.yes_type_of_debt_formal_debt_details, value: details('formal debt') },
+  { question: FinanceV2Question.finance_yes_their_type_of_debt_to_others_details, value: details('debt to others') },
+  {
+    question: FinanceV2Question.finance_yes_their_type_of_formal_debt_details,
+    value: details('formal debt'),
+  },
+  {
+    question: FinanceV2Question.finance_yes_someone_else_type_of_debt,
+    value: [FinanceV2Option.debt_to_others, FinanceV2Option.formal_debt],
+  },
+  {
+    question: FinanceV2Question.finance_yes_someone_else_type_of_debt_to_others_details,
+    value: details('someone else debt to others'),
+  },
+  {
+    question: FinanceV2Question.finance_yes_someone_elses_type_of_debt_formal_debt_details,
+    value: details('someone else formal debt'),
+  },
   { question: FinanceV2Question.finance_changes, value: CommonOption.thinking_about_making_changes },
   {
     question: FinanceV2Question.finance_changes_thinking_about_making_changes_details,

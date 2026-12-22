@@ -1,4 +1,5 @@
 import { Answer, Condition, or, PredicateExpr } from '@ministryofjustice/hmpps-forge/core/authoring'
+import { ResolvableString } from '@ministryofjustice/hmpps-forge/core/components'
 
 import { CommonOption } from '../../constants/commonOption'
 import { checkboxField, question, QuestionFormat, radioField } from '../../../../constants/questionContent'
@@ -27,6 +28,11 @@ export const hasSomeoneElsesDebt = or(
   Answer(Question.finance_debt).match(Condition.Array.Contains(Option.yes_someone_elses_debt)),
 )
 export const hasDebt = or(hasTheirDebt, hasSomeoneElsesDebt)
+
+type DebtRevealCodes = {
+  debtToOthersDetailsCode: string
+  formalDebtDetailsCode: string
+}
 
 const overReliantOnFamilyOrFriends = question({
   content: {
@@ -94,16 +100,16 @@ const financialConcerns = question({
 
 const typeOfDebt = (content: {
   code: string
-  debtToOthersDetailsCode: string
-  formalDebtDetailsCode: string
+  text: ResolvableString
   visibleWhen: PredicateExpr
   dependentWhen: PredicateExpr
+  reveals: DebtRevealCodes
 }) =>
   question({
     content: {
       code: content.code,
       format: QuestionFormat.CHECKBOX,
-      text: contentFor('question.finance_debt_type.text', CaseData.Forename),
+      text: content.text,
       hint: commonContentFor('select_all_that_apply'),
       options: [
         {
@@ -111,7 +117,7 @@ const typeOfDebt = (content: {
           text: contentFor('common.option.DEBT_TO_OTHERS'),
           hint: contentFor('common.hint.DEBT_TO_OTHERS'),
           reveals: optionalDetails({
-            code: content.debtToOthersDetailsCode,
+            code: content.reveals.debtToOthersDetailsCode,
             maxLength: CharacterLimit.c2000,
           }),
         },
@@ -120,7 +126,7 @@ const typeOfDebt = (content: {
           text: contentFor('common.option.FORMAL_DEBT'),
           hint: contentFor('common.hint.FORMAL_DEBT'),
           reveals: optionalDetails({
-            code: content.formalDebtDetailsCode,
+            code: content.reveals.formalDebtDetailsCode,
             maxLength: CharacterLimit.c2000,
           }),
         },
@@ -267,11 +273,25 @@ const debt = question({
 })
 
 const debtTypeTheir = typeOfDebt({
-  code: Question.yes_type_of_debt,
-  debtToOthersDetailsCode: Question.yes_type_of_debt_debt_to_others_details,
-  formalDebtDetailsCode: Question.yes_type_of_debt_formal_debt_details,
-  visibleWhen: hasDebt,
-  dependentWhen: hasDebt,
+  code: Question.finance_yes_their_type_of_debt,
+  text: contentFor('question.finance_debt_type.text', CaseData.Forename),
+  visibleWhen: hasTheirDebt,
+  dependentWhen: hasTheirDebt,
+  reveals: {
+    debtToOthersDetailsCode: Question.finance_yes_their_type_of_debt_to_others_details,
+    formalDebtDetailsCode: Question.finance_yes_their_type_of_formal_debt_details,
+  },
+})
+
+const debtTypeSomeoneElse = typeOfDebt({
+  code: Question.finance_yes_someone_else_type_of_debt,
+  text: contentFor('question.finance_debt_type_someone_else.text'),
+  visibleWhen: hasSomeoneElsesDebt,
+  dependentWhen: hasSomeoneElsesDebt,
+  reveals: {
+    debtToOthersDetailsCode: Question.finance_yes_someone_else_type_of_debt_to_others_details,
+    formalDebtDetailsCode: Question.finance_yes_someone_elses_type_of_debt_formal_debt_details,
+  },
 })
 
 const changes = question({
@@ -419,6 +439,7 @@ export const financeSection = {
     moneyManagement,
     debt,
     debtTypeTheir,
+    debtTypeSomeoneElse,
     changes,
   },
   practitionerAnalysis: {

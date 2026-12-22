@@ -1,4 +1,5 @@
 import { migrateAnswers, shouldMigrate } from './migrationUtils'
+import { v1toV2Mappings } from './migrationMappings'
 import { Question as AccommodationQuestion } from '../versions/v2.0/journeys/accommodation/constants/question'
 import { Question as HealthQuestion } from '../versions/v2.0/journeys/health-wellbeing/constants/question'
 import { Question as PersonalRelationshipsQuestion } from '../versions/v2.0/journeys/personal-relationships-and-community/constants/question'
@@ -356,5 +357,24 @@ describe('Migration utils', () => {
       // Assert
       expect(result).toEqual(expectedResults)
     })
+  })
+})
+
+describe('finance debt mappings', () => {
+  it.each([
+    ['yes_type_of_debt', 'finance_yes_their_type_of_debt'],
+    ['yes_type_of_debt_debt_to_others_details', 'finance_yes_their_type_of_debt_to_others_details'],
+    ['yes_type_of_debt_formal_debt_details', 'finance_yes_their_type_of_formal_debt_details'],
+    ['yes_someone_elses_type_of_debt', 'finance_yes_someone_else_type_of_debt'],
+    [
+      'yes_someone_elses_type_of_debt_debt_to_others_details',
+      'finance_yes_someone_else_type_of_debt_to_others_details',
+    ],
+    [
+      'yes_someone_elses_type_of_debt_formal_debt_details',
+      'finance_yes_someone_elses_type_of_debt_formal_debt_details',
+    ],
+  ])('maps %s to %s', (v1Code, v2Code) => {
+    expect(v1toV2Mappings[v1Code]).toBe(v2Code)
   })
 })
