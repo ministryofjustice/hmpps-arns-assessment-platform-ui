@@ -636,7 +636,7 @@ const thinkingAnswers: Answer[] = [
   },
 ]
 
-export const v2Answers: Answer[] = [
+export const v2CommunityAnswers: Answer[] = [
   ...accommodationAnswers,
   ...employmentAnswers,
   ...financeAnswers,
@@ -646,6 +646,39 @@ export const v2Answers: Answer[] = [
   ...personalAnswers,
   ...thinkingAnswers,
 ]
+
+type AnswerAddition = {
+  previousQuestion: string
+  answer: Answer
+}
+
+// All the custody questions that are added in the flows
+// Able to specify exactly the position they need to be added
+const custodyAdditions: AnswerAddition[] = [
+  {
+    previousQuestion: ThinkingBehavioursV2Question.thinking_behaviours_attitudes_peer_pressure,
+    answer: {
+      question: ThinkingBehavioursV2Question.custody_thinking_behaviours_attitudes_known_associates,
+      value: details('Known associates details'),
+    },
+  },
+]
+
+const insertCustodyQuestion = (answers: Answer[], previousQuestion: string, custodyAnswer: Answer): void => {
+  const index = answers.findIndex(existing => existing.question === previousQuestion)
+  if (index === -1) {
+    throw new Error(`Question not found in v2CommunityAnswers: ${previousQuestion}`)
+  }
+  answers.splice(index + 1, 0, custodyAnswer)
+}
+
+export const v2CustodyAnswers: Answer[] = (() => {
+  const answers = [...v2CommunityAnswers]
+  for (const { previousQuestion, answer } of custodyAdditions) {
+    insertCustodyQuestion(answers, previousQuestion, answer)
+  }
+  return answers
+})()
 
 export const v1Answers: Answer[] = [
   // Accommodation

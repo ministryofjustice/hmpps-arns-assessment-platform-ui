@@ -43,7 +43,7 @@ test.describe('Questions', () => {
     `)
   })
 
-  test('shows the excessive alcohol and past issues question', async ({
+  test('shows the excessive alcohol and past issues question - community', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -75,6 +75,60 @@ test.describe('Questions', () => {
     await expect(alcoholUsePage.mainForm).toMatchAriaSnapshot(`
       - group "Has Test shown evidence of binge drinking or excessive alcohol use in the last 6 months?":
         - text: Has Test shown evidence of binge drinking or excessive alcohol use in the last 6 months?
+        - radio "No evidence"
+        - text: No evidence
+        - radio "Yes, some evidence"
+        - text: Yes, some evidence There is a pattern of alcohol use but has not caused any serious problems.
+        - radio "Yes, significant evidence"
+        - text: Yes, significant evidence There is a detrimental effect on other areas of their life and is often directly related to offending.
+      - group "Does Test have any past issues with alcohol?":
+        - text: Does Test have any past issues with alcohol?
+        - radio "Yes"
+        - text: Yes
+        - radio "No"
+        - text: No
+      - button "Save and continue"
+    `)
+  })
+
+  test('shows the excessive alcohol and past issues question - custody', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    assessmentBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+
+    await strengthsAndNeedsBuilder
+      .extend(sanAssessmentId)
+      .withAnswers([{ question: Question.alcohol_current_issues, value: Option.significant }])
+      .withUserSubmittedSteps([Step.alcohol_use_current_issues.code])
+      .save()
+
+    await assessmentBuilder
+      .extend(sanAssessmentId)
+      .withProperty('SAN_ASSESSMENT_TYPE', 'CUSTODY')
+      .save()
+
+    await AlcoholUsePage.navigateTo(
+      page,
+      handoverLink,
+      baseURL,
+      sanAssessmentId,
+      Step.alcohol_use_excessive_drinking_past_issues.path,
+    )
+
+    const alcoholUsePage = await AlcoholUsePage.verifyOnPage(
+      page,
+      'Did Test show evidence of binge drinking or excessive alcohol use in the 6 months before custody?',
+    )
+
+    await expect(alcoholUsePage.mainForm).toMatchAriaSnapshot(`
+      - group "Did Test show evidence of binge drinking or excessive alcohol use in the 6 months before custody?":
+        - text: Did Test show evidence of binge drinking or excessive alcohol use in the 6 months before custody?
         - radio "No evidence"
         - text: No evidence
         - radio "Yes, some evidence"

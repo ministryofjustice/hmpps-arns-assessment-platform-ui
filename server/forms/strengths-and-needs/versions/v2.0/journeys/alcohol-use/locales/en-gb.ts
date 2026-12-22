@@ -17,6 +17,7 @@ export const english = {
     },
     [Question.community_alcohol_evidence_of_excess_drinking]: {
       text: 'Has %1 shown evidence of binge drinking or excessive alcohol use in the last 6 months?',
+      textCustody: 'Did %1 show evidence of binge drinking or excessive alcohol use in the 6 months before custody?',
       option: {
         [Option.no_evidence]: 'No evidence',
         [Option.yes_with_some_evidence]: {

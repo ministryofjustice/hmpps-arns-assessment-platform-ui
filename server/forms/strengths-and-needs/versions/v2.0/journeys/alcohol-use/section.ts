@@ -15,6 +15,7 @@ import { Section } from '../../constants/section'
 import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
 import { CharacterLimit } from '../../../../constants/characterLimit'
 import { CaseData } from '../../../../constants/common'
+import { isSanAssessmentCustody } from '../../guards'
 
 const drankAlcohol = Answer(Question.alcohol_current_issues).not.match(Condition.Equals(Option.has_never_drank))
 export const someOrSignificantIssues = or(
@@ -65,7 +66,9 @@ const evidenceOfExcessDrinking = question({
   content: {
     code: Question.community_alcohol_evidence_of_excess_drinking,
     format: QuestionFormat.RADIO,
-    text: contentFor('question.community_alcohol_evidence_of_excess_drinking.text', CaseData.Forename),
+    text: when(isSanAssessmentCustody)
+      .then(contentFor(`question.community_alcohol_evidence_of_excess_drinking.textCustody`, CaseData.Forename))
+      .else(contentFor(`question.community_alcohol_evidence_of_excess_drinking.text`, CaseData.Forename)),
     options: [
       {
         value: Option.no_evidence,
