@@ -76,7 +76,7 @@ export const english = {
       text: 'What type of debt does the other person have?',
       validation: 'Select the type of debt',
     },
-    finance_debt_page_title: 'Finance',
+    finance_debt_page_title: 'Finances',
     [Question.finance_changes]: {
       text: 'Does %1 want to make changes to their finances?',
       hint: '%1 must answer this question',

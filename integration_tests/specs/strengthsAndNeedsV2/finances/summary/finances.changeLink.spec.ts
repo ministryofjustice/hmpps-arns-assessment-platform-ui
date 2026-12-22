@@ -105,7 +105,7 @@ const someoneElsesDebt: Scenario = {
       value: [Option.debt_to_others, Option.formal_debt],
     },
     { question: Question.finance_yes_someone_else_type_of_debt_to_others_details, value: 'Some details' },
-    { question: Question.finance_yes_someone_elses_type_of_formal_debt_details, value: 'Some details' },
+    { question: Question.finance_yes_someone_elses_type_of_debt_formal_debt_details, value: 'Some details' },
   ],
   summaryChangeLinks: [
     ...baseChangeLinksBeforeDebt,

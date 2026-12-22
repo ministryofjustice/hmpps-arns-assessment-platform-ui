@@ -23,7 +23,7 @@ const DOWNSTREAM_QUESTIONS = [
   // What type of debt does the other person have?
   Question.finance_yes_someone_else_type_of_debt,
   Question.finance_yes_someone_else_type_of_debt_to_others_details,
-  Question.finance_yes_someone_elses_type_of_formal_debt_details,
+  Question.finance_yes_someone_elses_type_of_debt_formal_debt_details,
   // Does [Name] want to make changes to their finances?
   Question.finance_changes,
   Question.finance_changes_made_changes_details,

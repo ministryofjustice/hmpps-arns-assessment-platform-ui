@@ -220,7 +220,7 @@ const financeAnswers: Answer[] = [
     value: details('someone else debt to others'),
   },
   {
-    question: FinanceV2Question.finance_yes_someone_elses_type_of_formal_debt_details,
+    question: FinanceV2Question.finance_yes_someone_elses_type_of_debt_formal_debt_details,
     value: details('someone else formal debt'),
   },
   { question: FinanceV2Question.finance_changes, value: CommonOption.thinking_about_making_changes },

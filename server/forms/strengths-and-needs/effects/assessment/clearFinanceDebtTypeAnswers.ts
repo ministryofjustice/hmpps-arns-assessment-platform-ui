@@ -21,7 +21,7 @@ export const clearFinanceDebtTypeAnswers =
         ? [
             Question.finance_yes_someone_else_type_of_debt,
             Question.finance_yes_someone_else_type_of_debt_to_others_details,
-            Question.finance_yes_someone_elses_type_of_formal_debt_details,
+            Question.finance_yes_someone_elses_type_of_debt_formal_debt_details,
           ]
         : []),
     ]

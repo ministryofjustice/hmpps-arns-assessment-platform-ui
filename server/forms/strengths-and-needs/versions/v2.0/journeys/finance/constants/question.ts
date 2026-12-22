@@ -16,7 +16,8 @@ export const Question = {
   finance_yes_their_type_of_formal_debt_details: 'finance_yes_their_type_of_formal_debt_details',
   finance_yes_someone_else_type_of_debt: 'finance_yes_someone_else_type_of_debt',
   finance_yes_someone_else_type_of_debt_to_others_details: 'finance_yes_someone_else_type_of_debt_to_others_details',
-  finance_yes_someone_elses_type_of_formal_debt_details: 'finance_yes_someone_elses_type_of_formal_debt_details',
+  finance_yes_someone_elses_type_of_debt_formal_debt_details:
+    'finance_yes_someone_elses_type_of_debt_formal_debt_details',
   finance_debt_unknown_details: 'finance_debt_unknown_details',
   finance_changes: 'finance_changes',
   finance_changes_made_changes_details: 'finance_changes_made_changes_details',

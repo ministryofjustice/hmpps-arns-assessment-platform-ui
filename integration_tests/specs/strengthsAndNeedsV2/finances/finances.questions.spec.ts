@@ -336,7 +336,7 @@ test.describe('Questions', () => {
     await financesPage.saveAndContinue.click()
 
     await expect(page).toHaveURL(/finance-debt/)
-    await expect(page.getByRole('heading', { name: 'Finance', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Finances', exact: true })).toBeVisible()
     await expect(financesPage.mainForm.getByRole('group', { name: 'What type of debt does Test have?' })).toHaveCount(1)
     await expect(
       financesPage.mainForm.getByRole('group', { name: 'What type of debt does the other person have?' }),
