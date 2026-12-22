@@ -84,6 +84,8 @@ export class CoordinatorBuilderInstance {
 
   private regionPrisonCode: string | undefined
 
+  private oasysData: OasysCreateRequest['oasysData']
+
   constructor(client: TestCoordinatorApiClient) {
     this.client = client
     this.oasysAssessmentPk = Math.floor(Math.random() * 1000000000).toString()
@@ -172,6 +174,12 @@ export class CoordinatorBuilderInstance {
     return this
   }
 
+  withOasysData(oasysData: OasysCreateRequest['oasysData']): this {
+    this.oasysData = oasysData
+
+    return this
+  }
+
   /**
    * Set whether this is a new period of supervision
    */
@@ -236,6 +244,7 @@ export class CoordinatorBuilderInstance {
         previousOasysSanPk: this.previousOasysSanPk,
         previousOasysSpPk: this.previousOasysSpPk,
         regionPrisonCode: this.regionPrisonCode,
+        oasysData: this.oasysData,
       }
 
       const response: OasysCreateResponse = await this.client.createOasysAssociation(request)
