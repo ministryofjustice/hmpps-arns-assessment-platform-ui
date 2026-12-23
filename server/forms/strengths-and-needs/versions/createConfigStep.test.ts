@@ -1,13 +1,13 @@
 import { createForgePackage, JourneyDefinition, journey, step } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { ForgeTestHarness } from '@ministryofjustice/hmpps-forge/core/testing'
+import type { AuditService } from '@ministryofjustice/hmpps-audit-client'
 import { createConfigStep } from './createConfigStep'
 import { strengthsAndNeedsV2Journey } from './v2.0'
 import { formVersion } from './v2.0/constants/formVersion'
 import { formConfigsByVersion } from '../constants/formConfigRegistry'
 import { FormConfig } from '../constants/formConfig'
 import { sanTransformers } from '../transformers'
-import { sendFormAuditEvent } from '../../shared'
-import AuditService from '../../../services/auditService'
+import { sendFormAuditEvent } from '../../shared/audit/sendFormAuditEvent'
 
 const v2Config = formConfigsByVersion[formVersion]
 const configuredStep = strengthsAndNeedsV2Journey.steps.find(candidate => candidate.path === '/config')
@@ -67,9 +67,8 @@ describe('diagnostic configuration scope', () => {
     expect(result.context.data).not.toHaveProperty('formConfig')
     expect(result.context.data.formVersion).toBe(formVersion)
 
-    const auditService = new AuditService('test')
-    const send = jest.spyOn(auditService, 'send').mockResolvedValue(undefined)
-
+    const logAuditEvent = jest.fn().mockResolvedValue(undefined)
+    const auditService = { logAuditEvent } as unknown as AuditService
     await sendFormAuditEvent(
       auditService,
       {
@@ -80,7 +79,10 @@ describe('diagnostic configuration scope', () => {
       'strengths-and-needs',
       'TEST',
     )
-    expect(send).toHaveBeenCalledWith(expect.objectContaining({ details: expect.objectContaining({ formVersion }) }))
+    expect(logAuditEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ details: expect.objectContaining({ formVersion }) }),
+      expect.anything(),
+    )
   })
 
   it('renders the complete current-version configuration only on /config', async () => {

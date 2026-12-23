@@ -22,6 +22,11 @@ export default class PreferencesStore {
 
   private connected = false
 
+  /** Reservations held in memory when Redis is disabled, keyed by key with the expiry time in ms */
+  private localReservations = new Map<string, number>()
+
+  private warnedLocalReservations = false
+
   constructor(client?: RedisClient) {
     this.client = client ?? createRedisClient()
   }
@@ -98,5 +103,50 @@ export default class PreferencesStore {
     const updated = updater(current)
 
     await this.set(preferencesId, updated)
+  }
+
+  /**
+   * Atomically claim a key for ttlSeconds. Returns true if this call claimed it,
+   * false if someone else already holds it.
+   *
+   * Uses Redis SET NX EX so concurrent callers across pods cannot both win. When Redis
+   * is disabled (local runs and tests) reservations are held in memory for this process.
+   * If Redis errors, the error is logged and the call returns true, so an outage does not
+   * stop trainers creating sessions; collision protection is lost for that call only.
+   */
+  async reserve(key: string, ttlSeconds: number): Promise<boolean> {
+    if (!config.redis.enabled) {
+      return this.reserveLocally(key, ttlSeconds)
+    }
+
+    try {
+      await this.ensureConnected()
+
+      const result = await this.client.set(key, '1', { NX: true, EX: ttlSeconds })
+
+      return result === 'OK'
+    } catch (error) {
+      logger.error({ err: error, key }, 'Failed to reserve key, continuing without a reservation')
+
+      return true
+    }
+  }
+
+  private reserveLocally(key: string, ttlSeconds: number): boolean {
+    if (!this.warnedLocalReservations) {
+      logger.warn('Redis not enabled, reservations are held in memory for this process only')
+      this.warnedLocalReservations = true
+    }
+
+    const now = Date.now()
+    const expiresAt = this.localReservations.get(key)
+
+    if (expiresAt !== undefined && expiresAt > now) {
+      return false
+    }
+
+    this.localReservations.set(key, now + ttlSeconds * 1000)
+
+    return true
   }
 }

@@ -7,18 +7,18 @@ import { SentencePlanContext, SentencePlanEffectsDeps } from '../types'
  * renders on its own. Logging it at info keeps genuine failures visible without
  * raising an alert on every page view.
  */
-const logTierOutcome = (crn: string, httpStatus: number) => {
+const logTierOutcome = (crn: string, assessmentUuid: string, httpStatus: number) => {
   if (httpStatus === 200) {
     return
   }
 
   if (httpStatus === 404) {
-    logger.info({ crn }, 'No confirmed tier for this person yet')
+    logger.info({ crn, assessmentUuid }, 'No confirmed tier for this person yet')
 
     return
   }
 
-  logger.error({ crn, httpStatus }, 'Failed to fetch tier details from MPoP Components API')
+  logger.error({ crn, assessmentUuid, httpStatus }, 'Failed to fetch tier details from MPoP Components API')
 }
 
 /**
@@ -30,9 +30,10 @@ const logTierOutcome = (crn: string, httpStatus: number) => {
  */
 export const loadSupervisionPackage = (deps: SentencePlanEffectsDeps) => async (context: SentencePlanContext) => {
   const crn = context.getSession().caseDetails?.crn
+  const assessmentUuid = context.getData('assessmentUuid')
 
   if (!crn) {
-    logger.info('Skipping supervision package: no CRN in session')
+    logger.info({ assessmentUuid }, 'Skipping supervision package: no CRN in session')
 
     return
   }
@@ -45,15 +46,18 @@ export const loadSupervisionPackage = (deps: SentencePlanEffectsDeps) => async (
   // Tier is secondary — a failure never sets the package status; the component shows an
   // 'Unavailable' tier and carries on.
   if (tierResult.status === 'fulfilled') {
-    logTierOutcome(crn, tierResult.value.httpStatus)
+    logTierOutcome(crn, assessmentUuid, tierResult.value.httpStatus)
     context.setData('tierCalculation', tierResult.value.calculation)
   } else {
-    logger.error({ err: tierResult.reason, crn }, 'Failed to fetch tier details from MPoP Components API')
+    logger.error(
+      { err: tierResult.reason, crn, assessmentUuid },
+      'Failed to fetch tier details from MPoP Components API',
+    )
   }
 
   if (packageResult.status === 'rejected') {
     context.setData('supervisionPackageError', true)
-    logger.error({ err: packageResult.reason, crn }, 'Failed to load supervision package')
+    logger.error({ err: packageResult.reason, crn, assessmentUuid }, 'Failed to load supervision package')
 
     return
   }
@@ -62,7 +66,7 @@ export const loadSupervisionPackage = (deps: SentencePlanEffectsDeps) => async (
 
   // A null return is a genuine 404 — nothing to store, tab stays hidden.
   if (!packageContext) {
-    logger.info({ crn }, 'No supervision package for this person yet')
+    logger.info({ crn, assessmentUuid }, 'No supervision package for this person yet')
 
     return
   }
@@ -71,7 +75,7 @@ export const loadSupervisionPackage = (deps: SentencePlanEffectsDeps) => async (
   // step shows our warning instead of storing the error as package details.
   if (packageContext.outcome === 'error') {
     context.setData('supervisionPackageError', true)
-    logger.error({ crn, httpStatus: packageContext.status }, 'Failed to load supervision package')
+    logger.error({ crn, assessmentUuid, httpStatus: packageContext.status }, 'Failed to load supervision package')
 
     return
   }

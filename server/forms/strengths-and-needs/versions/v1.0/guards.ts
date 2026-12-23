@@ -11,7 +11,9 @@ import {
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { createRoute } from '../../generators'
 import { baseSanRoute, currentVersion } from './constants/path'
+import { Section, SectionComplete } from './constants/section'
 import { formRootPath } from '../../constants/common'
+
 /**
  * Shared access predicates for strengths-and-needs steps.
  *
@@ -76,6 +78,12 @@ export const isEditMode = and(
   Params('mode').match(Condition.Equals('edit')),
   not(isHistoricVersion),
 )
+
+const areAllSectionsComplete = and(
+  Object.values(Section).map(section => Data(section.statusKey).match(Condition.Equals(SectionComplete.yes))),
+)
+
+export const isReadyForSmartSurvey = and(isEditMode, areAllSectionsComplete)
 
 /**
  * Redirects read-only users away from editable steps to the analysis step.

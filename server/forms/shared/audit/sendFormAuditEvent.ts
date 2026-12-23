@@ -1,4 +1,4 @@
-import AuditService from '../../../services/auditService'
+import { AuditService } from '@ministryofjustice/hmpps-audit-client'
 import { AssessmentVersionQueryResult } from '../../../interfaces/aap-api/queryResult'
 
 export interface AuditEffectContext {
@@ -22,17 +22,20 @@ export const sendFormAuditEvent = async (
   const crn = context.getSession()?.caseDetails?.crn
   const formVersion = (context.getData('assessment') as AssessmentVersionQueryResult | undefined)?.formVersion
 
-  await auditService.send({
-    action,
-    who: user?.id ?? 'unknown',
-    subjectId: crn,
-    subjectType: crn ? 'CRN' : undefined,
-    correlationId: requestId ?? 'unknown',
-    details: {
-      form,
-      assessmentUuid: context.getData('assessmentUuid'),
-      formVersion,
-      ...details,
+  await auditService.logAuditEvent(
+    {
+      what: action,
+      who: user?.id ?? 'unknown',
+      subjectId: crn,
+      subjectType: crn ? 'CRN' : undefined,
+      correlationId: requestId ?? 'unknown',
+      details: {
+        form,
+        assessmentUuid: context.getData('assessmentUuid'),
+        formVersion,
+        ...details,
+      },
     },
-  })
+    { logOnError: true, throwOnError: false },
+  )
 }

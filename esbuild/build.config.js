@@ -1,5 +1,5 @@
-const path = require('path')
-const { globSync } = require('node:fs')
+import path from 'path'
+import { globSync } from 'node:fs'
 
 /**
  * Configuration for build steps
@@ -34,7 +34,7 @@ const getBuildConfig = () => {
           to: path.join(cwd, 'dist/assets/images'),
         },
       ],
-      clear: globSync([path.join(cwd, 'dist/assets/{css,js}')]),
+      clear: [path.join(cwd, 'dist/assets/{css,js}')],
     },
 
     formAssets: {
@@ -45,4 +45,4 @@ const getBuildConfig = () => {
   }
 }
 
-module.exports = { getBuildConfig }
+export { getBuildConfig }

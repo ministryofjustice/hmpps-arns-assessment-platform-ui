@@ -32,7 +32,7 @@ function createMockContext(options: MockContextOptions = {}) {
 }
 
 function createMockDeps(): StrengthsAndNeedsEffectsDeps {
-  return { auditService: { send: jest.fn() } } as unknown as StrengthsAndNeedsEffectsDeps
+  return { auditService: { logAuditEvent: jest.fn() } } as unknown as StrengthsAndNeedsEffectsDeps
 }
 
 describe('sendAuditEvent', () => {
@@ -48,35 +48,40 @@ describe('sendAuditEvent', () => {
       page: 'accommodation_status',
     })
 
-    expect(deps.auditService.send).toHaveBeenCalledWith({
-      action: SanAuditEvent.VIEW_QUESTION_PAGE,
-      who: 'test-user',
-      subjectId: 'CRN-001',
-      subjectType: 'CRN',
-      correlationId: 'req-123',
-      details: {
-        form: 'strengths-and-needs',
-        assessmentUuid: 'assessment-456',
-        formVersion: 'v2.0',
-        section: 'accommodation',
-        page: 'accommodation_status',
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
+      {
+        what: SanAuditEvent.VIEW_QUESTION_PAGE,
+        who: 'test-user',
+        subjectId: 'CRN-001',
+        subjectType: 'CRN',
+        correlationId: 'req-123',
+        details: {
+          form: 'strengths-and-needs',
+          assessmentUuid: 'assessment-456',
+          formVersion: 'v2.0',
+          section: 'accommodation',
+          page: 'accommodation_status',
+        },
       },
-    })
+      expect.anything(),
+    )
   })
 
   it('names the form, so an action shared with another form can be told apart', async () => {
     await sendAuditEvent(deps)(createMockContext(), CommonAuditEvent.CONFIRM_PRIVACY_SCREEN)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ details: expect.objectContaining({ form: 'strengths-and-needs' }) }),
+      expect.anything(),
     )
   })
 
   it('omits the subject type when there is no CRN', async () => {
     await sendAuditEvent(deps)(createMockContext({ crn: null }), SanAuditEvent.VIEW_ALL_ANSWERS)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ subjectId: undefined, subjectType: undefined }),
+      expect.anything(),
     )
   })
 
@@ -86,8 +91,9 @@ describe('sendAuditEvent', () => {
       CommonAuditEvent.CONFIRM_PRIVACY_SCREEN,
     )
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ who: 'unknown', correlationId: 'unknown' }),
+      expect.anything(),
     )
   })
 
@@ -96,11 +102,21 @@ describe('sendAuditEvent', () => {
       changedFields: ['current_accommodation'],
     })
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
-        action: SanAuditEvent.EDIT_ANSWERS,
+        what: SanAuditEvent.EDIT_ANSWERS,
         details: expect.objectContaining({ changedFields: ['current_accommodation'] }),
       }),
+      expect.anything(),
     )
+  })
+
+  it('logs audit failures instead of throwing, so auditing cannot break the journey', async () => {
+    await sendAuditEvent(deps)(createMockContext(), SanAuditEvent.VIEW_ALL_ANSWERS)
+
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(expect.anything(), {
+      logOnError: true,
+      throwOnError: false,
+    })
   })
 })

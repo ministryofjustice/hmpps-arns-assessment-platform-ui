@@ -38,7 +38,7 @@ describe('offence analysis submission', () => {
     const executeCommands = jest.fn().mockResolvedValue([])
     const deps = {
       api: { executeCommand, executeCommands },
-      auditService: { send: jest.fn() },
+      auditService: { logAuditEvent: jest.fn() },
     } as unknown as StrengthsAndNeedsEffectsDeps
     const testEffects = new EffectRegistry<StrengthsAndNeedsEffectsDeps>()
     const seed = testEffects.register('Seed', () => async (context: StrengthsAndNeedsContext) => {

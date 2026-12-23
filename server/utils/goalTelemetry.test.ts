@@ -1,4 +1,4 @@
-import { hashGoalText, matchSuggestedGoal } from './goalTelemetry'
+import { getGoalTitleCharacterCount, hashGoalText, matchSuggestedGoal } from './goalTelemetry'
 
 describe('goalTelemetry', () => {
   describe('hashGoalText', () => {
@@ -138,6 +138,12 @@ describe('goalTelemetry', () => {
         suggestedGoals,
       )
       expect(result1.suggestedGoalTitle).toBe(result2.suggestedGoalTitle)
+    })
+  })
+
+  describe('getGoalTitleCharacterCount', () => {
+    it('trims leading and trailing whitespace and collapses repeated whitespace before counting', () => {
+      expect(getGoalTitleCharacterCount('  this is  a goal   name title ')).toBe(25)
     })
   })
 })

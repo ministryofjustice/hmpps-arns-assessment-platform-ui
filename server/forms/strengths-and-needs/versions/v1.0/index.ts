@@ -21,7 +21,7 @@ import { commonContentFor } from './locales'
 import { healthWellbeingJourney } from './journeys/health-wellbeing'
 import { personalRelationshipsJourney } from './journeys/personal-relationships-and-community'
 import { thinkingBehavioursAndAttitudesJourney } from './journeys/thinking-behaviours-and-attitudes'
-import { isEditMode, routeGuards, showPreviousVersionsLink, showReturnToOasys } from './guards'
+import { isEditMode, isReadyForSmartSurvey, routeGuards, showPreviousVersionsLink, showReturnToOasys } from './guards'
 import { offenceAnalysisJourney } from './journeys/offence-analysis'
 import config from '../../../../config'
 import { createPlatformPages, notAPlatformPage } from '../../../platform'
@@ -69,6 +69,8 @@ export const strengthsAndNeedsV1Journey = journey({
         showReturnToOasysButton: showReturnToOasys,
       },
       feedbackUrl,
+      sanSmartSurveyPopupCode: config.sanV1SmartSurveyPopupCode,
+      isReadyForSmartSurvey,
       autosave: isEditMode, // Only enable autosave if we are in edit mode
       previousVersionDate: Data('previousVersionDate').pipe(StrengthsAndNeedsTransformers.FormatFullDateTime()),
     },
