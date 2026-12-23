@@ -138,7 +138,7 @@ test.describe('Validation', () => {
         - heading "There is a problem" [level=2]
         - list:
           - listitem:
-            - link "Select if there's evidence of binge drinking or excessive alcohol use in the last 6 months before custody":
+            - link "Select if there's evidence of binge drinking or excessive alcohol use in the 6 months before custody":
               - /url: "#custody_alcohol_evidence_of_excess_drinking"
           - listitem:
             - link "Select if they have any past issues with alcohol":
