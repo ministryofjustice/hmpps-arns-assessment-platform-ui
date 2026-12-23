@@ -20,16 +20,17 @@ export const buildPreviousVersions = (versions: VersionsTable): PreviousVersionD
     .sort(([timestampA], [timestampB]) => timestampB.localeCompare(timestampA))
     .map(([date, { description, assessmentVersion, planVersion }]): PreviousVersionDisplay => {
       // Coordinator timestamps are UTC; don't let an offset-less value be read in the server's time zone.
-      const toMillis = (updatedAt?: string) =>
-        updatedAt ? DateTime.fromISO(updatedAt, { zone: 'utc' }).toMillis() : null
+      const stringToMillis = (d: string) => DateTime.fromISO(d, { zone: 'utc' }).toMillis()
+      const optionalToMillis = (d?: string) => (d ? stringToMillis(d) : undefined)
       return {
-        assessmentUpdatedDate: toMillis(assessmentVersion?.updatedAt),
+        assessmentUpdatedDate: optionalToMillis(assessmentVersion?.updatedAt),
         assessmentVersionStatus: assessmentVersion?.status,
-        assessmentVersionId: assessmentVersion?.uuid,
-        date: toMillis(date),
+        // Safe: the preceding filter() guarantees assessmentVersion is defined for every entry here.
+        assessmentVersionId: assessmentVersion!.uuid,
+        date: stringToMillis(date),
         description,
-        planUpdatedDate: toMillis(planVersion?.updatedAt),
-        planVersionId: toMillis(planVersion?.updatedAt)?.toString(),
+        planUpdatedDate: optionalToMillis(planVersion?.updatedAt),
+        planVersionId: optionalToMillis(planVersion?.updatedAt)?.toString(),
         planVersionStatus: planVersion?.status,
       }
     })
@@ -91,5 +92,5 @@ export const findAssessmentVersion = async (
 
 export const loadPreviousVersions =
   (deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext) => {
-    await fetchAssessmentVersions(deps, context.getSession())
+    await fetchAssessmentVersions(deps, context.getSession()!)
   }

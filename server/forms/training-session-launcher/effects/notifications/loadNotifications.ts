@@ -8,7 +8,7 @@ import { TrainingLauncherNotification } from '../types'
  * sets them as data for rendering, and removes them from session.
  */
 export const loadNotifications = () => async (context: TrainingSessionLauncherContext, target: string) => {
-  const session = context.getSession()
+  const session = context.getSession()!
   const all = (session.notifications || []) as TrainingLauncherNotification[]
 
   // Get matching notifications for this target

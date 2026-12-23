@@ -13,9 +13,9 @@ import { getUserContext } from './getUserContext'
 export const sendTelemetryEvent =
   (_deps: SentencePlanEffectsDeps) => (context: SentencePlanContext, eventName: string) => {
     telemetry.trackEvent(eventName, {
-      assessmentUuid: context.getData('assessmentUuid'),
-      requestId: context.getState('requestId'),
-      authSource: context.getState('user').authSource,
+      assessmentUuid: context.getData('assessmentUuid') ?? '',
+      requestId: context.getState('requestId') ?? '',
+      authSource: context.getState('user')!.authSource,
       userContext: getUserContext(context),
     })
   }

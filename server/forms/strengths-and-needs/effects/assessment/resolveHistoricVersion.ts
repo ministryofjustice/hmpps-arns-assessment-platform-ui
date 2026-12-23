@@ -9,13 +9,13 @@ import { loadAssessmentQuery } from './loadAssessment'
  * it yet (e.g. a bookmarked previous version opened straight after access).
  */
 const accessAssessmentUuid = async (deps: StrengthsAndNeedsEffectsDeps, context: StrengthsAndNeedsContext) => {
-  const san = sanSession(context.getSession())
+  const san = sanSession(context.getSession()!)
 
   if (!san.assessmentUuid) {
     const assessment = await loadAssessmentQuery(deps, {
       type: 'AssessmentVersionQuery',
-      user: context.getState('user'),
-      assessmentIdentifier: san.sessionDetails.assessmentIdentifier,
+      user: context.getState('user')!,
+      assessmentIdentifier: san.sessionDetails!.assessmentIdentifier,
     })
     san.assessmentUuid = assessment?.assessmentUuid
   }
@@ -29,7 +29,7 @@ const accessAssessmentUuid = async (deps: StrengthsAndNeedsEffectsDeps, context:
  */
 export const resolveHistoricVersion =
   (deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext) => {
-    const session = context.getSession()
+    const session = context.getSession()!
     const assessmentUuid = context.getRequestParam('assessmentUuid')
     const versionUuid = context.getRequestParam('versionUuid')
 

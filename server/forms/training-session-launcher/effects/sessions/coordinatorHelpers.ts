@@ -74,7 +74,7 @@ export async function createInCoordinatorAndUpdatePreferences(
       )
 
       // Add notification to inform user that existing association was used
-      const userSession = context.getSession()
+      const userSession = context.getSession()!
       userSession.notifications = userSession.notifications || []
 
       const notification: TrainingLauncherNotification = {

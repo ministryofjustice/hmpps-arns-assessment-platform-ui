@@ -46,7 +46,7 @@ export const commitPendingCommands =
     if (pending.some(({ mapToOasys }) => mapToOasys)) {
       commands[commands.length - 1] = {
         ...commands[commands.length - 1],
-        hooks: [new UpdateOasysDataMappingHook(context.getData('assessment'))],
+        hooks: [new UpdateOasysDataMappingHook(context.getData('assessment')!)],
       }
     }
 

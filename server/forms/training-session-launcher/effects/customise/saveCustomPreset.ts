@@ -100,7 +100,7 @@ export const saveCustomPreset =
     })
 
     // Add success notification
-    const session = context.getSession()
+    const session = context.getSession()!
     session.notifications = session.notifications || []
 
     const notification: TrainingLauncherNotification = {

@@ -38,7 +38,7 @@ export const loadActiveGoalForEdit = () => async (context: SentencePlanContext) 
   const currentAreaOfNeed = areasOfNeed?.find(area => area.slug === effectiveAreaOfNeed)
   const otherAreasOfNeed = areasOfNeed?.filter(area => area.slug !== effectiveAreaOfNeed) ?? []
 
-  context.setData('currentAreaOfNeed', currentAreaOfNeed)
+  context.setData('currentAreaOfNeed', currentAreaOfNeed!)
   context.setData('otherAreasOfNeed', otherAreasOfNeed)
 
   // Set context data for the active goal (full derived goal for display and editing)

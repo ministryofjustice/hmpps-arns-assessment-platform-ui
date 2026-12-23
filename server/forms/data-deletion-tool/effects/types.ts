@@ -36,9 +36,9 @@ export interface DataDeletionToolAnswers extends Record<string, unknown> {
  */
 export interface DataDeletionToolSession {
   answers: DataDeletionToolAnswers
-  currentData: DataDeletionDataResponse
-  deletionRequest: DataDeletionRequest
-  deletionResponse: DataDeletionResponse
+  currentData: DataDeletionDataResponse | undefined
+  deletionRequest: DataDeletionRequest | undefined
+  deletionResponse: DataDeletionResponse | undefined
   eventsValidated: boolean
   timelineValidated: boolean
 }

@@ -11,8 +11,8 @@ const goalTimelineEventTypes = [
 ]
 
 const queryPlanTimeline = (deps: SentencePlanEffectsDeps, context: SentencePlanContext, pageNumber?: number) => {
-  const user = context.getState('user')
-  const sessionDetails = context.getSession().sessionDetails
+  const user = context.getState('user')!
+  const sessionDetails = context.getSession()!.sessionDetails
 
   if (!user) {
     throw new InternalServerError('User is required to load plan timeline')

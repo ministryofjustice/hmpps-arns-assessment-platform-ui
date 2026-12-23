@@ -29,9 +29,9 @@ export enum DataDeletionOperation {
 }
 
 export interface EventHandlingException {
-  eventUuid: string
-  eventName: string
-  handlerName: string
+  eventUuid: string | null
+  eventName: string | null
+  handlerName: string | null
   cause: Record<string, any>
 }
 
@@ -39,5 +39,5 @@ export interface DataDeletionResponse {
   success: boolean
   dryRun: boolean
   exception?: EventHandlingException
-  rebuiltState?: Record<string, any>
+  rebuiltState?: Record<string, any> | null
 }

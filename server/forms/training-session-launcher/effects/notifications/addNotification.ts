@@ -12,7 +12,7 @@ import { TrainingLauncherNotification } from '../types'
  */
 export const addNotification =
   () => async (context: TrainingSessionLauncherContext, notification: TrainingLauncherNotification) => {
-    const session = context.getSession()
+    const session = context.getSession()!
 
     session.notifications = session.notifications || []
 

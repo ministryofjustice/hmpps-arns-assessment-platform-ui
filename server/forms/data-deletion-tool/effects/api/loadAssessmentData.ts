@@ -6,7 +6,7 @@ import { createApiClient } from './createApiClient'
  * Load assessment data using the provided identifier
  */
 export const loadAssessmentData = (_deps: DataDeletionToolEffectsDeps) => async (context: DataDeletionToolContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
   const assessmentUuid = session.answers.assessmentUuid
 
   if (!assessmentUuid) {

@@ -3,7 +3,7 @@ import { SentencePlanContext, SentencePlanEffectsDeps } from '../types'
 
 // loads sentence information from Delius API if not already present via CRN access route:
 export const loadSentenceInformation = (deps: SentencePlanEffectsDeps) => async (context: SentencePlanContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
   const caseDetails = session.caseDetails
   const assessmentUuid = context.getData('assessmentUuid')
 

@@ -4,8 +4,8 @@ import { Collection, storeCollectionUuid } from '../../constants/collection'
 
 export const addItemToCollection =
   (deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext, collection: Collection) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
     // Get or create the collection
     let collectionUuid = (context.getData('collectionUuids') ?? {})[collection.name]

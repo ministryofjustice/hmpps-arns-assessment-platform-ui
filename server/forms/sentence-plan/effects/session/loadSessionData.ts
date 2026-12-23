@@ -14,7 +14,7 @@ import { SentencePlanContext } from '../types'
  * - Other steps that need session data before loadPlan runs
  */
 export const loadSessionData = () => (context: SentencePlanContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
   context.setData('privacyAccepted', session.privacyAccepted ?? false)
 
   // Expose caseData for CaseData.Forename and other references

@@ -17,7 +17,7 @@ import { trackBusinessEvent } from '../telemetry/trackBusinessEvent'
 
 export const updatePlanAgreement = (deps: SentencePlanEffectsDeps) => async (context: SentencePlanContext) => {
   const { user, assessmentUuid } = getRequiredEffectContext(context, 'updatePlanAgreement')
-  const session = context.getSession()
+  const session = context.getSession()!
   const agreementAnswer = context.getAnswer('update_plan_agreement_question') as string
 
   // Use practitioner display name from session (populated from handover context),

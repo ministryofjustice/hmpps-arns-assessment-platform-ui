@@ -40,7 +40,7 @@ export const derivePlanAgreementsFromAssessment = () => async (context: Sentence
   context.setData('latestAgreementDate', planAgreementsData.latestAgreementDate)
 }
 
-export const derivePlanAgreementsData = (assessment: AssessmentData): PlanAgreementsData => {
+export const derivePlanAgreementsData = (assessment: AssessmentData | undefined): PlanAgreementsData => {
   const noPlanAgreements: PlanAgreementsData = {
     planAgreements: [],
     planAgreementsCollectionUuid: undefined,

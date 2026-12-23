@@ -9,7 +9,7 @@ import { genderFromHandoverCode } from '../../../shared/constants/gender'
  * with handover context data.
  */
 export const setCaseDetailsFromHandoverContext = () => (context: AccessContext) => {
-  const session = context.getSession()
+  const session = context.getSession()!
   const handoverContext = session?.handoverContext
 
   if (!handoverContext) {
@@ -27,10 +27,10 @@ export const setCaseDetailsFromHandoverContext = () => (context: AccessContext) 
     crn: subject.crn,
     pnc: subject.pnc,
     gender: genderFromHandoverCode(subject.gender),
-    dateOfBirth: subject.dateOfBirth,
-    nomisId: subject.nomisId,
-    location: subject.location,
-    sexuallyMotivatedOffenceHistory: subject.sexuallyMotivatedOffenceHistory,
+    dateOfBirth: subject.dateOfBirth ?? '',
+    nomisId: subject.nomisId ?? '',
+    location: subject.location ?? '',
+    sexuallyMotivatedOffenceHistory: subject.sexuallyMotivatedOffenceHistory ?? '',
     region: '',
     sentences: [],
   }

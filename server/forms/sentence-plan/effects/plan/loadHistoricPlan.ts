@@ -43,7 +43,7 @@ export const loadHistoricPlan = (deps: SentencePlanEffectsDeps) => async (contex
 
   const derivedGoals = deriveGoalsWithSteps({
     assessment,
-    caseData: context.getData('caseData'),
+    caseData: context.getData('caseData') as { name?: { forename?: string } } | undefined,
     actorLabels: context.getData('actorLabels'),
     areasOfNeed: context.getData('areasOfNeed'),
   })

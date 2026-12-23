@@ -22,6 +22,6 @@ export const setAreaDataFromUrlParam = () => async (context: SentencePlanContext
   const { currentAreaOfNeed, otherAreasOfNeed, areaOfNeedSlugs } = deriveAreasOfNeedData(areasOfNeed, slug)
 
   context.setData('areaOfNeedSlugs', areaOfNeedSlugs)
-  context.setData('currentAreaOfNeed', currentAreaOfNeed)
+  context.setData('currentAreaOfNeed', currentAreaOfNeed!)
   context.setData('otherAreasOfNeed', otherAreasOfNeed)
 }

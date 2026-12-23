@@ -7,7 +7,7 @@ const createdAtMillis = 1792581431748
 
 const contextFor = (session: Record<string, unknown>) => {
   const context = createTestEffectContext({ session }) as unknown as StrengthsAndNeedsContext
-  return { context, session: context.getSession() }
+  return { context, session: context.getSession()! }
 }
 
 const oasysSession = (accessMode: string, assessmentVersion?: number) => ({
@@ -22,8 +22,8 @@ describe('initializeSessionFromAccess', () => {
 
     initializeSessionFromAccess()(context)
 
-    expect(session.san.sessionDetails.accessMode).toBe(accessMode)
-    expect(session.san.sessionDetails.assessmentVersion).toBeUndefined()
+    expect(session.san!.sessionDetails!.accessMode).toBe(accessMode)
+    expect(session.san!.sessionDetails!.assessmentVersion).toBeUndefined()
   })
 
   it.each(['READ_WRITE', 'READ_ONLY'])('makes %s access read-only when a version is requested', accessMode => {
@@ -31,8 +31,8 @@ describe('initializeSessionFromAccess', () => {
 
     initializeSessionFromAccess()(context)
 
-    expect(session.san.sessionDetails.accessMode).toBe('READ_ONLY')
-    expect(session.san.sessionDetails.assessmentVersion).toBe(createdAtMillis)
+    expect(session.san!.sessionDetails!.accessMode).toBe('READ_ONLY')
+    expect(session.san!.sessionDetails!.assessmentVersion).toBe(createdAtMillis)
   })
 
   it('does not carry a version over from an earlier access', () => {
@@ -44,7 +44,7 @@ describe('initializeSessionFromAccess', () => {
 
     initializeSessionFromAccess()(context)
 
-    expect(session.san.sessionDetails.accessMode).toBe('READ_WRITE')
-    expect(session.san.sessionDetails.assessmentVersion).toBeUndefined()
+    expect(session.san!.sessionDetails!.accessMode).toBe('READ_WRITE')
+    expect(session.san!.sessionDetails!.assessmentVersion).toBeUndefined()
   })
 })

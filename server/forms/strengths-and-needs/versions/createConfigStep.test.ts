@@ -7,10 +7,10 @@ import { formVersion } from './v1.0/constants/formVersion'
 import { formConfigsByVersion } from '../constants/formConfigRegistry'
 import { FormConfig } from '../constants/formConfig'
 import { sanTransformers } from '../transformers'
-import { sendFormAuditEvent } from '../../shared/audit/sendFormAuditEvent'
+import { sendFormAuditEvent } from '../../shared'
 
 const v1Config = formConfigsByVersion[formVersion]
-const configuredStep = strengthsAndNeedsV1Journey.steps.find(candidate => candidate.path === '/config')
+const configuredStep = strengthsAndNeedsV1Journey.steps!.find(candidate => candidate.path === '/config')!
 const ordinaryStep = step({
   path: '/ordinary',
   title: 'Ordinary step',

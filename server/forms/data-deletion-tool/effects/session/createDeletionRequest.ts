@@ -4,7 +4,8 @@ import { DataDeletionOperation } from '../../../../interfaces/aap-api/dataDeleti
 export const createDeletionRequest =
   (_deps: DataDeletionToolEffectsDeps) => async (context: DataDeletionToolContext) => {
     const answers = context.getAllAnswers()
-    const session = context.getSession()
+    const session = context.getSession()!
+    const currentData = session.currentData!
 
     session.deletionRequest = {
       dryRun: true,
@@ -13,7 +14,8 @@ export const createDeletionRequest =
         .map(([key, value]) => {
           const uuid = key.slice('event-action-'.length)
           const operation = (value as DataDeletionOperation[])[0]
-          const currentEvent = session.currentData.events.find(it => it.uuid === uuid)
+          // Safe: uuid is derived from session.currentData.events, so a match always exists.
+          const currentEvent = currentData.events.find(it => it.uuid === uuid)!
           const eventData = answers[`event-data-${uuid}`] as string
 
           return {
@@ -27,7 +29,8 @@ export const createDeletionRequest =
         .map(([key, value]) => {
           const uuid = key.slice('timeline-action-'.length)
           const operation = (value as DataDeletionOperation[])[0]
-          const currentTimelineItem = session.currentData.timeline.find(it => it.uuid === uuid)
+          // Safe: uuid is derived from session.currentData.timeline, so a match always exists.
+          const currentTimelineItem = currentData.timeline.find(it => it.uuid === uuid)!
           const event = answers[`timeline-event-${uuid}`] as string
           const eventData = answers[`timeline-data-${uuid}`] as string
           const customType = answers[`timeline-custom-type-${uuid}`] as string

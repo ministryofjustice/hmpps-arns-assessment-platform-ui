@@ -1,4 +1,5 @@
 import crypto from 'crypto'
+import type { IncomingMessage, ServerResponse } from 'http'
 import express, { Router, Request, Response, NextFunction } from 'express'
 import helmet from 'helmet'
 import config from '../config'
@@ -35,10 +36,14 @@ export default function setUpWebSecurity(): Router {
           // page by an attacker.
           scriptSrc: [
             "'self'",
-            (_req: Request, res: Response) => `'nonce-${res.locals.cspNonce}'`,
+            // helmet's CSP directive function type uses raw node http types; cast to access Express's `res.locals`
+            (_req: IncomingMessage, res: ServerResponse) => `'nonce-${(res as Response).locals.cspNonce}'`,
             'https://embed.smartsurvey.io',
           ],
-          styleSrc: ["'self'", (_req: Request, res: Response) => `'nonce-${res.locals.cspNonce}'`],
+          styleSrc: [
+            "'self'",
+            (_req: IncomingMessage, res: ServerResponse) => `'nonce-${(res as Response).locals.cspNonce}'`,
+          ],
           // SmartSurvey injects <style> elements and inline style attributes without nonces
           styleSrcElem: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
           styleSrcAttr: ["'unsafe-inline'"],

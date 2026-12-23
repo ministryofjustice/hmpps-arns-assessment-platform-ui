@@ -5,7 +5,7 @@ import { DataDeletionToolContext, DataDeletionToolEffectsDeps } from '../types'
  */
 export const clearDeletionResponse =
   (_deps: DataDeletionToolEffectsDeps) => async (context: DataDeletionToolContext) => {
-    const session = context.getSession()
+    const session = context.getSession()!
 
-    session.deletionResponse = null
+    session.deletionResponse = undefined
   }

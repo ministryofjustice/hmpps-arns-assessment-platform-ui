@@ -29,8 +29,8 @@ const logTierOutcome = (crn: string, assessmentUuid: string, httpStatus: number)
  * tab; null (404) → nothing stored, tab hidden; error (500/503) → error message.
  */
 export const loadSupervisionPackage = (deps: SentencePlanEffectsDeps) => async (context: SentencePlanContext) => {
-  const crn = context.getSession().caseDetails?.crn
-  const assessmentUuid = context.getData('assessmentUuid')
+  const crn = context.getSession()?.caseDetails?.crn
+  const assessmentUuid = context.getData('assessmentUuid')!
 
   if (!crn) {
     logger.info({ assessmentUuid }, 'Skipping supervision package: no CRN in session')

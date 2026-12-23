@@ -87,7 +87,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toBeUndefined()
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toBeUndefined()
     })
 
     it('should discard the draft on cancel', async () => {
@@ -103,7 +103,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toBeUndefined()
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toBeUndefined()
     })
   })
 
@@ -125,8 +125,8 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].steps).toEqual(stepsOriginal)
-      expect(session.stepChanges['goal-1'].collectionUuid).toBe('collection-1')
+      expect(session.stepChanges!['goal-1'].steps).toEqual(stepsOriginal)
+      expect(session.stepChanges!['goal-1'].collectionUuid).toBe('collection-1')
     })
 
   })
@@ -156,7 +156,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toEqual(['b', 'a', 'c'])
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toEqual(['b', 'a', 'c'])
     })
 
     it('should swap steps when moving up', async () => {
@@ -183,7 +183,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toEqual(['a', 'c', 'b'])
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toEqual(['a', 'c', 'b'])
     })
 
     it('should accumulate multiple moves on the existing draft', async () => {
@@ -211,7 +211,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toEqual(['a', 'c', 'b'])
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toEqual(['a', 'c', 'b'])
     })
 
     it('should not move when first step is moved up', async () => {
@@ -230,7 +230,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toBeUndefined()
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toBeUndefined()
     })
 
     it('should not move when last step is moved down', async () => {
@@ -249,7 +249,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toBeUndefined()
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toBeUndefined()
     })
 
     it('should not move when index is out of bounds', async () => {
@@ -268,7 +268,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toBeUndefined()
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toBeUndefined()
     })
 
     it('should not move when index is not a number', async () => {
@@ -287,7 +287,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].reorderedStepsDraft).toBeUndefined()
+      expect(session.stepChanges!['goal-1'].reorderedStepsDraft).toBeUndefined()
     })
 
     it('should rebuild activeGoal.steps in the draft order for display', async () => {
@@ -333,7 +333,7 @@ describe('reorderStepsInSession', () => {
 
       await reorderStepsInSession()(context)
 
-      expect(session.stepChanges['goal-1'].steps.map(s => s.id)).toEqual(['a', 'b', 'c'])
+      expect(session.stepChanges!['goal-1'].steps.map(s => s.id)).toEqual(['a', 'b', 'c'])
     })
   })
 })

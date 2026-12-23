@@ -6,10 +6,10 @@ import { RemoveCollectionItemCommand } from '../../../../interfaces/aap-api/comm
 
 export const emptyCollection =
   (deps: StrengthsAndNeedsEffectsDeps) => async (context: StrengthsAndNeedsContext, collection: Collection) => {
-    const user = context.getState('user')
-    const assessmentUuid = context.getData('assessmentUuid')
+    const user = context.getState('user')!
+    const assessmentUuid = context.getData('assessmentUuid')!
 
-    const assessment = context.getData('assessment')
+    const assessment = context.getData('assessment')!
     const collections = assessment.collections
     const foundCollection = collections.find(it => it.name === collection.name) ?? null
     const whoWasTheVictim = (context.getAnswer(Question.offence_analysis_who_was_the_victim) as string[]) || undefined

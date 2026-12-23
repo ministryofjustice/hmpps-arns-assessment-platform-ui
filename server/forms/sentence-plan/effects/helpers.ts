@@ -4,7 +4,7 @@ import { SentencePlanContext } from './types'
 // in guards.ts.
 export const canAccessSanInfo = (context: SentencePlanContext): boolean => {
   const assessment = context.getData('assessment')
-  const session = context.getSession()
+  const session = context.getSession()!
   const isSanSp = assessment && 'flags' in assessment && assessment.flags?.includes('SAN_BETA')
   const hasCrn = Boolean(session.caseDetails?.crn)
 
