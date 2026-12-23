@@ -1,4 +1,6 @@
-export const FEATURE_FLAG_NAMESPACE = 'hmpps-arns-assessment-platform'
+import config from '../config'
+
+export const FEATURE_FLAG_NAMESPACE = config.featureFlagNamespace
 export const UPDATE_INTERVAL_SECONDS = 120
 
 export const DOWNTIME_BANNER_CONTENT_FLAG = 'sp-downtime-notification-banner-content'
@@ -42,6 +44,11 @@ export const BooleanFeatureFlags = {
   ENABLE_NEW_EARLY_ENGAGEMENT_IDENTIFICATION: {
     fliptKey: 'sp-enable-new-early-engagement-identification',
     nunjucksKey: 'newEarlyEngagementIdentificationEnabled',
+    fallbackState: false,
+  },
+  ENABLE_REMOVE_WOMEN_CASES_EXTRA_APPT: {
+    fliptKey: 'sp-enable-remove-women-cases-extra-appt',
+    nunjucksKey: 'removeWomenCasesExtraApptEnabled',
     fallbackState: false,
   },
 }
