@@ -72,7 +72,7 @@ describe('diagnostic configuration scope', () => {
     await sendFormAuditEvent(
       auditService,
       {
-        getData: key => result.context.data[key],
+        getData: () => result.context.data,
         getState: () => undefined,
         getSession: () => ({}),
       },

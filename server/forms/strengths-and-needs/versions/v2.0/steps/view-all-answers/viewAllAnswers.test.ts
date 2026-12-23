@@ -26,7 +26,7 @@ const renderPage = async (
   })
 
   /* The step audits the view, so the effects need an audit service */
-  const deps = { auditService: { send: jest.fn() } } as unknown as StrengthsAndNeedsEffectsDeps
+  const deps = { auditService: { logAuditEvent: jest.fn() } } as unknown as StrengthsAndNeedsEffectsDeps
 
   const client = new ForgeTestHarness()
     .registerGlobalComponents(govukComponents)

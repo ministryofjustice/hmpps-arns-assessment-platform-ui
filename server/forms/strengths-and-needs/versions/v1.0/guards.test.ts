@@ -8,7 +8,8 @@ import {
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { ForgeTestHarness } from '@ministryofjustice/hmpps-forge/core/testing'
 import { StrengthsAndNeedsContext, StrengthsAndNeedsSessionDetails } from '../../effects/types'
-import { basePath, formRootPath } from './constants/formVersion'
+import { basePath } from './constants/formVersion'
+import { formRootPath } from '../../constants/common'
 import { Section, SectionComplete } from './constants/section'
 import {
   isEditMode,
