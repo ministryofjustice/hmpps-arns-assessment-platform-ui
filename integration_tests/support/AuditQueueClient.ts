@@ -19,7 +19,7 @@ export interface AuditQueueClientConfig {
   endpoint: string
 }
 
-const CACHE_FILE = join(__dirname, '../../test_results/.audit-messages.jsonl')
+const CACHE_FILE = join(import.meta.dirname, '../../test_results/.audit-messages.jsonl')
 
 // eslint-disable-next-line no-promise-executor-return
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))

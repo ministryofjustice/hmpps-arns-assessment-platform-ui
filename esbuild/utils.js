@@ -1,6 +1,6 @@
 // eslint-disable-next-line max-classes-per-file
-const childProcess = require('node:child_process')
-const { styleText } = require('node:util')
+import childProcess from 'node:child_process'
+import { styleText } from 'node:util'
 
 // Emoji constants
 const emojis = {
@@ -218,9 +218,4 @@ function buildNotificationPlugin(buildName, isWatchMode) {
   }
 }
 
-module.exports = {
-  emojis,
-  buildNotificationPlugin,
-  ESBuildManager,
-  ServerManager,
-}
+export { emojis, buildNotificationPlugin, ESBuildManager, ServerManager }

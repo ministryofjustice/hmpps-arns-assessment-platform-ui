@@ -1,5 +1,6 @@
 import { EffectFunctionContext } from '@ministryofjustice/hmpps-forge/core'
 import { Resolvable } from '@ministryofjustice/hmpps-forge/core/authoring'
+import { AuditService } from '@ministryofjustice/hmpps-audit-client'
 import { User } from '../../../interfaces/user'
 import { Answers, Properties, TimelineItem } from '../../../interfaces/aap-api/dataModel'
 import { areasOfNeed, AreaOfNeedSlug } from '../versions/v1.0/constants'
@@ -10,7 +11,6 @@ import {
   MPoPComponents,
   ArnsApiClient,
 } from '../../../data'
-import AuditService from '../../../services/auditService'
 import DomainEventsService from '../../../services/domainEventsService'
 import { HandoverContext } from '../../../interfaces/handover-api/response'
 import { SessionDetails } from '../../../interfaces/sessionDetails'

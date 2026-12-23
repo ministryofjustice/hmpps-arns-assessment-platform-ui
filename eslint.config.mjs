@@ -4,7 +4,7 @@ import prettierConfig from './prettier.config.mjs'
 export default [
   ...hmppsConfig({
     extraIgnorePaths: ['test_results/', 'server/forms/**/components/**/*.mjs'],
-    extraPathsAllowingDevDependencies: ['**/*.ct.ts', '**/*.fixtures.ts'],
+    extraPathsAllowingDevDependencies: ['**/*.ct.ts', '**/*.fixtures.ts', 'prettier-plugins/**'],
   }),
   {
     ignores: ['test_results/**'],
@@ -61,6 +61,13 @@ export default [
     languageOptions: {
       ecmaVersion: 2020,
       sourceType: 'module',
+    },
+  },
+  {
+    // Native ESM scripts run directly by Node, so relative imports need file extensions
+    files: ['esbuild/**/*.js'],
+    rules: {
+      'import-x/extensions': ['error', 'ignorePackages'],
     },
   },
   {

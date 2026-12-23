@@ -13,7 +13,7 @@ import {
   hasGoalChanged,
 } from './goalUtils'
 import { snapshotFromGoal } from './goalSnapshot'
-import { hashGoalText, matchSuggestedGoal } from '../../../../utils/goalTelemetry'
+import { getGoalTitleCharacterCount, hashGoalText, matchSuggestedGoal } from '../../../../utils/goalTelemetry'
 import { areasOfNeed } from '../../versions/v1.0/constants'
 
 /**
@@ -143,5 +143,6 @@ export const updateActiveGoal = (deps: SentencePlanEffectsDeps) => async (contex
       goalMatch.matchRating === 'exact' || goalMatch.matchRating === 'high'
         ? (goalMatch.suggestedGoalTitle ?? '')
         : 'N/A',
+    goalTitleCharacterCount: String(getGoalTitleCharacterCount(goalTitle as string)),
   })
 }

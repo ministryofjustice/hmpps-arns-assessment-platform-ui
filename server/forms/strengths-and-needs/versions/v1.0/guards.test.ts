@@ -8,9 +8,16 @@ import {
 } from '@ministryofjustice/hmpps-forge/core/authoring'
 import { ForgeTestHarness } from '@ministryofjustice/hmpps-forge/core/testing'
 import { StrengthsAndNeedsContext, StrengthsAndNeedsSessionDetails } from '../../effects/types'
-import { basePath } from './constants/formVersion'
-import { isEditMode, isReadOnlyMode, routeGuards, showPreviousVersionsLink, showReturnToOasys } from './guards'
-import { formRootPath } from '../../constants/common'
+import { basePath, formRootPath } from './constants/formVersion'
+import { Section, SectionComplete } from './constants/section'
+import {
+  isEditMode,
+  isReadOnlyMode,
+  isReadyForSmartSurvey,
+  routeGuards,
+  showPreviousVersionsLink,
+  showReturnToOasys,
+} from './guards'
 
 const assessmentUuid = 'e8f1a0a4-0000-4000-8000-000000000001'
 const versionUuid = 'e8f1a0a4-0000-4000-8000-000000000002'
@@ -21,13 +28,15 @@ interface Request {
   mode: string
   assessment: string
   version: string
+  data?: Record<string, unknown>
 }
 
-const get = async ({ accessMode, mode, assessment, version }: Request, onAccess = routeGuards()) => {
+const get = async ({ accessMode, mode, assessment, version, data = {} }: Request, onAccess = routeGuards()) => {
   const testEffects = new EffectRegistry()
   const seed = testEffects.register('Seed', () => async (context: StrengthsAndNeedsContext) => {
     context.setData('assessmentUuid', assessmentUuid)
     context.setData('sessionDetails', { accessMode, accessType: 'OASYS' } as unknown as StrengthsAndNeedsSessionDetails)
+    Object.entries(data).forEach(([key, value]) => context.setData(key, value))
   })
 
   const client = new ForgeTestHarness()
@@ -97,14 +106,14 @@ describe('routeGuards', () => {
   })
 })
 
+// Redirects when the predicate holds, so the result says whether it did
+const holds = async (predicate: PredicateExpr, request: Request) => {
+  const result = await get(request, [access({ when: predicate, next: [redirect({ goto: '/holds' })] })])
+
+  return result.type === 'redirect'
+}
+
 describe('mode predicates', () => {
-  // Redirects when the predicate holds, so the result says whether it did
-  const holds = async (predicate: PredicateExpr, request: Request) => {
-    const result = await get(request, [access({ when: predicate, next: [redirect({ goto: '/holds' })] })])
-
-    return result.type === 'redirect'
-  }
-
   it.each([
     { mode: 'edit', version: 'current', editable: true, returnButton: true, previousVersions: true },
     { mode: 'view', version: 'current', editable: false, returnButton: true, previousVersions: true },
@@ -123,4 +132,33 @@ describe('mode predicates', () => {
       expect(await holds(showPreviousVersionsLink, request)).toBe(previousVersions)
     },
   )
+})
+
+describe('isReadyForSmartSurvey', () => {
+  const sections = Object.values(Section)
+  const allSectionsComplete = Object.fromEntries(sections.map(({ statusKey }) => [statusKey, SectionComplete.yes]))
+
+  const isReady = (data: Record<string, unknown>, request: Partial<Request> = {}) =>
+    holds(isReadyForSmartSurvey, {
+      accessMode: 'READ_WRITE',
+      mode: 'edit',
+      assessment: assessmentUuid,
+      version: 'current',
+      data,
+      ...request,
+    })
+
+  it('is true once every section is complete', async () => {
+    expect(await isReady(allSectionsComplete)).toBe(true)
+  })
+
+  it.each(sections)('is false while $code is incomplete', async ({ statusKey }) => {
+    expect(await isReady({ ...allSectionsComplete, [statusKey]: SectionComplete.no })).toBe(false)
+    expect(await isReady({ ...allSectionsComplete, [statusKey]: undefined })).toBe(false)
+  })
+
+  it('is false when the assessment is read-only', async () => {
+    expect(await isReady(allSectionsComplete, { mode: 'view' })).toBe(false)
+    expect(await isReady(allSectionsComplete, { mode: 'view-historic', version: versionUuid })).toBe(false)
+  })
 })

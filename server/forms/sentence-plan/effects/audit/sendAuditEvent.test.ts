@@ -34,7 +34,7 @@ function createMockContext(options: MockContextOptions = {}) {
 
 function createMockDeps(): SentencePlanEffectsDeps {
   return {
-    auditService: { send: jest.fn() },
+    auditService: { logAuditEvent: jest.fn() },
   } as unknown as SentencePlanEffectsDeps
 }
 
@@ -50,19 +50,22 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith({
-      action: SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW,
-      who: 'test-user',
-      subjectId: 'CRN-001',
-      subjectType: 'CRN',
-      correlationId: 'req-123',
-      details: {
-        form: 'sentence-plan',
-        assessmentUuid: 'assessment-456',
-        formVersion: 'v1.0',
-        goalUuid: 'goal-789',
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
+      {
+        what: SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW,
+        who: 'test-user',
+        subjectId: 'CRN-001',
+        subjectType: 'CRN',
+        correlationId: 'req-123',
+        details: {
+          form: 'sentence-plan',
+          assessmentUuid: 'assessment-456',
+          formVersion: 'v1.0',
+          goalUuid: 'goal-789',
+        },
       },
-    })
+      expect.anything(),
+    )
   })
 
   it('should include goalUuid from activeGoalUuid data', async () => {
@@ -70,10 +73,11 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.VIEW_CHANGE_GOAL)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         details: expect.objectContaining({ goalUuid: 'goal-uuid-123' }),
       }),
+      expect.anything(),
     )
   })
 
@@ -82,10 +86,11 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         details: expect.objectContaining({ goalUuid: undefined }),
       }),
+      expect.anything(),
     )
   })
 
@@ -94,7 +99,10 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(expect.objectContaining({ who: 'unknown' }))
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ who: 'unknown' }),
+      expect.anything(),
+    )
   })
 
   it('should default correlationId to "unknown" when requestId is not available', async () => {
@@ -102,7 +110,10 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(expect.objectContaining({ correlationId: 'unknown' }))
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ correlationId: 'unknown' }),
+      expect.anything(),
+    )
   })
 
   it('should not set subjectType when crn is not available', async () => {
@@ -110,8 +121,9 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ subjectId: undefined, subjectType: undefined }),
+      expect.anything(),
     )
   })
 
@@ -124,14 +136,17 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith({
-      action: SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW,
-      who: 'unknown',
-      subjectId: undefined,
-      subjectType: undefined,
-      correlationId: 'unknown',
-      details: { form: 'sentence-plan', assessmentUuid: undefined, formVersion: undefined, goalUuid: undefined },
-    })
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
+      {
+        what: SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW,
+        who: 'unknown',
+        subjectId: undefined,
+        subjectType: undefined,
+        correlationId: 'unknown',
+        details: { form: 'sentence-plan', assessmentUuid: undefined, formVersion: undefined, goalUuid: undefined },
+      },
+      expect.anything(),
+    )
   })
 
   it('should merge additional details into the details object', async () => {
@@ -139,10 +154,11 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.EDIT_GOAL, { planStatus: 'POST_AGREE' })
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         details: expect.objectContaining({ goalUuid: 'goal-123', planStatus: 'POST_AGREE' }),
       }),
+      expect.anything(),
     )
   })
 
@@ -151,10 +167,20 @@ describe('sendAuditEvent', () => {
 
     await sendAuditEvent(deps)(context, SentencePlanAuditEvent.VIEW_CREATE_GOAL)
 
-    expect(deps.auditService.send).toHaveBeenCalledWith(
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         details: expect.objectContaining({ goalUuid: 'goal-123' }),
       }),
+      expect.anything(),
     )
+  })
+
+  it('should log audit failures instead of throwing', async () => {
+    await sendAuditEvent(deps)(createMockContext(), SentencePlanAuditEvent.VIEW_PLAN_OVERVIEW)
+
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(expect.anything(), {
+      logOnError: true,
+      throwOnError: false,
+    })
   })
 })

@@ -20,7 +20,7 @@ describe('commitPendingCommands', () => {
   const setup = () => {
     const deps = {
       api: { executeCommands: jest.fn().mockResolvedValue([]) },
-      auditService: { send: jest.fn() },
+      auditService: { logAuditEvent: jest.fn() },
     } as unknown as StrengthsAndNeedsEffectsDeps
     const context = createTestEffectContext({
       data: { assessmentUuid, assessment: { formVersion } },
@@ -49,7 +49,7 @@ describe('commitPendingCommands', () => {
     const { deps, context } = setup()
     const order: string[] = []
     ;(deps.api.executeCommands as jest.Mock).mockImplementation(async () => order.push('save'))
-    ;(deps.auditService.send as jest.Mock).mockImplementation(async () => order.push('audit'))
+    ;(deps.auditService.logAuditEvent as jest.Mock).mockImplementation(async () => order.push('audit'))
     queueCommands(context, {
       command: properties('a'),
       audit: { action: 'EDIT_ANSWERS', details: { changedFields: ['a'] } },
@@ -58,8 +58,9 @@ describe('commitPendingCommands', () => {
     await commitPendingCommands(deps)(context)
 
     expect(order).toEqual(['save', 'audit'])
-    expect(deps.auditService.send).toHaveBeenCalledWith(
-      expect.objectContaining({ action: 'EDIT_ANSWERS', details: expect.objectContaining({ changedFields: ['a'] }) }),
+    expect(deps.auditService.logAuditEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ what: 'EDIT_ANSWERS', details: expect.objectContaining({ changedFields: ['a'] }) }),
+      expect.anything(),
     )
   })
 
@@ -69,7 +70,7 @@ describe('commitPendingCommands', () => {
     queueCommands(context, { command: properties('a'), audit: { action: 'EDIT_ANSWERS', details: {} } })
 
     await expect(commitPendingCommands(deps)(context)).rejects.toThrow('boom')
-    expect(deps.auditService.send).not.toHaveBeenCalled()
+    expect(deps.auditService.logAuditEvent).not.toHaveBeenCalled()
   })
 
   it('makes no API call when nothing is queued', async () => {

@@ -9,6 +9,7 @@ import {
   isMpopAccess,
   isNewEarlyEngagementIdentificationEnabled,
   isOasysAccess,
+  isRemoveWomenCasesExtraApptEnabled,
 } from '../../guards'
 
 export const supervisionPackageSection = SupervisionPackage({
@@ -19,6 +20,7 @@ export const supervisionPackageSection = SupervisionPackage({
   oasysReviewHref: when(isOasysAccess).then(Data('sessionDetails.oasysRedirectUrl')).else(config.oasysReviewUrl),
   openInNewTab: isMpopAccess,
   newEarlyEngagementIdentificationEnabled: isNewEarlyEngagementIdentificationEnabled,
+  removeWomenCasesExtraApptEnabled: isRemoveWomenCasesExtraApptEnabled,
 })
 
 // Shown on a load failure (500/503). We use our own message because MPoP's "unavailable"

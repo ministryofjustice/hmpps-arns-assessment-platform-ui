@@ -6,6 +6,8 @@ import { PartialScenarioValues, ScenarioFieldKey, getFieldsByGroup } from '../sc
 import { randomOasysAssessmentPk } from '../scenarios/helpers'
 import { TrainingSessionLauncherContext, Session, TargetApplication } from '../types'
 import { TrainingSessionLauncherEffectsDeps } from '../effects/types'
+import { reserveUniqueOasysAssessmentPk } from '../effects/sessions/reserveUniqueIdentifiers'
+import logger from '../../../../logger'
 
 /**
  * Configuration for the session creation phase
@@ -56,6 +58,41 @@ export interface FlagHandler {
 }
 
 /**
+ * Secondary PKs reserved by the New Period of Supervision beforeCreate hook, keyed by the
+ * session's PK, waiting for its modifyRequest to use them.
+ *
+ * modifyRequest is synchronous and only sees the request, so it cannot reserve a PK itself.
+ * The hook reserves one per session and queues it here, and modifyRequest takes one per
+ * request. Every queued PK was reserved exclusively, so whichever request takes it gets a PK
+ * no other session holds, even when concurrent sessions share a typed primary PK.
+ */
+const reservedSecondaryPks = new Map<string, string[]>()
+
+function queueReservedSecondaryPk(primaryPk: string, secondaryPk: string): void {
+  reservedSecondaryPks.set(primaryPk, [...(reservedSecondaryPks.get(primaryPk) ?? []), secondaryPk])
+}
+
+function takeReservedSecondaryPk(primaryPk: string): string {
+  const queue = reservedSecondaryPks.get(primaryPk) ?? []
+  const secondaryPk = queue.shift()
+
+  if (queue.length === 0) {
+    reservedSecondaryPks.delete(primaryPk)
+  }
+
+  if (secondaryPk) {
+    return secondaryPk
+  }
+
+  logger.warn(
+    { primaryPk },
+    'No reserved secondary OASys Assessment PK for New Period of Supervision, using an unreserved one',
+  )
+
+  return randomOasysAssessmentPk()
+}
+
+/**
  * Registry mapping flags to their handlers
  */
 const flagHandlers: Record<TrainingScenarioFlag, FlagHandler> = {
@@ -71,11 +108,17 @@ const flagHandlers: Record<TrainingScenarioFlag, FlagHandler> = {
   SAN_FORM_VERSION: {},
   NEW_PERIOD_OF_SUPERVISION: {
     session: {
+      // Reserve the secondary PK up front so it cannot collide with another session's PK
+      beforeCreate: async (deps, _context, session) => {
+        const secondaryPk = await reserveUniqueOasysAssessmentPk(deps.preferencesStore)
+
+        queueReservedSecondaryPk(session.values.oasysAssessmentPk, secondaryPk)
+      },
       modifyRequest: request => ({
         ...request,
         newPeriodOfSupervision: 'Y' as const,
         previousOasysSpPk: request.oasysAssessmentPk,
-        oasysAssessmentPk: randomOasysAssessmentPk(),
+        oasysAssessmentPk: takeReservedSecondaryPk(request.oasysAssessmentPk),
       }),
     },
     handover: {

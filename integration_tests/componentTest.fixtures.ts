@@ -2,6 +2,7 @@ import path from 'node:path'
 import { test as base } from '@playwright/test'
 import { build } from 'esbuild'
 import { sassPlugin } from 'esbuild-sass-plugin'
+import { NodePackageImporter } from 'sass'
 import nunjucks from 'nunjucks'
 import type {
   BlockDefinition,
@@ -87,6 +88,7 @@ const test = base.extend<ComponentTestFixtures, ComponentWorkerFixtures>({
             sassPlugin({
               quietDeps: true,
               silenceDeprecations: ['import'],
+              importers: [new NodePackageImporter()],
               loadPaths: [process.cwd(), path.resolve('node_modules')],
             }),
           ],
