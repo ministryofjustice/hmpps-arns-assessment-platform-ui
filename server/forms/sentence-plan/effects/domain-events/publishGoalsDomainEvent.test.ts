@@ -31,6 +31,7 @@ const createMockContext = (options: MockContextOptions = {}): SentencePlanContex
   const dataMap: Record<string, unknown> = {
     latestAgreementStatus: options.latestAgreementStatus ?? 'AGREED',
     goals: options.goals ?? [],
+    assessmentUuid: 'assessment-uuid-1',
   }
   const crn = options.crn === undefined ? 'X123456' : options.crn
   const planIdentifier =
@@ -71,6 +72,7 @@ describe('publishGoalsDomainEvent', () => {
           additionalInformation: { planUuid: 'plan-uuid-1' },
           personReference: { identifiers: [{ type: 'CRN', value: 'X123456' }] },
         }),
+        { assessmentUuid: 'assessment-uuid-1' },
       )
     })
 
@@ -109,6 +111,21 @@ describe('publishGoalsDomainEvent', () => {
       expect(deps.domainEventsService.publish).not.toHaveBeenCalled()
     })
 
+    it('should log the assessment and goal when the crn is missing', async () => {
+      const context = createMockContext({
+        crn: null,
+        goals: [makeGoal({ uuid: 'changed', status: 'ACHIEVED' })],
+      })
+
+      await publishGoalsCompletedEvent(deps, context, 'changed')
+
+      expect(jest.requireMock('../../../../../logger').error).toHaveBeenCalledWith(
+        { assessmentUuid: 'assessment-uuid-1', changedGoalUuid: 'changed' },
+        'Cannot publish goals domain event: missing crn',
+      )
+      expect(deps.domainEventsService.publish).not.toHaveBeenCalled()
+    })
+
     it('should omit planUuid when the plan identifier is not a UUID (MPoP access)', async () => {
 
       const context = createMockContext({
@@ -120,6 +137,7 @@ describe('publishGoalsDomainEvent', () => {
 
       expect(deps.domainEventsService.publish).toHaveBeenCalledWith(
         expect.not.objectContaining({ additionalInformation: expect.anything() }),
+        { assessmentUuid: 'assessment-uuid-1' },
       )
     })
   })
@@ -139,6 +157,7 @@ describe('publishGoalsDomainEvent', () => {
           additionalInformation: { planUuid: 'plan-uuid-1' },
           personReference: { identifiers: [{ type: 'CRN', value: 'X123456' }] },
         }),
+        { assessmentUuid: 'assessment-uuid-1' },
       )
     })
   })
