@@ -79,6 +79,7 @@ test.describe('Migration', () => {
         - paragraph: Housing concerns — free text answer.
       - term: Why is Test's accommodation not suitable? (Optional)
       - definition:
+        - paragraph: Issues with the property
         - paragraph: Unsuitable housing concerns — free text answer.
       - term: Why does Test have no accommodation?
       - definition:
@@ -123,15 +124,32 @@ test.describe('Migration', () => {
         - paragraph: Other
         - paragraph: other income — free text answer.
         - paragraph: Finance no money — free text answer.
+      - term: Is Test over-reliant on family or friends for money?
+      - definition:
+        - paragraph: Family or friends details — free text answer.
       - term: How good is Test at managing their money?
       - definition:
         - paragraph: Unable to manage their money well
+      - term: What type of debt does Test have?
+      - definition:
+        - paragraph: Debt to others
+        - paragraph: Debt to others details — free text answer.
+        - paragraph: Formal debt details — free text answer.
+      - term: What type of debt does the other person have?
+      - definition:
+        - paragraph: Someone else debt to others details — free text answer.
+        - paragraph: Formal debt
+        - paragraph: Someone else formal debt details — free text answer.
       - heading "Drug use" [level=2]
       - strong: Incomplete
       - heading "Summary" [level=3]
       - term: Has Test ever used illegal drugs or misused medication?
       - definition:
         - paragraph: "Yes"
+      - term: Has anything helped Test to stop or reduce their drug use?
+      - definition:
+        - paragraph: "Yes"
+        - paragraph: Is receiving treatment details — free text answer.
       - heading "Alcohol use" [level=2]
       - strong: Incomplete
       - heading "Summary" [level=3]
@@ -152,6 +170,17 @@ test.describe('Migration', () => {
         - paragraph: Does not want to answer details — free text answer.
       - heading "Health and wellbeing" [level=2]
       - strong: Incomplete
+      - heading "Summary" [level=3]
+      - term: Does Test have any conditions that affect how they learn, understand or process information?
+      - definition:
+        - paragraph: Significant learning difficulties details — free text answer.
+        - paragraph: Some learning difficulties details — free text answer.
+      - term: Is Test affected by gambling?
+      - definition:
+        - paragraph: Yes, their own gambling
+        - paragraph: Their gambling details — free text answer.
+        - paragraph: Someone else gambling details — free text answer.
+        - paragraph: Gambling unknown details — free text answer.
       - heading "Personal relationships and community" [level=2]
       - strong: Incomplete
       - heading "Summary" [level=3]
@@ -175,9 +204,15 @@ test.describe('Migration', () => {
         - paragraph: Stable intimate relationships details — free text answer.
         - paragraph: Positive and negative intimate relationships details — free text answer.
         - paragraph: Unstable intimate relationship details — free text answer.
+      - term: Who did Test commit domestic abuse against?
+      - definition:
+        - paragraph: Perpetrator abuse type family member details — free text answer.
+        - paragraph: Perpetrator abuse type details — free text answer.
       - term: Who committed the abuse against Test?
       - definition:
         - paragraph: Family member
+        - paragraph: Victim abuse type family member details — free text answer.
+        - paragraph: Victim abuse type intimate partner details — free text answer.
       - heading "Thinking, behaviours and attitudes" [level=2]
       - strong: Incomplete
       - heading "Summary" [level=3]
@@ -186,8 +221,8 @@ test.describe('Migration', () => {
         - paragraph: Sometimes is aware of the consequences of their actions
       - term: Is Test influenced by others in relation to their offending?
       - definition:
-        - paragraph: Peer pressure yes details — free text answer.
-        - paragraph: Peer pressure no details — free text answer.
+        - paragraph: Significant influence details — free text answer.
+        - paragraph: No significant influence details — free text answer.
       - heading "Offence analysis" [level=2]
       - strong: Incomplete
   `)
