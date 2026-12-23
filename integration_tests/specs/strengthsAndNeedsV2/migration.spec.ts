@@ -126,7 +126,7 @@ test.describe('Migration', () => {
         - paragraph: Finance no money — free text answer.
       - term: Is Test over-reliant on family or friends for money?
       - definition:
-        - paragraph: Family or friends details — free text answer.
+        - paragraph: "Yes"
       - term: How good is Test at managing their money?
       - definition:
         - paragraph: Unable to manage their money well

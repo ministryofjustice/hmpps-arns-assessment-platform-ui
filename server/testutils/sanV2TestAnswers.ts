@@ -1076,7 +1076,7 @@ export const v1AnswersShort: Answer[] = [
   },
   { question: FinanceV1Question.finance_income_no_money_details, value: details('Finance no money') },
   { question: FinanceV1Question.finance_income_other_details, value: details('other income') },
-  { question: FinanceV1Question.family_or_friends_details, value: details('Family or friends details') },
+  { question: FinanceV1Question.family_or_friends_details, value: CommonOption.yes },
   {
     question: FinanceV1Question.yes_type_of_debt,
     value: [FinanceV1Option.debt_to_others],

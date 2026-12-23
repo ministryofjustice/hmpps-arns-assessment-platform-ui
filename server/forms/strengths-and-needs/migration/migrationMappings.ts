@@ -89,7 +89,7 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
 
   // Finance
   [FinanceV1Question.finance_income]: FinanceV2Question.community_finance_income,
-  [FinanceV1Question.family_or_friends_details]: FinanceV2Question.community_finance_income_friends_family_yes_details,
+  [FinanceV1Question.family_or_friends_details]: FinanceV2Question.community_finance_income_friends_family,
   [FinanceV1Question.finance_income_no_money_details]: FinanceV2Question.community_finance_income_no_money_details,
   [FinanceV1Question.finance_income_other_details]: FinanceV2Question.community_finance_income_other_details,
   [FinanceV1Question.yes_type_of_debt]: FinanceV2Question.finance_yes_their_type_of_debt,
@@ -226,8 +226,6 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [DrugUseV1Question.drugs_affected_their_life_details]: undefined,
   [DrugUseV1Question.drugs_what_could_help_not_use_drugs_in_future]: undefined,
   [DrugUseV1Question.drugs_anything_helped_stop_or_reduce_use]: undefined,
-  [DrugUseV1Question.how_often_used_value]: undefined,
-  [DrugUseV1Question.how_often_used_details]: undefined,
 
   // Finance
   [FinanceV1Question.finance_bank_account]: undefined,
