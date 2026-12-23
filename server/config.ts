@@ -189,6 +189,9 @@ export default {
     trainingSessionLauncher: {
       enabled: get('FORM_TRAINING_SESSION_LAUNCHER_ENABLED', 'false') === 'true',
     },
+    trainingLaunchpad: {
+      enabled: get('FORM_TRAINING_LAUNCHPAD_ENABLED', 'false') === 'true',
+    },
     dataDeletionTool: {
       enabled: get('FORM_DATA_DELETION_TOOL_ENABLED', 'false') === 'true',
       environments: {

@@ -1,0 +1,31 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "training-launchpad/views/partials/scenario-preview.njk" import scenarioPreview -%}
+
+{% block launchpadContent %}
+  <span class="govuk-caption-l">{{ launchpadCaption }}</span>
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-2">All scenarios</h1>
+  <p class="govuk-body">Select a training scenario to start or continue a session.</p>
+
+  <table id="learner-scenarios" class="govuk-table learner-scenario-table" aria-label="Scenarios" data-ai-id="training-launchpad-scenarios">
+    {% for scenario in data.scenarioList %}
+      <tbody class="govuk-table__body" id="scenario-{{ scenario.id }}" data-scenario-id="{{ scenario.id }}" data-ai-id="training-launchpad-scenario-row">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <div class="learner-scenario-table__heading govuk-!-margin-bottom-1">
+              <h2 class="govuk-heading-m govuk-!-margin-bottom-0">
+                <a class="govuk-link" href="{{ scenario.href }}" data-ai-id="training-launchpad-scenario-link">{{ scenario.name }}</a>
+              </h2>
+              <span data-session-count data-ai-id="training-launchpad-scenario-session-count">{{ scenario.sessionCount }}</span>
+            </div>
+            <p class="govuk-body govuk-!-margin-bottom-2" data-ai-id="training-launchpad-scenario-description">{{ scenario.description }}</p>
+          </td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            {{ scenarioPreview({ scenario: scenario, name: scenario.name }) }}
+          </td>
+        </tr>
+      </tbody>
+    {% endfor %}
+  </table>
+{% endblock %}

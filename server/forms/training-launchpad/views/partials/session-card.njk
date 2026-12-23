@@ -1,0 +1,126 @@
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+
+{#
+  One session, as on the research prototype's session history.
+  params.card: a session card from loadScenarioPage or loadSessionsPage
+  params.csrfToken: the form's CSRF token
+#}
+{% macro sessionCard(params) %}
+  {% set card = params.card %}
+  {% set bodyId = "learner-session-details-" ~ card.id %}
+  <div class="launchpad-session" id="session-{{ card.id }}" data-session-id="{{ card.id }}" data-ai-id="training-launchpad-session">
+    <div class="learner-history__header">
+      <button type="button" class="launchpad-session__header launchpad-session__header--expandable" aria-expanded="{{ 'true' if card.expanded else 'false' }}" aria-controls="{{ bodyId }}" data-session-toggle data-ai-id="training-launchpad-session-toggle">
+        <span class="launchpad-session__title-row">
+          <strong data-session-title>{{ card.title }}</strong>
+          <span class="govuk-tag {{ card.statusClass }}" data-session-status data-ai-id="training-launchpad-session-status">{{ card.status }}</span>
+        </span>
+        <span data-session-person data-ai-id="training-launchpad-session-person">{{ card.person }}</span>
+      </button>
+      <div class="learner-history__actions">
+        <form method="post" novalidate class="launchpad-session__launch">
+          <input type="hidden" name="_csrf" value="{{ params.csrfToken }}">
+          <input type="hidden" name="action" value="launch">
+          <input type="hidden" name="sessionId" value="{{ card.id }}">
+          <input type="hidden" name="returnPath" value="{{ card.returnPath }}">
+          {% if card.continueService %}
+            {{ govukButton({
+              text: "Continue session",
+              name: "service",
+              value: card.continueService,
+              classes: "govuk-button--secondary govuk-!-margin-bottom-0",
+              preventDoubleClick: true,
+              attributes: { id: "continue-session-" ~ card.id, "data-ai-id": "training-launchpad-continue-session" }
+            }) }}
+          {% else %}
+            <div class="learner-scenario-table__buttons">
+              {% for service in card.startServices %}
+                {{ govukButton({
+                  text: service.text,
+                  name: "service",
+                  value: service.value,
+                  classes: "govuk-!-margin-bottom-0",
+                  preventDoubleClick: true,
+                  attributes: { "data-ai-id": "training-launchpad-start-" ~ service.value }
+                }) }}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </form>
+        <time class="govuk-body-s govuk-!-margin-bottom-0" datetime="{{ card.createdAtIso }}" data-session-date>{{ card.createdLabel }}</time>
+      </div>
+    </div>
+    <div class="launchpad-session__body" id="{{ bodyId }}" {{- " hidden" if not card.expanded }} data-ai-id="training-launchpad-session-actions">
+      {% if card.status != "Not started" %}
+        {{ govukButton({
+          text: "Reset session",
+          href: card.resetHref,
+          classes: "govuk-button--secondary govuk-!-margin-bottom-0",
+          attributes: { "data-ai-id": "training-launchpad-reset-session" }
+        }) }}
+      {% endif %}
+      {{ govukButton({
+        text: "Delete session",
+        href: card.deleteHref,
+        classes: "govuk-button--warning govuk-!-margin-bottom-0",
+        attributes: { "data-ai-id": "training-launchpad-delete-session" }
+      }) }}
+    </div>
+  </div>
+{% endmacro %}
+
+{#
+  Latest session, session history and Delete all sessions, as on the research prototype.
+  params.latest, params.history: session cards
+  params.headings: true on a scenario page, which titles the latest session and the session history
+  params.emptyText: text when there are no sessions
+  params.deleteAllHref: Delete all sessions link, left out to hide the button
+  params.justCreated: true when the latest session was just created
+#}
+{% macro sessionHistory(params) %}
+  <div id="learner-history" data-ai-id="training-launchpad-session-history">
+    {% if not params.latest %}
+      <p id="learner-history-empty" class="govuk-body" data-ai-id="training-launchpad-sessions-empty">{{ params.emptyText }}</p>
+    {% else %}
+      {% if params.justCreated %}
+        <p class="govuk-visually-hidden" role="status">New session created. It is now the latest session.</p>
+      {% endif %}
+      <div id="launchpad-sessions">
+        {% if params.headings %}
+          <section aria-labelledby="latest-session-heading" data-ai-id="training-launchpad-latest-session-section">
+            <h2 id="latest-session-heading" class="govuk-heading-m">Latest session</h2>
+        {% endif %}
+        <div id="learner-latest-session"{% if params.justCreated %} class="learner-history__just-created"{% endif %} data-ai-id="training-launchpad-latest-session">
+          {{ sessionCard({ card: params.latest, csrfToken: params.csrfToken }) }}
+        </div>
+        {% if params.headings %}
+          </section>
+        {% endif %}
+        {% if params.history.length %}
+          {% if params.headings %}
+            <section id="previous-sessions-section" aria-labelledby="history-heading" data-ai-id="training-launchpad-session-history-section">
+              <h2 id="history-heading" class="govuk-heading-m">Session history</h2>
+          {% endif %}
+          <div id="learner-previous-sessions" data-ai-id="training-launchpad-previous-sessions">
+            {% for card in params.history %}
+              {{ sessionCard({ card: card, csrfToken: params.csrfToken }) }}
+            {% endfor %}
+          </div>
+          {% if params.headings %}
+            </section>
+          {% endif %}
+        {% endif %}
+        {% if params.deleteAllHref %}
+          <div id="learner-delete-all" class="govuk-!-padding-top-4">
+            {{ govukButton({
+              text: "Delete all sessions",
+              href: params.deleteAllHref,
+              classes: "govuk-button--warning",
+              attributes: { "data-ai-id": "training-launchpad-delete-all-sessions" }
+            }) }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}

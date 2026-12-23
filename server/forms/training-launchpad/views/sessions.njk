@@ -1,0 +1,48 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+{%- from "training-launchpad/views/partials/session-card.njk" import sessionHistory -%}
+
+{% set page = data.sessionsPage %}
+{% set launchpadDismissHref = "/training-launchpad/" ~ launchpadRole ~ "/your-sessions" %}
+
+{% block launchpadContent %}
+  <div class="launchpad-sessions-heading govuk-!-margin-bottom-2">
+    <div>
+      <span class="govuk-caption-l">{{ launchpadCaption }}</span>
+      <h1 class="govuk-heading-l govuk-!-margin-bottom-0">All sessions</h1>
+    </div>
+    {{ govukButton({
+      text: "Start a new session",
+      href: launchpadBase ~ "/select-a-scenario",
+      classes: "govuk-button--secondary govuk-!-margin-bottom-0",
+      attributes: { "data-ai-id": "training-launchpad-sessions-start" }
+    }) }}
+  </div>
+
+  <div class="launchpad-sessions-intro govuk-!-margin-bottom-4">
+    <p class="govuk-body govuk-!-margin-bottom-0">View and manage your training sessions from various scenarios.</p>
+    <form method="get" class="launchpad-sessions-filter" data-sessions-filter data-ai-id="training-launchpad-sessions-filter">
+      <label class="govuk-label" for="sessions-scenario-filter">View</label>
+      <select class="govuk-select" id="sessions-scenario-filter" name="view" data-ai-id="training-launchpad-sessions-filter-select">
+        <option value="">All sessions</option>
+        {% for option in page.scenarioOptions %}
+          <option value="{{ option.value }}" {{- " selected" if option.selected }}>{{ option.text }}</option>
+        {% endfor %}
+        <hr>
+        {% for option in page.statusOptions %}
+          <option value="{{ option.value }}" {{- " selected" if option.selected }}>{{ option.text }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 launchpad-sessions-filter__submit" data-module="govuk-button" data-ai-id="training-launchpad-sessions-filter-submit">Filter</button>
+    </form>
+  </div>
+
+  {{ sessionHistory({
+    latest: page.latest,
+    history: page.history,
+    headings: false,
+    emptyText: page.emptyText,
+    deleteAllHref: (launchpadBase ~ "/reset-sessions") if not page.filtered,
+    csrfToken: data.csrfToken
+  }) }}
+{% endblock %}
