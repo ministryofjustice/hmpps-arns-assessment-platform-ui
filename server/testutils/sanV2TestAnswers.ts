@@ -91,31 +91,6 @@ const accommodationAnswers: Answer[] = [
     question: AccommodationV2Question.accommodation_practitioner_analysis_risk_of_reoffending_yes_details,
     value: details('reoffending risk'),
   },
-
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_strengths_or_protective_factors,
-    value: CommonOption.yes,
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_strengths_or_protective_factors_yes_details,
-    value: details('accommodation strengths'),
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_risk_of_serious_harm,
-    value: CommonOption.no,
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_risk_of_serious_harm_no_details,
-    value: details('no serious harm'),
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_risk_of_reoffending,
-    value: CommonOption.yes,
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_strengths_or_protective_factors_yes_details,
-    value: details('reoffending risk'),
-  },
 ]
 const employmentAnswers: Answer[] = [
   { question: EmploymentV2Question.community_employment_status, value: EmploymentV2Option.employed_or_self_employed },

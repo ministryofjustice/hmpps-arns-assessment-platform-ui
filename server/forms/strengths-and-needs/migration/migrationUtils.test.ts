@@ -255,6 +255,7 @@ describe('Migration utils', () => {
         [DrugUseQuestion.select_misused_drugs]: [DrugUseOption.amphetamines, DrugUseOption.other_drug],
         drugs_injected_amphetamines: [DrugUseOption.last_six],
         drugs_injected_other_drug: [DrugUseOption.more_than_six],
+        [DrugUseQuestion.drugs_practitioner_analysis_motivated_to_stop]: DrugUseOption.partial_motivation,
         how_often_used_last_six_months_amphetamines: DrugUseOption.daily,
         how_often_used_last_six_months_amphetamines_details: 'test',
         how_often_used_last_six_months_other_drug: DrugUseOption.daily,
@@ -277,8 +278,8 @@ describe('Migration utils', () => {
         [HealthQuestion.health_wellbeing_attitude_towards_self]: HealthOption.negative,
         [HealthQuestion.health_wellbeing_changes]: CommonOption.thinking_about_making_changes,
         [HealthQuestion.health_wellbeing_coping_day_to_day_life]: CommonOption.no,
+        [HealthQuestion.health_wellbeing_gambling]: [CommonOption.unknown],
         [HealthQuestion.health_wellbeing_learning_difficulties]: CommonOption.no,
-        [HealthQuestion.health_wellbeing_mental_health_condition]: CommonOption.no,
         [HealthQuestion.health_wellbeing_physical_health_condition]: CommonOption.no,
         [HealthQuestion.health_wellbeing_self_harmed]: CommonOption.no,
         [HealthQuestion.health_wellbeing_practitioner_analysis_strengths_or_protective_factors]: CommonOption.no,
@@ -286,9 +287,6 @@ describe('Migration utils', () => {
         [HealthQuestion.health_wellbeing_practitioner_analysis_risk_of_serious_harm]: CommonOption.no,
 
         // Personal relationships and community
-        [PersonalRelationshipsQuestion.community_personal_relationships_community_children_details]: [
-          PersonalRelationshipsOption.no_children,
-        ],
         [PersonalRelationshipsQuestion.offence_analysis_victim_of_domestic_abuse]: CommonOption.no,
         [PersonalRelationshipsQuestion.personal_relationships_community_changes]:
           CommonOption.needs_help_to_make_changes,
@@ -314,9 +312,6 @@ describe('Migration utils', () => {
         [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_hostile_orientation]: CommonOption.yes,
         [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_impulsive_behaviour]: CommonOption.yes,
         [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_manipulative_predatory_behaviour]: CommonOption.yes,
-        [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_offending_activities]:
-          ThinkingBehavioursOption.yes_offending_activities,
-        [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_peer_pressure]: CommonOption.no,
         [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_peoples_views]: CommonOption.no,
         [ThinkingBehavioursQuestion.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending]:
           CommonOption.no,
@@ -341,6 +336,7 @@ describe('Migration utils', () => {
         [OffenceQuestion.offence_analysis_impact_on_victims]: CommonOption.no,
         [OffenceQuestion.offence_analysis_motivations]: [OffenceOption.addictions_or_perceived_needs],
         [OffenceQuestion.offence_analysis_patterns_of_offending]: 'e2e test',
+        [PersonalRelationshipsQuestion.offence_analysis_perpetrator_of_domestic_abuse]: CommonOption.no,
         [OffenceQuestion.offence_analysis_reason]: 'e2e test',
         [OffenceQuestion.offence_analysis_risk]: CommonOption.no,
         [OffenceQuestion.offence_analysis_risk_no_details]: 'e2e test',
