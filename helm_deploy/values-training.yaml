@@ -54,6 +54,7 @@ generic-service:
     FORGE_DEVTOOLS_ENABLED: 'false'
     AUDIT_ENABLED: 'true'
     FORM_TRAINING_SESSION_LAUNCHER_ENABLED: 'true'
+    FEATURE_FLAG_NAMESPACE: 'hmpps-arns-assessment-platform-training'
     CAN_STUB_ARNS_API: 'true'
     WIREMOCK_ADMIN_URL: 'http://hmpps-arns-assessment-platform-ui-wiremock/__admin'
     SMART_SURVEY_POPUP_CODE: 'XF5PNV'
