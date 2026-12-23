@@ -15,6 +15,8 @@ generic-service:
       SecRuleUpdateTargetById 920272 "!REQUEST_BODY"
       # Practitioner free-text in sentence-plan forms (goals, steps, notes) can false-block; skip those checks on these pages only.
       SecRule REQUEST_URI "@beginsWith /sentence-plan/" "id:10010,phase:1,pass,nolog,ctl:ruleRemoveTargetByTag=attack-rce;ARGS,ctl:ruleRemoveTargetByTag=attack-sqli;ARGS,ctl:ruleRemoveTargetByTag=attack-injection-php;ARGS,ctl:ruleRemoveTargetByTag=attack-injection-generic;ARGS"
+      # Practitioner free-text in strengths-and-needs forms can false-block; skip those checks on these pages only.
+      SecRule REQUEST_URI "@beginsWith /strengths-and-needs/" "id:10010,phase:1,pass,nolog,ctl:ruleRemoveTargetByTag=attack-rce;ARGS,ctl:ruleRemoveTargetByTag=attack-sqli;ARGS,ctl:ruleRemoveTargetByTag=attack-injection-php;ARGS,ctl:ruleRemoveTargetByTag=attack-injection-generic;ARGS"
       # Random sign-in tokens (code/state) can false-block; skip those checks on the sign-in routes only.
       SecRule REQUEST_URI "@beginsWith /sign-in/" "id:10020,phase:1,pass,nolog,ctl:ruleRemoveTargetByTag=attack-sqli;ARGS,ctl:ruleRemoveTargetByTag=attack-rce;ARGS"
       SecRule REQUEST_URI "@beginsWith /oauth2/" "id:10021,phase:1,pass,nolog,ctl:ruleRemoveTargetByTag=attack-sqli;ARGS,ctl:ruleRemoveTargetByTag=attack-rce;ARGS"
@@ -53,6 +55,7 @@ generic-service:
     AUDIT_ENABLED: 'true'
     FORM_TRAINING_SESSION_LAUNCHER_ENABLED: 'true'
     TRAINING_LAUNCHER_SAN_V2_COMING_SOON: 'true'
+    FEATURE_FLAG_NAMESPACE: 'hmpps-arns-assessment-platform-training'
     CAN_STUB_ARNS_API: 'true'
     WIREMOCK_ADMIN_URL: 'http://hmpps-arns-assessment-platform-ui-wiremock/__admin'
     SMART_SURVEY_POPUP_CODE: 'XF5PNV'
