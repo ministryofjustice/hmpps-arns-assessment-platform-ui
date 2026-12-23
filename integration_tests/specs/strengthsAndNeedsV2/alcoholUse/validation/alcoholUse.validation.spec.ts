@@ -43,7 +43,7 @@ test.describe('Validation', () => {
     await expect(questions.alcohol_current_issues.input).toBeFocused()
   })
 
-  test('validation excessive drinking and past issues question', async ({
+  test('validation excessive drinking and past issues question - community', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -90,6 +90,63 @@ test.describe('Validation', () => {
 
     await questions.community_alcohol_evidence_of_excess_drinking.errorLink.click()
     await expect(questions.community_alcohol_evidence_of_excess_drinking.input).toBeFocused()
+    await questions.alcohol_past_issues.errorLink.click()
+    await expect(questions.alcohol_past_issues.input).toBeFocused()
+  })
+
+  test('validation excessive drinking and past issues question - custody', async ({
+    page,
+    createSession,
+    strengthsAndNeedsBuilder,
+    assessmentBuilder,
+    baseURL,
+  }) => {
+    const { handoverLink, sanAssessmentId } = await createSession({
+      targetService: TargetService.STRENGTHS_AND_NEEDS,
+    })
+
+    await strengthsAndNeedsBuilder
+      .extend(sanAssessmentId)
+      .withAnswers([{ question: Question.alcohol_current_issues, value: Option.significant }])
+      .withUserSubmittedSteps([Step.alcohol_use_current_issues.code])
+      .save()
+
+    await assessmentBuilder
+      .extend(sanAssessmentId)
+      .withProperty('SAN_ASSESSMENT_TYPE', 'CUSTODY')
+      .save()
+
+    await AlcoholUsePage.navigateTo(
+      page,
+      handoverLink,
+      baseURL,
+      sanAssessmentId,
+      Step.alcohol_use_excessive_drinking_past_issues.path,
+    )
+
+    const alcoholUsePage = await AlcoholUsePage.verifyOnPage(
+      page,
+      'Did Test show evidence of binge drinking or excessive alcohol use in the 6 months before custody?',
+    )
+
+    const { questions } = alcoholUsePage
+
+    await alcoholUsePage.saveAndContinue.click()
+
+    await expect(alcoholUsePage.alert).toMatchAriaSnapshot(`
+      - alert:
+        - heading "There is a problem" [level=2]
+        - list:
+          - listitem:
+            - link "Select if there's evidence of binge drinking or excessive alcohol use in the 6 months before custody":
+              - /url: "#custody_alcohol_evidence_of_excess_drinking"
+          - listitem:
+            - link "Select if they have any past issues with alcohol":
+              - /url: "#alcohol_past_issues"
+    `)
+
+    await questions.custody_alcohol_evidence_of_excess_drinking.errorLink.click()
+    await expect(questions.custody_alcohol_evidence_of_excess_drinking.input).toBeFocused()
     await questions.alcohol_past_issues.errorLink.click()
     await expect(questions.alcohol_past_issues.input).toBeFocused()
   })

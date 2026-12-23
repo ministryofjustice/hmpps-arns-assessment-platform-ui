@@ -105,30 +105,47 @@ export const expectSuccessAfterEditChanges = async (
   }
 }
 
-type ScenarioAddition = {
+export type ScenarioAddition = {
+  afterQuestion?: string
+  replaceQuestion?: string
   answer: Answer
-  changeLink?: {
-    afterQuestion: string
-    link: ChangeLink
-  }
+  summaryChangeLink?: ChangeLink
 }
 
-// Function to add questions and summary change links to specific positions to keep the expected order
+const findAnswerIndex = (answers: Answer[], question: string): number => {
+  const index = answers.findIndex(existing => existing.question === question)
+  if (index === -1) {
+    throw new Error(`Answer not found: ${question}`)
+  }
+  return index
+}
+
+const findChangeLinkIndex = (links: ChangeLink[], question: string): number => {
+  const index = links.findIndex(existing => existing.question === question)
+  if (index === -1) {
+    throw new Error(`ChangeLink not found: ${question}`)
+  }
+  return index
+}
+
 export const withScenarioAdditions = (base: Scenario, additions: ScenarioAddition[]): Scenario => {
   const answers = [...base.answers]
   const summaryChangeLinks = [...base.summaryChangeLinks]
 
-  for (const { answer, changeLink: linkToInsert } of additions) {
-    answers.push(answer)
-
-    if (linkToInsert) {
-      const index = summaryChangeLinks.findIndex(existing => existing.question === linkToInsert.afterQuestion)
-
-      if (index === -1) {
-        summaryChangeLinks.push(linkToInsert.link)
-      } else {
-        summaryChangeLinks.splice(index + 1, 0, linkToInsert.link)
+  for (const { afterQuestion, replaceQuestion, answer, summaryChangeLink } of additions) {
+    if (replaceQuestion) {
+      answers.splice(findAnswerIndex(answers, replaceQuestion), 1, answer)
+      if (summaryChangeLink) {
+        summaryChangeLinks.splice(findChangeLinkIndex(summaryChangeLinks, replaceQuestion), 1, summaryChangeLink)
       }
+    } else if (afterQuestion) {
+      answers.splice(findAnswerIndex(answers, afterQuestion) + 1, 0, answer)
+      if (summaryChangeLink) {
+        summaryChangeLinks.splice(findChangeLinkIndex(summaryChangeLinks, afterQuestion) + 1, 0, summaryChangeLink)
+      }
+    } else {
+      answers.push(answer)
+      if (summaryChangeLink) summaryChangeLinks.push(summaryChangeLink)
     }
   }
 

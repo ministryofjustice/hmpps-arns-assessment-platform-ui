@@ -34,6 +34,7 @@ export const alcoholUseExcessiveDrinkingPastIssuesStep = step({
   },
   blocks: [
     alcoholUseSection.questions.evidenceOfExcessDrinking.displayModes.field,
+    alcoholUseSection.questions.custodyEvidenceOfExcessDrinking.displayModes.field,
     alcoholUseSection.questions.pastIssues.displayModes.field,
     saveButton,
   ],

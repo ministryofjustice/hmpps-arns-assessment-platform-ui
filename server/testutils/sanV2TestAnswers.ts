@@ -37,6 +37,7 @@ import { Option as FinanceV1Option } from '../forms/strengths-and-needs/versions
 import { Question as DrugUseV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/drug-use/constants/question'
 import { Question as OffenceV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/offence-analysis/constants/question'
 import { Option as OffenceV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/offence-analysis/constants/option'
+import { CustodyAddition, insertCustodyQuestion, replaceCustodyQuestion } from './sanV2TestUtils'
 
 export type Answer = { question: string; value: string | string[] }
 export const details = (label: string) => `${label} — free text answer.`
@@ -636,7 +637,7 @@ const thinkingAnswers: Answer[] = [
   },
 ]
 
-export const v2Answers: Answer[] = [
+export const v2CommunityAnswers: Answer[] = [
   ...accommodationAnswers,
   ...employmentAnswers,
   ...financeAnswers,
@@ -646,6 +647,37 @@ export const v2Answers: Answer[] = [
   ...personalAnswers,
   ...thinkingAnswers,
 ]
+
+// All the custody questions that are added in the flows
+// Able to specify exactly the position they need to be added
+const custodyAdditions: CustodyAddition[] = [
+  {
+    previousQuestion: ThinkingBehavioursV2Question.thinking_behaviours_attitudes_peer_pressure,
+    custodyAnswer: {
+      question: ThinkingBehavioursV2Question.custody_thinking_behaviours_attitudes_known_associates,
+      value: details('Known associates details'),
+    },
+  },
+  {
+    replaceQuestion: AlcoholV2Question.community_alcohol_evidence_of_excess_drinking,
+    custodyAnswer: {
+      question: AlcoholV2Question.custody_alcohol_evidence_of_excess_drinking,
+      value: AlcoholV2Option.yes_with_evidence,
+    },
+  },
+]
+
+export const v2CustodyAnswers: Answer[] = (() => {
+  const answers = [...v2CommunityAnswers]
+  for (const addition of custodyAdditions) {
+    if ('replaceQuestion' in addition) {
+      replaceCustodyQuestion(answers, addition.replaceQuestion, addition.custodyAnswer)
+    } else {
+      insertCustodyQuestion(answers, addition.previousQuestion, addition.custodyAnswer)
+    }
+  }
+  return answers
+})()
 
 export const v1Answers: Answer[] = [
   // Accommodation

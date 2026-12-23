@@ -15,12 +15,17 @@ import { Section } from '../../constants/section'
 import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
 import { CharacterLimit } from '../../../../constants/characterLimit'
 import { CaseData } from '../../../../constants/common'
+import { isSanAssessmentCustody } from '../../guards'
 
 const drankAlcohol = Answer(Question.alcohol_current_issues).not.match(Condition.Equals(Option.has_never_drank))
 export const someOrSignificantIssues = or(
   Answer(Question.alcohol_current_issues).match(Condition.Equals(Option.some_problems)),
   Answer(Question.alcohol_current_issues).match(Condition.Equals(Option.significant)),
 )
+
+const custodySomeOrSignificantIssues = and(someOrSignificantIssues, isSanAssessmentCustody)
+const communitySomeOrSignificantIssues = and(someOrSignificantIssues, not(isSanAssessmentCustody))
+
 export const noCurrentIssues = Answer(Question.alcohol_current_issues).match(
   Condition.Equals(Option.no_current_problems),
 )
@@ -65,7 +70,7 @@ const evidenceOfExcessDrinking = question({
   content: {
     code: Question.community_alcohol_evidence_of_excess_drinking,
     format: QuestionFormat.RADIO,
-    text: contentFor('question.community_alcohol_evidence_of_excess_drinking.text', CaseData.Forename),
+    text: contentFor(`question.community_alcohol_evidence_of_excess_drinking.text`, CaseData.Forename),
     options: [
       {
         value: Option.no_evidence,
@@ -86,12 +91,47 @@ const evidenceOfExcessDrinking = question({
   },
   displayModes: {
     field: radioField({
-      dependentWhen: someOrSignificantIssues,
-      visibleWhen: someOrSignificantIssues,
+      dependentWhen: communitySomeOrSignificantIssues,
+      visibleWhen: communitySomeOrSignificantIssues,
     }),
     summaryRow: itemisedSummaryRow({
       changeHref: Step.alcohol_use_excessive_drinking_past_issues.path,
-      visibleWhen: someOrSignificantIssues,
+      visibleWhen: communitySomeOrSignificantIssues,
+    }),
+  },
+})
+
+const custodyEvidenceOfExcessDrinking = question({
+  content: {
+    code: Question.custody_alcohol_evidence_of_excess_drinking,
+    format: QuestionFormat.RADIO,
+    text: contentFor(`question.custody_alcohol_evidence_of_excess_drinking.text`, CaseData.Forename),
+    options: [
+      {
+        value: Option.no_evidence,
+        text: contentFor('question.custody_alcohol_evidence_of_excess_drinking.option.NO_EVIDENCE'),
+      },
+      {
+        value: Option.yes_with_some_evidence,
+        text: contentFor('question.custody_alcohol_evidence_of_excess_drinking.option.YES_WITH_SOME_EVIDENCE.text'),
+        hint: contentFor('question.custody_alcohol_evidence_of_excess_drinking.option.YES_WITH_SOME_EVIDENCE.hint'),
+      },
+      {
+        value: Option.yes_with_evidence,
+        text: contentFor('question.custody_alcohol_evidence_of_excess_drinking.option.YES_WITH_EVIDENCE.text'),
+        hint: contentFor('question.custody_alcohol_evidence_of_excess_drinking.option.YES_WITH_EVIDENCE.hint'),
+      },
+    ],
+    validationMessage: contentFor('question.custody_alcohol_evidence_of_excess_drinking.validation'),
+  },
+  displayModes: {
+    field: radioField({
+      dependentWhen: custodySomeOrSignificantIssues,
+      visibleWhen: custodySomeOrSignificantIssues,
+    }),
+    summaryRow: itemisedSummaryRow({
+      changeHref: Step.alcohol_use_excessive_drinking_past_issues.path,
+      visibleWhen: custodySomeOrSignificantIssues,
     }),
   },
 })
@@ -358,6 +398,7 @@ export const alcoholUseSection = {
   questions: {
     currentIssues,
     evidenceOfExcessDrinking,
+    custodyEvidenceOfExcessDrinking,
     pastIssues,
     hasStoppedOrReduced: stoppedOrReducedPast,
     doesStopOrReduce: stoppedOrReduced,
