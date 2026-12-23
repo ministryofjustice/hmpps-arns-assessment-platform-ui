@@ -43,7 +43,8 @@ export const english = {
           hint: 'There is a detrimental effect on other areas of their life and is often directly related to offending.',
         },
       },
-      validation: "Select if there's evidence of binge drinking or excessive alcohol use in the last 6 months",
+      validation:
+        "Select if there's evidence of binge drinking or excessive alcohol use in the last 6 months before custody",
     },
     [Question.alcohol_past_issues]: {
       text: 'Does %1 have any past issues with alcohol?',
