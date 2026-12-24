@@ -15,13 +15,7 @@ import { Step } from './constants/step'
 import { Option } from './constants/option'
 import { Section } from '../../constants/section'
 import { CharacterLimit } from '../../../../constants/characterLimit'
-import {
-  itemisedSummaryRow,
-  optionalDetails,
-  practitionerAnalysisQuestion,
-  requiredDetails,
-  yesNo,
-} from '../../constants/questionContent'
+import { itemisedSummaryRow, optionalDetails, practitionerAnalysisQuestion } from '../../constants/questionContent'
 import { characterCountField, textSummaryRow } from '../../../v1.0/constants/questionContent'
 import { isSanAssessmentCustody } from '../../guards'
 
@@ -660,14 +654,14 @@ const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
     'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.text',
     CaseData.ForenamePossessive,
   ),
-  hint: contentFor(
-    'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.hint',
-  ),
-  yesDetailsCode: Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  hint: contentFor('question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.hint'),
+  yesDetailsCode:
+    Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_yes_details,
   yesDetailsValidationMessage: contentFor(
     'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
   ),
-  noDetailsCode: Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_no_details,
+  noDetailsCode:
+    Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_no_details,
   validationMessage: contentFor(
     'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.validation',
   ),

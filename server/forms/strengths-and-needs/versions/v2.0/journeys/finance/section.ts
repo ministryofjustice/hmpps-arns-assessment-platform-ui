@@ -13,7 +13,8 @@ import { CharacterLimit } from '../../../../constants/characterLimit'
 import {
   itemisedSummaryRow,
   optionalDetails,
-  practitionerAnalysisQuestion, requiredDetails,
+  practitionerAnalysisQuestion,
+  requiredDetails,
 } from '../../constants/questionContent'
 import { CaseData } from '../../../../constants/common'
 

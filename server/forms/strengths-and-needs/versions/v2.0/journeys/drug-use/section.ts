@@ -48,7 +48,6 @@ import {
   practitionerAnalysisQuestion,
   requiredDetails,
   summaryRow,
-  yesNo,
 } from '../../constants/questionContent'
 import { StrengthsAndNeedsTransformers } from '../../../../transformers'
 import { StrengthsAndNeedsConditions } from '../../../../conditions'

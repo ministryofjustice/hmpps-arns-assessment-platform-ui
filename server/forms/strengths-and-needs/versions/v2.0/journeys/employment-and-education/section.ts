@@ -21,7 +21,6 @@ import {
   optionalDetails,
   practitionerAnalysisQuestion,
   requiredDetails,
-  yesNo,
 } from '../../constants/questionContent'
 
 export const isEmployedOrSelfEmployed = Answer(Question.community_employment_status).match(
@@ -492,9 +491,7 @@ const riskOfSeriousHarm = practitionerAnalysisQuestion({
     'question.employment_education_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
   ),
   noDetailsCode: Question.employment_education_practitioner_analysis_risk_of_serious_harm_no_details,
-  validationMessage: contentFor(
-    'question.employment_education_practitioner_analysis_risk_of_serious_harm.validation',
-  ),
+  validationMessage: contentFor('question.employment_education_practitioner_analysis_risk_of_serious_harm.validation'),
   changeHref: Step.employment_education_summary.path,
 })
 

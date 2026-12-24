@@ -21,7 +21,8 @@ import { CharacterLimit } from '../../../../constants/characterLimit'
 import {
   characterCountDetails,
   itemisedSummaryRow,
-  optionalDetails, practitionerAnalysisQuestion,
+  optionalDetails,
+  practitionerAnalysisQuestion,
   requiredDetails,
   yesNo,
 } from '../../constants/questionContent'
@@ -720,11 +721,13 @@ const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
   hint: contentFor(
     'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors.hint',
   ),
-  yesDetailsCode: Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsCode:
+    Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_yes_details,
   yesDetailsValidationMessage: contentFor(
     'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
   ),
-  noDetailsCode: Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_no_details,
+  noDetailsCode:
+    Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_no_details,
   validationMessage: contentFor(
     'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors.validation',
   ),

@@ -12,14 +12,7 @@ import { Question } from './constants/question'
 import { Step } from './constants/step'
 import { Option } from './constants/option'
 import { Section } from '../../constants/section'
-import {
-  itemisedSummaryRow,
-  optionalDetails,
-  practitionerAnalysisQuestion,
-  requiredDetails,
-  yesNo,
-} from '../../constants/questionContent'
-import { CharacterLimit } from '../../../../constants/characterLimit'
+import { itemisedSummaryRow, optionalDetails, practitionerAnalysisQuestion } from '../../constants/questionContent'
 import { CaseData } from '../../../../constants/common'
 import { isSanAssessmentCustody } from '../../guards'
 
