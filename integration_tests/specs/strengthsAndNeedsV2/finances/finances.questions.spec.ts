@@ -132,7 +132,7 @@ test.describe('Questions', () => {
     `)
 
     await financesPage.questions.community_finance_income_friends_family.option(CommonOption.yes).check()
-    await expect(financesPage.mainForm).toContainText('Give details (optional)')
+    await expect(financesPage.mainForm).toContainText('Give details')
     await expect(financesPage.mainForm).toContainText(
       'Include who supports them, how often support is provided and why it is needed.',
     )

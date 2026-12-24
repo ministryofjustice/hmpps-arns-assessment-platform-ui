@@ -44,6 +44,8 @@ export const Question = {
   personal_relationships_community_sense_of_belonging: 'personal_relationships_community_sense_of_belonging',
   personal_relationships_community_sense_of_belonging_yes_details:
     'personal_relationships_community_sense_of_belonging_yes_details',
+  personal_relationships_community_sense_of_belonging_no_details:
+    'personal_relationships_community_sense_of_belonging_no_details',
 
   personal_relationships_community_relationship_status: 'personal_relationships_community_relationship_status',
 

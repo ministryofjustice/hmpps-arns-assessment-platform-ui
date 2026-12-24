@@ -117,7 +117,7 @@ test.describe('Validation', () => {
     await expect(questions.community_finance_income_friends_family.input).toBeFocused()
   })
 
-  test('over reliant details are optional when Yes is selected', async ({
+  test('validation: over reliant details are required when Yes is selected', async ({
     page,
     createSession,
     strengthsAndNeedsBuilder,
@@ -141,14 +141,23 @@ test.describe('Validation', () => {
     )
 
     const financesPage = new FinancesPage(page)
+    const { questions } = financesPage
+
     const overReliant = financesPage.questions.community_finance_income_friends_family
     await overReliant.option(CommonOption.yes).check()
-    await expect(financesPage.mainForm).toContainText('Give details (optional)')
-    await expect(financesPage.mainForm).toContainText(
-      'Include who supports them, how often support is provided and why it is needed.',
-    )
+    await expect(financesPage.mainForm).toContainText('Give details')
+
     await financesPage.saveAndContinue.click()
-    await expect(page).toHaveURL(new RegExp(Step.finance_concerns.path))
+    await expect(financesPage.alert).toMatchAriaSnapshot(`
+      - alert:
+        - heading "There is a problem" [level=2]
+        - list:
+          - listitem:
+            - link "Enter details":
+              - /url: "#community_finance_income_friends_family_yes_details"`)
+
+    await questions.community_finance_income_friends_family_yes_details.errorLink.click()
+    await expect(questions.community_finance_income_friends_family_yes_details.input).toBeFocused()
   })
 
   test('validation: money management page requires answers to both questions', async ({

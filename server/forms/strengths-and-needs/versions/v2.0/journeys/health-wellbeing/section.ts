@@ -15,7 +15,13 @@ import { Step } from './constants/step'
 import { Option } from './constants/option'
 import { Section } from '../../constants/section'
 import { CharacterLimit } from '../../../../constants/characterLimit'
-import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
+import {
+  itemisedSummaryRow,
+  optionalDetails,
+  practitionerAnalysisQuestion,
+  requiredDetails,
+  yesNo,
+} from '../../constants/questionContent'
 import { CommonOption } from '../../constants/commonOption'
 
 // The physical treatment question only applies once physical health conditions
@@ -295,8 +301,10 @@ const selfHarm = question({
     text: contentFor('question.health_wellbeing_self_harmed.text', CaseData.Forename),
     hint: contentFor('question.health_wellbeing_self_harmed.hint'),
     options: yesNo({
-      yes: optionalDetails({
+      yes: requiredDetails({
         code: Question.health_wellbeing_self_harmed_yes_details,
+        validationMessage: commonContentFor('validation.enter_details'),
+        maxLength: CharacterLimit.c2000,
       }),
     }),
     validationMessage: contentFor('question.health_wellbeing_self_harmed.validation'),
@@ -314,8 +322,10 @@ const suicidalTendencies = question({
     text: contentFor('question.health_wellbeing_attempted_suicide_or_suicidal_thoughts.text', CaseData.Forename),
     hint: contentFor('question.health_wellbeing_attempted_suicide_or_suicidal_thoughts.hint'),
     options: yesNo({
-      yes: optionalDetails({
+      yes: requiredDetails({
         code: Question.health_wellbeing_attempted_suicide_or_suicidal_thoughts_yes_details,
+        validationMessage: commonContentFor('validation.enter_details'),
+        maxLength: CharacterLimit.c2000,
       }),
     }),
     validationMessage: contentFor('question.health_wellbeing_attempted_suicide_or_suicidal_thoughts.validation'),
@@ -380,100 +390,52 @@ const changes = question({
   },
 })
 
-const strengthsOrProtectiveFactors = question({
-  content: {
-    code: Question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors.text',
-      CaseData.ForenamePossessive,
-    ),
-    hint: contentFor('question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors.hint'),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors_yes_details,
-        validationMessage: contentFor(
-          'question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.health_wellbeing_summary.path,
-    }),
-  },
+const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
+  code: Question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors,
+  text: contentFor(
+    'question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors.text',
+    CaseData.ForenamePossessive,
+  ),
+  hint: contentFor('question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors.hint'),
+  yesDetailsCode: Question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
+  ),
+  noDetailsCode: Question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors_no_details,
+  validationMessage: contentFor(
+    'question.health_wellbeing_practitioner_analysis_strengths_or_protective_factors.validation',
+  ),
+  changeHref: Step.health_wellbeing_summary.path,
 })
 
-const riskOfSeriousHarm = question({
-  content: {
-    code: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.health_wellbeing_practitioner_analysis_risk_of_serious_harm.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm_yes_details,
-        validationMessage: contentFor(
-          'question.health_wellbeing_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor('question.health_wellbeing_practitioner_analysis_risk_of_serious_harm.validation'),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.health_wellbeing_summary.path,
-    }),
-  },
+const riskOfSeriousHarm = practitionerAnalysisQuestion({
+  code: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm,
+  text: contentFor(
+    'question.health_wellbeing_practitioner_analysis_risk_of_serious_harm.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.health_wellbeing_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
+  ),
+  noDetailsCode: Question.health_wellbeing_practitioner_analysis_risk_of_serious_harm_no_details,
+  validationMessage: contentFor('question.health_wellbeing_practitioner_analysis_risk_of_serious_harm.validation'),
+  changeHref: Step.health_wellbeing_summary.path,
 })
 
-const riskOfReoffending = question({
-  content: {
-    code: Question.health_wellbeing_practitioner_analysis_risk_of_reoffending,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.health_wellbeing_practitioner_analysis_risk_of_reoffending.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.health_wellbeing_practitioner_analysis_risk_of_reoffending_yes_details,
-        validationMessage: contentFor(
-          'question.health_wellbeing_practitioner_analysis_risk_of_reoffending_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.health_wellbeing_practitioner_analysis_risk_of_reoffending_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor('question.health_wellbeing_practitioner_analysis_risk_of_reoffending.validation'),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.health_wellbeing_summary.path,
-    }),
-  },
+const riskOfReoffending = practitionerAnalysisQuestion({
+  code: Question.health_wellbeing_practitioner_analysis_risk_of_reoffending,
+  text: contentFor(
+    'question.health_wellbeing_practitioner_analysis_risk_of_reoffending.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.health_wellbeing_practitioner_analysis_risk_of_reoffending_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.health_wellbeing_practitioner_analysis_risk_of_reoffending_yes_details.validation',
+  ),
+  noDetailsCode: Question.health_wellbeing_practitioner_analysis_risk_of_reoffending_no_details,
+  validationMessage: contentFor('question.health_wellbeing_practitioner_analysis_risk_of_reoffending.validation'),
+  changeHref: Step.health_wellbeing_summary.path,
 })
 
 export const healthWellbeingSection = {

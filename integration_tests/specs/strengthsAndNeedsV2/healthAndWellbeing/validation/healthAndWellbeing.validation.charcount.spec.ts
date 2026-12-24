@@ -105,11 +105,11 @@ test.describe('Health and wellbeing character counts', () => {
     await questions.health_wellbeing_attempted_suicide_or_suicidal_thoughts.option(CommonOption.yes).check()
 
     await expect(page.locator(`label[for="${Question.health_wellbeing_self_harmed_yes_details}"]`)).toHaveText(
-      'Give details (optional)',
+      'Give details',
     )
     await expect(
       page.locator(`label[for="${Question.health_wellbeing_attempted_suicide_or_suicidal_thoughts_yes_details}"]`),
-    ).toHaveText('Give details (optional)')
+    ).toHaveText('Give details')
     await expectDetailsLimitOf2000(page, Question.health_wellbeing_learning_difficulties_significantly_details)
     await expectDetailsLimitOf2000(page, Question.health_wellbeing_coping_day_to_day_life_no_details)
     await expectDetailsLimitOf2000(page, Question.health_wellbeing_gambling_yes_their_gambling_details)

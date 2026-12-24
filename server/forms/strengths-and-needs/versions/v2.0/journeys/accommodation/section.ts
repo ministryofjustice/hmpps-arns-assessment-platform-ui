@@ -9,13 +9,12 @@ import { Question } from './constants/question'
 import { Step } from './constants/step'
 import { Option } from './constants/option'
 import { Section } from '../../constants/section'
-import { CharacterLimit } from '../../../../constants/characterLimit'
 import {
   changeLinkActions,
   itemisedSummaryRow,
   optionalDetails,
   requiredDetails,
-  yesNo,
+  practitionerAnalysisQuestion,
 } from '../../constants/questionContent'
 import { CaseData } from '../../../../constants/common'
 
@@ -418,100 +417,52 @@ const changes = question({
   },
 })
 
-const strengthsOrProtectiveFactors = question({
-  content: {
-    code: Question.accommodation_practitioner_analysis_strengths_or_protective_factors,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.accommodation_practitioner_analysis_strengths_or_protective_factors.text',
-      CaseData.ForenamePossessive,
-    ),
-    hint: { html: contentFor('question.accommodation_practitioner_analysis_strengths_or_protective_factors.hint') },
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.accommodation_practitioner_analysis_strengths_or_protective_factors_yes_details,
-        validationMessage: contentFor(
-          'question.accommodation_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.accommodation_practitioner_analysis_strengths_or_protective_factors_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.accommodation_practitioner_analysis_strengths_or_protective_factors.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.accommodation_summary.path,
-    }),
-  },
+const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
+  code: Question.accommodation_practitioner_analysis_strengths_or_protective_factors,
+  text: contentFor(
+    'question.accommodation_practitioner_analysis_strengths_or_protective_factors.text',
+    CaseData.ForenamePossessive,
+  ),
+  hint: contentFor('question.accommodation_practitioner_analysis_strengths_or_protective_factors.hint'),
+  yesDetailsCode: Question.accommodation_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.accommodation_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
+  ),
+  noDetailsCode: Question.accommodation_practitioner_analysis_strengths_or_protective_factors_no_details,
+  validationMessage: contentFor(
+    'question.accommodation_practitioner_analysis_strengths_or_protective_factors.validation',
+  ),
+  changeHref: Step.accommodation_summary.path,
 })
 
-const riskOfSeriousHarm = question({
-  content: {
-    code: Question.accommodation_practitioner_analysis_risk_of_serious_harm,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.accommodation_practitioner_analysis_risk_of_serious_harm.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.accommodation_practitioner_analysis_risk_of_serious_harm_yes_details,
-        validationMessage: contentFor(
-          'question.accommodation_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.accommodation_practitioner_analysis_risk_of_serious_harm_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor('question.accommodation_practitioner_analysis_risk_of_serious_harm.validation'),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.accommodation_summary.path,
-    }),
-  },
+const riskOfSeriousHarm = practitionerAnalysisQuestion({
+  code: Question.accommodation_practitioner_analysis_risk_of_serious_harm,
+  text: contentFor(
+    'question.accommodation_practitioner_analysis_risk_of_serious_harm.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.accommodation_practitioner_analysis_risk_of_serious_harm_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.accommodation_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
+  ),
+  noDetailsCode: Question.accommodation_practitioner_analysis_risk_of_serious_harm_no_details,
+  validationMessage: contentFor('question.accommodation_practitioner_analysis_risk_of_serious_harm.validation'),
+  changeHref: Step.accommodation_summary.path,
 })
 
-const riskOfReoffending = question({
-  content: {
-    code: Question.accommodation_practitioner_analysis_risk_of_reoffending,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.accommodation_practitioner_analysis_risk_of_reoffending.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.accommodation_practitioner_analysis_risk_of_reoffending_yes_details,
-        validationMessage: contentFor(
-          'question.accommodation_practitioner_analysis_risk_of_reoffending_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1000,
-      }),
-      no: optionalDetails({
-        code: Question.accommodation_practitioner_analysis_risk_of_reoffending_no_details,
-        maxLength: CharacterLimit.c1000,
-      }),
-    }),
-    validationMessage: contentFor('question.accommodation_practitioner_analysis_risk_of_reoffending.validation'),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.accommodation_summary.path,
-    }),
-  },
+const riskOfReoffending = practitionerAnalysisQuestion({
+  code: Question.accommodation_practitioner_analysis_risk_of_reoffending,
+  text: contentFor(
+    'question.accommodation_practitioner_analysis_risk_of_reoffending.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.accommodation_practitioner_analysis_risk_of_reoffending_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.accommodation_practitioner_analysis_risk_of_reoffending_yes_details.validation',
+  ),
+  noDetailsCode: Question.accommodation_practitioner_analysis_risk_of_reoffending_no_details,
+  validationMessage: contentFor('question.accommodation_practitioner_analysis_risk_of_reoffending.validation'),
+  changeHref: Step.accommodation_summary.path,
 })
 
 export const accommodationSection = {

@@ -65,8 +65,8 @@ test.describe('Offence analysis character counts', () => {
       plainInputs: [
         {
           code: Question.offence_analysis_elements_weapon_details,
-          limit: CharacterLimit.c200,
-          message: `Weapon must be ${CharacterLimit.c200} characters or less`,
+          limit: CharacterLimit.c2000,
+          message: `Weapon must be ${CharacterLimit.c2000} characters or less`,
         },
       ],
     })
