@@ -61,6 +61,7 @@ export interface StrengthsAndNeedsData {
   accessDetails?: AccessSessionDetails
   privacyAccepted?: boolean
   assessment?: AssessmentVersionQueryResult
+  sanAssessmentType?: string
   assessmentUuid?: string
   historicVersion?: VersionDetails
   entryRoute?: EntryRoute

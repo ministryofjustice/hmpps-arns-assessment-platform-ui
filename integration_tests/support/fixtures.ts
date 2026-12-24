@@ -8,7 +8,7 @@ import type {
   HandoverSubjectDetails,
   YesNoNull,
 } from '@server/interfaces/handover-api/shared'
-import type { AssessmentType } from '@server/interfaces/coordinator-api/oasysCreate'
+import type { AssessmentType, OasysCreateRequest } from '@server/interfaces/coordinator-api/oasysCreate'
 import { StrengthsAndNeedsBuilder, StrengthsAndNeedsBuilderFactory } from 'builders/StrengthsAndNeedsBuilder'
 import type { PlaywrightExtendedConfig } from '../../playwright.config'
 import { TestHmppsAuthClient } from './apis/TestHmppsAuthClient'
@@ -100,6 +100,7 @@ export interface CreateSessionOptions {
   accessMode?: AccessMode
   planAccessMode?: AccessMode
   assessmentType?: AssessmentType
+  oasysData?: OasysCreateRequest['oasysData']
   pnc?: string
   /**
    * Defaults to a randomly generated CRN. Set it to target a specific wiremock
@@ -129,6 +130,7 @@ export interface CreateSessionOptions {
    * For example, `{ gender: '2' }` for a female subject ('1' = Male, '2' = Female).
    */
   subject?: Partial<HandoverSubjectDetails>
+  maxUpliftVersion?: string
 }
 
 export interface SessionFixture {
@@ -308,6 +310,10 @@ export const test = base.extend<TestApiFixtures & InternalFixtures, WorkerFixtur
         builder.withAssessmentType(options.assessmentType)
       }
 
+      if (options.oasysData) {
+        builder.withOasysData(options.oasysData)
+      }
+
       if (options.crn) {
         builder.withCrn(options.crn)
       }
@@ -334,6 +340,10 @@ export const test = base.extend<TestApiFixtures & InternalFixtures, WorkerFixtur
 
       if (options.accessMode) {
         sessionBuilder.withAccessMode(options.accessMode)
+      }
+
+      if (options.maxUpliftVersion) {
+        sessionBuilder.withMaxUpliftVersion(options.maxUpliftVersion)
       }
 
       // Criminogenic needs for the ARNS stub below:

@@ -18,7 +18,7 @@ import { offence } from '../../sanUtils'
 const answers = [
   { question: Question.offence_analysis_description_of_offence, value: 'Some details' },
   { question: Question.offence_analysis_elements, value: [Option.arson, Option.weapon] },
-  { question: Question.offence_weapon_details, value: 'A knife' },
+  { question: Question.offence_analysis_elements_weapon_details, value: 'A knife' },
   { question: Question.offence_analysis_reason, value: 'Some details' },
   { question: Question.offence_analysis_motivations, value: [Option.emotional_state] },
   { question: Question.offence_analysis_who_was_the_victim, value: [CommonOption.other] },
@@ -76,7 +76,7 @@ test.describe('Offence analysis character counts', () => {
     await expectTheLimitsOnThePage(offenceAnalysisPage, {
       plainInputs: [
         {
-          code: Question.offence_weapon_details,
+          code: Question.offence_analysis_elements_weapon_details,
           limit: CharacterLimit.c200,
           message: `Weapon must be ${CharacterLimit.c200} characters or less`,
         },

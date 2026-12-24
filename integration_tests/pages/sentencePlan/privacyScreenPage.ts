@@ -12,8 +12,6 @@ export default class PrivacyScreenPage extends SentencePlanPage {
 
   readonly returnToOasysLink: Locator
 
-  readonly backLink: Locator
-
   readonly errorSummary: Locator
 
   readonly fieldError: Locator
@@ -25,7 +23,6 @@ export default class PrivacyScreenPage extends SentencePlanPage {
     this.confirmCheckbox = page.locator('#confirm_privacy')
     this.confirmButton = page.getByRole('button', { name: 'Confirm' })
     this.returnToOasysLink = page.getByRole('link', { name: 'Return to OASys' })
-    this.backLink = page.locator('.govuk-back-link')
     this.errorSummary = page.locator('.govuk-error-summary')
     this.fieldError = page.locator('#confirm_privacy-error')
   }

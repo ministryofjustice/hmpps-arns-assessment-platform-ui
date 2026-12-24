@@ -72,6 +72,8 @@ export class HandoverBuilderInstance {
 
   private sexuallyMotivatedOffenceHistory: YesNoNull | undefined
 
+  private maxUpliftVersion: string | undefined
+
   // Generate unique user ID to avoid "duplicate key" errors in parallel tests
   private defaultPrincipal: HandoverPrincipalDetails = {
     identifier: generateUserId(),
@@ -125,6 +127,12 @@ export class HandoverBuilderInstance {
 
   withAccessMode(accessMode: AccessMode): this {
     this.principal.accessMode = accessMode
+
+    return this
+  }
+
+  withMaxUpliftVersion(maxUpliftVersion: string): this {
+    this.maxUpliftVersion = maxUpliftVersion
 
     return this
   }
@@ -248,6 +256,7 @@ export class HandoverBuilderInstance {
         oasysAssessmentPk: this.association.oasysAssessmentPk,
         sentencePlanVersion: this.planVersion,
         sexuallyMotivatedOffenceHistory: this.sexuallyMotivatedOffenceHistory,
+        maxUpliftVersion: this.maxUpliftVersion,
       }
 
       const handoverResponse = await test.step('POST /handover (createHandoverLink)', () =>

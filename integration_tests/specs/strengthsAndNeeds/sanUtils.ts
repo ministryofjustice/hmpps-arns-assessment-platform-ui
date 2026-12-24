@@ -1,9 +1,9 @@
-import { CommonOption } from '@server/forms/strengths-and-needs/versions/v1.0/constants/commonOption'
-import { Section } from '@server/forms/strengths-and-needs/versions/v1.0/constants/section'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, Page } from '@playwright/test'
 import { asSystem } from '@ministryofjustice/hmpps-rest-client'
-import { QueriesResponse } from '@server/interfaces/aap-api/response'
+import { Section } from '../../../server/forms/strengths-and-needs/versions/v1.0/constants/section'
+import { CommonOption } from '../../../server/forms/strengths-and-needs/versions/v1.0/constants/commonOption'
+import { QueriesResponse } from '../../../server/interfaces/aap-api/response'
 import PrivacyScreenPage from '../../pages/sentencePlan/privacyScreenPage'
 import { TestAapApiClient } from '../../support/apis/TestAapApiClient'
 
