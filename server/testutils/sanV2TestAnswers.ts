@@ -23,10 +23,7 @@ import { Question as EmploymentV1Question } from '../forms/strengths-and-needs/v
 import { Option as EmploymentV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/employment-and-education/constants/option'
 import { Question as HealthV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/health-wellbeing/constants/question'
 import { Option as HealthV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/health-wellbeing/constants/option'
-import {
-  Question as PersonalV1Question,
-  Question as PersonalRelationshipsV1Question,
-} from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/question'
+import { Question as PersonalRelationshipsV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/question'
 import { Option as PersonalRelationshipsV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/personal-relationships-and-community/constants/option'
 import { Question as AlcoholV1Question } from '../forms/strengths-and-needs/versions/v1.0/journeys/alcohol-use/constants/question'
 import { Option as AlcoholV1Option } from '../forms/strengths-and-needs/versions/v1.0/journeys/alcohol-use/constants/option'
@@ -92,31 +89,6 @@ const accommodationAnswers: Answer[] = [
   },
   {
     question: AccommodationV2Question.accommodation_practitioner_analysis_risk_of_reoffending_yes_details,
-    value: details('reoffending risk'),
-  },
-
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_strengths_or_protective_factors,
-    value: CommonOption.yes,
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_strengths_or_protective_factors_yes_details,
-    value: details('accommodation strengths'),
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_risk_of_serious_harm,
-    value: CommonOption.no,
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_risk_of_serious_harm_no_details,
-    value: details('no serious harm'),
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_risk_of_reoffending,
-    value: CommonOption.yes,
-  },
-  {
-    question: AccommodationV2Question.accommodation_practitioner_analysis_strengths_or_protective_factors_yes_details,
     value: details('reoffending risk'),
   },
 ]
@@ -998,7 +970,7 @@ export const v1AnswersShort: Answer[] = [
     question: AccommodationV1Question.unsuitable_housing_concerns_other_details,
     value: details('Unsuitable housing concerns'),
   },
-  { question: AccommodationV1Question.unsuitable_housing_concerns, value: 'unsuitable_housing_concerns' },
+  { question: AccommodationV1Question.unsuitable_housing_concerns, value: AccommodationV1Option.facilities },
   { question: AccommodationV1Question.suitable_housing, value: AccommodationV1Option.yes_with_concerns },
   {
     question: AccommodationV1Question.no_accommodation_reason_other_details,
@@ -1007,8 +979,6 @@ export const v1AnswersShort: Answer[] = [
   { question: AccommodationV1Question.no_accommodation_reason, value: AccommodationV1Option.alcohol_problems },
 
   // Employment & Education
-  // TODO ACT-836 Special mapping case mapping
-  // { question: EmploymentV1Question.has_been_employed, value: CommonOption.yes },
   { question: EmploymentV1Question.employment_other_responsibilities, value: EmploymentV1Option.carer },
   { question: EmploymentV1Question.employment_history, value: EmploymentV1Option.periods_of_instability },
   { question: EmploymentV1Question.employment_history_stable_details, value: details('Employment history') },
@@ -1063,14 +1033,40 @@ export const v1AnswersShort: Answer[] = [
     value: details('Does not want to answer details'),
   },
 
-  // Drug Use
+  // Health and Wellbeing
   {
-    question: forDrug(DrugUseV1Question.how_often_used_value, DrugUseV1Option.amphetamines),
-    value: DrugUseV1Option.daily,
+    question: FinanceV1Question.finance_gambling,
+    value: FinanceV1Option.yes_their_gambling,
   },
   {
-    question: forDrug(DrugUseV1Question.how_often_used_details, DrugUseV1Option.amphetamines),
-    value: details('How often used'),
+    question: FinanceV1Question.finance_gambling_yes_their_gambling_details,
+    value: details('Their gambling details'),
+  },
+  {
+    question: FinanceV1Question.finance_gambling_yes_someone_elses_gambling_details,
+    value: details('Someone else gambling details'),
+  },
+  {
+    question: FinanceV1Question.finance_gambling_unknown_details,
+    value: details('Gambling unknown details'),
+  },
+  {
+    question: HealthV1Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details,
+    value: details('Significant learning difficulties details'),
+  },
+  {
+    question: HealthV1Question.health_wellbeing_learning_difficulties_yes_some_difficulties_details,
+    value: details('Some learning difficulties details'),
+  },
+
+  // Drug Use
+  {
+    question: DrugUseV1Question.drugs_is_receiving_treatment,
+    value: CommonOption.yes,
+  },
+  {
+    question: DrugUseV1Question.drugs_is_receiving_treatment_yes_details,
+    value: details('Is receiving treatment details'),
   },
 
   // Finance
@@ -1080,6 +1076,31 @@ export const v1AnswersShort: Answer[] = [
   },
   { question: FinanceV1Question.finance_income_no_money_details, value: details('Finance no money') },
   { question: FinanceV1Question.finance_income_other_details, value: details('other income') },
+  { question: FinanceV1Question.family_or_friends_details, value: CommonOption.yes },
+  {
+    question: FinanceV1Question.yes_type_of_debt,
+    value: [FinanceV1Option.debt_to_others],
+  },
+  {
+    question: FinanceV1Question.yes_type_of_debt_debt_to_others_details,
+    value: details('Debt to others details'),
+  },
+  {
+    question: FinanceV1Question.yes_type_of_debt_formal_debt_details,
+    value: details('Formal debt details'),
+  },
+  {
+    question: FinanceV1Question.yes_someone_elses_type_of_debt,
+    value: [FinanceV1Option.formal_debt],
+  },
+  {
+    question: FinanceV1Question.yes_someone_elses_type_of_debt_debt_to_others_details,
+    value: details('Someone else debt to others details'),
+  },
+  {
+    question: FinanceV1Question.yes_someone_elses_type_of_debt_formal_debt_details,
+    value: details('Someone else formal debt details'),
+  },
 
   // Alcohol
   { question: AlcoholV1Question.alcohol_evidence_of_excess_drinking, value: AlcoholV1Option.yes_with_evidence },
@@ -1139,39 +1160,57 @@ export const v1AnswersShort: Answer[] = [
     value: OffenceV1Option.family_member,
   },
   {
-    question: PersonalV1Question.personal_relationships_community_childhood_positive_childhood_details,
+    question: PersonalRelationshipsV1Question.personal_relationships_community_childhood_positive_childhood_details,
     value: details('Positive childhood details'),
   },
   {
-    question: PersonalV1Question.personal_relationships_community_childhood_mixed_childhood_details,
+    question: PersonalRelationshipsV1Question.personal_relationships_community_childhood_mixed_childhood_details,
     value: details('Mixed childhood details'),
   },
   {
-    question: PersonalV1Question.personal_relationships_community_childhood_negative_childhood_details,
+    question: PersonalRelationshipsV1Question.personal_relationships_community_childhood_negative_childhood_details,
     value: details('Negative childhood details'),
   },
   {
-    question: PersonalV1Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
+    question:
+      PersonalRelationshipsV1Question.personal_relationships_community_intimate_relationship_stable_relationships_details,
     value: details('Stable intimate relationships details'),
   },
   {
     question:
-      PersonalV1Question.personal_relationships_community_intimate_relationship_positive_and_negative_relationships_details,
+      PersonalRelationshipsV1Question.personal_relationships_community_intimate_relationship_positive_and_negative_relationships_details,
     value: details('Positive and negative intimate relationships details'),
   },
   {
-    question: PersonalV1Question.personal_relationships_community_intimate_relationship_unstable_relationships_details,
+    question:
+      PersonalRelationshipsV1Question.personal_relationships_community_intimate_relationship_unstable_relationships_details,
     value: details('Unstable intimate relationship details'),
+  },
+  {
+    question: OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse_type_family_member_details,
+    value: details('Perpetrator abuse type family member details'),
+  },
+  {
+    question: OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse_type_intimate_partner_details,
+    value: details('Perpetrator abuse type details'),
+  },
+  {
+    question: OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type_family_member_details,
+    value: details('Victim abuse type family member details'),
+  },
+  {
+    question: OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type_intimate_partner_details,
+    value: details('Victim abuse type intimate partner details'),
   },
 
   // Thinking behaviours and attitudes
   {
     question: ThinkingBehavioursV1Question.thinking_behaviours_attitudes_peer_pressure_yes_details,
-    value: details('Peer pressure yes details'),
+    value: details('No significant influence details'),
   },
   {
     question: ThinkingBehavioursV1Question.thinking_behaviours_attitudes_peer_pressure_no_details,
-    value: details('Peer pressure no details'),
+    value: details('Significant influence details'),
   },
 
   // Special cases ( Should be handled by customHandler )

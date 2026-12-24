@@ -69,7 +69,7 @@ const summarySnapshot = ({ sanAssessmentId, custody }: { sanAssessmentId?: strin
       - term: Are there any strengths or protective factors related to Test's accommodation?
       - definition:
         - paragraph: "Yes"
-        - paragraph: reoffending risk — free text answer.
+        - paragraph: accommodation strengths — free text answer.
       - term: Is Test's accommodation linked to risk of serious harm?
       - definition:
         - paragraph: "No"

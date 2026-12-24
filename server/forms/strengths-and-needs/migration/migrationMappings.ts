@@ -1,5 +1,6 @@
 import { Question as AccommodationV2Question } from '../versions/v2.0/journeys/accommodation/constants/question'
 import { Question as EmploymentV2Question } from '../versions/v2.0/journeys/employment-and-education/constants/question'
+import { Question as HealthV2Question } from '../versions/v2.0/journeys/health-wellbeing/constants/question'
 import { Question as DrugUseV2Question } from '../versions/v2.0/journeys/drug-use/constants/question'
 import { Question as FinanceV2Question } from '../versions/v2.0/journeys/finance/constants/question'
 import { Question as AlcoholV2Question } from '../versions/v2.0/journeys/alcohol-use/constants/question'
@@ -12,9 +13,9 @@ import { Question as DrugUseV1Question } from '../versions/v1.0/journeys/drug-us
 import { Question as FinanceV1Question } from '../versions/v1.0/journeys/finance/constants/question'
 import { Question as AlcoholV1Question } from '../versions/v1.0/journeys/alcohol-use/constants/question'
 import { Question as PersonalV1Question } from '../versions/v1.0/journeys/personal-relationships-and-community/constants/question'
-import { Question as OffenceV1Question } from '../versions/v1.0/journeys/offence-analysis/constants/question'
 import { Question as ThinkingV1Question } from '../versions/v1.0/journeys/thinking-behaviours-and-attitudes/constants/question'
 import { Question as HealthV1Question } from '../versions/v1.0/journeys/health-wellbeing/constants/question'
+import { Question as OffenceV1Question } from '../versions/v1.0/journeys/offence-analysis/constants/question'
 
 export const v1toV2Mappings: Record<string, string | undefined> = {
   // Accommodation
@@ -69,14 +70,26 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [EmploymentV1Question.employment_education_changes_made_changes_details]:
     EmploymentV2Question.employment_changes_made_changes_details,
 
+  // Health and Wellbeing
+  [FinanceV1Question.finance_gambling]: HealthV2Question.health_wellbeing_gambling,
+  [FinanceV1Question.finance_gambling_yes_their_gambling_details]:
+    HealthV2Question.health_wellbeing_gambling_yes_their_gambling_details,
+  [FinanceV1Question.finance_gambling_yes_someone_elses_gambling_details]:
+    HealthV2Question.health_wellbeing_gambling_yes_someone_elses_gambling_details,
+  [FinanceV1Question.finance_gambling_unknown_details]: HealthV2Question.health_wellbeing_gambling_unknown_details,
+  [HealthV1Question.health_wellbeing_learning_difficulties_yes_significant_difficulties_details]:
+    HealthV2Question.health_wellbeing_learning_difficulties_significantly_details,
+  [HealthV1Question.health_wellbeing_learning_difficulties_yes_some_difficulties_details]:
+    HealthV2Question.health_wellbeing_learning_difficulties_slightly_details,
+
   // Drug Use
   [DrugUseV1Question.drugs_is_receiving_treatment]: DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use,
   [DrugUseV1Question.drugs_is_receiving_treatment_yes_details]:
     DrugUseV2Question.drugs_anything_helped_stop_or_reduce_use_yes_details,
-  [DrugUseV1Question.how_often_used_value]: DrugUseV2Question.how_often_used_last_six_months_value,
-  [DrugUseV1Question.how_often_used_details]: DrugUseV2Question.how_often_used_last_six_months_details,
+
   // Finance
   [FinanceV1Question.finance_income]: FinanceV2Question.community_finance_income,
+  [FinanceV1Question.family_or_friends_details]: FinanceV2Question.community_finance_income_friends_family,
   [FinanceV1Question.finance_income_no_money_details]: FinanceV2Question.community_finance_income_no_money_details,
   [FinanceV1Question.finance_income_other_details]: FinanceV2Question.community_finance_income_other_details,
   [FinanceV1Question.yes_type_of_debt]: FinanceV2Question.finance_yes_their_type_of_debt,
@@ -116,8 +129,6 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
     PersonalV2Question.community_personal_relationships_community_manage_parental_responsibilities_sometimes_details,
   [PersonalV1Question.personal_relationships_community_parental_responsibilities_no_details]:
     PersonalV2Question.community_personal_relationships_community_manage_parental_responsibilities_no_details,
-  [PersonalV1Question.personal_relationships_community_children_details]:
-    PersonalV2Question.community_personal_relationships_community_children_details,
   [PersonalV1Question.personal_relationships_community_children_details_yes_children_living_with_pop_details]:
     PersonalV2Question.community_personal_relationships_community_children_details_yes_children_living_with_details,
   [PersonalV1Question.personal_relationships_community_children_details_yes_children_not_living_with_pop_details]:
@@ -137,11 +148,20 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [PersonalV1Question.personal_relationships_community_intimate_relationship_unstable_relationships_details]:
     PersonalV2Question.personal_relationships_community_intimate_relationship_unstable_history_details,
 
+  [OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse_type_family_member_details]:
+    PersonalV2Question.offence_analysis_perpetrator_of_domestic_abuse_victim_family_member_details,
+  [OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse_type_intimate_partner_details]:
+    PersonalV2Question.offence_analysis_perpetrator_of_domestic_abuse_victim_intimate_partner_details,
+  [OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type_family_member_details]:
+    PersonalV2Question.offence_analysis_victim_of_domestic_abuse_family_member_details,
+  [OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type_intimate_partner_details]:
+    PersonalV2Question.offence_analysis_victim_of_domestic_abuse_intimate_partner_details,
+
   // Thinking behaviours and attitudes
   [ThinkingV1Question.thinking_behaviours_attitudes_peer_pressure_yes_details]:
-    ThinkingV2Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details,
-  [ThinkingV1Question.thinking_behaviours_attitudes_peer_pressure_no_details]:
     ThinkingV2Question.thinking_behaviours_attitudes_peer_pressure_no_significant_influence_details,
+  [ThinkingV1Question.thinking_behaviours_attitudes_peer_pressure_no_details]:
+    ThinkingV2Question.thinking_behaviours_attitudes_peer_pressure_significant_influence_details,
 
   // Not in v2
   // Accommodation
@@ -178,13 +198,13 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [EmploymentV1Question.employment_experience_positive_and_negative_details]: undefined,
   [EmploymentV1Question.employment_experience_mostly_positive_details]: undefined,
   [EmploymentV1Question.employment_experience_positive_details]: undefined,
-  // TODO ACT-836 Special mapping case mapping
   [EmploymentV1Question.has_been_employed]: undefined,
   [EmploymentV1Question.education_professional_or_vocational_qualifications]: undefined,
   [EmploymentV1Question.education_professional_or_vocational_qualifications_yes_details]: undefined,
   [EmploymentV1Question.education_highest_level_completed]: undefined,
 
   // Health and wellbeing
+  [HealthV1Question.health_wellbeing_mental_health_condition]: undefined,
   [HealthV1Question.health_wellbeing_prescribed_medication_physical_conditions]: undefined,
   [HealthV1Question.health_wellbeing_prescribed_medication_mental_conditions]: undefined,
   [HealthV1Question.health_wellbeing_head_injury_or_illness]: undefined,
@@ -205,16 +225,10 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [DrugUseV1Question.drugs_affected_their_life]: undefined,
   [DrugUseV1Question.drugs_affected_their_life_details]: undefined,
   [DrugUseV1Question.drugs_what_could_help_not_use_drugs_in_future]: undefined,
-  [DrugUseV1Question.drugs_practitioner_analysis_motivated_to_stop]: undefined,
   [DrugUseV1Question.drugs_anything_helped_stop_or_reduce_use]: undefined,
 
   // Finance
-  [FinanceV1Question.family_or_friends_details]: undefined,
   [FinanceV1Question.finance_bank_account]: undefined,
-  [FinanceV1Question.finance_gambling]: undefined,
-  [FinanceV1Question.finance_gambling_yes_their_gambling_details]: undefined,
-  [FinanceV1Question.finance_gambling_yes_someone_elses_gambling_details]: undefined,
-  [FinanceV1Question.finance_gambling_unknown_details]: undefined,
   [FinanceV1Question.finance_money_management_bad_details]: undefined,
 
   // Alcohol
@@ -242,19 +256,17 @@ export const v1toV2Mappings: Record<string, string | undefined> = {
   [PersonalV1Question.personal_relationships_community_children_details_yes_children_visiting_details]: undefined,
   [PersonalV1Question.personal_relationships_community_childhood_behaviour_no_details]: undefined,
   [PersonalV1Question.personal_relationships_community_belonging]: undefined,
+  [PersonalV1Question.personal_relationships_community_children_details]: undefined,
 
   // Thinking behaviours and attitudes
   [ThinkingV1Question.thinking_behaviours_attitudes_positive_attitude]: undefined,
+  [ThinkingV1Question.thinking_behaviours_attitudes_offending_activities]: undefined,
+  [ThinkingV1Question.thinking_behaviours_attitudes_peer_pressure]: undefined,
 
   // Offence analysis
-  [OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse]: undefined,
   [OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse_type]: undefined,
-  [OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse_type_family_member_details]: undefined,
-  [OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse_type_intimate_partner_details]: undefined,
   [OffenceV1Question.offence_analysis_perpetrator_of_domestic_abuse_type_family_member_and_intimate_partner_details]:
     undefined,
-  [OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type_family_member_details]: undefined,
-  [OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type_intimate_partner_details]: undefined,
   [OffenceV1Question.offence_analysis_victim_of_domestic_abuse_type_family_member_and_intimate_partner_details]:
     undefined,
 }
