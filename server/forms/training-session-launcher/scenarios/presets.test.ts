@@ -1,4 +1,5 @@
-import { getPresetById, resolvePreset, scenarioPresets } from './presets'
+import config from '../../../config'
+import { getPresetById, resolveAllPresets, resolvePreset, scenarioPresets } from './presets'
 import { resolveHandoverConfig } from '../flags/handlers'
 
 jest.mock('../../../config', () => ({
@@ -6,6 +7,7 @@ jest.mock('../../../config', () => ({
     'sentence-plan': { clientId: 'sentence-plan', displayName: 'Sentence Plan' },
     'strengths-and-needs': { clientId: 'strengths-and-needs-assessment', displayName: 'Strengths and Needs (SAN)' },
   },
+  forms: { trainingSessionLauncher: { sanV2ComingSoon: false } },
 }))
 
 // The scenarios modules pull in faker (ESM only), which Jest cannot load, so randomisation is stubbed
@@ -98,6 +100,37 @@ describe('scenario presets', () => {
 
       expect(availableServices).toEqual(['sentence-plan', 'strengths-and-needs'])
     })
+  })
 
+  describe('SAN v2 coming soon', () => {
+    const sanV2PresetIds = ['san-v2-community', 'san-v2-prison']
+
+    afterEach(() => {
+      config.forms.trainingSessionLauncher.sanV2ComingSoon = false
+    })
+
+    it('should mark only the SAN v2 presets as coming soon when the toggle is on', () => {
+      config.forms.trainingSessionLauncher.sanV2ComingSoon = true
+
+      const comingSoonIds = resolveAllPresets()
+        .filter(scenario => scenario.comingSoon)
+        .map(scenario => scenario.id)
+
+      expect(comingSoonIds).toEqual(sanV2PresetIds)
+    })
+
+    it('should mark no preset as coming soon when the toggle is off', () => {
+      resolveAllPresets().forEach(scenario => expect(scenario.comingSoon).toBeFalsy())
+    })
+
+    it('should read the toggle each time a preset is resolved', () => {
+      const preset = getPresetById('san-v2-community')!
+
+      config.forms.trainingSessionLauncher.sanV2ComingSoon = true
+      expect(resolvePreset(preset).comingSoon).toBe(true)
+
+      config.forms.trainingSessionLauncher.sanV2ComingSoon = false
+      expect(resolvePreset(preset).comingSoon).toBe(false)
+    })
   })
 })

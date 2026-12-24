@@ -188,6 +188,7 @@ export default {
     },
     trainingSessionLauncher: {
       enabled: get('FORM_TRAINING_SESSION_LAUNCHER_ENABLED', 'false') === 'true',
+      sanV2ComingSoon: get('TRAINING_LAUNCHER_SAN_V2_COMING_SOON', 'false') === 'true',
     },
     dataDeletionTool: {
       enabled: get('FORM_DATA_DELETION_TOOL_ENABLED', 'false') === 'true',

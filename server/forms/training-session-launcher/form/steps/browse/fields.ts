@@ -66,6 +66,8 @@ export const pageHelpText = GovUKDetails({
   ],
 })
 
+const isComingSoon = () => Item().path('rawScenario.comingSoon').match(Condition.Equals(true))
+
 /**
  * Panel content template for each scenario
  * Uses Item() references to access the current scenario's data
@@ -75,7 +77,7 @@ const scenarioPanelContent = [
   TemplateWrapper({
     template: `
       <header class="scenario-picker__panel-header">
-        <h2 class="govuk-heading-m scenario-picker__panel-title">{{title}}</h2>
+        <h2 class="govuk-heading-m scenario-picker__panel-title">{{title}}{{comingSoonTag}}</h2>
         <p class="govuk-body">{{description}}</p>
         <div class="scenario-picker__launch-controls">
           <form method="post" novalidate class="scenario-picker__launch-form">
@@ -96,6 +98,9 @@ const scenarioPanelContent = [
     values: {
       csrfToken: Data('csrfToken'),
       title: Item().path('name').pipe(Transformer.String.EscapeHtml()),
+      comingSoonTag: when(isComingSoon())
+        .then(' <strong class="govuk-tag govuk-tag--grey">Coming soon</strong>')
+        .else(''),
       description: Item().path('description').pipe(Transformer.String.EscapeHtml()),
       scenarioId: Item().path('id'),
       seed: Item().path('rawScenario.seed'),
@@ -106,9 +111,10 @@ const scenarioPanelContent = [
     slots: {
       formControls: [
         GovUKButton({
-          text: 'Start session',
+          text: when(isComingSoon()).then('Available when SAN v2 is released').else('Start session'),
           id: Format('start-session-%1', Item().path('id')),
           preventDoubleClick: true,
+          disabled: when(isComingSoon()).then(true).else(false),
         }),
       ],
       deleteButton: [
