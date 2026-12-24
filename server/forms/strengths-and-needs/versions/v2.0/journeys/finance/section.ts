@@ -10,7 +10,11 @@ import { Step } from './constants/step'
 import { Option } from './constants/option'
 import { Section } from '../../constants/section'
 import { CharacterLimit } from '../../../../constants/characterLimit'
-import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
+import {
+  itemisedSummaryRow,
+  optionalDetails,
+  practitionerAnalysisQuestion, requiredDetails,
+} from '../../constants/questionContent'
 import { CaseData } from '../../../../constants/common'
 
 export const hasFamilyOrFriendsIncome = Answer(Question.community_finance_income).match(
@@ -43,9 +47,10 @@ const overReliantOnFamilyOrFriends = question({
       {
         value: CommonOption.yes,
         text: commonContentFor('option.YES'),
-        reveals: optionalDetails({
+        reveals: requiredDetails({
           code: Question.community_finance_income_friends_family_yes_details,
           hint: contentFor('question.community_finance_income_friends_family_yes_details.hint'),
+          validationMessage: commonContentFor('validation.enter_details'),
           maxLength: CharacterLimit.c2000,
         }),
       },
@@ -348,86 +353,50 @@ const changes = question({
   },
 })
 
-const strengthsOrProtectiveFactors = question({
-  content: {
-    code: Question.finance_practitioner_analysis_strengths_or_protective_factors,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.finance_practitioner_analysis_strengths_or_protective_factors.text',
-      CaseData.ForenamePossessive,
-    ),
-    hint: contentFor('question.finance_practitioner_analysis_strengths_or_protective_factors.hint'),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.finance_practitioner_analysis_strengths_or_protective_factors_yes_details,
-        validationMessage: contentFor(
-          'question.finance_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.finance_practitioner_analysis_strengths_or_protective_factors_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor('question.finance_practitioner_analysis_strengths_or_protective_factors.validation'),
-  },
-  displayModes: {
-    field: radioField({ dependentWhen: hasFinancialConcerns, visibleWhen: hasFinancialConcerns }),
-    summaryRow: itemisedSummaryRow({ changeHref: Step.finance_summary.path, visibleWhen: hasFinancialConcerns }),
-  },
+const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
+  code: Question.finance_practitioner_analysis_strengths_or_protective_factors,
+  text: contentFor(
+    'question.finance_practitioner_analysis_strengths_or_protective_factors.text',
+    CaseData.ForenamePossessive,
+  ),
+  hint: contentFor('question.finance_practitioner_analysis_strengths_or_protective_factors.hint'),
+  yesDetailsCode: Question.finance_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.finance_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
+  ),
+  noDetailsCode: Question.finance_practitioner_analysis_strengths_or_protective_factors_no_details,
+  validationMessage: contentFor('question.finance_practitioner_analysis_strengths_or_protective_factors.validation'),
+  changeHref: Step.finance_summary.path,
+  dependentWhen: hasFinancialConcerns,
+  visibleWhen: hasFinancialConcerns,
 })
 
-const riskOfSeriousHarm = question({
-  content: {
-    code: Question.finance_practitioner_analysis_risk_of_serious_harm,
-    format: QuestionFormat.RADIO,
-    text: contentFor('question.finance_practitioner_analysis_risk_of_serious_harm.text', CaseData.ForenamePossessive),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.finance_practitioner_analysis_risk_of_serious_harm_yes_details,
-        validationMessage: contentFor(
-          'question.finance_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.finance_practitioner_analysis_risk_of_serious_harm_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor('question.finance_practitioner_analysis_risk_of_serious_harm.validation'),
-  },
-  displayModes: {
-    field: radioField({ dependentWhen: hasFinancialConcerns, visibleWhen: hasFinancialConcerns }),
-    summaryRow: itemisedSummaryRow({ changeHref: Step.finance_summary.path, visibleWhen: hasFinancialConcerns }),
-  },
+const riskOfSeriousHarm = practitionerAnalysisQuestion({
+  code: Question.finance_practitioner_analysis_risk_of_serious_harm,
+  text: contentFor('question.finance_practitioner_analysis_risk_of_serious_harm.text', CaseData.ForenamePossessive),
+  yesDetailsCode: Question.finance_practitioner_analysis_risk_of_serious_harm_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.finance_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
+  ),
+  noDetailsCode: Question.finance_practitioner_analysis_risk_of_serious_harm_no_details,
+  validationMessage: contentFor('question.finance_practitioner_analysis_risk_of_serious_harm.validation'),
+  changeHref: Step.finance_summary.path,
+  dependentWhen: hasFinancialConcerns,
+  visibleWhen: hasFinancialConcerns,
 })
 
-const riskOfReoffending = question({
-  content: {
-    code: Question.finance_practitioner_analysis_risk_of_reoffending,
-    format: QuestionFormat.RADIO,
-    text: contentFor('question.finance_practitioner_analysis_risk_of_reoffending.text', CaseData.ForenamePossessive),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.finance_practitioner_analysis_risk_of_reoffending_yes_details,
-        validationMessage: contentFor(
-          'question.finance_practitioner_analysis_risk_of_reoffending_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1000,
-      }),
-      no: optionalDetails({
-        code: Question.finance_practitioner_analysis_risk_of_reoffending_no_details,
-        maxLength: CharacterLimit.c1000,
-      }),
-    }),
-    validationMessage: contentFor('question.finance_practitioner_analysis_risk_of_reoffending.validation'),
-  },
-  displayModes: {
-    field: radioField({ dependentWhen: hasFinancialConcerns, visibleWhen: hasFinancialConcerns }),
-    summaryRow: itemisedSummaryRow({ changeHref: Step.finance_summary.path, visibleWhen: hasFinancialConcerns }),
-  },
+const riskOfReoffending = practitionerAnalysisQuestion({
+  code: Question.finance_practitioner_analysis_risk_of_reoffending,
+  text: contentFor('question.finance_practitioner_analysis_risk_of_reoffending.text', CaseData.ForenamePossessive),
+  yesDetailsCode: Question.finance_practitioner_analysis_risk_of_reoffending_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.finance_practitioner_analysis_risk_of_reoffending_yes_details.validation',
+  ),
+  noDetailsCode: Question.finance_practitioner_analysis_risk_of_reoffending_no_details,
+  validationMessage: contentFor('question.finance_practitioner_analysis_risk_of_reoffending.validation'),
+  changeHref: Step.finance_summary.path,
+  dependentWhen: hasFinancialConcerns,
+  visibleWhen: hasFinancialConcerns,
 })
 
 export const financeSection = {

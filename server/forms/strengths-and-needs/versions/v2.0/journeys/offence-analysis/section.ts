@@ -66,8 +66,8 @@ const weaponDetailsRevealed = revealedQuestion({
         dependentWhen: parent.selectedWhen,
         validWhen: [
           validation({
-            condition: Self().match(Condition.String.HasMaxLength(CharacterLimit.c200)),
-            message: contentFor('question.offence_analysis_elements_weapon_details.validation', CharacterLimit.c200),
+            condition: Self().match(Condition.String.HasMaxLength(CharacterLimit.c2000)),
+            message: contentFor('question.offence_analysis_elements_weapon_details.validation', CharacterLimit.c2000),
           }),
         ],
       }),
@@ -455,7 +455,7 @@ const offenceAnalysisEscalation = question({
         reveals: optionalDetails({
           code: Question.offence_analysis_escalation_yes_details,
           hint: contentFor('question.offence_analysis_escalation.option.YES.hint'),
-          maxLength: CharacterLimit.c2000,
+          maxLength: CharacterLimit.c4000,
         }),
       },
       {
@@ -463,7 +463,7 @@ const offenceAnalysisEscalation = question({
         text: commonContentFor('option.NO'),
         reveals: optionalDetails({
           code: Question.offence_analysis_escalation_no_details,
-          maxLength: CharacterLimit.c2000,
+          maxLength: CharacterLimit.c4000,
         }),
       },
       { value: CommonOption.not_applicable, text: commonContentFor('option.NOT_APPLICABLE') },

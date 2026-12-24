@@ -16,7 +16,13 @@ import { Step } from './constants/step'
 import { Option } from './constants/option'
 import { Section } from '../../constants/section'
 import { CharacterLimit } from '../../../../constants/characterLimit'
-import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
+import {
+  itemisedSummaryRow,
+  optionalDetails,
+  practitionerAnalysisQuestion,
+  requiredDetails,
+  yesNo,
+} from '../../constants/questionContent'
 
 export const isEmployedOrSelfEmployed = Answer(Question.community_employment_status).match(
   Condition.Equals(Option.employed_or_self_employed),
@@ -239,6 +245,7 @@ const academicProfessionalOrVocationalQualifications = question({
           code: Question.education_academic_professional_vocational_qualifications_details,
           hint: contentFor('question.education_academic_professional_vocational_qualifications.option.YES.hint'),
           validationMessage: commonContentFor('validation.enter_details'),
+          maxLength: CharacterLimit.c400,
         }),
       },
       { value: CommonOption.no, text: commonContentFor('option.NO') },
@@ -456,102 +463,54 @@ const changes = question({
   },
 })
 
-const strengthsOrProtectiveFactors = question({
-  content: {
-    code: Question.employment_education_practitioner_analysis_strengths_or_protective_factors,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.employment_education_practitioner_analysis_strengths_or_protective_factors.text',
-      CaseData.ForenamePossessive,
-    ),
-    hint: contentFor('question.employment_education_practitioner_analysis_strengths_or_protective_factors.hint'),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.employment_education_practitioner_analysis_strengths_or_protective_factors_yes_details,
-        validationMessage: contentFor(
-          'question.employment_education_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.employment_education_practitioner_analysis_strengths_or_protective_factors_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.employment_education_practitioner_analysis_strengths_or_protective_factors.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.employment_education_summary.path,
-    }),
-  },
+const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
+  code: Question.employment_education_practitioner_analysis_strengths_or_protective_factors,
+  text: contentFor(
+    'question.employment_education_practitioner_analysis_strengths_or_protective_factors.text',
+    CaseData.ForenamePossessive,
+  ),
+  hint: contentFor('question.employment_education_practitioner_analysis_strengths_or_protective_factors.hint'),
+  yesDetailsCode: Question.employment_education_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.employment_education_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
+  ),
+  noDetailsCode: Question.employment_education_practitioner_analysis_strengths_or_protective_factors_no_details,
+  validationMessage: contentFor(
+    'question.employment_education_practitioner_analysis_strengths_or_protective_factors.validation',
+  ),
+  changeHref: Step.employment_education_summary.path,
 })
 
-const riskOfSeriousHarm = question({
-  content: {
-    code: Question.employment_education_practitioner_analysis_risk_of_serious_harm,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.employment_education_practitioner_analysis_risk_of_serious_harm.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.employment_education_practitioner_analysis_risk_of_serious_harm_yes_details,
-        validationMessage: contentFor(
-          'question.employment_education_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.employment_education_practitioner_analysis_risk_of_serious_harm_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.employment_education_practitioner_analysis_risk_of_serious_harm.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.employment_education_summary.path,
-    }),
-  },
+const riskOfSeriousHarm = practitionerAnalysisQuestion({
+  code: Question.employment_education_practitioner_analysis_risk_of_serious_harm,
+  text: contentFor(
+    'question.employment_education_practitioner_analysis_risk_of_serious_harm.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.employment_education_practitioner_analysis_risk_of_serious_harm_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.employment_education_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
+  ),
+  noDetailsCode: Question.employment_education_practitioner_analysis_risk_of_serious_harm_no_details,
+  validationMessage: contentFor(
+    'question.employment_education_practitioner_analysis_risk_of_serious_harm.validation',
+  ),
+  changeHref: Step.employment_education_summary.path,
 })
 
-const riskOfReoffending = question({
-  content: {
-    code: Question.employment_education_practitioner_analysis_risk_of_reoffending,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.employment_education_practitioner_analysis_risk_of_reoffending.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.employment_education_practitioner_analysis_risk_of_reoffending_yes_details,
-        validationMessage: contentFor(
-          'question.employment_education_practitioner_analysis_risk_of_reoffending_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1000,
-      }),
-      no: optionalDetails({
-        code: Question.employment_education_practitioner_analysis_risk_of_reoffending_no_details,
-        maxLength: CharacterLimit.c1000,
-      }),
-    }),
-    validationMessage: contentFor('question.employment_education_practitioner_analysis_risk_of_reoffending.validation'),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.employment_education_summary.path,
-    }),
-  },
+const riskOfReoffending = practitionerAnalysisQuestion({
+  code: Question.employment_education_practitioner_analysis_risk_of_reoffending,
+  text: contentFor(
+    'question.employment_education_practitioner_analysis_risk_of_reoffending.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.employment_education_practitioner_analysis_risk_of_reoffending_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.employment_education_practitioner_analysis_risk_of_reoffending_yes_details.validation',
+  ),
+  noDetailsCode: Question.employment_education_practitioner_analysis_risk_of_reoffending_no_details,
+  validationMessage: contentFor('question.employment_education_practitioner_analysis_risk_of_reoffending.validation'),
+  changeHref: Step.employment_education_summary.path,
 })
 
 export const employmentEducationSection = {

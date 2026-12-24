@@ -5,7 +5,7 @@ import {
   Condition,
   Format,
   not,
-  or,
+  or, PredicateExpr,
   Self,
   validation,
   when,
@@ -22,11 +22,13 @@ import {
   OptionedQuestionContent,
   optionsOf,
   ParentOption,
+  question,
   QuestionContent,
   QuestionFormat,
   questionFormGroupOf,
   questionIdOf,
   QuestionOption,
+  radioField,
   requiredValidationOf,
   revealedAnswerBlocksOf,
   revealedQuestion,
@@ -104,14 +106,14 @@ export const changeHrefOf = (stepPath: ResolvableString, code: ResolvableString)
 /**
  * The "Change" action for a summary row, shown in edit mode only
  */
-export const changeLinkActions = (stepPath: string, question: { code: ResolvableString; text: ResolvableString }) =>
+export const changeLinkActions = (stepPath: string, q: { code: ResolvableString; text: ResolvableString }) =>
   when(isEditMode)
     .then({
       items: [
         {
-          href: changeHrefOf(stepPath, question.code),
+          href: changeHrefOf(stepPath, q.code),
           text: commonContentFor('change'),
-          visuallyHiddenText: question.text,
+          visuallyHiddenText: q.text,
         },
       ],
     })
@@ -327,3 +329,57 @@ export const textSummaryRow =
       },
       actions: changeLinkActions(placement.changeHref, content),
     })
+
+export const practitionerAnalysisQuestion = ({
+  code,
+  text,
+  hint,
+  yesDetailsCode,
+  yesDetailsValidationMessage,
+  noDetailsCode,
+  validationMessage,
+  changeHref,
+  dependentWhen,
+  visibleWhen,
+}: {
+  code: string
+  text: ResolvableString
+  hint?: ResolvableString
+  yesDetailsCode: string
+  yesDetailsValidationMessage: ResolvableString
+  noDetailsCode: string
+  validationMessage: ResolvableString
+  changeHref: string
+  dependentWhen?: PredicateExpr
+  visibleWhen?: PredicateExpr
+}) =>
+  question({
+    content: {
+      code,
+      format: QuestionFormat.RADIO,
+      text,
+      hint: hint ? { html: hint } : undefined,
+      options: yesNo({
+        yes: requiredDetails({
+          code: yesDetailsCode,
+          validationMessage: yesDetailsValidationMessage,
+          maxLength: CharacterLimit.c1425,
+        }),
+        no: optionalDetails({
+          code: noDetailsCode,
+          maxLength: CharacterLimit.c1425,
+        }),
+      }),
+      validationMessage,
+    },
+    displayModes: {
+      field: radioField({
+        dependentWhen,
+        visibleWhen,
+      }),
+      summaryRow: itemisedSummaryRow({
+        changeHref,
+        visibleWhen,
+      }),
+    },
+  })

@@ -12,7 +12,13 @@ import { Question } from './constants/question'
 import { Step } from './constants/step'
 import { Option } from './constants/option'
 import { Section } from '../../constants/section'
-import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
+import {
+  itemisedSummaryRow,
+  optionalDetails,
+  practitionerAnalysisQuestion,
+  requiredDetails,
+  yesNo,
+} from '../../constants/questionContent'
 import { CharacterLimit } from '../../../../constants/characterLimit'
 import { CaseData } from '../../../../constants/common'
 import { isSanAssessmentCustody } from '../../guards'
@@ -285,112 +291,52 @@ const changes = question({
   },
 })
 
-const strengthsOrProtectiveFactors = question({
-  content: {
-    code: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.alcohol_use_practitioner_analysis_strengths_or_protective_factors.text',
-      CaseData.ForenamePossessive,
-    ),
-    hint: contentFor('question.alcohol_use_practitioner_analysis_strengths_or_protective_factors.hint'),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors_yes_details,
-        validationMessage: contentFor(
-          'question.alcohol_use_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.alcohol_use_practitioner_analysis_strengths_or_protective_factors.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField({
-      dependentWhen: not(noAlcoholIssues),
-      visibleWhen: not(noAlcoholIssues),
-    }),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.alcohol_use_summary.path,
-      visibleWhen: not(noAlcoholIssues),
-    }),
-  },
+const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
+  code: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors,
+  text: contentFor(
+    'question.alcohol_use_practitioner_analysis_strengths_or_protective_factors.text',
+    CaseData.ForenamePossessive,
+  ),
+  hint: contentFor('question.alcohol_use_practitioner_analysis_strengths_or_protective_factors.hint'),
+  yesDetailsCode: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.alcohol_use_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
+  ),
+  noDetailsCode: Question.alcohol_use_practitioner_analysis_strengths_or_protective_factors_no_details,
+  validationMessage: contentFor(
+    'question.alcohol_use_practitioner_analysis_strengths_or_protective_factors.validation',
+  ),
+  changeHref: Step.alcohol_use_summary.path,
+  dependentWhen: not(noAlcoholIssues),
+  visibleWhen: not(noAlcoholIssues),
 })
 
-const riskOfSeriousHarm = question({
-  content: {
-    code: Question.alcohol_use_practitioner_analysis_risk_of_serious_harm,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.alcohol_use_practitioner_analysis_risk_of_serious_harm.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.alcohol_use_practitioner_analysis_risk_of_serious_harm_yes_details,
-        validationMessage: contentFor(
-          'question.alcohol_use_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.alcohol_use_practitioner_analysis_risk_of_serious_harm_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor('question.alcohol_use_practitioner_analysis_risk_of_serious_harm.validation'),
-  },
-  displayModes: {
-    field: radioField({
-      dependentWhen: not(noAlcoholIssues),
-      visibleWhen: not(noAlcoholIssues),
-    }),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.alcohol_use_summary.path,
-      visibleWhen: not(noAlcoholIssues),
-    }),
-  },
+const riskOfSeriousHarm = practitionerAnalysisQuestion({
+  code: Question.alcohol_use_practitioner_analysis_risk_of_serious_harm,
+  text: contentFor('question.alcohol_use_practitioner_analysis_risk_of_serious_harm.text', CaseData.ForenamePossessive),
+  yesDetailsCode: Question.alcohol_use_practitioner_analysis_risk_of_serious_harm_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.alcohol_use_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
+  ),
+  noDetailsCode: Question.alcohol_use_practitioner_analysis_risk_of_serious_harm_no_details,
+  validationMessage: contentFor('question.alcohol_use_practitioner_analysis_risk_of_serious_harm.validation'),
+  changeHref: Step.alcohol_use_summary.path,
+  dependentWhen: not(noAlcoholIssues),
+  visibleWhen: not(noAlcoholIssues),
 })
 
-const riskOfReoffending = question({
-  content: {
-    code: Question.alcohol_use_practitioner_analysis_risk_of_reoffending,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.alcohol_use_practitioner_analysis_risk_of_reoffending.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.alcohol_use_practitioner_analysis_risk_of_reoffending_yes_details,
-        validationMessage: contentFor(
-          'question.alcohol_use_practitioner_analysis_risk_of_reoffending_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1000,
-      }),
-      no: optionalDetails({
-        code: Question.alcohol_use_practitioner_analysis_risk_of_reoffending_no_details,
-        maxLength: CharacterLimit.c1000,
-      }),
-    }),
-    validationMessage: contentFor('question.alcohol_use_practitioner_analysis_risk_of_reoffending.validation'),
-  },
-  displayModes: {
-    field: radioField({
-      dependentWhen: not(noAlcoholIssues),
-      visibleWhen: not(noAlcoholIssues),
-    }),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.alcohol_use_summary.path,
-      visibleWhen: not(noAlcoholIssues),
-    }),
-  },
+const riskOfReoffending = practitionerAnalysisQuestion({
+  code: Question.alcohol_use_practitioner_analysis_risk_of_reoffending,
+  text: contentFor('question.alcohol_use_practitioner_analysis_risk_of_reoffending.text', CaseData.ForenamePossessive),
+  yesDetailsCode: Question.alcohol_use_practitioner_analysis_risk_of_reoffending_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.alcohol_use_practitioner_analysis_risk_of_reoffending_yes_details.validation',
+  ),
+  noDetailsCode: Question.alcohol_use_practitioner_analysis_risk_of_reoffending_no_details,
+  validationMessage: contentFor('question.alcohol_use_practitioner_analysis_risk_of_reoffending.validation'),
+  changeHref: Step.alcohol_use_summary.path,
+  dependentWhen: not(noAlcoholIssues),
+  visibleWhen: not(noAlcoholIssues),
 })
 
 export const alcoholUseSection = {

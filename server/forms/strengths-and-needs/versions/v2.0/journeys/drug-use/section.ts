@@ -42,7 +42,14 @@ import { Option } from './constants/option'
 import { drugsList, fieldCodeString } from './constants'
 import { Section } from '../../constants/section'
 import { CharacterLimit } from '../../../../constants/characterLimit'
-import { changeLinkActions, optionalDetails, requiredDetails, summaryRow, yesNo } from '../../constants/questionContent'
+import {
+  changeLinkActions,
+  optionalDetails,
+  practitionerAnalysisQuestion,
+  requiredDetails,
+  summaryRow,
+  yesNo,
+} from '../../constants/questionContent'
 import { StrengthsAndNeedsTransformers } from '../../../../transformers'
 import { StrengthsAndNeedsConditions } from '../../../../conditions'
 
@@ -730,104 +737,50 @@ const drugUseChanges = question({
   },
 })
 
-const strengthsOrProtectiveFactors = question({
-  content: {
-    code: Question.drug_use_practitioner_analysis_strengths_or_protective_factors,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.drug_use_practitioner_analysis_strengths_or_protective_factors.text',
-      CaseData.ForenamePossessive,
-    ),
-    hint: contentFor('question.drug_use_practitioner_analysis_strengths_or_protective_factors.hint'),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.drug_use_practitioner_analysis_strengths_or_protective_factors_yes_details,
-        validationMessage: contentFor(
-          'question.drug_use_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.drug_use_practitioner_analysis_strengths_or_protective_factors_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor('question.drug_use_practitioner_analysis_strengths_or_protective_factors.validation'),
-  },
-  displayModes: {
-    field: radioField({
-      dependentWhen: not(noDrugUse),
-      visibleWhen: not(noDrugUse),
-    }),
-    summaryRow: summaryRow({
-      changeHref: Step.drug_use_summary.path,
-      visibleWhen: not(noDrugUse),
-    }),
-  },
+const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
+  code: Question.drug_use_practitioner_analysis_strengths_or_protective_factors,
+  text: contentFor(
+    'question.drug_use_practitioner_analysis_strengths_or_protective_factors.text',
+    CaseData.ForenamePossessive,
+  ),
+  hint: contentFor('question.drug_use_practitioner_analysis_strengths_or_protective_factors.hint'),
+  yesDetailsCode: Question.drug_use_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.drug_use_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
+  ),
+  noDetailsCode: Question.drug_use_practitioner_analysis_strengths_or_protective_factors_no_details,
+  validationMessage: contentFor('question.drug_use_practitioner_analysis_strengths_or_protective_factors.validation'),
+  changeHref: Step.drug_use_summary.path,
+  dependentWhen: not(noDrugUse),
+  visibleWhen: not(noDrugUse),
 })
 
-const riskOfSeriousHarm = question({
-  content: {
-    code: Question.drug_use_practitioner_analysis_risk_of_serious_harm,
-    format: QuestionFormat.RADIO,
-    text: contentFor('question.drug_use_practitioner_analysis_risk_of_serious_harm.text', CaseData.ForenamePossessive),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.drug_use_practitioner_analysis_risk_of_serious_harm_yes_details,
-        validationMessage: contentFor(
-          'question.drug_use_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.drug_use_practitioner_analysis_risk_of_serious_harm_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor('question.drug_use_practitioner_analysis_risk_of_serious_harm.validation'),
-  },
-  displayModes: {
-    field: radioField({
-      dependentWhen: not(noDrugUse),
-      visibleWhen: not(noDrugUse),
-    }),
-    summaryRow: summaryRow({
-      changeHref: Step.drug_use_summary.path,
-      visibleWhen: not(noDrugUse),
-    }),
-  },
+const riskOfSeriousHarm = practitionerAnalysisQuestion({
+  code: Question.drug_use_practitioner_analysis_risk_of_serious_harm,
+  text: contentFor('question.drug_use_practitioner_analysis_risk_of_serious_harm.text', CaseData.ForenamePossessive),
+  yesDetailsCode: Question.drug_use_practitioner_analysis_risk_of_serious_harm_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.drug_use_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
+  ),
+  noDetailsCode: Question.drug_use_practitioner_analysis_risk_of_serious_harm_no_details,
+  validationMessage: contentFor('question.drug_use_practitioner_analysis_risk_of_serious_harm.validation'),
+  changeHref: Step.drug_use_summary.path,
+  dependentWhen: not(noDrugUse),
+  visibleWhen: not(noDrugUse),
 })
 
-const riskOfReoffending = question({
-  content: {
-    code: Question.drug_use_practitioner_analysis_risk_of_reoffending,
-    format: QuestionFormat.RADIO,
-    text: contentFor('question.drug_use_practitioner_analysis_risk_of_reoffending.text', CaseData.ForenamePossessive),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.drug_use_practitioner_analysis_risk_of_reoffending_yes_details,
-        validationMessage: contentFor(
-          'question.drug_use_practitioner_analysis_risk_of_reoffending_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1000,
-      }),
-      no: optionalDetails({
-        code: Question.drug_use_practitioner_analysis_risk_of_reoffending_no_details,
-        maxLength: CharacterLimit.c1000,
-      }),
-    }),
-    validationMessage: contentFor('question.drug_use_practitioner_analysis_risk_of_reoffending.validation'),
-  },
-  displayModes: {
-    field: radioField({
-      dependentWhen: not(noDrugUse),
-      visibleWhen: not(noDrugUse),
-    }),
-    summaryRow: summaryRow({
-      changeHref: Step.drug_use_summary.path,
-      visibleWhen: not(noDrugUse),
-    }),
-  },
+const riskOfReoffending = practitionerAnalysisQuestion({
+  code: Question.drug_use_practitioner_analysis_risk_of_reoffending,
+  text: contentFor('question.drug_use_practitioner_analysis_risk_of_reoffending.text', CaseData.ForenamePossessive),
+  yesDetailsCode: Question.drug_use_practitioner_analysis_risk_of_reoffending_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.drug_use_practitioner_analysis_risk_of_reoffending_yes_details.validation',
+  ),
+  noDetailsCode: Question.drug_use_practitioner_analysis_risk_of_reoffending_no_details,
+  validationMessage: contentFor('question.drug_use_practitioner_analysis_risk_of_reoffending.validation'),
+  changeHref: Step.drug_use_summary.path,
+  dependentWhen: not(noDrugUse),
+  visibleWhen: not(noDrugUse),
 })
 
 // `drugHowOftenUsed`/`drugHowOftenUsedDetails` are rendered per drug via

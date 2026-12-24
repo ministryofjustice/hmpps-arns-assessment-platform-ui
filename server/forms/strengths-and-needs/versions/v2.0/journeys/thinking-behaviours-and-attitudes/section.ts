@@ -15,7 +15,13 @@ import { Step } from './constants/step'
 import { Option } from './constants/option'
 import { Section } from '../../constants/section'
 import { CharacterLimit } from '../../../../constants/characterLimit'
-import { itemisedSummaryRow, optionalDetails, requiredDetails, yesNo } from '../../constants/questionContent'
+import {
+  itemisedSummaryRow,
+  optionalDetails,
+  practitionerAnalysisQuestion,
+  requiredDetails,
+  yesNo,
+} from '../../constants/questionContent'
 import { characterCountField, textSummaryRow } from '../../../v1.0/constants/questionContent'
 import { isSanAssessmentCustody } from '../../guards'
 
@@ -648,106 +654,58 @@ const emotionalIntimacy = question({
   },
 })
 
-const strengthsOrProtectiveFactors = question({
-  content: {
-    code: Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.text',
-      CaseData.ForenamePossessive,
-    ),
-    hint: contentFor(
-      'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.hint',
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_yes_details,
-        validationMessage: contentFor(
-          'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.thinking_behaviours_attitudes_summary.path,
-    }),
-  },
+const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
+  code: Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors,
+  text: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.text',
+    CaseData.ForenamePossessive,
+  ),
+  hint: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.hint',
+  ),
+  yesDetailsCode: Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
+  ),
+  noDetailsCode: Question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors_no_details,
+  validationMessage: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_strengths_or_protective_factors.validation',
+  ),
+  changeHref: Step.thinking_behaviours_attitudes_summary.path,
 })
 
-const linkedToSeriousHarm = question({
-  content: {
-    code: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm_yes_details,
-        validationMessage: contentFor(
-          'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.thinking_behaviours_attitudes_summary.path,
-    }),
-  },
+const linkedToSeriousHarm = practitionerAnalysisQuestion({
+  code: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm,
+  text: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
+  ),
+  noDetailsCode: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm_no_details,
+  validationMessage: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_serious_harm.validation',
+  ),
+  changeHref: Step.thinking_behaviours_attitudes_summary.path,
 })
 
-const linkedToReoffending = question({
-  content: {
-    code: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending_yes_details,
-        validationMessage: contentFor(
-          'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1000,
-      }),
-      no: optionalDetails({
-        code: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending_no_details,
-        maxLength: CharacterLimit.c1000,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.thinking_behaviours_attitudes_summary.path,
-    }),
-  },
+const linkedToReoffending = practitionerAnalysisQuestion({
+  code: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending,
+  text: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending_yes_details.validation',
+  ),
+  noDetailsCode: Question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending_no_details,
+  validationMessage: contentFor(
+    'question.thinking_behaviours_attitudes_practitioner_analysis_risk_of_reoffending.validation',
+  ),
+  changeHref: Step.thinking_behaviours_attitudes_summary.path,
 })
 
 export const thinkingBehavioursAttitudesSection = {

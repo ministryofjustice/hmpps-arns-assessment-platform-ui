@@ -21,7 +21,7 @@ import { CharacterLimit } from '../../../../constants/characterLimit'
 import {
   characterCountDetails,
   itemisedSummaryRow,
-  optionalDetails,
+  optionalDetails, practitionerAnalysisQuestion,
   requiredDetails,
   yesNo,
 } from '../../constants/questionContent'
@@ -305,7 +305,11 @@ const childhoodBehaviour = question({
     text: contentFor('question.personal_relationships_community_childhood_behaviour.text', CaseData.Forename),
     hint: contentFor('question.personal_relationships_community_childhood_behaviour.hint'),
     options: yesNo({
-      yes: optionalDetails({ code: Question.personal_relationships_community_childhood_behaviour_yes_details }),
+      yes: requiredDetails({
+        code: Question.personal_relationships_community_childhood_behaviour_yes_details,
+        validationMessage: commonContentFor('validation.enter_details'),
+        maxLength: CharacterLimit.c2000,
+      }),
     }),
     validationMessage: contentFor('question.personal_relationships_community_childhood_behaviour.validation'),
   },
@@ -322,9 +326,15 @@ const belonging = question({
     text: contentFor('question.personal_relationships_community_sense_of_belonging.text', CaseData.Forename),
     hint: contentFor('question.personal_relationships_community_sense_of_belonging.hint'),
     options: yesNo({
-      yes: optionalDetails({
+      yes: requiredDetails({
         code: Question.personal_relationships_community_sense_of_belonging_yes_details,
         hint: contentFor('question.personal_relationships_community_sense_of_belonging.option.YES.hint'),
+        validationMessage: commonContentFor('validation.enter_details'),
+        maxLength: CharacterLimit.c2000,
+      }),
+      no: optionalDetails({
+        code: Question.personal_relationships_community_sense_of_belonging_no_details,
+        maxLength: CharacterLimit.c2000,
       }),
     }),
     validationMessage: contentFor('question.personal_relationships_community_sense_of_belonging.validation'),
@@ -701,106 +711,58 @@ const changes = question({
   },
 })
 
-const strengthsOrProtectiveFactors = question({
-  content: {
-    code: Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors.text',
-      CaseData.ForenamePossessive,
-    ),
-    hint: contentFor(
-      'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors.hint',
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_yes_details,
-        validationMessage: contentFor(
-          'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.personal_relationships_community_summary.path,
-    }),
-  },
+const strengthsOrProtectiveFactors = practitionerAnalysisQuestion({
+  code: Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors,
+  text: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors.text',
+    CaseData.ForenamePossessive,
+  ),
+  hint: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors.hint',
+  ),
+  yesDetailsCode: Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_yes_details.validation',
+  ),
+  noDetailsCode: Question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors_no_details,
+  validationMessage: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_strengths_or_protective_factors.validation',
+  ),
+  changeHref: Step.personal_relationships_community_summary.path,
 })
 
-const riskOfSeriousHarm = question({
-  content: {
-    code: Question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm_yes_details,
-        validationMessage: contentFor(
-          'question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1425,
-      }),
-      no: optionalDetails({
-        code: Question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm_no_details,
-        maxLength: CharacterLimit.c1425,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.personal_relationships_community_summary.path,
-    }),
-  },
+const riskOfSeriousHarm = practitionerAnalysisQuestion({
+  code: Question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm,
+  text: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm_yes_details.validation',
+  ),
+  noDetailsCode: Question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm_no_details,
+  validationMessage: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_risk_of_serious_harm.validation',
+  ),
+  changeHref: Step.personal_relationships_community_summary.path,
 })
 
-const riskOfReoffending = question({
-  content: {
-    code: Question.personal_relationships_community_practitioner_analysis_risk_of_reoffending,
-    format: QuestionFormat.RADIO,
-    text: contentFor(
-      'question.personal_relationships_community_practitioner_analysis_risk_of_reoffending.text',
-      CaseData.ForenamePossessive,
-    ),
-    options: yesNo({
-      yes: requiredDetails({
-        code: Question.personal_relationships_community_practitioner_analysis_risk_of_reoffending_yes_details,
-        validationMessage: contentFor(
-          'question.personal_relationships_community_practitioner_analysis_risk_of_reoffending_yes_details.validation',
-        ),
-        maxLength: CharacterLimit.c1000,
-      }),
-      no: optionalDetails({
-        code: Question.personal_relationships_community_practitioner_analysis_risk_of_reoffending_no_details,
-        maxLength: CharacterLimit.c1000,
-      }),
-    }),
-    validationMessage: contentFor(
-      'question.personal_relationships_community_practitioner_analysis_risk_of_reoffending.validation',
-    ),
-  },
-  displayModes: {
-    field: radioField(),
-    summaryRow: itemisedSummaryRow({
-      changeHref: Step.personal_relationships_community_summary.path,
-    }),
-  },
+const riskOfReoffending = practitionerAnalysisQuestion({
+  code: Question.personal_relationships_community_practitioner_analysis_risk_of_reoffending,
+  text: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_risk_of_reoffending.text',
+    CaseData.ForenamePossessive,
+  ),
+  yesDetailsCode: Question.personal_relationships_community_practitioner_analysis_risk_of_reoffending_yes_details,
+  yesDetailsValidationMessage: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_risk_of_reoffending_yes_details.validation',
+  ),
+  noDetailsCode: Question.personal_relationships_community_practitioner_analysis_risk_of_reoffending_no_details,
+  validationMessage: contentFor(
+    'question.personal_relationships_community_practitioner_analysis_risk_of_reoffending.validation',
+  ),
+  changeHref: Step.personal_relationships_community_summary.path,
 })
 
 export const personalRelationshipsCommunitySection = {
