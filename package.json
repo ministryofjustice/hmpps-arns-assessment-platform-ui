@@ -111,7 +111,7 @@
     "@types/pg": "^8.23.1",
     "@types/superagent": "^8.1.11",
     "@types/supertest": "^7.2.1",
-    "audit-ci": "^7.1.1",
+    "audit-ci": "^8.0.1",
     "aws-sdk-client-mock": "^4.1.0",
     "esbuild": "^0.28.2",
     "esbuild-plugin-copy": "^2.1.1",
