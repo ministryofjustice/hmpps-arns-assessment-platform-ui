@@ -36,13 +36,13 @@
     "npm": "^12"
   },
   "dependencies": {
-    "@aws-sdk/client-sns": "3.1192.0",
-    "@aws-sdk/client-sqs": "^3.1192.0",
+    "@aws-sdk/client-sns": "3.1194.0",
+    "@aws-sdk/client-sqs": "^3.1194.0",
     "@faker-js/faker": "^10.6.0",
     "@flipt-io/flipt-client-js": "^0.7.0",
     "@microsoft/applicationinsights-clickanalytics-js": "^3.4.8",
     "@microsoft/applicationinsights-web": "^3.4.8",
-    "@ministryofjustice/frontend": "^13.0.1",
+    "@ministryofjustice/frontend": "^13.1.0",
     "@ministryofjustice/hmpps-audit-client": "^2.3.0",
     "@ministryofjustice/hmpps-auth-clients": "^3.1.0",
     "@ministryofjustice/hmpps-azure-telemetry": "^2.1.0",
@@ -67,7 +67,7 @@
     "http-errors": "^2.0.1",
     "jwt-decode": "^4.0.0",
     "luxon": "^3.7.2",
-    "markdown-it": "^15.1.0",
+    "markdown-it": "^15.1.1",
     "markdown-it-attrs": "^5.0.1",
     "nocache": "^4.0.0",
     "nunjucks": "^3.2.4",
@@ -78,9 +78,9 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "glob": "^15.0.5",
+    "glob": "^15.0.9",
     "jest": {
-      "minimatch": "^11.0.13"
+      "minimatch": "^11.0.19"
     }
   },
   "devDependencies": {
@@ -118,7 +118,7 @@
     "esbuild-plugin-manifest": "^1.0.5",
     "esbuild-sass-plugin": "^3.7.0",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "glob": "^15.0.5",
+    "glob": "^15.0.9",
     "jest": "^30.5.2",
     "jest-html-reporter": "^4.4.3",
     "jest-junit": "^17.0.0",
