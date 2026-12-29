@@ -144,7 +144,6 @@ const anyParentingResponsibilities = question({
           code: Question.community_personal_relationships_community_parental_responsibilities_no_details,
         }),
       },
-      { value: CommonOption.unknown, text: commonContentFor('option.UNKNOWN') },
     ],
     validationMessage: contentFor(
       'question.community_personal_relationships_community_parental_responsibilities.validation',

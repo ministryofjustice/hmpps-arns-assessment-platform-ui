@@ -35,7 +35,7 @@ export const english = {
       validation: 'Select which drugs they’ve used',
     },
     [Question.how_often_used_last_six_months]: {
-      text: 'How often was %1 using this drug?',
+      text: 'How often has %1 used this drug?',
       summaryText: 'How to record frequency',
       summaryHtml:
         '<p class="govuk-body"><strong>Daily:</strong> uses every day or most days.</p>' +
@@ -48,7 +48,7 @@ export const english = {
         [Option.monthly]: 'Monthly',
         [Option.occasionally]: 'Occasionally',
       },
-      validation: 'Select how often they’re using this drug',
+      validation: 'Select how often they’ve used this drug',
     },
     [Question.how_often_used_last_six_months_details]: {
       text: 'Give details about their use of %1 (optional)',

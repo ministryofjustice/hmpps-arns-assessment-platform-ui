@@ -336,7 +336,7 @@ const summarySnapshot = ({ sanAssessmentId, custody }: { sanAssessmentId?: strin
       - heading "Summary" [level=3]
       - term: Are there any children in Test's life?
       - definition:
-        - paragraph: Yes, children they have regular contact with
+        - paragraph: Yes, children they have regular contact with, but do not live with
         - paragraph: children not living with them — free text answer.
       - term: Does Test have any parenting responsibilities?
       - definition:
