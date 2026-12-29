@@ -28,8 +28,8 @@ test.describe('Questions', () => {
           - text: Are there any children in Test's life? This refers to any children (under 18 years) Test has regular contact with, even if they do not have parental responsibility. Select all that apply.
           - checkbox "Yes, children that live with them"
           - text: Yes, children that live with them
-          - checkbox "Yes, children they have regular contact with"
-          - text: Yes, children they have regular contact with or
+          - checkbox "Yes, children they have regular contact with, but do not live with"
+          - text: Yes, children they have regular contact with, but do not live with or
           - checkbox "No, there are no children in their life"
           - text: No, there are no children in their life Includes having biological children that are not in their life.
         - button "Save and continue"

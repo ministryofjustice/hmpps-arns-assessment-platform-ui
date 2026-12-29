@@ -139,14 +139,14 @@ test.describe('Questions', () => {
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, Step.drug_use_details.path)
 
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'How often was Test using this drug?')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'How often has Test used this drug?')
 
     await expect(drugUsePage.mainForm).toMatchAriaSnapshot(`
       - heading "Drug use background" [level=1]
       - group: How to record frequency
       - heading "Amphetamines (including speed, methamphetamine)" [level=2]
-      - group "How often was Test using this drug?":
-        - text: How often was Test using this drug?
+      - group "How often has Test used this drug?":
+        - text: How often has Test used this drug?
         - radio "Daily"
         - text: Daily
         - radio "Weekly"
@@ -159,8 +159,8 @@ test.describe('Questions', () => {
       - textbox "Give details about their use of amphetamines (optional)"
       - text: You can enter up to 2000 characters You have 2,000 characters remaining
       - heading "calpol" [level=2]
-      - group "How often was Test using this drug?":
-        - text: How often was Test using this drug?
+      - group "How often has Test used this drug?":
+        - text: How often has Test used this drug?
         - radio "Daily"
         - text: Daily
         - radio "Weekly"

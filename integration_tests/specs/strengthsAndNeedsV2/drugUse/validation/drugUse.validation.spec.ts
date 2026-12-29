@@ -104,7 +104,7 @@ test.describe('Validation', () => {
       .save()
 
     await DrugUsePage.navigateTo(page, handoverLink, baseURL, sanAssessmentId, Step.drug_use_details.path)
-    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'How often was Test using this drug?')
+    const drugUsePage = await DrugUsePage.verifyOnPage(page, 'How often has Test used this drug?')
     const { questions } = drugUsePage
 
     await drugUsePage.saveAndContinue.click()
@@ -116,7 +116,7 @@ test.describe('Validation', () => {
           - link "Select which drugs they’ve injected, or select 'None'":
             - /url: "#drugs_injected"
         - listitem:
-          - link "Select how often they’re using this drug":
+          - link "Select how often they’ve used this drug":
             - /url: "#how_often_used_last_six_months_amphetamines"
     `)
 

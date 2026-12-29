@@ -18,7 +18,7 @@ export const english = {
           validation: 'Enter details of any children that live with them',
         },
         [Option.yes_children_not_living_with_pop]: {
-          text: 'Yes, children they have regular contact with',
+          text: 'Yes, children they have regular contact with, but do not live with',
           label: enChildrenDetailsOptionLabel,
           validation: 'Enter details of any children that do not live with them',
         },
