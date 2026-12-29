@@ -1,3 +1,4 @@
+import config from '../../../config'
 import { TrainingScenarioFlag } from '../constants'
 import { ScenarioFieldKey, PartialScenarioValues, ScenarioValues, scenarioFieldKeys } from './schema'
 import { generateSeed } from './helpers'
@@ -13,6 +14,11 @@ export interface ScenarioPreset {
   shortDescription: string
   description: string
   flags: TrainingScenarioFlag[]
+
+  /**
+   * When true, the browse page shows the preset with a Coming soon tag and a disabled launch button.
+   */
+  comingSoon?: boolean
 
   /**
    * Fixed values that won't change between loads.
@@ -47,11 +53,18 @@ export interface ResolvedScenario {
   shortDescription: string
   description: string
   flags: TrainingScenarioFlag[]
+  comingSoon?: boolean
   values: ScenarioValues
   randomizeFields: ScenarioFieldKey[]
   /** Seed used to generate randomized values - same seed produces same values */
   seed: number
 }
+
+/**
+ * SAN v2 presets stay "Coming soon" until SAN v2 is released to the Training Environment.
+ * Read on every access so the TRAINING_LAUNCHER_SAN_V2_COMING_SOON toggle is never frozen at module load.
+ */
+const isSanV2ComingSoon = (): boolean => config.forms?.trainingSessionLauncher?.sanV2ComingSoon === true
 
 /**
  * Pre-configured scenario presets
@@ -134,6 +147,9 @@ export const scenarioPresets: ScenarioPreset[] = [
     description:
       'Scenario configured for Strengths and Needs (SAN) and Sentence Plan training in a community/probation setting.',
     flags: ['SAN_BETA'],
+    get comingSoon() {
+      return isSanV2ComingSoon()
+    },
     fixedValues: {
       givenName: 'Charlie',
       familyName: 'Patterson',
@@ -151,6 +167,9 @@ export const scenarioPresets: ScenarioPreset[] = [
     shortDescription: 'Prison case study, starts at Sentence Plan or SAN',
     description: 'Scenario configured for Strengths and Needs (SAN) and Sentence Plan training in a prison setting.',
     flags: ['SAN_BETA'],
+    get comingSoon() {
+      return isSanV2ComingSoon()
+    },
     fixedValues: {
       givenName: 'Phillip',
       familyName: 'Jones',
@@ -196,6 +215,7 @@ export function resolvePreset(
     shortDescription: preset.shortDescription,
     description: preset.description,
     flags: preset.flags,
+    comingSoon: preset.comingSoon === true,
     values: applyRandomization(preset.fixedValues, randomizeFields, resolvedSeed),
     randomizeFields,
     seed: resolvedSeed,
