@@ -36,8 +36,8 @@
     "npm": "^12"
   },
   "dependencies": {
-    "@aws-sdk/client-sns": "3.1195.0",
-    "@aws-sdk/client-sqs": "^3.1195.0",
+    "@aws-sdk/client-sns": "3.1196.0",
+    "@aws-sdk/client-sqs": "^3.1196.0",
     "@faker-js/faker": "^10.6.0",
     "@flipt-io/flipt-client-js": "^0.7.0",
     "@microsoft/applicationinsights-clickanalytics-js": "^3.4.8",
@@ -67,7 +67,7 @@
     "http-errors": "^2.0.1",
     "jwt-decode": "^4.0.0",
     "luxon": "^3.7.2",
-    "markdown-it": "^15.2.0",
+    "markdown-it": "^15.2.1",
     "markdown-it-attrs": "^5.0.1",
     "nocache": "^4.0.0",
     "nunjucks": "^3.2.4",
@@ -78,9 +78,9 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "glob": "^15.0.9",
+    "glob": "^15.0.10",
     "jest": {
-      "minimatch": "^11.0.21"
+      "minimatch": "^11.0.22"
     }
   },
   "devDependencies": {
@@ -118,7 +118,7 @@
     "esbuild-plugin-manifest": "^1.0.5",
     "esbuild-sass-plugin": "^3.7.0",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "glob": "^15.0.9",
+    "glob": "^15.0.10",
     "jest": "^30.5.2",
     "jest-html-reporter": "^4.4.3",
     "jest-junit": "^17.0.0",
