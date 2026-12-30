@@ -35,6 +35,46 @@ jobs:
     with:
       environment: ${{ inputs.environment }}
       image_tag: ${{ inputs.image_tag }}
+
+  training_smoke_test:
+    name: Check training health and session launcher
+    needs: deploy_to_env
+    if: inputs.environment == 'training'
+    runs-on: [self-hosted, hmpps-github-actions-runner]
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Check dependencies and the default training scenario
+        shell: bash
+        env:
+          BASE_URL: https://arns-assessment-platform-training.hmpps.service.justice.gov.uk
+        run: |
+          body=$(mktemp)
+          trap 'rm -f "$body"' EXIT
+
+          check_page() {
+            local status
+            status=$(curl --silent --show-error --connect-timeout 5 --max-time 15 \
+              --retry 3 --retry-connrefused --output "$body" --write-out '%{http_code}' "$BASE_URL$1")
+            echo "$1 returned HTTP $status"
+            if [[ "$status" != 200 ]]; then
+              echo "::error::Expected HTTP 200 from $1, got $status"
+              exit 1
+            fi
+          }
+
+          check_page /health
+          if ! jq -se 'length == 1 and .[0].status == "UP"' "$body" >/dev/null; then
+            echo "::error::Training health did not report UP"
+            exit 1
+          fi
+
+          check_page '/training-session-launcher/browse?scenario=default'
+          if ! grep -Fq 'id="start-session-default"' "$body"; then
+            echo "::error::Training launcher did not render the default Start session button"
+            exit 1
+          fi
+
   trigger_integration_tests:
     name: Trigger integration tests
     runs-on: ubuntu-latest
