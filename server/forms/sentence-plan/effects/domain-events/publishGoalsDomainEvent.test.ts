@@ -72,7 +72,7 @@ describe('publishGoalsDomainEvent', () => {
           additionalInformation: { planUuid: 'plan-uuid-1' },
           personReference: { identifiers: [{ type: 'CRN', value: 'X123456' }] },
         }),
-        { assessmentUuid: 'assessment-uuid-1' },
+        { assessmentUuid: 'assessment-uuid-1', crn: 'X123456', planUuid: 'plan-uuid-1' },
       )
     })
 
@@ -137,7 +137,7 @@ describe('publishGoalsDomainEvent', () => {
 
       expect(deps.domainEventsService.publish).toHaveBeenCalledWith(
         expect.not.objectContaining({ additionalInformation: expect.anything() }),
-        { assessmentUuid: 'assessment-uuid-1' },
+        { assessmentUuid: 'assessment-uuid-1', crn: 'X123456', planUuid: undefined },
       )
     })
   })
@@ -157,7 +157,7 @@ describe('publishGoalsDomainEvent', () => {
           additionalInformation: { planUuid: 'plan-uuid-1' },
           personReference: { identifiers: [{ type: 'CRN', value: 'X123456' }] },
         }),
-        { assessmentUuid: 'assessment-uuid-1' },
+        { assessmentUuid: 'assessment-uuid-1', crn: 'X123456', planUuid: 'plan-uuid-1' },
       )
     })
   })

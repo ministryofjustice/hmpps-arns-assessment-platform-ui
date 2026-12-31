@@ -28,7 +28,7 @@ export default class DomainEventsService {
     }
 
     try {
-      await this.client.send(
+      const { MessageId } = await this.client.send(
         new PublishCommand({
           TopicArn: this.config.topicArn,
           Message: JSON.stringify(event),
@@ -41,7 +41,7 @@ export default class DomainEventsService {
         }),
       )
 
-      logger.info({ ...logFields, eventType: event.eventType }, 'Domain event published')
+      logger.info({ ...logFields, eventType: event.eventType, messageId: MessageId }, 'Domain event published')
     } catch (error) {
       logger.error({ err: error, ...logFields, eventType: event.eventType }, 'Failed to publish domain event')
     }

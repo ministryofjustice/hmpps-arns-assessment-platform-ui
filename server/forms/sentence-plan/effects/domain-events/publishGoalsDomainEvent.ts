@@ -38,7 +38,11 @@ const publishOnOpenGoalBoundary = async (
   const planIdentifier = context.getSession().sessionDetails?.planIdentifier
   const planUuid = planIdentifier?.type === 'UUID' ? planIdentifier.uuid : undefined
 
-  await deps.domainEventsService.publish(buildEvent({ planUuid, crn }), { assessmentUuid })
+  await deps.domainEventsService.publish(buildEvent({ planUuid, crn }), {
+    assessmentUuid,
+    crn,
+    planUuid,
+  })
 }
 
 export const publishGoalsCompletedEvent = (

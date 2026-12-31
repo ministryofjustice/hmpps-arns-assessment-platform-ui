@@ -66,13 +66,17 @@ describe('DomainEventsService', () => {
     })
 
     it('should include the given log fields when the event is published', async () => {
-      snsMock.on(PublishCommand).resolves({})
+      snsMock.on(PublishCommand).resolves({ MessageId: 'message-id-1' })
       const service = new DomainEventsService({ region: 'eu-west-2', topicArn: TOPIC_ARN })
 
       await service.publish(event, { assessmentUuid: 'assessment-uuid-1' })
 
       expect(mockLogger.info).toHaveBeenCalledWith(
-        { assessmentUuid: 'assessment-uuid-1', eventType: 'arns.sentence.plan.goals.completed' },
+        {
+          assessmentUuid: 'assessment-uuid-1',
+          eventType: 'arns.sentence.plan.goals.completed',
+          messageId: 'message-id-1',
+        },
         'Domain event published',
       )
     })
