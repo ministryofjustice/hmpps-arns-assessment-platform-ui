@@ -1,0 +1,37 @@
+{% extends "training-launchpad/views/template.njk" %}
+
+{% block launchpadContent %}
+  <span class="govuk-caption-l">ARNS Assess and plan</span>
+  <h1 class="govuk-heading-l">Training environment</h1>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds" data-ai-id="training-launchpad-home-intro">
+      <p class="govuk-body"><strong>Welcome to the ARNS training environment.</strong></p>
+      <p class="govuk-body">Discover and learn about new assessments that will be released in the coming months.</p>
+      <p class="govuk-body">Scenarios of realistic cases have been provided to show how the tools behave in specific conditions. These scenarios can be customised to adapt to the cases that you may encounter.</p>
+      <p class="govuk-body govuk-!-margin-bottom-1"><strong>Assessments available:</strong></p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>Strengths and Needs (SAN)</li>
+        <li>Sentence Plan (SP)</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="govuk-hint">Select a role to access a training space.</p>
+
+  <ul class="govuk-grid-row card-group" data-ai-id="training-launchpad-home-roles">
+    {% for tile in [
+      { key: "learners", title: "Learners", description: "Quickly start or continue existing training scenarios", href: "/training-launchpad/learner/select-a-scenario" },
+      { key: "trainers", title: "Trainers", description: "Advanced controls to customise training scenarios", href: "/training-launchpad/trainer/select-a-scenario" }
+    ] %}
+      <li class="govuk-grid-column-one-half card-group__item">
+        <div class="card card--clickable" data-ai-id="training-launchpad-home-card-{{ tile.key }}">
+          <h2 class="govuk-heading-m card__heading">
+            <a class="govuk-link govuk-link--no-visited-state card__link" href="{{ tile.href }}" aria-describedby="training-launchpad-{{ tile.key }}-description">{{ tile.title }}</a>
+          </h2>
+          <p class="govuk-body card__description" id="training-launchpad-{{ tile.key }}-description">{{ tile.description }}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

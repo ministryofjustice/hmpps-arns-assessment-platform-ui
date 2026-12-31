@@ -1,0 +1,63 @@
+{% extends "training-launchpad/views/template.njk" %}
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+{%- from "training-launchpad/views/partials/scenario-preview.njk" import scenarioPreview -%}
+{%- from "training-launchpad/views/partials/session-card.njk" import sessionHistory -%}
+
+{% set scenario = data.scenarioPage %}
+{% set launchpadTitle = scenario.name %}
+{% set launchpadDismissHref = "/training-launchpad/" ~ launchpadRole ~ "/scenario?scenario=" ~ scenario.id %}
+
+{% block launchpadBackLink %}
+  <a class="govuk-back-link govuk-!-margin-bottom-0" href="{{ launchpadBase }}/select-a-scenario" data-ai-id="training-launchpad-back-to-scenarios">Back to all scenarios</a>
+{% endblock %}
+
+{% block launchpadContent %}
+  <div class="launchpad-sessions-heading">
+    <div>
+      <span class="govuk-caption-l">Scenario</span>
+      <h1 class="govuk-heading-l" data-ai-id="training-launchpad-scenario-title">{{ scenario.name }}</h1>
+    </div>
+    <div id="scenario-heading-actions">
+      <form method="post" novalidate class="learner-scenario-table__buttons">
+        <input type="hidden" name="_csrf" value="{{ data.csrfToken }}">
+        <input type="hidden" name="scenarioId" value="{{ scenario.id }}">
+        {% if scenario.customiseHref %}
+          <a id="launchpad-customise-link" class="govuk-link govuk-body govuk-!-margin-bottom-0" href="{{ scenario.customiseHref }}" data-ai-id="training-launchpad-customise-scenario">Customise scenario</a>
+        {% endif %}
+        {{ govukButton({
+          text: "Start a new session",
+          name: "action",
+          value: "create",
+          classes: "govuk-button--secondary govuk-!-margin-bottom-0",
+          preventDoubleClick: true,
+          attributes: { id: "learner-create-session", "data-ai-id": "training-launchpad-create-session" }
+        }) }}
+      </form>
+    </div>
+  </div>
+
+  <table class="govuk-table learner-scenario-table" aria-label="Scenario" data-ai-id="training-launchpad-scenario-summary">
+    <tbody class="govuk-table__body">
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">
+          <p class="govuk-body govuk-!-margin-bottom-2" data-ai-id="training-launchpad-scenario-description">{{ scenario.description }}</p>
+        </td>
+      </tr>
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell">
+          {{ scenarioPreview({ scenario: scenario, name: scenario.name }) }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  {{ sessionHistory({
+    latest: scenario.latest,
+    history: scenario.history,
+    headings: true,
+    emptyText: "There are no sessions for this scenario.",
+    deleteAllHref: scenario.deleteAllHref,
+    justCreated: scenario.justCreated,
+    csrfToken: data.csrfToken
+  }) }}
+{% endblock %}

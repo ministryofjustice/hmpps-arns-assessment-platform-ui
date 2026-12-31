@@ -55,6 +55,7 @@ generic-service:
     AUDIT_ENABLED: 'true'
     FORM_TRAINING_SESSION_LAUNCHER_ENABLED: 'true'
     TRAINING_LAUNCHER_SAN_V2_COMING_SOON: 'true'
+    FORM_TRAINING_LAUNCHPAD_ENABLED: 'false'
     FEATURE_FLAG_NAMESPACE: 'hmpps-arns-assessment-platform-training'
     CAN_STUB_ARNS_API: 'true'
     WIREMOCK_ADMIN_URL: 'http://hmpps-arns-assessment-platform-ui-wiremock/__admin'

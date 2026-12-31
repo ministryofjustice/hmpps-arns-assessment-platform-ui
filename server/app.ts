@@ -36,6 +36,7 @@ import platformPoliciesFormPackage from './forms/platform'
 import sentencePlanFormPackage from './forms/sentence-plan'
 import strengthsAndNeedsFormPackage from './forms/strengths-and-needs'
 import trainingSessionLauncher from './forms/training-session-launcher'
+import trainingLaunchpad from './forms/training-launchpad'
 import dataDeletionTool from './forms/data-deletion-tool'
 
 export default function createApp(services: Services): express.Application {
@@ -53,6 +54,13 @@ export default function createApp(services: Services): express.Application {
     .registerGlobalComponents(govukComponents)
     .registerGlobalComponents(mojComponents)
     .registerPackage(trainingSessionLauncher, {
+      assessmentPlatformApiClient: services.assessmentPlatformApiClient,
+      coordinatorApiClient: services.coordinatorApiClient,
+      handoverApiClient: services.handoverApiClient,
+      wiremockAdminClient: services.wiremockAdminClient,
+      preferencesStore: services.preferencesStore,
+    })
+    .registerPackage(trainingLaunchpad, {
       assessmentPlatformApiClient: services.assessmentPlatformApiClient,
       coordinatorApiClient: services.coordinatorApiClient,
       handoverApiClient: services.handoverApiClient,
@@ -93,7 +101,7 @@ export default function createApp(services: Services): express.Application {
   app.use(setUpStaticResources())
   app.use(
     setUpAuthentication({
-      bypassPaths: ['/training-session-launcher', '/data-deletion-tool', '/platform'],
+      bypassPaths: ['/training-session-launcher', '/training-launchpad', '/data-deletion-tool', '/platform'],
     }),
   )
   app.use(authorisationMiddleware([], services.deliusApiClient))

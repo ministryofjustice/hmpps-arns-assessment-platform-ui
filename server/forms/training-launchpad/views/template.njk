@@ -1,0 +1,95 @@
+{%- extends "partials/layout.njk" -%}
+{%- from "govuk/components/error-summary/macro.njk" import govukErrorSummary -%}
+{%- from "moj/components/domain-specific/probation/footer/macro.njk" import pdsFooter -%}
+
+{% set bodyClasses = "training-launchpad-journey" %}
+{% set launchpadBase = "/training-launchpad/" ~ launchpadRole if launchpadRole else "/training-launchpad" %}
+
+{# Errors from the page's own actions, shown in one error summary #}
+{% set launchpadErrors = (data.customiseErrors or [])
+  .concat([{ text: data.actionError, href: "#launchpad-content" }] if data.actionError else []) %}
+
+{% block pageTitle %}{{ "Error: " if launchpadErrors.length }}{{ launchpadTitle or step.title }} - Training - {{ applicationName }}{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ '/assets/css/forms/training-launchpad/assets/form.css' | assetMap }}">
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="{{ '/assets/js/forms/training-launchpad/assets/form.js' | assetMap }}"></script>
+{% endblock %}
+
+{# The research prototype hides the navigation on confirmation pages and on Customise scenario #}
+{% set launchpadNavHidden = launchpadPage in ["reset-session", "delete-session", "delete-all-sessions", "reset-sessions", "delete-scenario", "customise"] %}
+
+{% block govukHeader %}
+  {{ super() }}
+  {% if not launchpadNavHidden %}
+    <nav class="launchpad-navigation" aria-label="Training" data-ai-id="training-launchpad-navigation">
+      <div class="govuk-width-container launchpad-navigation__inner">
+        <strong>ARNS Training</strong>
+        <a class="govuk-link govuk-link--no-visited-state" href="/training-launchpad/home" data-ai-id="training-launchpad-nav-home"
+          {%- if not launchpadRole %} aria-current="page"{% endif %}>Home</a>
+        {% if launchpadRole %}
+          <a class="govuk-link govuk-link--no-visited-state" href="{{ launchpadBase }}/select-a-scenario" data-ai-id="training-launchpad-nav-scenarios"
+            {%- if launchpadPage == "scenarios" %} aria-current="page"{% elif launchpadPage == "scenario" %} aria-current="location"{% endif %}>Scenarios</a>
+          <a class="govuk-link govuk-link--no-visited-state" href="{{ launchpadBase }}/your-sessions" data-ai-id="training-launchpad-nav-sessions"
+            {%- if launchpadPage == "sessions" %} aria-current="page"{% endif %}>Sessions</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+{% endblock %}
+
+{% block beforeContent %}
+  {% block launchpadBackLink %}
+    {% if launchpadRole and launchpadPage in ["scenarios", "sessions"] %}
+      <a class="govuk-back-link govuk-!-margin-bottom-0" href="/training-launchpad/home" data-ai-id="training-launchpad-back-home">Back home</a>
+    {% endif %}
+  {% endblock %}
+{% endblock %}
+
+{% block content %}
+  <div id="launchpad-content" class="training-launchpad" data-launchpad-page="{{ launchpadPage or 'home' }}" data-ai-id="training-launchpad-page-{{ launchpadRole ~ '-' if launchpadRole }}{{ launchpadPage or 'home' }}">
+    {% if launchpadErrors.length %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: launchpadErrors,
+        attributes: { "data-ai-id": "training-launchpad-error-summary" }
+      }) }}
+    {% endif %}
+
+    {% for notification in data.notifications or [] %}
+      <section class="launchpad-session-confirmation{{ ' launchpad-session-confirmation--information' if notification.type != 'success' }}" aria-labelledby="launchpad-notification-{{ loop.index }}-title" data-ai-id="training-launchpad-notification">
+        <a class="govuk-link govuk-link--no-visited-state govuk-body launchpad-confirmation-dismiss" href="{{ launchpadDismissHref or (launchpadBase ~ '/select-a-scenario') }}" data-ai-id="training-launchpad-notification-dismiss">Dismiss<span class="govuk-visually-hidden"> this message</span></a>
+        <h2 id="launchpad-notification-{{ loop.index }}-title" class="govuk-heading-m govuk-!-margin-bottom-0 govuk-!-padding-top-0">{{ notification.title }}</h2>
+        <p class="govuk-body govuk-!-margin-bottom-0">{{ notification.message }}</p>
+      </section>
+    {% endfor %}
+
+    {% block launchpadContent %}{% endblock %}
+  </div>
+{% endblock %}
+
+{% set launchpadHelpContent %}
+  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Get help</h3>
+  <p class="govuk-body-s govuk-!-margin-bottom-0">
+    Please provide the request details shown here, along with a description of the issue you experienced.
+  </p>
+{% endset %}
+
+{# Overrides the GOV.UK template's footer block, so the support widget sits outside the footer landmark #}
+{% block footer %}
+  {{ supportWidget({
+    helpContent: launchpadHelpContent,
+    supportItems: [
+      { label: "Preferences ID", value: data.preferencesId }
+    ] if data.preferencesId else []
+  }) }}
+
+  {{ pdsFooter({
+    baseUrl: footerBaseUrl or "/platform"
+  }) }}
+{% endblock %}

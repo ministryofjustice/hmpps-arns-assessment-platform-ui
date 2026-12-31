@@ -1,0 +1,37 @@
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+{%- from "training-launchpad/views/partials/scenario-details.njk" import scenarioDetails -%}
+
+{#
+  The collapsed "View scenario details" for one scenario, as on the research prototype's scenario rows.
+  params.scenario: a scenario from loadScenarioList or loadScenarioPage, with open, section, detailsHref and details
+  params.name: scenario name for the tabs' accessible name
+#}
+{% macro scenarioPreview(params) %}
+  {% set scenario = params.scenario %}
+  <details class="govuk-details govuk-!-margin-bottom-0" data-preview {{- " open" if scenario.open }} data-ai-id="training-launchpad-scenario-preview">
+    <summary class="govuk-details__summary" data-ai-id="training-launchpad-scenario-preview-toggle">
+      <span class="govuk-details__summary-text launchpad-preview-closed">View scenario details</span>
+      <span class="govuk-details__summary-text launchpad-preview-open">Hide scenario details</span>
+    </summary>
+    <div class="govuk-details__text launchpad-detail-preview">
+      <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Scenario details</h3>
+      {{ scenarioDetails({
+        details: scenario.details,
+        section: scenario.section,
+        href: scenario.detailsHref,
+        id: "scenario-" ~ scenario.id,
+        label: params.name ~ " scenario details"
+      }) }}
+      {% if scenario.deleteHref %}
+        <div class="govuk-button-group launchpad-actions">
+          {{ govukButton({
+            text: "Delete scenario",
+            href: scenario.deleteHref,
+            classes: "govuk-button--warning",
+            attributes: { "data-ai-id": "training-launchpad-delete-scenario" }
+          }) }}
+        </div>
+      {% endif %}
+    </div>
+  </details>
+{% endmacro %}
