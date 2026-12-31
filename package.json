@@ -126,7 +126,7 @@
     "lint-staged": "^17.7.1",
     "pg": "^8.23.1",
     "prettier": "^3.10.3",
-    "sass": "^1.109.0",
+    "sass": "^2.3.0",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.16",
     "typescript": "^5.9.3"
